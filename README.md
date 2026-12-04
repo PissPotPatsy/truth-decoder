@@ -452,4 +452,4 @@ The interface borrows from Renaissance astronomical and alchemical manuscripts.
 
 ## Licence
 
-No licence has been chosen yet, so the code is all rights reserved by its author. The bundled data keeps its own terms: Wikidata records are CC0, OpenStreetMap data is ODbL (© OpenStreetMap contributors), Natural Earth outlines are public domain, and the star catalogues and Laskar solutions are credited in `docs/RESEARCH.md`.
+The code is released under the [MIT License](LICENSE): anyone may use, change and share it, as long as they keep the copyright notice. The bundled data keeps its own terms: Wikidata records are CC0, OpenStreetMap data is ODbL (© OpenStreetMap contributors), Natural Earth outlines are public domain, and the star catalogues and Laskar solutions are credited in `docs/RESEARCH.md`.
