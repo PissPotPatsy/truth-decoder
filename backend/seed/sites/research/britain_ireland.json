@@ -1,0 +1,1182 @@
+[
+ {
+  "name": "Stonehenge",
+  "alt_names": [],
+  "enwiki": "Stonehenge",
+  "wikidata": "Q39671",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "henge",
+   "stone_circle",
+   "trilithon"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": "2500 BC",
+   "basis": "Circular ditch and bank (henge) built about 3000 BC; sarsen settings set up about 2500 BC; later activity includes the Y and Z holes, radiocarbon dated 1800-1500 BC",
+   "source": {
+    "title": "English Heritage: History of Stonehenge",
+    "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "1900 BC",
+    "to": "1500 BC",
+    "proposed_by": "Norman Lockyer (with F. C. Penrose)",
+    "basis": "Astronomical dating: 1680 BC +/- c. 200 years, from the Avenue azimuth (49deg 34' 18\") taken as the midsummer sunrise and the change in obliquity of the ecliptic; superseded by radiocarbon dating",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (1906), ch. VII 'Astronomical Observations at Stonehenge in 1901'",
+     "url": "https://sacred-texts.com/neu/eng/sac/sac10.htm"
+    }
+   },
+   {
+    "from": "AD 730",
+    "to": null,
+    "proposed_by": "W. M. Flinders Petrie",
+    "basis": "Astronomical dating from the axis orientation, AD 730 +/- 200 years (as reported by Whitmell 1901); not accepted today",
+    "source": {
+     "title": "C. T. Whitmell, 'The Date of Stonehenge', Nature 65, 128-129 (1901)",
+     "url": "https://www.nature.com/articles/065128d0"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Avenue axis (direction of the Avenue, 1901 survey)",
+    "azimuth_deg": 49.57,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midsummer sunrise",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (1906), ch. VII 'Astronomical Observations at Stonehenge in 1901'",
+     "url": "https://sacred-texts.com/neu/eng/sac/sac10.htm"
+    }
+   },
+   {
+    "feature": "monument axis (Barclay's value, as cited by Whitmell)",
+    "azimuth_deg": 50.2,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midsummer sunrise",
+    "source": {
+     "title": "C. T. Whitmell, 'The Date of Stonehenge', Nature 65, 128-129 (1901)",
+     "url": "https://www.nature.com/articles/065128d0"
+    }
+   }
+  ],
+  "notes": "Neolithic and Bronze Age henge and stone circle whose sarsen settings and Avenue share a solstitial axis (midsummer sunrise / midwinter sunset). Early astronomical datings from the axis (Lockyer, Petrie) have been superseded by radiocarbon dating; which solstice was primary is still discussed.",
+  "lat": 51.178889,
+  "lon": -1.826111,
+  "coordinates_from": "Wikidata Q39671 (P625)"
+ },
+ {
+  "name": "Avebury",
+  "alt_names": [],
+  "enwiki": "Avebury",
+  "wikidata": "Q661855",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "henge",
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2870 BC",
+   "to": "2200 BC",
+   "basis": "Radiocarbon dates for the stone settings (Cleal 2001); the henge bank and ditch have yielded dates of c. 3040-2460 cal BC across several studies (Pitts & Whittle 1992; Cleal 2001; Pollard & Cleal 2004)",
+   "source": {
+    "title": "Internet Archaeology 27: Appendix 1, The Monuments (Davies, 'The Sanctuary')",
+    "url": "https://intarch.ac.uk/journal/issue27/3/appendix1.html"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Large henge enclosing Britain's largest stone circle and two inner circles, linked to stone avenues. The sequence of construction is uncertain; proposed astronomical alignments (e.g. Thom's stellar line) are not widely accepted.",
+  "lat": 51.428611,
+  "lon": -1.854167,
+  "coordinates_from": "Wikidata Q661855 (P625)"
+ },
+ {
+  "name": "West Kennet Long Barrow",
+  "alt_names": [],
+  "enwiki": "West Kennet Long Barrow",
+  "wikidata": "Q541312",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3650 BC",
+   "to": null,
+   "basis": "Built around 3650 BC and used for at least 1,000 years; burials and grave goods dated 3000-2600 BC; closed around 2000 BC",
+   "source": {
+    "title": "English Heritage: History of West Kennet Long Barrow",
+    "url": "https://www.english-heritage.org.uk/visit/places/west-kennet-long-barrow/history/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Neolithic chambered long barrow with a sarsen facade and stone chambers at its eastern end. No published azimuth was found; the entrance is at the east end.",
+  "lat": 51.4086,
+  "lon": -1.85104,
+  "coordinates_from": "Wikidata Q541312 (P625)"
+ },
+ {
+  "name": "Newgrange",
+  "alt_names": [
+   "Sí an Bhrú",
+   "Brú na Bóinne"
+  ],
+  "enwiki": "Newgrange",
+  "wikidata": "Q339503",
+  "country": "Ireland",
+  "kinds": [
+   "passage_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3200 BC",
+   "to": "3100 BC",
+   "basis": "Wikipedia gives c. 3100 BC citing Lynch 2014, with Grogan 1991 for the radiocarbon comparison; the site guide newgrange.com gives c. 3200 BC. (Corrected after an independent fact-check, 8 October 2026.)",
+   "source": {
+    "title": "Wikipedia: Newgrange",
+    "url": "https://en.wikipedia.org/wiki/Newgrange"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "roof-box light window at chamber entrance, lower azimuth limit (range 133deg49'-137deg29')",
+    "azimuth_deg": 133.82,
+    "horizon_altitude_deg": 0.92,
+    "claimed_target": "midwinter sunrise (Ray: c. 133deg54' at the time of construction)",
+    "source": {
+     "title": "T. P. Ray, 'The winter solstice phenomenon at Newgrange, Ireland: accident or design?', Nature 337, 343-345 (1989), reprinted at newgrange.com",
+     "url": "https://www.newgrange.com/stonelight20.htm"
+    }
+   },
+   {
+    "feature": "roof-box light window at chamber entrance, upper azimuth limit (range 133deg49'-137deg29')",
+    "azimuth_deg": 137.48,
+    "horizon_altitude_deg": 0.92,
+    "claimed_target": "midwinter sunrise",
+    "source": {
+     "title": "T. P. Ray, 'The winter solstice phenomenon at Newgrange, Ireland: accident or design?', Nature 337, 343-345 (1989), reprinted at newgrange.com",
+     "url": "https://www.newgrange.com/stonelight20.htm"
+    }
+   }
+  ],
+  "notes": "Large passage tomb in the Brú na Bóinne complex whose roof-box admits midwinter sunrise light to the chamber floor. Debate concerns how much O'Kelly's 1960s-70s reconstruction altered the monument; a 2016 claim that the roof-box was fabricated was rebutted with early photographs and excavation records.",
+  "lat": 53.694725,
+  "lon": -6.475566,
+  "coordinates_from": "Wikidata Q339503 (P625)"
+ },
+ {
+  "name": "Knowth",
+  "alt_names": [
+   "Cnóbha",
+   "Cnogba"
+  ],
+  "enwiki": "Knowth",
+  "wikidata": "Q1482124",
+  "country": "Ireland",
+  "kinds": [
+   "passage_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3200 BC",
+   "to": "2900 BC",
+   "basis": "Period in which passage-tomb builders created and used the Great Mound (Tomb 1), spanning at least three centuries",
+   "source": {
+    "title": "Knowth.com: The Passage Tomb Archaeology of the Great Mound at Knowth",
+    "url": "https://knowth.com/knowth-passage-tomb.htm"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "western passage, outer section (looking out)",
+    "azimuth_deg": 258.57,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunset (popular claim; surveys find it not equinoctial)",
+    "source": {
+     "title": "Knowth.com: Knowth Equinox sunrise/sunset alignment? (reporting Prendergast & Ray surveys and a 1985 gyro-theodolite survey)",
+     "url": "https://knowth.com/knowth-alignments.htm"
+    }
+   },
+   {
+    "feature": "western passage, inner section",
+    "azimuth_deg": 278.23,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunset (popular claim; surveys find it not equinoctial)",
+    "source": {
+     "title": "Knowth.com: Knowth Equinox sunrise/sunset alignment? (reporting Prendergast & Ray surveys and a 1985 gyro-theodolite survey)",
+     "url": "https://knowth.com/knowth-alignments.htm"
+    }
+   },
+   {
+    "feature": "eastern passage axis (looking out)",
+    "azimuth_deg": 85.13,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunrise (popular claim; surveys find it not equinoctial)",
+    "source": {
+     "title": "Knowth.com: Knowth Equinox sunrise/sunset alignment? (reporting Prendergast & Ray surveys and a 1985 gyro-theodolite survey)",
+     "url": "https://knowth.com/knowth-alignments.htm"
+    }
+   }
+  ],
+  "notes": "Great mound with two independent passages entering from east and west, plus satellite tombs and a large body of megalithic art. The popular equinox-alignment claim is rejected by Prendergast and Ray's surveys, though K. Prendergast (2017) argues the passages relate to the equinoxes and lunar cycles without exact equinoctial orientation.",
+  "lat": 53.701667,
+  "lon": -6.491667,
+  "coordinates_from": "Wikidata Q1482124 (P625)"
+ },
+ {
+  "name": "Dowth",
+  "alt_names": [
+   "Dubhadh"
+  ],
+  "enwiki": "Dowth",
+  "wikidata": "Q1253443",
+  "country": "Ireland",
+  "kinds": [
+   "passage_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3200 BC",
+   "to": null,
+   "basis": "Approximate construction date given by the site guide (dating method not stated)",
+   "source": {
+    "title": "Knowth.com: Dowth Megalithic Passage Tomb",
+    "url": "https://www.knowth.com/dowth.htm"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Large passage-tomb mound with two west-facing passages (Dowth North and Dowth South); low winter sunlight enters Dowth South, culminating at the winter solstice sunset. No published azimuth was found and the mound is poorly dated.",
+  "lat": 53.702917,
+  "lon": -6.449167,
+  "coordinates_from": "Wikidata Q1253443 (P625)"
+ },
+ {
+  "name": "Loughcrew (Cairn T)",
+  "alt_names": [
+   "Sliabh na Caillí",
+   "Slieve na Calliagh",
+   "Hag's Cairn"
+  ],
+  "enwiki": "Loughcrew",
+  "wikidata": "Q202563",
+  "country": "Ireland",
+  "kinds": [
+   "passage_tomb",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3300 BC",
+   "to": null,
+   "basis": "Estimate for the Loughcrew passage tombs; no comprehensive dating programme has been carried out",
+   "source": {
+    "title": "Wikipedia: Loughcrew",
+    "url": "https://en.wikipedia.org/wiki/Loughcrew"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Cemetery of passage tombs on the Loughcrew hills; Martin Brennan reported in 1980 that equinox sunrise light enters Cairn T's passage and lights the decorated backstone. No published survey azimuth was found.",
+  "lat": 53.769444,
+  "lon": -7.103056,
+  "coordinates_from": "Wikidata Q202563 (P625)"
+ },
+ {
+  "name": "Carrowmore",
+  "alt_names": [
+   "An Cheathrú Mhór",
+   "Listoghil (Carrowmore 51)"
+  ],
+  "enwiki": "Carrowmore",
+  "wikidata": "Q260398",
+  "country": "Ireland",
+  "kinds": [
+   "passage_tomb"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "3750 BC",
+   "to": "3000 BC",
+   "basis": "Source-critical review of the radiocarbon dates by Bergh & Hensey (2013, 'Unpicking the chronology of Carrowmore', Oxford Journal of Archaeology); Burenhult's AMS dates around Listoghil's chamber give 3640-3380 cal BC (per Meehan, Internet Archaeology 32)",
+   "source": {
+    "title": "Wikipedia: Carrowmore",
+    "url": "https://en.wikipedia.org/wiki/Carrowmore"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "5400 BC",
+    "to": null,
+    "proposed_by": "Göran Burenhult",
+    "basis": "A sample from the chamber of Carrowmore tomb 3 was claimed to indicate 5400 BC (Burenhult 2005, British Archaeology 82); the later source-critical review by Bergh & Hensey (2013) places the monuments c. 3750-3000 BC",
+    "source": {
+     "title": "Wikipedia: Carrowmore",
+     "url": "https://en.wikipedia.org/wiki/Carrowmore"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Listoghil (tomb 51) chamber line (compass bearing, corrected; 121.4deg magnetic)",
+    "azimuth_deg": 116.4,
+    "horizon_altitude_deg": null,
+    "claimed_target": "cross-quarter (Samhain/Imbolc) sunrise in a saddle of the Ballygawley Mountains",
+    "source": {
+     "title": "P. Meehan, 'A Possible Astronomical Alignment marking Seasonal Transitions at Listoghil, Sligo, Ireland', Internet Archaeology 32, section 3",
+     "url": "https://intarch.ac.uk/journal/issue32/3/3.html"
+    }
+   }
+  ],
+  "notes": "One of Ireland's largest passage-tomb cemeteries, centred on Listoghil (tomb 51). Burenhult's very early radiocarbon claims for some tombs are contested; Meehan proposes Listoghil marks cross-quarter-day sunrises.",
+  "lat": 54.250861,
+  "lon": -8.519167,
+  "coordinates_from": "Wikidata Q260398 (P625)"
+ },
+ {
+  "name": "Poulnabrone dolmen",
+  "alt_names": [
+   "Poll na Brón"
+  ],
+  "enwiki": "Poulnabrone dolmen",
+  "wikidata": "Q153645",
+  "country": "Ireland",
+  "kinds": [
+   "portal_tomb",
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3800 BC",
+   "to": "3200 BC",
+   "basis": "Radiocarbon dating indicates use as a burial site between 3800 and 3200 BC (Carthy 2011; Lynch)",
+   "source": {
+    "title": "Wikipedia: Poulnabrone dolmen",
+    "url": "https://en.wikipedia.org/wiki/Poulnabrone_dolmen"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Early Neolithic portal tomb on the Burren limestone, with the portal at its lower eastern end; a Bronze Age infant burial (c. 1750-1420 BC) lay outside the entrance. No published azimuth was found.",
+  "lat": 53.04869,
+  "lon": -9.140021,
+  "coordinates_from": "Wikidata Q153645 (P625)"
+ },
+ {
+  "name": "Callanish Stones (Calanais I)",
+  "alt_names": [
+   "Calanais",
+   "Tursachan Chalanais",
+   "Callanish I"
+  ],
+  "enwiki": "Callanish Stones",
+  "wikidata": "Q3242938",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "stone_circle",
+   "stone_row",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2900 BC",
+   "to": "2600 BC",
+   "basis": "Stone circle set up 2900-2600 BC per Historic Scotland (HES also gives c. 2750 BC); the small chambered tomb was added later",
+   "source": {
+    "title": "Wikipedia: Callanish Stones",
+    "url": "https://en.wikipedia.org/wiki/Callanish_Stones"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "central monolith (slab) long axis",
+    "azimuth_deg": 0.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "true north-south (meridian)",
+    "source": {
+     "title": "G. Higginbottom & R. Clay, 'Origins of Standing Stone Astronomy in Britain: new quantitative techniques for the study of archaeoastronomy' (arXiv:1402.1338)",
+     "url": "https://arxiv.org/pdf/1402.1338"
+    }
+   }
+  ],
+  "notes": "Cruciform stone setting: a ring of 13 stones with a central monolith, a NNE avenue, three single rows and a small chambered tomb. Lunar (major standstill) interpretations by Thom, Hawkins and others are debated, given weathering, displacement and the risk of chance alignments.",
+  "lat": 58.19756,
+  "lon": -6.74513,
+  "coordinates_from": "Wikidata Q3242938 (P625)"
+ },
+ {
+  "name": "Ring of Brodgar",
+  "alt_names": [
+   "Ring of Brogar",
+   "Brodgar"
+  ],
+  "enwiki": "Ring of Brodgar",
+  "wikidata": "Q643631",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "henge",
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2500 BC",
+   "to": "2000 BC",
+   "basis": "General estimate; the site has resisted scientific dating and 2008 excavation results are preliminary",
+   "source": {
+    "title": "Wikipedia: Ring of Brodgar",
+    "url": "https://en.wikipedia.org/wiki/Ring_of_Brodgar"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Large henge and stone circle in the Heart of Neolithic Orkney. Thom & Thom (1973) argued the surrounding mounds were backsights for a lunar observatory, a view questioned because the mounds are not reliably dated.",
+  "lat": 59.001482,
+  "lon": -3.229723,
+  "coordinates_from": "Wikidata Q643631 (P625)"
+ },
+ {
+  "name": "Stones of Stenness",
+  "alt_names": [
+   "Standing Stones of Stenness"
+  ],
+  "enwiki": "Standing Stones of Stenness",
+  "wikidata": "Q1478558",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "henge",
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3100 BC",
+   "to": "2650 BC",
+   "basis": "Radiocarbon date range for the henge and central hearth; a Bayesian model suggests construction 3000-2900 BC",
+   "source": {
+    "title": "G. Higginbottom & R. Clay, 'Origins of Standing Stone Astronomy in Britain: new quantitative techniques for the study of archaeoastronomy' (arXiv:1402.1338)",
+    "url": "https://arxiv.org/pdf/1402.1338"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "axis from entrance through central hearth (runs 2deg west of N-S; southward direction)",
+    "azimuth_deg": 178.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "meridian / southern major lunar standstill moonrise (Higginbottom & Clay)",
+    "source": {
+     "title": "G. Higginbottom & R. Clay, 'Origins of Standing Stone Astronomy in Britain: new quantitative techniques for the study of archaeoastronomy' (arXiv:1402.1338)",
+     "url": "https://arxiv.org/pdf/1402.1338"
+    }
+   },
+   {
+    "feature": "circle to Hindera Fiold (horizon)",
+    "azimuth_deg": 39.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midsummer sunrise",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   },
+   {
+    "feature": "circle to Ward Hill tumulus (rough measurement; given as S 41deg E)",
+    "azimuth_deg": 139.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midwinter sunrise",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   },
+   {
+    "feature": "circle to Onston tumulus (given as S 36deg30' W)",
+    "azimuth_deg": 216.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midwinter sunset",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   }
+  ],
+  "notes": "Early henge and stone circle with a central stone hearth and a single north entrance facing the Barnhouse settlement. Solar sightlines to distant tumuli (Lockyer) and lunar/cardinal readings (Higginbottom & Clay) are proposals, not established intentions.",
+  "lat": 58.993889,
+  "lon": -3.208056,
+  "coordinates_from": "Wikidata Q1478558 (P625)"
+ },
+ {
+  "name": "Maeshowe",
+  "alt_names": [
+   "Maes Howe",
+   "Orkahaugr"
+  ],
+  "enwiki": "Maeshowe",
+  "wikidata": "Q507076",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "chamber_tomb",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2800 BC",
+   "to": null,
+   "basis": "Probably built around 2800 BC (Ritchie 1995; Historic Environment Scotland), late in the Orcadian chambered-cairn tradition",
+   "source": {
+    "title": "Wikipedia: Maeshowe",
+    "url": "https://en.wikipedia.org/wiki/Maeshowe"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "700 BC",
+    "to": null,
+    "proposed_by": "Norman Lockyer",
+    "basis": "Astronomical dating of the Barnhouse Stone-Maeshowe line (azimuth N 41deg16' E per the Ordnance Survey) taken as a midsummer sunrise sightline, using obliquity change",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "inner passage, mean axis",
+    "azimuth_deg": 221.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midwinter sunset (Ruggles: better fits sunsets about three weeks before or after midwinter)",
+    "source": {
+     "title": "Ness of Brodgar: Maeshowe and the winter solstice (citing Ruggles 1999, Astronomy in Prehistoric Britain and Ireland)",
+     "url": "https://www.nessofbrodgar.co.uk/maeshowe-winter-solstice/"
+    }
+   },
+   {
+    "feature": "sightline from the Barnhouse Stone over the centre of Maeshowe",
+    "azimuth_deg": 41.27,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midsummer sunrise",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   }
+  ],
+  "notes": "Neolithic chambered cairn whose passage admits setting sunlight into the chamber for weeks around the winter solstice. Ruggles' survey suggests the passage axis fits sunsets a few weeks from midwinter rather than the solstice itself.",
+  "lat": 58.9966,
+  "lon": -3.1882,
+  "coordinates_from": "Wikidata Q507076 (P625)"
+ },
+ {
+  "name": "Castlerigg stone circle",
+  "alt_names": [
+   "Keswick Carles",
+   "The Carles"
+  ],
+  "enwiki": "Castlerigg stone circle",
+  "wikidata": "Q1850757",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "2500 BC",
+   "to": null,
+   "basis": "English Heritage: 'probably built around 4,500 years ago, in the late Neolithic'; not excavated since 1882, so the age is uncertain",
+   "source": {
+    "title": "English Heritage: History of Castlerigg Stone Circle",
+    "url": "https://english-heritage.org.uk/visit/places/castlerigg-stone-circle/history"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "3200 BC",
+    "to": null,
+    "proposed_by": "Aubrey Burl",
+    "basis": "Burl (1976) argued for about 5,200 years ago on typological grounds, which would make it among the earliest British stone circles; English Heritage considers the evidence weak",
+    "source": {
+     "title": "English Heritage: History of Castlerigg Stone Circle",
+     "url": "https://english-heritage.org.uk/visit/places/castlerigg-stone-circle/history"
+    }
+   }
+  ],
+  "orientations": [],
+  "notes": "Early stone circle near Keswick, most often linked to midwinter sunrise. Many other horizon alignments have been proposed, but stones were moved or re-erected between about 1794 and 1848, which weakens precise claims.",
+  "lat": 54.6028,
+  "lon": -3.09843,
+  "coordinates_from": "Wikidata Q1850757 (P625)"
+ },
+ {
+  "name": "Long Meg and Her Daughters",
+  "alt_names": [
+   "Long Meg"
+  ],
+  "enwiki": "Long Meg and Her Daughters",
+  "wikidata": "Q1869414",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "stone_circle",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "Not directly dated; the circle is likely late Neolithic or Early Bronze Age (Ibbotson 2021) and later than an adjacent ditched enclosure assigned to the Early Neolithic (c. 3800-3200 BC)",
+   "source": {
+    "title": "Wikipedia: Long Meg and Her Daughters",
+    "url": "https://en.wikipedia.org/wiki/Long_Meg_and_Her_Daughters"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Large stone circle with an outlier (Long Meg) placed on the line from the circle's centre towards midwinter sunset; the outlier's carved face does not face the circle, so the two may not be contemporary. No published azimuth was found.",
+  "lat": 54.7284,
+  "lon": -2.66935,
+  "coordinates_from": "Wikidata Q1869414 (P625)"
+ },
+ {
+  "name": "Rollright Stones",
+  "alt_names": [
+   "King's Men",
+   "King Stone",
+   "Whispering Knights"
+  ],
+  "enwiki": "Rollright Stones",
+  "wikidata": "Q7361310",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "stone_circle",
+   "portal_tomb",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2500 BC",
+   "to": "2000 BC",
+   "basis": "Estimate for the King's Men stone circle; the Whispering Knights portal dolmen is estimated at 3800-3000 BC, and the cairn and barrow near the King Stone are dated 1880-1550 BC",
+   "source": {
+    "title": "Historic England list entry 1018400: The Rollright Stones",
+    "url": "https://www.historicengland.org.uk/listing/the-list/list-entry/1018400"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Three monuments spanning the Neolithic to the Bronze Age: the King's Men circle, the King Stone outlier and the Whispering Knights dolmen. Lockyer and Thom suggested the King Stone was a stellar (Capella) marker; Lambrick (1988) rejected this.",
+  "lat": 51.975556,
+  "lon": -1.570833,
+  "coordinates_from": "Wikidata Q7361310 (P625)"
+ },
+ {
+  "name": "Stanton Drew stone circles",
+  "alt_names": [
+   "Great Circle",
+   "Hautville's Quoit"
+  ],
+  "enwiki": "Stanton Drew stone circles",
+  "wikidata": "Q1516300",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2500 BC",
+   "to": null,
+   "basis": "Late Neolithic, around 2500 BC, by comparison with other sites; the circles have never been excavated",
+   "source": {
+    "title": "English Heritage: History of Stanton Drew Circles and Cove",
+    "url": "https://www.english-heritage.org.uk/visit/places/stanton-drew-circles-and-cove/history/"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "1620 BC",
+    "to": null,
+    "proposed_by": "Norman Lockyer",
+    "basis": "Stellar dating: line from the centre of the Great Circle to the Quoit taken as marking the rising of Arcturus as a clock-star (declination 38deg38')",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   },
+   {
+    "from": "1420 BC",
+    "to": null,
+    "proposed_by": "Norman Lockyer",
+    "basis": "Stellar dating: line from the SW circle to the centre of the Great Circle taken as marking the rising of Arcturus (declination 37deg30')",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Great Circle to NE circle",
+    "azimuth_deg": 51.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midsummer sunrise",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   },
+   {
+    "feature": "centre of Great Circle to the Quoit",
+    "azimuth_deg": 17.98,
+    "horizon_altitude_deg": 2.55,
+    "claimed_target": "rising of Arcturus (Lockyer, c. 1620 BC)",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   },
+   {
+    "feature": "SW circle to centre of Great Circle",
+    "azimuth_deg": 19.85,
+    "horizon_altitude_deg": 1.73,
+    "claimed_target": "rising of Arcturus (Lockyer, c. 1420 BC)",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   }
+  ],
+  "notes": "Three stone circles, including the very large Great Circle, with a cove and an outlier; never excavated. Lockyer's solar and stellar sightlines are early-20th-century proposals.",
+  "lat": 51.3672,
+  "lon": -2.5756,
+  "coordinates_from": "Wikidata Q1516300 (P625)"
+ },
+ {
+  "name": "Bryn Celli Ddu",
+  "alt_names": [],
+  "enwiki": "Bryn Celli Ddu",
+  "wikidata": "Q2519821",
+  "country": "United Kingdom (Wales)",
+  "kinds": [
+   "passage_tomb",
+   "henge"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3074 BC",
+   "to": "2956 BC",
+   "basis": "Radiocarbon dating programme (calibrated) for the passage tomb, within a two-phase model (henge then tomb)",
+   "source": {
+    "title": "S. Burrow, 'Bryn Celli Ddu Passage Tomb, Anglesey: Alignment, Construction, Date, and Ritual', Proceedings of the Prehistoric Society 76 (2010)",
+    "url": "https://www.cambridge.org/core/journals/proceedings-of-the-prehistoric-society/article/abs/bryn-celli-ddu-passage-tomb-anglesey-alignment-construction-date-and-ritual/6A95DFB4ED16F57FFCC6501466424DF1"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Late Neolithic henge later replaced by a passage tomb whose passage is aligned on midsummer sunrise (Burrow 2010; Cadw). No published azimuth value was found online.",
+  "lat": 53.2079,
+  "lon": -4.2355,
+  "coordinates_from": "Wikidata Q2519821 (P625)"
+ },
+ {
+  "name": "Pentre Ifan",
+  "alt_names": [
+   "Pentre Evan Cromlech",
+   "Pentre-Ifan Burial Chamber"
+  ],
+  "enwiki": "Pentre Ifan",
+  "wikidata": "Q1738425",
+  "country": "United Kingdom (Wales)",
+  "kinds": [
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3500 BC",
+   "to": null,
+   "basis": "Conventional Neolithic date for the dolmen",
+   "source": {
+    "title": "Wikipedia: Pentre Ifan",
+    "url": "https://en.wikipedia.org/wiki/Pentre_Ifan"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Neolithic dolmen in Pembrokeshire with a large capstone on three uprights, traditionally seen as the chamber of a tomb under a long mound. Cummings & Richards (2014) argue it may have been a more elaborate standing-stone monument and never a burial chamber.",
+  "lat": 51.999,
+  "lon": -4.77,
+  "coordinates_from": "Wikidata Q1738425 (P625)"
+ },
+ {
+  "name": "Clava Cairns (Balnuaran of Clava)",
+  "alt_names": [
+   "Balnuaran of Clava",
+   "Clava Cairns"
+  ],
+  "enwiki": null,
+  "wikidata": "Q39505213",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "passage_tomb",
+   "cairn",
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2000 BC",
+   "to": null,
+   "basis": "The row of three large cairns was built about 4,000 years ago, around 2000 BC; the cemetery was reused about a thousand years later",
+   "source": {
+    "title": "Historic Environment Scotland: Clava Cairns, history and stories",
+    "url": "https://www.historicenvironment.scot/visit/all/clava-cairns/history-and-stories/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Bronze Age cemetery with a row of three large cairns, the two outer ones passage graves, ringed by standing stones graded in height with the tallest to the south-west; the passages face south-west, suggesting the midwinter sunset. No published azimuth was found online. English Wikipedia covers the site only in its 'Clava cairn' type article.",
+  "lat": 57.473694,
+  "lon": -4.074389,
+  "coordinates_from": "Wikidata Q39505213 (P625)"
+ },
+ {
+  "name": "Drombeg stone circle",
+  "alt_names": [
+   "The Druid's Altar"
+  ],
+  "enwiki": "Drombeg stone circle",
+  "wikidata": "Q1260144",
+  "country": "Ireland",
+  "kinds": [
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1100 BC",
+   "to": "800 BC",
+   "basis": "Radiocarbon samples indicate the site was active c. 1100-800 BC (excavated by Fahy, 1957-58)",
+   "source": {
+    "title": "Wikipedia: Drombeg stone circle",
+    "url": "https://en.wikipedia.org/wiki/Drombeg_stone_circle"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Recumbent stone circle whose axis through the portal stones and recumbent stone points south-west towards midwinter sunset near a notch in the horizon; Fahy photographed the solstice sunset slightly south of the axis. No published azimuth was found online.",
+  "lat": 51.564553,
+  "lon": -9.08702,
+  "coordinates_from": "Wikidata Q1260144 (P625)"
+ },
+ {
+  "name": "Temple Wood (Kilmartin)",
+  "alt_names": [
+   "Temple Wood stone circles"
+  ],
+  "enwiki": "Temple Wood",
+  "wikidata": "Q1870793",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "stone_circle",
+   "cist"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": null,
+   "basis": "The southern circle's first version may have been built around 3000 BC (Historic Scotland site information); radiocarbon dates show burial use in the middle to late Bronze Age, and Scott suggests the circles may be Early Bronze Age",
+   "source": {
+    "title": "Wikipedia: Temple Wood",
+    "url": "https://en.wikipedia.org/wiki/Temple_Wood"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "southern circle to northern circle",
+    "azimuth_deg": 41.32,
+    "horizon_altitude_deg": null,
+    "claimed_target": "northern major standstill moonrise",
+    "source": {
+     "title": "D. Scott, 'Recent astronomical observations at Kilmartin Glen, Argyll, Scotland', Antiquity Project Gallery",
+     "url": "https://antiquity.ac.uk/projgall/scott324/"
+    }
+   },
+   {
+    "feature": "southern circle to stone S1",
+    "azimuth_deg": 135.83,
+    "horizon_altitude_deg": null,
+    "claimed_target": "minor standstill moonrise",
+    "source": {
+     "title": "D. Scott, 'Recent astronomical observations at Kilmartin Glen, Argyll, Scotland', Antiquity Project Gallery",
+     "url": "https://antiquity.ac.uk/projgall/scott324/"
+    }
+   },
+   {
+    "feature": "southern circle long axis to stone S7",
+    "azimuth_deg": 204.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "major standstill moonset",
+    "source": {
+     "title": "D. Scott, 'Recent astronomical observations at Kilmartin Glen, Argyll, Scotland', Antiquity Project Gallery",
+     "url": "https://antiquity.ac.uk/projgall/scott324/"
+    }
+   }
+  ],
+  "notes": "Two stone circles in Kilmartin Glen; radiocarbon dates show the southern one was used for burial in the middle to late Bronze Age. Thom treated the nearby Nether Largie stones as a lunar observatory, and Scott's 2006-07 standstill observations propose further lunar sightlines.",
+  "lat": 56.123723,
+  "lon": -5.4985,
+  "coordinates_from": "Wikidata Q1870793 (P625)"
+ },
+ {
+  "name": "Boscawen-Un",
+  "alt_names": [
+   "Boscawen-Ûn"
+  ],
+  "enwiki": "Boscawen-Un",
+  "wikidata": "Q894360",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "Not scientifically dated; attributed to the Bronze Age (the infobox lists Neolithic/Bronze Age)",
+   "source": {
+    "title": "Wikipedia: Boscawen-Un",
+    "url": "https://en.wikipedia.org/wiki/Boscawen-Un"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "2250 BC",
+    "to": null,
+    "proposed_by": "Norman Lockyer",
+    "basis": "Stellar dating: circle-to-stone-cross line taken as marking the rising of Capella as a clock-star (declination 29deg36')",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "circle to stone cross (NE)",
+    "azimuth_deg": 43.25,
+    "horizon_altitude_deg": 2.12,
+    "claimed_target": "rising of Capella (Lockyer, c. 2250 BC)",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   },
+   {
+    "feature": "circle to 'fine menhir'",
+    "azimuth_deg": 53.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midsummer sunrise",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   },
+   {
+    "feature": "circle to the 'Blind Fiddler' menhir",
+    "azimuth_deg": 54.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midsummer sunrise",
+    "source": {
+     "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (Macmillan, 1906), Project Gutenberg edition",
+     "url": "https://gutenberg.org/cache/epub/62342/pg62342-images.html"
+    }
+   }
+  ],
+  "notes": "Oval ring of 19 stones, one of quartz, with a strongly leaning central monolith. Lockyer proposed solar and stellar alignments; later writers suggest a midwinter sunrise link to the Lamorna Gap.",
+  "lat": 50.089833,
+  "lon": -5.619322,
+  "coordinates_from": "Wikidata Q894360 (P625)"
+ },
+ {
+  "name": "Beaghmore stone circles",
+  "alt_names": [
+   "Beaghmore",
+   "an Bheitheach Mhór"
+  ],
+  "enwiki": "Beaghmore",
+  "wikidata": "Q812903",
+  "country": "United Kingdom (Northern Ireland)",
+  "kinds": [
+   "stone_circle",
+   "stone_row",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2000 BC",
+   "to": "1200 BC",
+   "basis": "Radiocarbon dates place the site in the earliest Bronze Age, about 2000-1200 BC; the visible circles and rows are thought to date from about 1600 BC, and hearths beneath are dated 2900-2600 BC",
+   "source": {
+    "title": "Ancient Ireland: Beaghmore Stone Circles",
+    "url": "https://ancientireland.org/beaghmore/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Complex of seven stone circles, stone rows and small cairns in Co. Tyrone, built over Neolithic field walls. The rows run roughly NE-SW; rough midwinter-sunset alignments have been suggested, but no measured azimuths were found.",
+  "lat": 54.701466,
+  "lon": -6.938701,
+  "coordinates_from": "Wikidata Q812903 (P625)"
+ },
+ {
+  "name": "Lanyon Quoit",
+  "alt_names": [],
+  "enwiki": "Lanyon Quoit",
+  "wikidata": "Q1725167",
+  "country": "United Kingdom (England)",
+  "kinds": [
+   "dolmen",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3400 BC",
+   "to": "2400 BC",
+   "basis": "Class date for chambered long barrows (Early and Middle Neolithic), not a direct date for this monument; Wikipedia gives c. 3500 BC",
+   "source": {
+    "title": "Historic England list entry 1006745: Chambered long barrow known as Lanyon Quoit",
+    "url": "https://historicengland.org.uk/listing/the-list/list-entry/1006745"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Neolithic chambered tomb (capstone on three uprights) on a north-south long mound. It collapsed in 1815 and was re-erected in 1824 with one upright lost and another turned, so its present layout is not original.",
+  "lat": 50.1473,
+  "lon": -5.59903,
+  "coordinates_from": "Wikidata Q1725167 (P625)"
+ },
+ {
+  "name": "Brownshill Dolmen",
+  "alt_names": [
+   "Kernanstown Cromlech",
+   "Browneshill Dolmen",
+   "Dolmain Chnoc an Bhrúnaigh"
+  ],
+  "enwiki": "Brownshill dolmen",
+  "wikidata": "Q33313",
+  "country": "Ireland",
+  "kinds": [
+   "portal_tomb",
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4000 BC",
+   "to": "3000 BC",
+   "basis": "Conventional Neolithic date range for the portal tomb",
+   "source": {
+    "title": "Wikipedia: Brownshill Dolmen",
+    "url": "https://en.wikipedia.org/wiki/Brownshill_Dolmen"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Portal tomb in Co. Carlow whose capstone is estimated at about 150 tonnes. Not closely dated; no published orientation was found.",
+  "lat": 52.8375,
+  "lon": -6.881111,
+  "coordinates_from": "Wikidata Q33313 (P625)"
+ },
+ {
+  "name": "Ballochroy standing stones",
+  "alt_names": [
+   "Ballochroy"
+  ],
+  "enwiki": "Ballochroy",
+  "wikidata": "Q4851831",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "menhir",
+   "stone_row",
+   "cist"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "Not scientifically dated; the cist on the line of the stones is described as Bronze Age",
+   "source": {
+    "title": "Stones of Wonder: Ballochroy",
+    "url": "https://stonesofwonder.com/balloch.htm"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Row of three standing stones in line with a cist in Kintyre. Thom argued they marked midsummer sunset on Corra Bheinn (Jura) and, along the row, midwinter sunset over Cara Island; critics note a cairn shown over the cist in an early drawing would have blocked the Cara sightline. No published azimuth was found online.",
+  "lat": 55.7098,
+  "lon": -5.61978,
+  "coordinates_from": "Wikidata Q4851831 (P625)"
+ },
+ {
+  "name": "Kintraw",
+  "alt_names": [
+   "Kintraw standing stone"
+  ],
+  "enwiki": null,
+  "wikidata": "Q1263892",
+  "country": "United Kingdom (Scotland)",
+  "kinds": [
+   "menhir",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2000 BC",
+   "to": "1500 BC",
+   "basis": "Excavator's estimate for the kerbed cairn: 'a date in the first half of the second millennium B.C.' by structural comparison; no scientific dates; the standing stone is undated",
+   "source": {
+    "title": "D. D. A. Simpson, 'Excavations at Kintraw, Argyll', Proceedings of the Society of Antiquaries of Scotland (1966-67)",
+    "url": "https://journals.socantscot.org/index.php/psas/article/download/8700/8668/8655"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Standing stone with cairns in Argyll where Thom proposed a midwinter sunset foresight in a col on Jura, observed from a hillside platform; MacKie's excavation found a level rubble surface he considered artificial, and the observatory interpretation remains debated. No published azimuth was found online; there is no English Wikipedia article.",
+  "lat": 56.1875,
+  "lon": -5.496111,
+  "coordinates_from": "Wikidata Q1263892 (P625)"
+ }
+]

@@ -1,0 +1,1800 @@
+[
+ {
+  "name": "Dendera light",
+  "category": "object",
+  "alt_names": [
+   "Dendera lamps",
+   "Dendera reliefs",
+   "Lámparas de Dendera"
+  ],
+  "enwiki": "Dendera light",
+  "wikidata": "Q1513899",
+  "kinds": [
+   "relief"
+  ],
+  "material": "carved stone (temple wall reliefs)",
+  "found_at": {
+   "place": "Crypts of the Hathor temple, Dendera Temple complex, Egypt",
+   "lat": 26.141611,
+   "lon": 32.670139,
+   "year_found": null,
+   "how": "in situ temple reliefs; documented in 19th-century surveys (e.g. Mariette 1870)",
+   "source": {
+    "title": "Dendera light (Wikipedia; coordinates also on Wikidata Q1513899)",
+    "url": "https://en.wikipedia.org/wiki/Dendera_light"
+   }
+  },
+  "held_at": "In situ, Hathor temple, Dendera",
+  "country": "Egypt",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "54 BC",
+   "to": null,
+   "basis": "The existing Hathor temple was begun in 54 BC in the late Ptolemaic period; some crypt reliefs date to the reign of Ptolemy XII Auletes, and decoration of the complex continued into Roman times.",
+   "source": {
+    "title": "Dendera Temple complex (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Dendera_Temple_complex"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The accompanying hieroglyphic texts identify the motif as cult statues of the snake god Harsomtus emerging from a lotus flower inside an hn-container (possibly the womb of Nut), part of a creation myth; the crypts housed the statues themselves.",
+   "source": {
+    "title": "Dendera light (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Dendera_light"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The reliefs depict electric lamps; Krassa and Habeck devised a basic theory of how the device would operate as an electric lamp (book: Das Licht der Pharaonen).",
+    "proposed_by": "Peter Krassa and Reinhard Habeck",
+    "source": {
+     "title": "Lámparas de Dendera (Spanish Wikipedia)",
+     "url": "https://es.wikipedia.org/wiki/L%C3%A1mparas_de_Dendera"
+    }
+   },
+   {
+    "summary": "The electric-lighting interpretation is obvious, especially as the reliefs are in a 'secret' crypt.",
+    "proposed_by": "Erich von Däniken (The Eyes of the Sphinx, 1996)",
+    "source": {
+     "title": "Lámparas de Dendera (Spanish Wikipedia)",
+     "url": "https://es.wikipedia.org/wiki/L%C3%A1mparas_de_Dendera"
+    }
+   },
+   {
+    "summary": "The central objects resemble Geissler tubes, Crookes tubes and arc lamps.",
+    "proposed_by": "David Hatcher Childress (Technology of the Gods, 2000)",
+    "source": {
+     "title": "Lámparas de Dendera (Spanish Wikipedia)",
+     "url": "https://es.wikipedia.org/wiki/L%C3%A1mparas_de_Dendera"
+    }
+   }
+  ],
+  "notes": "Proponents cite Lockyer's passing remark about absent lampblack and a text on copper-covered poles; Bolko Stern argued the poles were a magical installation, and Kenneth Feder notes no glass, sockets or filaments have ever been excavated and that mirrors or salted torches explain the lack of soot."
+ },
+ {
+  "name": "Abydos \"helicopter\" hieroglyphs",
+  "category": "object",
+  "alt_names": [
+   "Helicopter hieroglyphs",
+   "Abydos helicopter"
+  ],
+  "enwiki": "Helicopter hieroglyphs",
+  "wikidata": "Q5705198",
+  "kinds": [
+   "relief",
+   "inscription"
+  ],
+  "material": "carved stone architrave, partly plaster-filled",
+  "found_at": {
+   "place": "Architrave in the Temple of Seti I, Abydos, Egypt",
+   "lat": 26.18472222,
+   "lon": 31.91897222,
+   "year_found": null,
+   "how": "in situ temple inscription",
+   "source": {
+    "title": "Helicopter hieroglyphs (Wikidata Q5705198 coordinates; Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Helicopter_hieroglyphs"
+   }
+  },
+  "held_at": "In situ, Temple of Seti I, Abydos",
+  "country": "Egypt",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "1294 BC",
+   "to": "1213 BC",
+   "basis": "Original carving under Seti I (c. 1294–1279 BC); re-carved with plaster fill under Ramesses II (c. 1279–1213 BC).",
+   "source": {
+    "title": "Helicopter hieroglyphs (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Helicopter_hieroglyphs"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A palimpsest: Ramesses II's titles were carved over Seti I's after the original signs were filled with plaster; as the plaster eroded, a bow sign of Seti I and two arm signs of Ramesses II overlapped into a 'helicopter' shape (pareidolia).",
+   "source": {
+    "title": "Helicopter hieroglyphs (Wikipedia, citing Brand 2023)",
+    "url": "https://en.wikipedia.org/wiki/Helicopter_hieroglyphs"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The carving depicts modern vehicles: a helicopter, a submarine or airship, a tank and an aircraft, i.e. an out-of-place record of advanced technology.",
+    "proposed_by": "Ancient astronaut / alternative-history proponents (no single originator documented in sources found)",
+    "source": {
+     "title": "Helicopter Hieroglyphs (Madain Project)",
+     "url": "https://madainproject.com/helicopter_hieroglyphs"
+    }
+   }
+  ],
+  "notes": "Both overlapping texts have been read and translated (Seti I: 'who suppresses the nine bows'; Ramesses II: 'who repels foreign lands'); see Roberson 2016 (Kmt) and Brand 2023."
+ },
+ {
+  "name": "Quimbaya \"airplanes\" (gold zoomorphic pendants)",
+  "category": "object",
+  "alt_names": [
+   "Quimbaya artifacts",
+   "Quimbaya airplanes",
+   "Tolima fighter jets",
+   "Tolima jets"
+  ],
+  "enwiki": "Quimbaya artifacts",
+  "wikidata": "Q7272045",
+  "kinds": [
+   "figurine",
+   "metalwork",
+   "jewellery"
+  ],
+  "material": "gold and tumbaga (gold-copper alloy), lost-wax cast",
+  "found_at": {
+   "place": "Middle Cauca valley region, Colombia (mostly from looted graves; exact find spots unrecorded)",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "largely recovered by guaqueros (grave looters) and sold to collections",
+   "source": {
+    "title": "Quimbaya artifacts (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Quimbaya_artifacts"
+   }
+  },
+  "held_at": "Museo del Oro, Bogotá (and other collections)",
+  "country": "Colombia",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "500 BC",
+   "to": "AD 600",
+   "basis": "Attributed to the Classical Quimbaya period (500 BC–AD 600); some sources date Quimbaya goldwork to around AD 1000.",
+   "source": {
+    "title": "Quimbaya artifacts (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Quimbaya_artifacts"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Small stylised animal figures (birds, insects, fish), the 'jets' resembling local flying fish or sucker-mouthed catfish (Loricariidae); provenance is weak because of looting and widespread forgery and restoration in the trade.",
+   "source": {
+    "title": "Quimbaya artifacts (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Quimbaya_artifacts"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "Some figures are ancient depictions of aircraft ('Tolima fighter jets').",
+    "proposed_by": "Ancient Aliens TV programme (2009) and ancient astronaut theorists",
+    "source": {
+     "title": "Quimbaya artifacts (Wikipedia, citing Prothero & Callahan 2017)",
+     "url": "https://en.wikipedia.org/wiki/Quimbaya_artifacts"
+    }
+   },
+   {
+    "summary": "Built radio-controlled scale models of the figures in the 1990s, presented as aircraft-like (book Flugzeuge der Pharaonen; RTL TV production).",
+    "proposed_by": "Algund Eenboom, Peter Belting and Conrad Lübbers",
+    "source": {
+     "title": "The Quimbaya RC project (rcflug.ch)",
+     "url": "https://rcflug.ch/plaene/models_Quimbaya.php"
+    }
+   }
+  ],
+  "notes": "Hobbyist radio-controlled scale models have been flown since the 1990s (Belting, Lübbers); mainstream sources compare the figures with local fauna such as flying fish and Loricariidae catfish, and stress weak provenance due to looting, restoration and forgery."
+ },
+ {
+  "name": "Ica stones",
+  "category": "object",
+  "alt_names": [
+   "Gliptolitos",
+   "Cabrera stones"
+  ],
+  "enwiki": "Ica stones",
+  "wikidata": "Q910365",
+  "kinds": [
+   "artefact"
+  ],
+  "material": "andesite with oxidised weathering rind, engraved",
+  "found_at": {
+   "place": "Ica Province, Peru (sellers claimed Ocucaje and the Ica River area)",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "sold by huaqueros and farmers from the 1960s; Javier Cabrera acquired his first stone in 1966",
+   "source": {
+    "title": "Ica stones (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Ica_stones"
+   }
+  },
+  "held_at": "Museo de Piedras Grabadas (Cabrera collection), Ica",
+  "country": "Peru",
+  "status": "forgery",
+  "mainstream_date": {
+   "from": "AD 1960",
+   "to": null,
+   "basis": "Engraved from the 1960s onward by Basilio Uchuya and other farmers, who admitted making them; BBC 1977 analysis found the incisions recent, and Barcelona examinations (1993–94) found traces of modern tools.",
+   "source": {
+    "title": "Ica stones (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Ica_stones"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Modern engravings, many showing dinosaurs (in outdated 1960s reconstructions) and modern technology, made for the tourist trade; a few stones with conventional pre-Columbian motifs (e.g. Calvo's) may be genuine.",
+   "source": {
+    "title": "Ica stones (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Ica_stones"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "405 million years ago",
+    "to": "66 million years ago",
+    "proposed_by": "Javier Cabrera Darquea",
+    "basis": "Made by 'Gliptolithic Man', said to have appeared at least 405 million years ago and left Earth before the Cretaceous–Paleogene extinction.",
+    "source": {
+     "title": "Ica stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Ica_stones"
+    }
+   },
+   {
+    "from": "100,000 BP",
+    "to": "60,000 BP",
+    "proposed_by": "Félix Arenas Mariscal and María del Carmen Olázar (2007)",
+    "basis": "Thermoluminescence dating (Autonomous University of Madrid, 2003) of carbonate (caliche) deposits covering some stones from Cerro La Peña, Ocucaje.",
+    "source": {
+     "title": "Ica stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Ica_stones"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Records of an advanced ancient civilisation that lived alongside dinosaurs, performed surgery and used flying machines.",
+    "proposed_by": "Javier Cabrera Darquea (The Message of the Engraved Stones of Ica)",
+    "source": {
+     "title": "Ica stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Ica_stones"
+    }
+   },
+   {
+    "summary": "Evidence for ancient astronauts / an advanced civilisation before the extinction of the dinosaurs.",
+    "proposed_by": "Erich von Däniken and Robert Charroux (1970s)",
+    "source": {
+     "title": "Ica stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Ica_stones"
+    }
+   },
+   {
+    "summary": "Evidence that humans and dinosaurs coexisted recently.",
+    "proposed_by": "Young Earth creationists",
+    "source": {
+     "title": "Ica stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Ica_stones"
+    }
+   }
+  ],
+  "notes": "Uchuya confessed (patina from baking in dung, engraving with a dentist's drill) though he later wavered; a 2003 radiocarbon test dated a textile associated with a bird-engraved stone to the 6th–7th centuries AD, but no study has separated possibly genuine stones from the fakes."
+ },
+ {
+  "name": "Dropa stones",
+  "category": "object",
+  "alt_names": [
+   "Dzopa stones",
+   "Dropa discs",
+   "Drop-ka stones"
+  ],
+  "enwiki": "Dropa stones",
+  "wikidata": "Q5308443",
+  "kinds": [
+   "artefact"
+  ],
+  "material": "granite (as claimed); no specimen documented",
+  "found_at": {
+   "place": "Bayan Har Mountains, China (claimed; unverified)",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "claimed 1937 expedition led by 'Chi Pu Tei'; no record of the expedition or persons exists",
+   "source": {
+    "title": "Dropa stones (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Dropa_stones"
+   }
+  },
+  "held_at": null,
+  "country": "China",
+  "status": "forgery",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "No stones have been located in any museum; the tale first appears in July 1962 in the German magazine Das vegetarische Universum.",
+   "source": {
+    "title": "Dropa stones (Wikipedia, citing Vallée & Aubeck 2009)",
+    "url": "https://en.wikipedia.org/wiki/Dropa_stones"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A fabricated story: the people and institutions named have left no trace, Jacques Vallée considers it a hoax, and the only photos (Wegerer, 1974) look like ordinary Chinese bì discs.",
+   "source": {
+    "title": "Dropa stones (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Dropa_stones"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "12,000 BP",
+    "to": null,
+    "proposed_by": "Das vegetarische Universum article (1962, credited to 'Reinhardt Wegemann')",
+    "basis": "Claimed dating by Chinese researchers of 716 granite discs.",
+    "source": {
+     "title": "Dropa stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Dropa_stones"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Discs inscribed with microscopic hieroglyphs recording an extraterrestrial crash landing, translated by 'Tsum Um Nui'.",
+    "proposed_by": "Das vegetarische Universum (1962)",
+    "source": {
+     "title": "Dropa stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Dropa_stones"
+    }
+   },
+   {
+    "summary": "Discs rich in cobalt that conduct electricity and hum on a turntable (per Soviet tests).",
+    "proposed_by": "Vyacheslav Zaitsev (Sputnik, 1966)",
+    "source": {
+     "title": "Dropa stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Dropa_stones"
+    }
+   },
+   {
+    "summary": "Part of a wider 'Chinese Roswell' of UFO evidence.",
+    "proposed_by": "Hartwig Hausdorf (The Chinese Roswell, 1998)",
+    "source": {
+     "title": "Dropa stones (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Dropa_stones"
+    }
+   }
+  ],
+  "notes": "David Agamon (Gamon)'s Sungods in Exile (1978), which added details, was later admitted by its author to be a hoax; no physical object has ever been available for testing."
+ },
+ {
+  "name": "Klerksdorp spheres",
+  "category": "object",
+  "alt_names": [
+   "Ottosdal spheres",
+   "Klerksdorp sphere",
+   "grooved spheres"
+  ],
+  "enwiki": "Klerksdorp sphere",
+  "wikidata": "Q1291094",
+  "kinds": [
+   "natural_formation",
+   "stone_sphere"
+  ],
+  "material": "pyrite, or hematite/goethite and wollastonite after alteration",
+  "found_at": {
+   "place": "Wonderstone Ltd. pyrophyllite quarries near Ottosdal, North West, South Africa",
+   "lat": -26.8,
+   "lon": 26.0,
+   "year_found": null,
+   "how": "collected by miners and rockhounds",
+   "source": {
+    "title": "Ottosdal (Wikipedia coordinates); Klerksdorp sphere (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Klerksdorp_sphere"
+   }
+  },
+  "held_at": "Klerksdorp Museum (displayed specimens)",
+  "country": "South Africa",
+  "status": "natural_object",
+  "mainstream_date": {
+   "from": "c. 3 billion years BP",
+   "to": null,
+   "basis": "Concretions formed in Mesoarchaean volcanic lake sediments (Syferfontein Formation, Dominion Group) after deposition about 3.0 billion years ago.",
+   "source": {
+    "title": "Klerksdorp sphere (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Klerksdorp_sphere"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Natural diagenetic concretions (pyrite, partly oxidised to hematite, or metamorphosed carbonate to wollastonite) with radial internal structure; equatorial grooves reflect growth along finer-grained laminae.",
+   "source": {
+    "title": "Klerksdorp sphere (Wikipedia, citing Cairncross 1988 and Heinrich 2008)",
+    "url": "https://en.wikipedia.org/wiki/Klerksdorp_sphere"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "c. 3 billion years BP",
+    "to": null,
+    "proposed_by": "Michael Cremo and Richard L. Thompson (Forbidden Archeology, 1993)",
+    "basis": "If manufactured, the spheres would be as old as the ~3-billion-year-old host deposits.",
+    "source": {
+     "title": "Klerksdorp sphere (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Klerksdorp_sphere"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Manufactured objects that could only have been made by intelligent beings; 'perfectly round' and harder than steel.",
+    "proposed_by": "Michael Cremo and Richard L. Thompson (1993, 1999)",
+    "source": {
+     "title": "Klerksdorp sphere (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Klerksdorp_sphere"
+    }
+   },
+   {
+    "summary": "Made of a nickel-steel alloy that does not occur naturally.",
+    "proposed_by": "J. R. Jochmans (Atlantis Rising, 1995)",
+    "source": {
+     "title": "Klerksdorp sphere (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Klerksdorp_sphere"
+    }
+   },
+   {
+    "summary": "'Cosmic cannonballs' that rotate by themselves in a museum case.",
+    "proposed_by": "D. Barritt (Scope magazine, 1982)",
+    "source": {
+     "title": "Klerksdorp sphere (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Klerksdorp_sphere"
+    }
+   }
+  ],
+  "notes": "Petrographic and X-ray diffraction analyses found pyrite/hematite/wollastonite, hardness no more than 5 on the Mohs scale, and flattened or intergrown shapes; the museum curator said any rotation came from mine-blasting tremors."
+ },
+ {
+  "name": "London Hammer",
+  "category": "object",
+  "alt_names": [
+   "London Artifact"
+  ],
+  "enwiki": "London Hammer",
+  "wikidata": "Q3295124",
+  "kinds": [
+   "tool"
+  ],
+  "material": "iron head (c. 96.6% iron), wooden handle, in a limy rock concretion",
+  "found_at": {
+   "place": "Red Creek near London, Texas",
+   "lat": 30.677,
+   "lon": -99.576,
+   "year_found": 1936,
+   "how": "found loose by hikers Max and Emma Hahn; nodule broken open about a decade later",
+   "source": {
+    "title": "London Hammer (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/London_Hammer"
+   }
+  },
+  "held_at": "Creation Evidence Museum, Glen Rose, Texas",
+  "country": "United States",
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": null,
+   "to": "AD 1936",
+   "basis": "John Cole described it as of 'recent American historic style', possibly a 19th-century miner's hammer; Kuban concludes from its early American style and fresh-looking handle that it was probably dropped or discarded within the last few hundred years before being encrusted.",
+   "source": {
+    "title": "The London Hammer: An Alleged Out-of-Place Artifact (Glen Kuban)",
+    "url": "http://paleo.cc/paluxy/hammer.htm"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "An ordinary modern hammer around which dissolved limy sediment hardened into a nodule (as in petrifying springs); the nodule was not documented in situ in any rock formation.",
+   "source": {
+    "title": "London Hammer (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/London_Hammer"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Carl Baugh and other creationist promoters",
+    "basis": "Claimed to come from Cretaceous rock (or Ordovician/Silurian in other accounts), i.e. tens to hundreds of millions of years old by conventional geology, and 'pre-Flood' in creationist terms.",
+    "source": {
+     "title": "The London Hammer: An Alleged Out-of-Place Artifact (Glen Kuban)",
+     "url": "http://paleo.cc/paluxy/hammer.htm"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "A 'monumental pre-Flood discovery' showing humans coexisted with ancient strata; Baugh also linked it to an antediluvian atmosphere that fostered giants.",
+    "proposed_by": "Carl Baugh (from 1983)",
+    "source": {
+     "title": "London Hammer (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/London_Hammer"
+    }
+   }
+  ],
+  "notes": "Baugh long declined radiocarbon dating of the handle; later unpublished results relayed by David Lines were reported as inconclusive (present to 700 years ago); a claimed Battelle metallurgical analysis was never issued as a formal report."
+ },
+ {
+  "name": "Coso artifact",
+  "category": "object",
+  "alt_names": [
+   "Coso spark plug",
+   "Coso geode"
+  ],
+  "enwiki": "Coso artifact",
+  "wikidata": "Q2517695",
+  "kinds": [
+   "device"
+  ],
+  "material": "porcelain insulator, iron/steel and brass parts, in an iron-oxide concretion",
+  "found_at": {
+   "place": "Coso Mountains near Olancha, California",
+   "lat": 36.28,
+   "lon": -118.005,
+   "year_found": 1961,
+   "how": "found 13 February 1961 by geode prospectors Wallace Lane, Virginia Maxey and Mike Mikesell; coordinates are for Olancha (approximate)",
+   "source": {
+    "title": "Coso artifact (Wikipedia); Olancha, California (Wikipedia coordinates)",
+    "url": "https://en.wikipedia.org/wiki/Coso_artifact"
+   }
+  },
+  "held_at": "Pacific Science Center, Seattle (as of 2019)",
+  "country": "United States",
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 1920",
+   "to": "AD 1929",
+   "basis": "Identified from X-rays and by spark-plug collectors as a 1920s-era Champion spark plug of the kind used in Ford Model T/A engines; confirmed by physical inspection with a University of Washington geologist in 2018.",
+   "source": {
+    "title": "The Coso Artifact (NCSE)",
+    "url": "https://ncse.ngo/coso-artifact"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 1920s spark plug encased in a rust-derived iron concretion that can form in years to decades; the matrix is not a geode.",
+   "source": {
+    "title": "Coso artifact (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Coso_artifact"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "500,000 BP",
+    "to": null,
+    "proposed_by": "Virginia Maxey (1961), relaying an unnamed geologist",
+    "basis": "Fossil shells said to encrust the nodule implied it took at least 500,000 years to form; never published, and no shells were found in 2018.",
+    "source": {
+     "title": "The Coso Artifact (NCSE)",
+     "url": "https://ncse.ngo/coso-artifact"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "An ancient instrument 'as old as Mu or Atlantis'.",
+    "proposed_by": "Virginia Maxey (quoted in Steiger 1974)",
+    "source": {
+     "title": "The Coso Artifact (NCSE)",
+     "url": "https://ncse.ngo/coso-artifact"
+    }
+   },
+   {
+    "summary": "A machine with features matching no known spark plug.",
+    "proposed_by": "J. R. Jochmans (1979)",
+    "source": {
+     "title": "The Coso Artifact (NCSE)",
+     "url": "https://ncse.ngo/coso-artifact"
+    }
+   },
+   {
+    "summary": "Evidence of advanced ancient technology, 'probably early post-Flood'.",
+    "proposed_by": "Donald Chittick (The Puzzle of Ancient Man, 1997)",
+    "source": {
+     "title": "The Coso Artifact (NCSE)",
+     "url": "https://ncse.ngo/coso-artifact"
+    }
+   }
+  ],
+  "notes": "Stromberg and Heinrich (2004) compared it with a Champion plug of the period; the 2018 inspection confirmed the identification and found no fossil shells."
+ },
+ {
+  "name": "Sabu disk",
+  "category": "object",
+  "alt_names": [
+   "Disk of Sabu",
+   "Tri-lobed schist bowl",
+   "Schist disc",
+   "Sabu-Scheibe"
+  ],
+  "enwiki": "Sabu disk",
+  "wikidata": "Q4162127",
+  "kinds": [
+   "vessel"
+  ],
+  "material": "weakly metamorphic siltstone (often called schist or slate)",
+  "found_at": {
+   "place": "Mastaba S3111 (tomb of Sabu), North Saqqara, Egypt",
+   "lat": 29.87111,
+   "lon": 31.21639,
+   "year_found": 1936,
+   "how": "excavated by Walter Bryan Emery on 19 January 1936 beside Sabu's skeleton in the burial chamber; coordinates are for Saqqara generally",
+   "source": {
+    "title": "Sabu disk (Wikipedia); Saqqara (Wikipedia coordinates)",
+    "url": "https://en.wikipedia.org/wiki/Sabu_disk"
+   }
+  },
+  "held_at": "Egyptian Museum, Cairo (JE 71295)",
+  "country": "Egypt",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": "2800 BC",
+   "basis": "Excavated context: First Dynasty mastaba S3111.",
+   "source": {
+    "title": "Sabu disk (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Sabu_disk"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A finely made First Dynasty stone vessel (61 cm across, three inward-folded lobes, central socket) of unclear function; Emery suggested a bowl on a stand, and Cyril Aldred that it may imitate a metal original.",
+   "source": {
+    "title": "Sabu disk (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Sabu_disk"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "A three-flame ritual oil lamp set on a holder.",
+    "proposed_by": "William Kay (engineer, cited in popular publications)",
+    "source": {
+     "title": "Sabu disk (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Sabu_disk"
+    }
+   },
+   {
+    "summary": "An out-of-place machine component, e.g. the flywheel of an ancient spacecraft drive.",
+    "proposed_by": "Ancient astronaut theorists (described in the source as followers of Erich von Däniken; the flywheel description is quoted from the s8int.com website)",
+    "source": {
+     "title": "The Schist Disc: A Sceptic Speaks (Strange History)",
+     "url": "https://www.strangehistory.net/2013/07/06/the-schist-disc-a-sceptic-speaks/"
+    }
+   }
+  ],
+  "notes": "3D-printed copies tested at an Airbus research centre (ZDF Terra X, 2018) flew as flying discs but, being rotationally symmetric and non-chiral, could not work as a propeller or turbine; use as an oil lamp was shown to be possible."
+ },
+ {
+  "name": "Stone spheres of Costa Rica",
+  "category": "object",
+  "alt_names": [
+   "Diquís spheres",
+   "Las Bolas",
+   "bolas de piedra"
+  ],
+  "enwiki": "Stone spheres of Costa Rica",
+  "wikidata": "Q282275",
+  "kinds": [
+   "stone_sphere"
+  ],
+  "material": "mostly gabbro; some shell-rich limestone and sandstone",
+  "found_at": {
+   "place": "Diquís Delta (Finca 6, Palmar Sur), Osa, Puntarenas, Costa Rica; also Isla del Caño",
+   "lat": 8.91139,
+   "lon": -83.4775,
+   "year_found": null,
+   "how": "uncovered in the 1930s during United Fruit Company land clearance for banana plantations",
+   "source": {
+    "title": "Stone spheres of Costa Rica (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica"
+   }
+  },
+  "held_at": "In situ at Finca 6 and other sites; National Museum of Costa Rica, San José; many as public and garden ornaments",
+  "country": "Costa Rica",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "AD 500",
+   "to": "AD 1500",
+   "basis": "Associated with Aguas Buenas (AD 300-800) and Chiriquí (AD 800-1550) period sites; first made around AD 600, most after AD 1000 and before the Spanish conquest. Their exact age is uncertain because most spheres have been moved.",
+   "source": {
+    "title": "Stone spheres of Costa Rica (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Monumental sculptures of the Diquís culture, shaped by hammering and sand-polishing, apparently set in lines and alignments at chiefs' settlements; their precise meaning is uncertain.",
+   "source": {
+    "title": "Stone spheres of Costa Rica (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The spheres (with Pacific sighting stones) were used to teach ancient navigators sea routes, linked to a lost Atlantean seafaring civilisation.",
+    "proposed_by": "Ivar Zapp and George Erikson (Atlantis in America, 1998)",
+    "source": {
+     "title": "Atlantis in America: Navigators of the Ancient World (AbeBooks listing)",
+     "url": "https://www.abebooks.com/9780932813527/Atlantis-America-Navigators-Ancient-World-0932813526/plp"
+    }
+   },
+   {
+    "summary": "The spheres came from Atlantis, or were formed naturally or from rock softened with a plant potion (research by Joseph Davidovits offered in support of the softening idea).",
+    "proposed_by": "Popular myths; Joseph Davidovits (Geopolymer Institute)",
+    "source": {
+     "title": "Stone spheres of Costa Rica (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Stone_spheres_of_Costa_Rica"
+    }
+   }
+  ],
+  "notes": "Claims of near-perfect roundness stem from misreading Lothrop's averaged tape measurements (John Hoopes); most spheres are acid-resistant gabbro, which counts against the softening hypothesis. UNESCO World Heritage Site since 2014."
+ },
+ {
+  "name": "Carved stone balls of Scotland",
+  "category": "object",
+  "alt_names": [
+   "Carved stone balls",
+   "Neolithic petrospheres"
+  ],
+  "enwiki": "Carved stone balls",
+  "wikidata": "Q1046113",
+  "kinds": [
+   "stone_sphere"
+  ],
+  "material": "sandstone, greenstone, quartzite, serpentinite, gabbro, gneiss and other stones",
+  "found_at": {
+   "place": "Mainly north-east Scotland (especially Aberdeenshire); also Orkney (Skara Brae, Ness of Brodgar), other Scottish islands, northern England and Ireland",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "over 425 recorded, mostly chance agricultural finds without recorded context",
+   "source": {
+    "title": "Carved stone balls (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Carved_stone_balls"
+   }
+  },
+  "held_at": "National Museums Scotland; British Museum; Ashmolean Museum; Kelvingrove Art Gallery and Museum; others",
+  "country": "United Kingdom",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "3200 BC",
+   "to": null,
+   "basis": "Late Neolithic (the oldest about 5,200 years old; Towie ball 3200–2500 BC) to at least the Bronze Age, possibly the Iron Age.",
+   "source": {
+    "title": "Carved stone balls (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Carved_stone_balls"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Late Neolithic carved balls of fairly uniform size (c. 7 cm) with 3–160 knobs, distributed like mace-heads and near recumbent stone circles; most likely prestige or ceremonial objects, but their purpose is unknown.",
+   "source": {
+    "title": "Carved stone balls (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Carved_stone_balls"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The balls show Neolithic knowledge of all five Platonic solids a millennium before Plato.",
+    "proposed_by": "Keith Critchlow (image reproduced by Robert Lawlor)",
+    "source": {
+     "title": "Neolithic Carved Stone Polyhedra (George Hart)",
+     "url": "https://georgehart.com/virtual-polyhedra/neolithic.html"
+    }
+   },
+   {
+    "summary": "Used like ball bearings to move megaliths.",
+    "proposed_by": "Megalith-transport hypothesis tested on NOVA 'Secrets of Stonehenge' (2010)",
+    "source": {
+     "title": "Carved stone balls (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Carved_stone_balls"
+    }
+   },
+   {
+    "summary": "Memory aids for pre-literate societies.",
+    "proposed_by": "Lynne Kelly (The Memory Code, 2016)",
+    "source": {
+     "title": "Carved stone balls (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Carved_stone_balls"
+    }
+   }
+  ],
+  "notes": "A. T. Young replicated balls by pecking and grinding without metal tools; a wooden-ball model showed bearing transport to be practical; George Hart (1998) and David Lloyd (2012) argue the Platonic-solid claim is overstated, since symmetric knob arrangements arise naturally and some solids are missing."
+ },
+ {
+  "name": "Piri Reis map",
+  "category": "object",
+  "alt_names": [
+   "Piri Reis world map of 1513"
+  ],
+  "enwiki": "Piri Reis map",
+  "wikidata": "Q1128599",
+  "kinds": [
+   "map"
+  ],
+  "material": "gazelle-skin parchment, ink and pigments",
+  "found_at": {
+   "place": "Topkapı Palace library, Istanbul",
+   "lat": 41.013,
+   "lon": 28.984,
+   "year_found": 1929,
+   "how": "rediscovered by Halil Edhem Eldem in an overlooked bundle during the palace's conversion to a museum",
+   "source": {
+    "title": "Piri Reis map (Wikipedia); Topkapı Palace (Wikipedia coordinates)",
+    "url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+   }
+  },
+  "held_at": "Topkapı Palace Museum, Istanbul",
+  "country": "Turkey",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "AD 1513",
+   "to": "AD 1513",
+   "basis": "Colophon dated Muharram 919 AH (1513 AD), compiled by Ottoman admiral Piri Reis.",
+   "source": {
+    "title": "Piri Reis map (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A portolan world map (western third surviving) compiled, per its legend, from twenty charts and mappae mundi, Ptolemaic maps, an Arabic map, Portuguese maps and a lost Columbus map of the Caribbean; the southern landmass is most likely Terra Australis, and no land south of Cananéia is identifiable.",
+   "source": {
+    "title": "Piri Reis map (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "17,000 BC",
+    "to": "4000 BC",
+    "proposed_by": "Charles Hapgood (Maps of the Ancient Sea Kings, 1966)",
+    "basis": "Argued the southern coast copies source maps made by an undiscovered ancient civilisation when Antarctica's Queen Maud Land coast was ice-free (he believed it was ice-free c. 17,000 BC and partly so as late as 4000 BC).",
+    "source": {
+     "title": "Piri Reis map (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "The southern landmass is an accurate map of an ice-free Antarctic coast, shown by re-gridding the map.",
+    "proposed_by": "Arlington H. Mallery (1950s)",
+    "source": {
+     "title": "Piri Reis map (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+    }
+   },
+   {
+    "summary": "Evidence of a global maritime civilisation that mapped Antarctica before glaciation.",
+    "proposed_by": "Charles Hapgood (1966)",
+    "source": {
+     "title": "Piri Reis map (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+    }
+   },
+   {
+    "summary": "Proof of ancient astronauts, flying saucers, or a lost Atlantis-like civilisation, respectively.",
+    "proposed_by": "Erich von Däniken, Donald Keyhoe and Graham Hancock",
+    "source": {
+     "title": "Piri Reis map (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Piri_Reis_map"
+    }
+   }
+  ],
+  "notes": "Ice-core data indicate Antarctica was last ice-free over ten million years ago; Paul Heinrich notes the 1949 seismic survey Hapgood relied on covered under 1% of the area and ignored post-glacial rebound; Gregory McIntosh found the map less accurate than many later 16th-century maps."
+ },
+ {
+  "name": "Voynich manuscript",
+  "category": "object",
+  "alt_names": [
+   "Beinecke MS 408"
+  ],
+  "enwiki": "Voynich manuscript",
+  "wikidata": "Q179492",
+  "kinds": [
+   "text"
+  ],
+  "material": "calfskin vellum, ink and paints",
+  "found_at": {
+   "place": "Villa Mondragone, Frascati (Jesuit library), Italy",
+   "lat": 41.80917,
+   "lon": 12.69694,
+   "year_found": 1912,
+   "how": "bought by antiquarian bookseller Wilfrid Voynich among about 30 manuscripts sold by the Society of Jesus; first confirmed owner Georg Baresch of Prague (1639 letter)",
+   "source": {
+    "title": "Voynich manuscript (Wikipedia); Villa Mondragone (Wikipedia coordinates)",
+    "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+   }
+  },
+  "held_at": "Beinecke Rare Book and Manuscript Library, Yale University (MS 408)",
+  "country": "Italy",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "AD 1404",
+   "to": "AD 1438",
+   "basis": "Radiocarbon dating of the vellum by the University of Arizona (2009); McCrone Associates found paints consistent with the period.",
+   "source": {
+    "title": "Voynich manuscript (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "An early-15th-century illustrated codex, probably European (possibly Italian), in an undeciphered script; whether it encodes a natural language, a cipher, a constructed language or meaningless text remains unresolved.",
+   "source": {
+    "title": "Voynich manuscript (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "AD 1200",
+    "to": "AD 1300",
+    "proposed_by": "Wilfrid Voynich; William Romaine Newbold (1921)",
+    "basis": "Attribution to the 13th-century friar Roger Bacon, following Marci's 1665/66 letter; superseded by the radiocarbon date.",
+    "source": {
+     "title": "Voynich manuscript (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+    }
+   },
+   {
+    "from": "AD 1900",
+    "to": "AD 1912",
+    "proposed_by": "Sceptics suspecting Wilfrid Voynich (unnamed in source)",
+    "basis": "Suggested modern fabrication by Voynich; considered ruled out by the radiocarbon dating and the 1999 discovery of Baresch's 1639 letter.",
+    "source": {
+     "title": "Voynich manuscript (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Microscopic Greek shorthand hidden in the letters records Roger Bacon's use of a microscope and telescope.",
+    "proposed_by": "William Romaine Newbold (1921)",
+    "source": {
+     "title": "Voynich manuscript (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+    }
+   },
+   {
+    "summary": "Meaningless text generated with a table of affixes and a Cardan grille, i.e. a hoax.",
+    "proposed_by": "Gordon Rugg (2003; with Gavin Taylor 2016)",
+    "source": {
+     "title": "Voynich manuscript (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+    }
+   },
+   {
+    "summary": "Hebrew encoded as alphagrams (alphabetically ordered anagrams).",
+    "proposed_by": "Greg Kondrak and Bradley Hauer (2017)",
+    "source": {
+     "title": "Voynich manuscript (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+    }
+   },
+   {
+    "summary": "Written in 'calligraphic proto-Romance' by Dominican nuns for Maria of Castile.",
+    "proposed_by": "Gerard Cheshire (2019)",
+    "source": {
+     "title": "Voynich manuscript (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
+    }
+   }
+  ],
+  "notes": "Statistical studies disagree: Montemurro (2013) reports semantic-network structure, while Timm and Schinner (2019) and Gaskell and Bowern (2022) show hoax-like processes can reproduce key statistics; no proposed decipherment has been accepted by specialists."
+ },
+ {
+  "name": "Kensington Runestone",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Kensington Runestone",
+  "wikidata": "Q969351",
+  "kinds": [
+   "inscription"
+  ],
+  "material": "greywacke slab (c. 92 kg)",
+  "found_at": {
+   "place": "Olof Ohman's farm near Kensington, Solem Township, Douglas County, Minnesota",
+   "lat": 45.813133,
+   "lon": -95.67175,
+   "year_found": 1898,
+   "how": "found by farmer Olof Ohman while clearing trees and stumps, entangled in the roots of a poplar",
+   "source": {
+    "title": "Kensington Runestone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Kensington_Runestone"
+   }
+  },
+  "held_at": "Runestone Museum, Alexandria, Minnesota",
+  "country": "United States",
+  "status": "forgery",
+  "mainstream_date": {
+   "from": null,
+   "to": "AD 1898",
+   "basis": "Language close to 19th-century Swedish, non-medieval runes and pentadic numerals, and an unattested 'opdagelse' term; similar runes appear in 1870s–1880s Swedish sources (Larsson 1885 notes; Kölsjön inscriptions) linked to Ohman's home region.",
+   "source": {
+    "title": "Kensington Runestone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Kensington_Runestone"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 19th-century carving, most likely by Ohman or local associates, presented as a record of a 1362 Norse expedition; rejected by runologists and Scandinavian linguists since 1899.",
+   "source": {
+    "title": "Kensington Runestone (MNopedia)",
+    "url": "https://www.mnhs.org/mnopedia/search/index/thing/kensington-runestone"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "AD 1362",
+    "to": "AD 1362",
+    "proposed_by": "Hjalmar Holand (from 1907); Robert A. Hall (1982, 1994)",
+    "basis": "Date given in the inscription; supporters linked it to the expedition of Paul Knutsson ordered by King Magnus Eriksson in 1354, and Hall argued the linguistic anomalies could reflect Old Swedish dialect variation.",
+    "source": {
+     "title": "Kensington Runestone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Kensington_Runestone"
+    }
+   },
+   {
+    "from": null,
+    "to": "AD 1803",
+    "proposed_by": "Scott F. Wolter (2003)",
+    "basis": "Geological weathering study concluding the inscription was at least 200 years old (highly contested).",
+    "source": {
+     "title": "Kensington Runestone (MNopedia)",
+     "url": "https://www.mnhs.org/mnopedia/search/index/thing/kensington-runestone"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Genuine record of Götalanders and Norwegians exploring west from Vinland in 1362, ten of whom were killed.",
+    "proposed_by": "Hjalmar Holand; Robert A. Hall; Scott F. Wolter",
+    "source": {
+     "title": "Kensington Runestone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Kensington_Runestone"
+    }
+   }
+  ],
+  "notes": "Winchell (1910) estimated about 500 years of weathering while noting fresh chisel marks; geologist Harold Edwards notes the letters show virtually no weathering. Wolter's 'at least 200 years' (as of 2003) is entered as a terminus of AD 1803. Runologists Knirk and Page criticised Hall's readings."
+ },
+ {
+  "name": "Bat Creek inscription",
+  "category": "object",
+  "alt_names": [
+   "Bat Creek Stone"
+  ],
+  "enwiki": "Bat Creek Stone",
+  "wikidata": "Q4312014",
+  "kinds": [
+   "inscription"
+  ],
+  "material": "stone tablet, 11.4 × 5.1 cm",
+  "found_at": {
+   "place": "Bat Creek Mound 3 (Tipton Mound 3), Loudon County, Tennessee",
+   "lat": null,
+   "lon": null,
+   "year_found": 1889,
+   "how": "reported by John W. Emmert, working alone for Cyrus Thomas's Smithsonian mound survey, under the skull of a burial on 14 February 1889",
+   "source": {
+    "title": "Bat Creek Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Bat_Creek_Stone"
+   }
+  },
+  "held_at": "Smithsonian National Museum of Natural History (A134902-0)",
+  "country": "United States",
+  "status": "forgery",
+  "mainstream_date": {
+   "from": "AD 1868",
+   "to": "AD 1889",
+   "basis": "The inscription closely matches an illustration of Paleo-Hebrew in Macoy's General History, Cyclopedia and Dictionary of Freemasonry (3rd ed. 1868); stone reported in 1889.",
+   "source": {
+    "title": "Bat Creek Stone (Wikipedia, citing Mainfort & Kwas 2004)",
+    "url": "https://en.wikipedia.org/wiki/Bat_Creek_Stone"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 19th-century forgery, probably copied from a Masonic illustration and planted in the excavation; its reported context is unreliable.",
+   "source": {
+    "title": "Bat Creek Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Bat_Creek_Stone"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "AD 1",
+    "to": "AD 200",
+    "proposed_by": "Cyrus H. Gordon (Before Columbus, 1971)",
+    "basis": "Paleographic dating of the letters, read upside down relative to Thomas, as Paleo-Hebrew of the 1st or 2nd century AD.",
+    "source": {
+     "title": "The Bat Creek Stone Revisited: A Reply to Mainfort and Kwas (J. Huston McCulloch)",
+     "url": "https://www.asc.ohio-state.edu/mcculloch.2/arch/AmerAntiq"
+    }
+   },
+   {
+    "from": "AD 32",
+    "to": "AD 769",
+    "proposed_by": "J. Huston McCulloch (1988)",
+    "basis": "Radiocarbon date (2σ, calibrated; point estimate AD 427) on wooden earspool fragments found with the stone.",
+    "source": {
+     "title": "The Bat Creek Stone Revisited: A Reply to Mainfort and Kwas (J. Huston McCulloch)",
+     "url": "https://www.asc.ohio-state.edu/mcculloch.2/arch/AmerAntiq"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Characters of the Cherokee syllabary (the original 19th-century reading).",
+    "proposed_by": "Cyrus Thomas (1890, 1894)",
+    "source": {
+     "title": "Bat Creek Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Bat_Creek_Stone"
+    }
+   },
+   {
+    "summary": "Paleo-Hebrew, translatable as a variant of 'for the Jews', evidence of pre-Columbian Judean contact.",
+    "proposed_by": "Cyrus H. Gordon (1971); J. Huston McCulloch (1988, 1993)",
+    "source": {
+     "title": "Bat Creek Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Bat_Creek_Stone"
+    }
+   }
+  ],
+  "notes": "The 'copper' bracelets from the burial were found in 1970 to be leaded yellow brass; two extra strokes were added while the stone was in museum storage (1894–1970). Kyle McCarter judged a fraud probable."
+ },
+ {
+  "name": "Grave Creek Stone",
+  "category": "object",
+  "alt_names": [
+   "Grave Creek tablet"
+  ],
+  "enwiki": "Grave Creek Stone",
+  "wikidata": "Q15826054",
+  "kinds": [
+   "inscription"
+  ],
+  "material": "sandstone disk, c. 4.8 × 3.8 cm",
+  "found_at": {
+   "place": "Grave Creek Mound, Moundsville, West Virginia",
+   "lat": 39.9169056,
+   "lon": -80.7445806,
+   "year_found": 1838,
+   "how": "reported from the upper vault during the 1838 amateur excavation led by Jesse and Abelard Tomlinson; finder's account disputed",
+   "source": {
+    "title": "Grave Creek Stone (Wikipedia); Grave Creek Mound (Wikipedia coordinates)",
+    "url": "https://en.wikipedia.org/wiki/Grave_Creek_Stone"
+   }
+  },
+  "held_at": "Original lost; casts at the Smithsonian National Museum of Natural History",
+  "country": "United States",
+  "status": "forgery",
+  "mainstream_date": {
+   "from": "AD 1752",
+   "to": "AD 1838",
+   "basis": "The characters, including the same errors, were copied from Velázquez's 1752 book on unknown ancient Spanish alphabets; the stone surfaced in 1838.",
+   "source": {
+    "title": "Grave Creek Stone (Wikipedia, citing Oestreicher 2008)",
+    "url": "https://en.wikipedia.org/wiki/Grave_Creek_Stone"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 19th-century fraud, possibly by James W. Clemens, the physician who financed the dig; the mound itself is a genuine Adena burial mound (built c. 250–150 BC).",
+   "source": {
+    "title": "Grave Creek Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Grave_Creek_Stone"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The characters are a mix of Old World alphabets, most likely Celtiberic.",
+    "proposed_by": "Henry Rowe Schoolcraft (1845)",
+    "source": {
+     "title": "Grave Creek Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Grave_Creek_Stone"
+    }
+   },
+   {
+    "summary": "Canaanite letters forming a (nonsensical) phrase.",
+    "proposed_by": "M. Levy Bing (1875)",
+    "source": {
+     "title": "Thinking about the Grave Creek Stone (Jason Colavito)",
+     "url": "https://www.jasoncolavito.com/blog/thinking-about-the-grave-creek-stone"
+    }
+   },
+   {
+    "summary": "Punic writing, evidence of ancient transatlantic visitors.",
+    "proposed_by": "Barry Fell (America B.C., 1970s)",
+    "source": {
+     "title": "Thinking about the Grave Creek Stone (Jason Colavito)",
+     "url": "https://www.jasoncolavito.com/blog/thinking-about-the-grave-creek-stone"
+    }
+   }
+  ],
+  "notes": "M. C. Reid's late-1870s experiment showed arbitrary straight-line symbols invented by volunteers also resemble Old World alphabets; the Bureau of American Ethnology (1893) judged it probably a hoax."
+ },
+ {
+  "name": "Los Lunas Decalogue Stone",
+  "category": "object",
+  "alt_names": [
+   "Los Lunas Mystery Stone",
+   "Commandment Rock",
+   "Los Lunas inscription"
+  ],
+  "enwiki": "Los Lunas Decalogue Stone",
+  "wikidata": "Q3071844",
+  "kinds": [
+   "inscription"
+  ],
+  "material": "large boulder (over 80 tons) with a nine-line inscription",
+  "found_at": {
+   "place": "Hidden Mountain, near Los Lunas, New Mexico",
+   "lat": 34.785217,
+   "lon": -106.996512,
+   "year_found": 1933,
+   "how": "first recorded by archaeologist Frank Hibben in 1933 (a guide claimed to have seen it in the 1880s)",
+   "source": {
+    "title": "Los Lunas Decalogue Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+   }
+  },
+  "held_at": "In situ (New Mexico State Trust land)",
+  "country": "United States",
+  "status": "forgery",
+  "mainstream_date": {
+   "from": null,
+   "to": "AD 1933",
+   "basis": "First recorded in 1933; crisp, unweathered letters, mixed letter forms and modern-style punctuation suggest a modern carving (Paleo-Hebrew script was known to scholars by 1870).",
+   "source": {
+    "title": "Los Lunas Decalogue Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A modern hoax inscription of an abridged Ten Commandments in a Paleo-Hebrew-like script that mixes letter forms from two alphabets, lacking any associated archaeological context.",
+   "source": {
+    "title": "Los Lunas Decalogue Stone (Wikipedia, citing Feder 2011 and Fitzpatrick-Matthews)",
+    "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "c. 15 BC",
+    "to": "c. AD 1485",
+    "proposed_by": "George E. Morehouse (1985)",
+    "basis": "Estimated the inscription at 500–2,000 years old by comparison with a nearby modern inscription (converted here from 1985).",
+    "source": {
+     "title": "Los Lunas Decalogue Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+    }
+   },
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Cyrus Gordon (1995)",
+    "basis": "Byzantine period, on historical and epigraphic grounds (no exact years given).",
+    "source": {
+     "title": "Los Lunas Decalogue Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "A Samaritan mezuzah: a stone slab with an abridged Decalogue placed at a property or synagogue gateway.",
+    "proposed_by": "Cyrus Gordon (1995)",
+    "source": {
+     "title": "Los Lunas Decalogue Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+    }
+   },
+   {
+    "summary": "Ancient Hebrew inscription whose punctuation is consistent with antiquity, evidence of pre-Columbian Semitic contact.",
+    "proposed_by": "Barry Fell (1980, 1985)",
+    "source": {
+     "title": "Los Lunas Decalogue Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+    }
+   },
+   {
+    "summary": "Carved by Mormon soldiers of a U.S. Army battalion passing through during the Mexican–American War.",
+    "proposed_by": "Speculative origin story (reported by Bad Archaeology)",
+    "source": {
+     "title": "Los Lunas Decalogue Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Los_Lunas_Decalogue_Stone"
+    }
+   }
+  ],
+  "notes": "Repeated scrubbing by visitors has likely destroyed patina evidence; Hibben's testimony is weakened by charges that he fabricated data elsewhere; the first line was vandalised in 2006."
+ },
+ {
+  "name": "Michigan relics",
+  "category": "object",
+  "alt_names": [
+   "Scotford Frauds",
+   "Soper Frauds",
+   "Scotford-Soper-Savage relics"
+  ],
+  "enwiki": "Michigan relics",
+  "wikidata": "Q6837838",
+  "kinds": [
+   "tablet",
+   "figurine",
+   "inscription"
+  ],
+  "material": "clay, copper and other materials",
+  "found_at": {
+   "place": "Montcalm County (around Wyman), Michigan; later 'finds' claimed from 16 Michigan counties",
+   "lat": null,
+   "lon": null,
+   "year_found": 1890,
+   "how": "'discovered' by James O. Scotford from October 1890, often with a local witness invited to 'unearth' the object",
+   "source": {
+    "title": "Michigan relics (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Michigan_relics"
+   }
+  },
+  "held_at": "Michigan History Museum, Lansing (797 objects donated by the LDS Church in 2003)",
+  "country": "United States",
+  "status": "forgery",
+  "mainstream_date": {
+   "from": "AD 1890",
+   "to": null,
+   "basis": "Objects produced from 1890 into the early 20th century; 2001 analysis found they were made with contemporary tools, and Scotford's stepdaughter swore in 1911 she had seen him making them.",
+   "source": {
+    "title": "Michigan relics (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Michigan_relics"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Thousands of forged 'ancient' objects (tablets with jumbled cuneiform-like signs, biblical scenes, coins, pipes, crowns) made by Scotford and sold with Daniel E. Soper.",
+   "source": {
+    "title": "Michigan relics (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Michigan_relics"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "Remains of the Lost Tribes of Israel in America.",
+    "proposed_by": "Father James Savage (Detroit; held this view until his death in 1927)",
+    "source": {
+     "title": "Michigan relics (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Michigan_relics"
+    }
+   },
+   {
+    "summary": "Proof of the historicity of the Book of Mormon.",
+    "proposed_by": "Rudolph Etzenhouser (1910)",
+    "source": {
+     "title": "Michigan relics (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Michigan_relics"
+    }
+   },
+   {
+    "summary": "Artifacts of 'Michigan Mound Builders' identified with the Nephites.",
+    "proposed_by": "Milton R. Hunter (1960s–1975)",
+    "source": {
+     "title": "Michigan relics (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Michigan_relics"
+    }
+   }
+  ],
+  "notes": "Kelsey and Jastrow (1892) found a 'horrible mixture' of scripts; objects dissolved in water and clay pieces showed marks of a machine-sawn board; James E. Talmage (1911) and Richard B. Stamps (2001) confirmed modern manufacture."
+ },
+ {
+  "name": "Paracas skulls",
+  "category": "object",
+  "alt_names": [
+   "Paracas elongated skulls",
+   "Paracas crania"
+  ],
+  "enwiki": null,
+  "wikidata": null,
+  "kinds": [
+   "human_remains"
+  ],
+  "material": "human bone (artificially modified crania)",
+  "found_at": {
+   "place": "Paracas Cavernas and Wari Kayan necropolis, Cerro Colorado, Paracas Peninsula, Ica Region, Peru",
+   "lat": -13.85889,
+   "lon": -76.32889,
+   "year_found": null,
+   "how": "excavated by Peruvian archaeologist Julio C. Tello in the 1920s; coordinates are for the Paracas Peninsula",
+   "source": {
+    "title": "Paracas culture (Wikipedia); Paracas Peninsula (Wikipedia coordinates)",
+    "url": "https://en.wikipedia.org/wiki/Paracas_culture"
+   }
+  },
+  "held_at": "Museo Nacional de Arqueología, Antropología e Historia del Perú, Lima; some crania in a private museum (source of the 2014 samples)",
+  "country": "Peru",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "800 BC",
+   "to": "100 BC",
+   "basis": "Paracas culture chronology; the Cavernas and Necropolis burial complexes were built about 2,000 years ago.",
+   "source": {
+    "title": "Paracas culture (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Paracas_culture"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Human skulls shaped by intentional cranial modification (head binding) in infancy, mostly 'tabular erect' or 'bilobate' forms that may have marked identity; the Paracas also practised early trepanation.",
+   "source": {
+    "title": "Paracas culture (Wikipedia, citing Gómez-Mejía et al. 2022)",
+    "url": "https://en.wikipedia.org/wiki/Paracas_culture"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "Mitochondrial DNA from the skulls shows mutations unknown in any human, primate or animal, implying a non-human or 'human-like' being.",
+    "proposed_by": "Brien Foerster (2014, results announced on social media, unpublished)",
+    "source": {
+     "title": "Elongated Skulls Found in Peru Aren't Alien (Snopes)",
+     "url": "https://www.snopes.com/elongated-skulls-found-peru-aliens/"
+    }
+   },
+   {
+    "summary": "DNA shows Nephilim/European-Levantine hybrids (citing haplogroup T2b).",
+    "proposed_by": "L. A. Marzulli (Nephilim Hybrids)",
+    "source": {
+     "title": "Genetic mythologies: 'Nephilim DNA' from the Paracas skulls (Jennifer Raff)",
+     "url": "https://violentmetaphors.com/2016/09/20/genetic-mythologies-nephilim-dna-from-the-paracas-skulls/"
+    }
+   }
+  ],
+  "notes": "Geneticist Jennifer Raff judged all the samples almost certainly contaminated (no clean-room precautions, varnished skull, handlers' DNA not checked); the second round also yielded haplogroup B4, common in South America. No peer-reviewed study supports a non-human origin. No dedicated English Wikipedia article or Wikidata item was found ('Paracas skulls' redirects to Artificial cranial deformation)."
+ },
+ {
+  "name": "Shroud of Turin",
+  "category": "object",
+  "alt_names": [
+   "Holy Shroud",
+   "Turin Shroud",
+   "Sindone di Torino"
+  ],
+  "enwiki": "Shroud of Turin",
+  "wikidata": "Q178331",
+  "kinds": [
+   "textile"
+  ],
+  "material": "linen (herringbone weave) bearing a faint body image",
+  "found_at": {
+   "place": "First documented at the collegiate church of Lirey, France",
+   "lat": 48.1575,
+   "lon": 4.0481,
+   "year_found": 1354,
+   "how": "documented history begins with exhibition at Lirey (c. 1354–1355); acquired by the House of Savoy in 1453 and moved to Turin in 1578",
+   "source": {
+    "title": "Shroud of Turin (Wikipedia); Lirey (Wikipedia coordinates)",
+    "url": "https://en.wikipedia.org/wiki/Shroud_of_Turin"
+   }
+  },
+  "held_at": "Turin Cathedral (last chapel of the left aisle, under the Royal Tribune), Turin",
+  "country": "France",
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 1260",
+   "to": "AD 1390",
+   "basis": "Radiocarbon dating by Oxford, Arizona and ETH Zurich in 1988 (95% confidence), matching its first appearance in the historical record.",
+   "source": {
+    "title": "Shroud of Turin (Wikipedia, citing Damon et al. 1989, Nature)",
+    "url": "https://en.wikipedia.org/wiki/Shroud_of_Turin"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A medieval linen cloth with a negative-like image of a man; the 1389 memorandum of Bishop Pierre d'Arcis called it a painting, McCrone identified red ochre and vermilion in gelatin, and the exact image-forming technique is still debated.",
+   "source": {
+    "title": "Shroud of Turin (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Shroud_of_Turin"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "33 BC ± 400 years",
+    "to": null,
+    "proposed_by": "Giulio Fanti (2013; summarised 2015)",
+    "basis": "Combined chemical (spectroscopic) and mechanical tests on fibres (individual results about 300 BC, 200 BC and AD 400); not independently replicated.",
+    "source": {
+     "title": "WOPSAS (Workshop Of Paduan Scientific Analysis on the Shroud), Fanti 2015",
+     "url": "https://research.unipd.it/handle/11577/3189509"
+    }
+   },
+   {
+    "from": "c. 2,000 years BP",
+    "to": null,
+    "proposed_by": "Liberato De Caro, Giulio Fanti et al. (2022)",
+    "basis": "Wide-angle X-ray scattering of cellulose ageing in one thread, compatible with ~2,000 years if stored at assumed temperature and humidity for 13 unknown centuries.",
+    "source": {
+     "title": "X-ray Dating of a Turin Shroud's Linen Sample (Heritage 2022)",
+     "url": "https://dsctm.cnr.it/images/Highlights/Sindone/DeCaro_Heritage_2022.pdf"
+    }
+   },
+   {
+    "from": "AD 1001",
+    "to": "AD 1100",
+    "proposed_by": "W. S. A. Dale (art historian)",
+    "basis": "On artistic grounds, an 11th-century icon made for worship services.",
+    "source": {
+     "title": "Shroud of Turin (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Shroud_of_Turin"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "The 1988 radiocarbon sample came from a medieval 'invisible mending' repair, so the main cloth is older.",
+    "proposed_by": "Raymond N. Rogers (Thermochimica Acta, 2005)",
+    "source": {
+     "title": "Shroud of Turin (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Shroud_of_Turin"
+    }
+   },
+   {
+    "summary": "The image was formed by a burst of radiation at the moment of resurrection.",
+    "proposed_by": "Some authenticity proponents",
+    "source": {
+     "title": "Shroud of Turin (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Shroud_of_Turin"
+    }
+   },
+   {
+    "summary": "The image is an early photograph made with lens techniques known from the 1011 Book of Optics.",
+    "proposed_by": "Nicholas Allen (art historian)",
+    "source": {
+     "title": "Shroud of Turin (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Shroud_of_Turin"
+    }
+   }
+  ],
+  "notes": "Statistical reanalyses (e.g. Casabianca et al. 2019) report heterogeneity in the 1988 data, but Wikipedia notes the repair, biocontamination and carbon-monoxide hypotheses have been refuted; Garlaschelli (2009) produced a full-size reproduction with medieval materials, and a 2018 bloodstain-pattern study found the stains inconsistent with a single posture."
+ },
+ {
+  "name": "Crystal skulls",
+  "category": "object",
+  "alt_names": [
+   "Mitchell-Hedges skull",
+   "Skull of Doom",
+   "British Museum crystal skull",
+   "Paris skull"
+  ],
+  "enwiki": "Crystal skull",
+  "wikidata": "Q254170",
+  "kinds": [
+   "artefact"
+  ],
+  "material": "clear or milky quartz (rock crystal)",
+  "found_at": {
+   "place": "No documented excavation; Mitchell-Hedges skull claimed (implausibly) to have been found at Lubaantun, Belize, in 1924",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "museum skulls were sold by dealer Eugène Boban (1860s–1880s); the Mitchell-Hedges skull was bought at Sotheby's in 1943",
+   "source": {
+    "title": "Crystal skull (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+   }
+  },
+  "held_at": "British Museum; Musée du quai Branly, Paris; Smithsonian NMNH; Mitchell-Hedges skull privately owned",
+  "country": null,
+  "status": "forgery",
+  "mainstream_date": {
+   "from": "AD 1740",
+   "to": null,
+   "basis": "Rotary-tool marks (British Museum 1967/1996/2004; Smithsonian 2008), Brazilian or Madagascan quartz, quartz hydration dating showing the Paris skull carved after a 1740 reference piece, and modern carborundum on the Smithsonian skull ('1950s or later').",
+   "source": {
+    "title": "Crystal skull (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "European-made (probably Idar-Oberstein, Germany) quartz carvings of the 18th–20th centuries sold as Aztec or Maya antiquities; none come from documented excavations.",
+   "source": {
+    "title": "Crystal skull (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": "c. 1650 BC",
+    "proposed_by": "F. A. Mitchell-Hedges (Danger My Ally, 1954)",
+    "basis": "Claimed the skull was 'at least 3,600 years old' and used by Maya high priests (converted here from 1954).",
+    "source": {
+     "title": "Crystal skull (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+    }
+   },
+   {
+    "from": "c. 10,000 BC",
+    "to": null,
+    "proposed_by": "Frank Dorland (1970s)",
+    "basis": "Said it could be up to 12,000 years old, shaped by sand-polishing over 150–300 years.",
+    "source": {
+     "title": "Crystal skull (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "A Maya ritual object ('Skull of Doom') used by high priests to will death, with healing and visionary powers.",
+    "proposed_by": "F. A. Mitchell-Hedges; Anna Mitchell-Hedges",
+    "source": {
+     "title": "Crystal skull (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+    }
+   },
+   {
+    "summary": "Atlantean relics, thirteen in number, whose reunion relates to the 2012 end of a Maya b'ak'tun.",
+    "proposed_by": "New Age writers; featured in The Mystery of the Crystal Skulls (2008) with Richard Hoagland and David Hatcher Childress",
+    "source": {
+     "title": "Crystal skull (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+    }
+   },
+   {
+    "summary": "Vessels holding the souls of ancient Maya awaiting the time their knowledge is needed.",
+    "proposed_by": "Drunvalo Melchizedek (Serpent of Light)",
+    "source": {
+     "title": "Crystal skull (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Crystal_skull"
+    }
+   }
+  ],
+  "notes": "SEM study of moulds of the Mitchell-Hedges skull (Jane MacLaren Walsh, 2008) showed high-speed rotary tool marks with hard abrasive; Hewlett-Packard (1970s) established only that it is a single quartz crystal and did not test date or method."
+ },
+ {
+  "name": "Fuente Magna",
+  "category": "object",
+  "alt_names": [
+   "Fuente Magna bowl"
+  ],
+  "enwiki": "Fuente Magna",
+  "wikidata": "Q13140356",
+  "kinds": [
+   "vessel",
+   "inscription"
+  ],
+  "material": "stone (large libation-type vessel)",
+  "found_at": {
+   "place": "Hacienda Chúa, near Lake Titicaca, about 75 miles north of La Paz, Bolivia",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "found by a local farmer outside any excavation (1950 per Wikipedia; 'late 1950s' per Joffe)",
+   "source": {
+    "title": "How the Sumerians Got to Peru (Alex Joffe, ASOR ANE Today, 2016)",
+    "url": "https://www.asor.org/anetoday/2016/09/ask-near-eastern-professional"
+   }
+  },
+  "held_at": "Museo de Metales Preciosos (Museo de Oro), La Paz",
+  "country": "Bolivia",
+  "status": "contested_authenticity",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "Cultural affiliation and chronology uncertain because it lacks archaeological context; Joffe notes the interior face resembles local Tiwanaku work (c. AD 200–1000) if it is ancient at all.",
+   "source": {
+    "title": "Fuente Magna (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Fuente_Magna"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Not Sumerian: the 'cuneiform' is likely geometric filler or deliberate gibberish, and the object is either a modern fake or an ancient local oddity.",
+   "source": {
+    "title": "How the Sumerians Got to Peru (Alex Joffe, ASOR ANE Today, 2016)",
+    "url": "https://www.asor.org/anetoday/2016/09/ask-near-eastern-professional"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "3000 BC",
+    "to": null,
+    "proposed_by": "Clyde Winters",
+    "basis": "Reading of the inscription as proto-Sumerian.",
+    "source": {
+     "title": "How the Sumerians Got to Peru (Alex Joffe, ASOR ANE Today, 2016)",
+     "url": "https://www.asor.org/anetoday/2016/09/ask-near-eastern-professional"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "The bowl bears cuneiform writing.",
+    "proposed_by": "Mario Montaño Aragón (1979 book)",
+    "source": {
+     "title": "How the Sumerians Got to Peru (Alex Joffe, ASOR ANE Today, 2016)",
+     "url": "https://www.asor.org/anetoday/2016/09/ask-near-eastern-professional"
+    }
+   },
+   {
+    "summary": "The inscription is proto-Sumerian, evidence of Sumerian contact with the Andes.",
+    "proposed_by": "Clyde Winters",
+    "source": {
+     "title": "How the Sumerians Got to Peru (Alex Joffe, ASOR ANE Today, 2016)",
+     "url": "https://www.asor.org/anetoday/2016/09/ask-near-eastern-professional"
+    }
+   }
+  ],
+  "notes": "No laboratory dating or provenance study has been published; Wikipedia's article is a stub flagged for notability."
+ },
+ {
+  "name": "Kingoodie artifact",
+  "category": "object",
+  "alt_names": [
+   "Kingoodie nail",
+   "Kingoodie hammer",
+   "Artefacto de Kingoodie"
+  ],
+  "enwiki": null,
+  "wikidata": "Q3815257",
+  "kinds": [
+   "metalwork"
+  ],
+  "material": "corroded iron nail on a sandstone block",
+  "found_at": {
+   "place": "Kingoodie (Mylnfield) Quarry, Kingoodie, about 4 miles south-west of Dundee, Perth and Kinross, Scotland",
+   "lat": 56.45184,
+   "lon": -3.074401,
+   "year_found": 1844,
+   "how": "noticed when a quarried block was being prepared; about 1.3 cm of the nail was embedded in the clay covering the stone and the rest lay along the stone surface; the block had been handled several times and its position in the quarry is unknown",
+   "source": {
+    "title": "Artefacto de Kingoodie (Spanish Wikipedia); Kingoodie (Wikipedia coordinates)",
+    "url": "https://es.wikipedia.org/wiki/Artefacto_de_Kingoodie"
+   }
+  },
+  "held_at": "Whereabouts unknown",
+  "country": "United Kingdom",
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": null,
+   "to": "AD 1844",
+   "basis": "Reported by Sir David Brewster to the British Association in 1844; the nail itself has never been dated or re-examined.",
+   "source": {
+    "title": "Artefacto de Kingoodie (Spanish Wikipedia)",
+    "url": "https://es.wikipedia.org/wiki/Artefacto_de_Kingoodie"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A poorly documented 19th-century report of an iron nail on/in a quarried block; with no in-situ record and the object lost, it is treated as an unverified curiosity rather than evidence of Devonian ironworking.",
+   "source": {
+    "title": "Kingoodie Artifact (Academia Lab encyclopedia)",
+    "url": "https://academia-lab.com/encyclopedia/kingoodie-artifact"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "408 million years ago",
+    "to": "360 million years ago",
+    "proposed_by": "Out-of-place-artifact literature (e.g. Robert Charroux, 1970)",
+    "basis": "Age of the host Old Red Sandstone (Devonian), per a 1985 statement by A. W. Medd of the British Geological Survey, applied to the nail.",
+    "source": {
+     "title": "Artefacto de Kingoodie (Spanish Wikipedia)",
+     "url": "https://es.wikipedia.org/wiki/Artefacto_de_Kingoodie"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "A manufactured iron nail embedded in Devonian rock, i.e. evidence of toolmakers hundreds of millions of years before humans.",
+    "proposed_by": "Out-of-place-artifact writers (e.g. Robert Charroux, One Hundred Thousand Years of Man's Unknown History, 1970)",
+    "source": {
+     "title": "Artefacto de Kingoodie (Spanish Wikipedia)",
+     "url": "https://es.wikipedia.org/wiki/Artefacto_de_Kingoodie"
+    }
+   }
+  ],
+  "notes": "Brewster's own report (Report of the 14th Meeting of the BAAS, 1845, p. 51) is the only primary account; the Devonian age refers to the sandstone, not to any test of the nail. No English Wikipedia article was found."
+ }
+]

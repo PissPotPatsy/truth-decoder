@@ -1,0 +1,1352 @@
+[
+ {
+  "name": "Predynastic and Early Dynastic Egyptian stone vessels",
+  "category": "object",
+  "alt_names": [
+   "Egyptian stone vases",
+   "predynastic stone vases",
+   "precision vases"
+  ],
+  "enwiki": "Stone vessels in ancient Egypt",
+  "wikidata": "Q133278579",
+  "kinds": [
+   "vessel"
+  ],
+  "material": "hard stones (e.g. basalt, diorite, gneiss, granite, andesite porphyry, obsidian, rock crystal) and, more commonly, soft stones such as travertine",
+  "found_at": {
+   "place": "Egypt, many sites (e.g. First Dynasty cemetery at Abydos; galleries under the Step Pyramid of Djoser at Saqqara with at least 30,000 vessels)",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "excavated from tombs, temples, quarries and workshops since the 19th century; many vessels in collections are unprovenanced",
+   "source": {
+    "title": "Stone vessels in ancient Egypt (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Stone_vessels_in_ancient_Egypt"
+   }
+  },
+  "held_at": "Many collections, e.g. Petrie Museum of Egyptian Archaeology (UCL), London; Metropolitan Museum of Art, New York (e.g. jar with two lug handles, indurated limestone, Naqada II, acc. 07.228.97)",
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "4000 BC",
+   "to": "2686 BC",
+   "basis": "Earliest Egyptian stone vessels go back to the Late Neolithic (c. 5100-4700 BC); mass production from the Predynastic period (c. 4000-3100 BC), peaking in the Early Dynastic period (c. 3100-2686 BC); production continued at lower levels afterwards. The Met jar 07.228.97 is dated Naqada II, c. 3650-3500 BC.",
+   "source": {
+    "title": "Stone vessels in ancient Egypt (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Stone_vessels_in_ancient_Egypt"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Status, ritual and funerary containers for oils, cosmetics and drinks. Blanks were roughed out at quarries, hollowed with copper tube drills plus loose abrasive and then flint or stone borers, sometimes shaped on rotary devices such as potter's wheels or simple lathes, and polished by hand; a hard-stone vessel could take over a year.",
+   "source": {
+    "title": "Stone vessels in ancient Egypt (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Stone_vessels_in_ancient_Egypt"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Ben van Kerkwyk (UnchartedX)",
+    "basis": "Argues the most precise granite vases are heirlooms from an earlier, technologically advanced culture and that some Egyptian stonework is much older than mainstream chronology allows (no specific date given in the source).",
+    "source": {
+     "title": "Egyptian stone vases: high-precision or complete delusion? (Veronica's Art blog)",
+     "url": "https://veronicasart.com/egyptian-stone-vases-high-precision-or-complete-delusion-research-proves-one-thing/"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "The finest hard-stone vessels are claimed to be precise to within a fraction of a hair's width, more precise than some aircraft-engine parts, which hand methods supposedly cannot explain; taken as evidence of lost advanced machining technology.",
+    "proposed_by": "Christopher Dunn (e.g. Joe Rogan Experience #2142, 2024)",
+    "source": {
+     "title": "Transcript of Joe Rogan Experience #2142 - Christopher Dunn",
+     "url": "https://podcasts.happyscribe.com/the-joe-rogan-experience/2142-christopher-dunn"
+    }
+   },
+   {
+    "summary": "Structured-light 3D scans (2023-24) of privately owned granite vases were analysed as showing sub-0.1 mm coaxial deviations and a deliberate geometric design (fitted spheres, golden ratio), argued to require machining.",
+    "proposed_by": "Ben van Kerkwyk (UnchartedX); geometric analysis by Mark Qvist (2023)",
+    "source": {
+     "title": "Initial Geometric Analysis of the Pre-Dynastic Vase (unsigned.io, 2023-02-24)",
+     "url": "https://unsigned.io/log/2023_02_24_Initial_Geometric_Analysis_of_the_Pre_Dynastic_Vase.html"
+    }
+   }
+  ],
+  "notes": "A peer-reviewed metrological study (Fomitchev-Zamilov 2025, npj Heritage Science 13:659, https://www.nature.com/articles/s40494-025-02196-7) scanned 19 Petrie Museum predynastic vessels and found their quality overlaps modern handmade vessels, consistent with grinding rather than lathe turning; it did not test the specific private-collection vases. Those vases are unprovenanced, forgery of Egyptian stone vessels (including copies apparently turned on a steam lathe) is documented from the early 20th century."
+ },
+ {
+  "name": "Petrie's granite drill core (UC16036)",
+  "category": "object",
+  "alt_names": [
+   "Petrie core no. 7",
+   "Giza granite drill core"
+  ],
+  "enwiki": null,
+  "wikidata": null,
+  "kinds": [
+   "artefact"
+  ],
+  "material": "granite",
+  "found_at": {
+   "place": "Giza, Egypt",
+   "lat": 29.976111,
+   "lon": 31.132778,
+   "year_found": 1881,
+   "how": "collected by Flinders Petrie during his work at Giza in 1881-82 (coordinates are those of the Giza pyramid complex)",
+   "source": {
+    "title": "Petrie Museum UC16036, UCL Collections",
+    "url": "https://collections.ucl.ac.uk/Details/collect/26868"
+   }
+  },
+  "held_at": "Petrie Museum of Egyptian Archaeology, UCL, London (UC16036)",
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "2613 BC",
+   "to": "2498 BC",
+   "basis": "Museum dates the core to the 4th Dynasty (c. 2613-2498 BC).",
+   "source": {
+    "title": "Petrie Museum UC16036, UCL Collections",
+    "url": "https://collections.ucl.ac.uk/Details/collect/26868"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Waste core, 11 cm high, left by tubular drilling (trepanning) of granite. Egyptologists attribute such cores to copper tube drills fed with loose quartz-sand abrasive, a technique reproduced experimentally; Petrie himself had proposed fixed jewel cutting points under heavy pressure.",
+   "source": {
+    "title": "Ancient Egyptian copper coring drills (Hall of Ma'at, 2002)",
+    "url": "https://www.hallofmaat.com/unforbiddengeology/ancient-egyptian-copper-coring-drills/"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "Petrie's description of a spiral groove sinking 0.100 inch per 6-inch circumference, cut deeper through quartz than feldspar, is read as an impossibly fast feed rate for abrasion and as evidence of ultrasonic machining (a vibrating tool with abrasive slurry).",
+    "proposed_by": "Christopher Dunn, 'Advanced Machining in Ancient Egypt?' (first published 1984, per Dunn)",
+    "source": {
+     "title": "Advanced Machining in Ancient Egypt, page 5 (Christopher Dunn)",
+     "url": "https://theglobaleducationproject.org/egypt/articles/cdunn-5.php"
+    }
+   }
+  ],
+  "notes": "Denys Stocks drilled Aswan granite with a bow-driven 8 cm copper tube and dry quartz sand (about 20 hours for a 6 cm core), producing tapered holes and concentric striations; Gorelick and Gwinnett's quartz-sand tests did not reproduce such striations, so how the grooves on this core formed remains discussed."
+ },
+ {
+  "name": "Ancient Egyptian copper saws and tube drills",
+  "category": "object",
+  "alt_names": [
+   "copper stone-cutting saws",
+   "copper tubular drills"
+  ],
+  "enwiki": null,
+  "wikidata": null,
+  "kinds": [
+   "tool",
+   "metalwork"
+  ],
+  "material": "copper, used with loose sand abrasive",
+  "found_at": {
+   "place": "Meidum, Egypt (3rd Dynasty roughly notched copper saw fragment)",
+   "lat": 29.372448,
+   "lon": 31.172034,
+   "year_found": null,
+   "how": "excavated; published in Petrie, Tools and Weapons (1917); other 1st-3rd Dynasty carpentry saws up to 40 cm long are known (Emery 1972, Arnold 1991)",
+   "source": {
+    "title": "3rd Dyn copper saw fragment, Meidum - Petrie 1917 (Hall of Ma'at)",
+    "url": "https://www.hallofmaat.com/?p=3356"
+   }
+  },
+  "held_at": "Petrie Museum of Egyptian Archaeology, UCL, London holds a copper saw fragment (UC30854); other examples in various collections",
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "3500 BC",
+   "to": null,
+   "basis": "Stone-vessel interiors were tube-drilled from at least Naqada II (c. 3500-3200 BC); surviving copper saws date from the 1st-3rd Dynasties onward.",
+   "source": {
+    "title": "Stone vessels in ancient Egypt (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Stone_vessels_in_ancient_Egypt"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Copper blades and tubes did not cut hard stone themselves; they carried loose quartz-sand abrasive that did the cutting. Experiments with reconstructed tools on Aswan granite show the method works but is slow and labour-intensive.",
+   "source": {
+    "title": "Stocks, D. A. 2001. Testing ancient Egyptian granite-working methods in Aswan, Upper Egypt. Antiquity 75: 89-94",
+    "url": "https://www.cambridge.org/core/journals/antiquity/article/abs/testing-ancient-egyptian-graniteworking-methods-in-aswan-upper-egypt/35CC66DD0DEB499F1C6E805C1347BF68"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The precision of Egyptian hard-stone monuments implies highly refined tools, techniques and even 'mega-machines', not copper and sand, although such tools are absent from the archaeological record.",
+    "proposed_by": "Christopher Dunn, Lost Technologies of Ancient Egypt (Inner Traditions/Bear & Company)",
+    "source": {
+     "title": "Lost Technologies of Ancient Egypt (Bookshare listing)",
+     "url": "https://www.bookshare.org/browse/book/1642613"
+    }
+   }
+  ],
+  "notes": "Denys Stocks' experiments (Antiquity 2001; Experiments in Egyptian Archaeology, Routledge, 2nd ed. 2023, testing over 250 replica tools) cut granite with copper saws and tube drills plus sand; his bow-drill test was also filmed for PBS NOVA (https://www.pbs.org/wgbh/nova/lostempires/obelisk/cutting07.html). He reported a granite drilling rate of about 5.2 cubic cm per hour."
+ },
+ {
+  "name": "Dolerite pounders (Aswan granite quarries)",
+  "category": "object",
+  "alt_names": [
+   "dolerite balls",
+   "dolerite pounding stones"
+  ],
+  "enwiki": null,
+  "wikidata": null,
+  "kinds": [
+   "tool"
+  ],
+  "material": "dolerite",
+  "found_at": {
+   "place": "Aswan granite quarries, around the Unfinished Obelisk, Egypt",
+   "lat": 24.07689,
+   "lon": 32.89544,
+   "year_found": null,
+   "how": "pounding stones and their round-bottomed trench marks in the quarry; coordinates are those of the Unfinished Obelisk",
+   "source": {
+    "title": "Bristol Museums: narrative on the Unfinished Obelisk and dolerite pounders",
+    "url": "https://museums.bristol.gov.uk/narratives.php?irn=2"
+   }
+  },
+  "held_at": null,
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1508 BC",
+   "to": "1458 BC",
+   "basis": "The Unfinished Obelisk, the classic evidence for pounder quarrying, was possibly ordered by Hatshepsut (1508-1458 BC); the attribution is uncertain.",
+   "source": {
+    "title": "Unfinished obelisk (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Unfinished_obelisk"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Hand-held balls of hard dolerite used to pound and bruise granite down close to the finished level, cutting the deep round-bottomed channels around the Unfinished Obelisk; copper chisels and abrasive rubbing blocks finished the surface.",
+   "source": {
+    "title": "Bristol Museums: narrative on the Unfinished Obelisk and dolerite pounders",
+    "url": "https://museums.bristol.gov.uk/narratives.php?irn=2"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The regular 'scoop marks' in the Aswan quarry were cut by a machine with a pivoting arm able to cut beneath the obelisk, not by hand pounding.",
+    "proposed_by": "Christopher Dunn",
+    "source": {
+     "title": "The Aswan Quarry, Scoop Marks, and the Unfinished Obelisk (techzelle.com, 2021)",
+     "url": "https://techzelle.com/aswan-quarry/"
+    }
+   },
+   {
+    "summary": "The quarry marks were produced by some form of vibrational technology.",
+    "proposed_by": "Brien Foerster",
+    "source": {
+     "title": "The Aswan Quarry, Scoop Marks, and the Unfinished Obelisk (techzelle.com, 2021)",
+     "url": "https://techzelle.com/aswan-quarry/"
+    }
+   }
+  ],
+  "notes": "Studies of the method include Reginald Engelbach's 1922 study of the obelisk, a photogrammetric measurement of quarrying speed (Marcis and Frastia 2023, Digital Applications in Archaeology and Cultural Heritage 30, e00284) and a quantitative assessment (Gil Sevillano 2025, Lithic Technology)."
+ },
+ {
+  "name": "Shigir Idol",
+  "category": "object",
+  "alt_names": [
+   "Shigir Sculpture",
+   "Shigirsky idol"
+  ],
+  "enwiki": "Shigir Idol",
+  "wikidata": "Q4523656",
+  "kinds": [
+   "statue",
+   "ritual_object"
+  ],
+  "material": "larch wood",
+  "found_at": {
+   "place": "Shigir peat bog near Kirovgrad (formerly Kalata), Middle Urals, Sverdlovsk Oblast, Russia",
+   "lat": 57.380878,
+   "lon": 60.140706,
+   "year_found": 1890,
+   "how": "found on 24 January 1890 at 4 m depth in the peat bog, in an area investigated after prehistoric finds in an open-cast gold mine; recovered in ten parts",
+   "source": {
+    "title": "Shigir Idol (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Shigir_Idol"
+   }
+  },
+  "held_at": "Sverdlovsk Regional Museum of Local Lore, Yekaterinburg",
+  "country": "Russia",
+  "status": "established",
+  "mainstream_date": {
+   "from": "c. 10100 BC",
+   "to": null,
+   "basis": "AMS radiocarbon dating: Zhilin et al. 2018 (Antiquity 92: 334-350) gave an average of c. 11,500 years ago; the 2021 Quaternary International study (Terberger et al.) dated the innermost wood to c. 12,250 years ago and put the felling and carving about 150 years later, c. 12,100 years ago (c. 10,100 BC), at the end of the last Ice Age.",
+   "source": {
+    "title": "Shigir Idol (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Shigir_Idol"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The oldest known monumental wooden sculpture, a totem-pole-like figure with several carved faces and geometric zigzag motifs made by early Holocene hunter-gatherers with stone tools and beaver-jaw tools; its meaning is uncertain.",
+   "source": {
+    "title": "Shigir Idol (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Shigir_Idol"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "7500 BC",
+    "to": null,
+    "proposed_by": "Initial 1990s radiocarbon dating (G. I. Zajtseva, Institute for the History of Material Culture, St Petersburg; Geological Institute RAS)",
+    "basis": "Radiocarbon age of about 9,500 years; later superseded by the older AMS dates.",
+    "source": {
+     "title": "Shigir Idol (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Shigir_Idol"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "The decoration encodes the creation myth of the people who carved it.",
+    "proposed_by": "Svetlana Savchenko (Sverdlovsk Regional Museum)",
+    "source": {
+     "title": "Shigir Idol (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Shigir_Idol"
+    }
+   },
+   {
+    "summary": "The markings served as a navigational aid or map.",
+    "proposed_by": "Researchers at the Sverdlovsk Regional Museum",
+    "source": {
+     "title": "Shigir Idol (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Shigir_Idol"
+    }
+   }
+  ],
+  "notes": "The first radiocarbon date was doubted in the 1990s partly because such art was not expected from hunter-gatherers of that age; later AMS dating pushed the date older. The original reconstruction was 2.8 m tall; Tolmachev's 1914 reconstruction suggested 5.3 m, but some fragments are now lost."
+ },
+ {
+  "name": "Löwenmensch figurine",
+  "category": "object",
+  "alt_names": [
+   "Lion-man of Hohlenstein-Stadel",
+   "Lion man"
+  ],
+  "enwiki": "Lion-man",
+  "wikidata": "Q702658",
+  "kinds": [
+   "figurine",
+   "statue"
+  ],
+  "material": "mammoth ivory",
+  "found_at": {
+   "place": "Hohlenstein-Stadel cave, Lone valley, Swabian Jura, Baden-Württemberg, Germany",
+   "lat": 48.5493,
+   "lon": 10.1724,
+   "year_found": 1939,
+   "how": "fragments found on 25 August 1939 by geologist Otto Völzing in Robert Wetzel's excavation; reassembled decades later by Joachim Hahn, with further fragments and restorations in the 1980s, 2008 and 2012-13",
+   "source": {
+    "title": "Lion-man (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Lion-man"
+   }
+  },
+  "held_at": "Museum Ulm, Ulm, Germany",
+  "country": "Germany",
+  "status": "established",
+  "mainstream_date": {
+   "from": "39000 BC",
+   "to": "33000 BC",
+   "basis": "Radiocarbon dating of the find layer: 35,000-41,000 years old (Aurignacian).",
+   "source": {
+    "title": "Lion-man (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Lion-man"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 31.1 cm figure with a cave-lion head and human-like body, carved with a flint knife; one of the oldest known figurative artworks. A smaller lion-headed figure from Hohle Fels led Nicholas Conard to suggest that Aurignacian people practised a form of shamanism.",
+   "source": {
+    "title": "Lion-man (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Lion-man"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The figure is female, a woman with the head of a lioness, rather than the male figure first proposed by Hahn.",
+    "proposed_by": "Elisabeth Schmid (1980s reconstruction)",
+    "source": {
+     "title": "Lion-man (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Lion-man"
+    }
+   }
+  ],
+  "notes": "The date comes from the find layer, not the ivory itself. The figurine's sex is still debated: the 2012-13 restoration suggested a stylised male organ, but a firm answer may be impossible."
+ },
+ {
+  "name": "Venus of Hohle Fels",
+  "category": "object",
+  "alt_names": [
+   "Venus of Schelklingen",
+   "Venus vom Hohlen Fels"
+  ],
+  "enwiki": "Venus of Hohle Fels",
+  "wikidata": "Q312522",
+  "kinds": [
+   "figurine"
+  ],
+  "material": "woolly mammoth ivory",
+  "found_at": {
+   "place": "Hohle Fels cave near Schelklingen, Baden-Württemberg, Germany",
+   "lat": 48.379167,
+   "lon": 9.753889,
+   "year_found": 2008,
+   "how": "excavated in September 2008 by Nicholas Conard's University of Tübingen team, about 20 m from the cave entrance and 3 m below the present floor; six fragments recovered",
+   "source": {
+    "title": "Venus of Hohle Fels (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels"
+   }
+  },
+  "held_at": "Prehistoric Museum of Blaubeuren (Urgeschichtliches Museum Blaubeuren), Germany",
+  "country": "Germany",
+  "status": "established",
+  "mainstream_date": {
+   "from": "40000 BC",
+   "to": "38000 BC",
+   "basis": "Early Aurignacian layer dated 42,000-40,000 years ago.",
+   "source": {
+    "title": "Venus of Hohle Fels (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The oldest undisputed depiction of a human being: a female figure with exaggerated sexual features and a perforated knob instead of a head, possibly worn as an amulet; conventionally read as a fertility symbol.",
+   "source": {
+    "title": "Venus of Hohle Fels (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Venus_of_Hohle_Fels"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Reported by Conard and his team in Nature. A bone flute about 42,000 years old was found nearby, and two further ivory pieces from a second female figurine were presented in 2015."
+ },
+ {
+  "name": "Venus of Willendorf",
+  "category": "object",
+  "alt_names": [
+   "Woman of Willendorf"
+  ],
+  "enwiki": "Venus of Willendorf",
+  "wikidata": "Q131397",
+  "kinds": [
+   "figurine"
+  ],
+  "material": "oolitic limestone (not local), tinted with red ochre",
+  "found_at": {
+   "place": "Palaeolithic site near Willendorf, Lower Austria",
+   "lat": 48.316667,
+   "lon": 15.383333,
+   "year_found": 1908,
+   "how": "found on 7 August 1908 by a workman (Johann Veran or Josef Veram) in a dig led by Josef Szombathy, Hugo Obermaier and Josef Bayer",
+   "source": {
+    "title": "Venus of Willendorf (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Venus_of_Willendorf"
+   }
+  },
+  "held_at": "Natural History Museum, Vienna",
+  "country": "Austria",
+  "status": "established",
+  "mainstream_date": {
+   "from": "31000 BC",
+   "to": "18000 BC",
+   "basis": "Associated with the Gravettian (33,000-20,000 years ago); radiocarbon dates from surrounding layers suggest it was left in the ground about 30,000 years ago.",
+   "source": {
+    "title": "Venus of Willendorf (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Venus_of_Willendorf"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "An 11.1 cm Upper Palaeolithic 'Venus figurine' with emphasised breasts, belly and vulva and a faceless head covered by bands (hair or headdress); traditionally read as a fertility figure, though its purpose is unknown.",
+   "source": {
+    "title": "Venus of Willendorf (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Venus_of_Willendorf"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "Such figurines are self-portraits by women, their proportions matching how a woman sees her own body looking down; criticised by Michael Bisson, who notes natural mirrors such as water were available.",
+    "proposed_by": "Catherine McCoid and LeRoy McDermott",
+    "source": {
+     "title": "Venus of Willendorf (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Venus_of_Willendorf"
+    }
+   }
+  ],
+  "notes": "A 2022 study traced the oolite most probably to northern Italy near Lake Garda (less likely, eastern Ukraine), which raises questions about the mobility of Palaeolithic groups."
+ },
+ {
+  "name": "Urfa Man",
+  "category": "object",
+  "alt_names": [
+   "Balıklıgöl statue"
+  ],
+  "enwiki": "Urfa Man",
+  "wikidata": "Q63358394",
+  "kinds": [
+   "statue"
+  ],
+  "material": "limestone, with black obsidian set in the eyes",
+  "found_at": {
+   "place": "Yeni Yol street, Balıklıgöl, Şanlıurfa, Turkey (possibly from the Pre-Pottery Neolithic site of Yeni Mahalle / Urfa Yeni-Yol)",
+   "lat": 37.147778,
+   "lon": 38.784444,
+   "year_found": 1993,
+   "how": "found during construction work; the exact findspot was not properly recorded (coordinates are those of Balıklıgöl)",
+   "source": {
+    "title": "Urfa Man (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Urfa_Man"
+   }
+  },
+  "held_at": "Şanlıurfa Museum, Turkey",
+  "country": "Turkey",
+  "status": "established",
+  "mainstream_date": {
+   "from": "9500 BC",
+   "to": "8600 BC",
+   "basis": "Dated by style and context to the Pre-Pottery Neolithic, c. 9000 BC (Wikipedia; Turkish Museums gives c. 9500 BC); the Yeni Mahalle site that probably held it is radiocarbon dated to c. 8600 BC.",
+   "source": {
+    "title": "Urfa Man (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Urfa_Man"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A roughly life-size (c. 1.8-1.9 m) naturalistic human statue with a V-shaped collar and hands clasped over the genitals, belonging to the Taş Tepeler tradition of monumental male statues contemporary with Göbekli Tepe; often called the oldest known life-size statue of a human.",
+   "source": {
+    "title": "Do You Know the World's First Life-Sized Human Statue? (Turkish Museums)",
+    "url": "https://turkishmuseums.com/blog/detail/do-you-know-the-world-s-first-life-sized-human-statue/10012/4"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Because the findspot went unrecorded, the date rests on style and the nearby site. A similar statue dated to c. 9400 BC was announced from Karahan Tepe in 2023."
+ },
+ {
+  "name": "Göbekli Tepe Pillar 43 (Vulture Stone)",
+  "category": "object",
+  "alt_names": [
+   "Vulture Stone",
+   "Pillar 43"
+  ],
+  "enwiki": null,
+  "wikidata": null,
+  "kinds": [
+   "relief",
+   "ritual_object"
+  ],
+  "material": "limestone",
+  "found_at": {
+   "place": "Enclosure D, Göbekli Tepe, Şanlıurfa Province, Turkey",
+   "lat": 37.223056,
+   "lon": 38.9225,
+   "year_found": null,
+   "how": "exposed during the German Archaeological Institute / Şanlıurfa Museum excavations begun by Klaus Schmidt in 1995; coordinates are those of the site",
+   "source": {
+    "title": "Göbekli Tepe (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe"
+   }
+  },
+  "held_at": "In situ, Enclosure D, Göbekli Tepe",
+  "country": "Turkey",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "9500 BC",
+   "to": "9000 BC",
+   "basis": "Radiocarbon dating places the earliest exposed large enclosures, including Enclosure D, at c. 9500-9000 BC (late PPNA).",
+   "source": {
+    "title": "Göbekli Tepe (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A T-shaped pillar with low reliefs on its broad face and sides, including a vulture-like bird, other animals and a headless ithyphallic man. The excavators read it within the site's wider iconographic system (more than 60 monumental T-pillars are known, many with similar reliefs). They link the vultures, severed heads and headless bodies to a possible multiphase Neolithic mortuary ritual and a more versatile narrative, not a star chart.",
+   "source": {
+    "title": "More than a vulture: A response to Sweatman and Tsikritsis (DAI Tepe Telegrams, 2017)",
+    "url": "https://www.dainst.blog/the-tepe-telegrams/2017/07/03/more-than-a-vulture-a-response-to-sweatman-and-tsikritsis/"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "10950 BC",
+    "to": null,
+    "proposed_by": "Martin Sweatman and Dimitrios Tsikritsis (2017, Mediterranean Archaeology and Archaeometry)",
+    "basis": "Matching the animal reliefs to star patterns gives a sky date of 10950 BC +/- 250 years, read as the date the carvings commemorate.",
+    "source": {
+     "title": "More than a vulture: A response to Sweatman and Tsikritsis (DAI Tepe Telegrams, 2017)",
+     "url": "https://www.dainst.blog/the-tepe-telegrams/2017/07/03/more-than-a-vulture-a-response-to-sweatman-and-tsikritsis/"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "The animal carvings are astronomical symbols recording a comet-fragment impact c. 10,950 BC, linked to the Younger Dryas cooling.",
+    "proposed_by": "Martin Sweatman and Dimitrios Tsikritsis, University of Edinburgh (2017)",
+    "source": {
+     "title": "Ancient stone carvings confirm date of devastating comet strike (University of Edinburgh press release, 21 April 2017)",
+     "url": "https://www.ed.ac.uk/sites/default/files/2024-11/Ancient%20stone%20carvings%20confirm%20date%20of%20devastating%20comet%20strike%2024/04/2017.pdf"
+    }
+   },
+   {
+    "summary": "V-shaped marks on the Göbekli Tepe pillars count days in a lunisolar calendar of 12 lunar months plus 11 days, with a solstice marker and a record of a comet impact c. 10,850 BC.",
+    "proposed_by": "Martin Sweatman (2024, Time and Mind)",
+    "source": {
+     "title": "A mystery has been solved in Göbeklitepe (Arkeolojik Haber, 2024)",
+     "url": "https://www.arkeolojikhaber.com/haber-a-mystery-has-been-solved-in-gobeklitepe-the-t-shaped-stone-with-vultures-is-a-calendar-or-astronomical-record-39788/"
+    }
+   }
+  ],
+  "notes": "The DAI team objected that 10950 BC is 700-1000 years older than the oldest radiocarbon date for Enclosure D, that pillars were moved and reused and the buildings may have been roofed, that Neolithic star patterns cannot be assumed, and that one pillar was singled out from a wider iconographic system. Claims that the site was an observatory have been largely rejected by the excavators."
+ },
+ {
+  "name": "Narmer Palette",
+  "category": "object",
+  "alt_names": [
+   "Great Hierakonpolis Palette",
+   "Palette of Narmer"
+  ],
+  "enwiki": "Narmer Palette",
+  "wikidata": "Q368138",
+  "kinds": [
+   "relief",
+   "inscription",
+   "ritual_object"
+  ],
+  "material": "greywacke (siltstone), probably from Wadi Hammamat",
+  "found_at": {
+   "place": "Main Deposit, Temple of Horus, Nekhen (Hierakonpolis), Upper Egypt",
+   "lat": 25.097222,
+   "lon": 32.779445,
+   "year_found": 1897,
+   "how": "excavated by James Quibell and Frederick Green in the 1897-98 season; the exact circumstances were poorly recorded (coordinates are those of Hierakonpolis)",
+   "source": {
+    "title": "Narmer Palette (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Narmer_Palette"
+   }
+  },
+  "held_at": "Egyptian Museum, Cairo (JE 32169; formerly CG 14716)",
+  "country": "Egypt",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "3100 BC",
+   "to": "3000 BC",
+   "basis": "Attributed to king Narmer, about the 31st century BC.",
+   "source": {
+    "title": "Narmer Palette (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Narmer_Palette"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 63 cm ceremonial palette, too large for personal use and probably a votive temple object, with some of the earliest hieroglyphs; it shows Narmer wearing both the White and the Red Crown and has traditionally been read as depicting the unification of Upper and Lower Egypt.",
+   "source": {
+    "title": "Narmer Palette (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Narmer_Palette"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The palette records the events of the year in which it was dedicated to the temple, not a historical unification.",
+    "proposed_by": "Nicholas Millet",
+    "source": {
+     "title": "Narmer Palette (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Narmer_Palette"
+    }
+   },
+   {
+    "summary": "The scenes are 'tokens of royal achievement' whose chief purpose is to assert that the king keeps order for the gods against internal and external chaos, not to record an event.",
+    "proposed_by": "John Baines",
+    "source": {
+     "title": "Narmer Palette (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Narmer_Palette"
+    }
+   }
+  ],
+  "notes": "Egyptologists split between reading it as a record of an event (unification, or victory over Libyans or Buto) and as ideological imagery of kingship. The original excavation notes place it in the Main Deposit; Green's later report puts it in a different layer a metre or two away, which is considered less accurate."
+ },
+ {
+  "name": "Palermo Stone",
+  "category": "object",
+  "alt_names": [
+   "Royal Annals of the Old Kingdom (Palermo fragment)"
+  ],
+  "enwiki": "Palermo Stone",
+  "wikidata": "Q308855",
+  "kinds": [
+   "inscription"
+  ],
+  "material": "compact hard black stone, probably a form of basalt",
+  "found_at": {
+   "place": "Unknown (unprovenanced; no find site has been suggested)",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "bought by the Sicilian lawyer Ferdinand Guidano in 1859; given to the Palermo Archaeological Museum in 1877",
+   "source": {
+    "title": "Palermo Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Palermo_Stone"
+   }
+  },
+  "held_at": "Antonino Salinas Regional Archaeological Museum (Museo Archeologico Regionale Antonino Salinas), Palermo (related fragments in the Egyptian Museum, Cairo, and the Petrie Museum, London)",
+  "country": "Egypt",
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "2498 BC",
+   "to": "2345 BC",
+   "basis": "Probably made during the Fifth Dynasty (c. 2498-2345 BC); the annals run to Neferirkare Kakai, third king of that dynasty.",
+   "source": {
+    "title": "Palermo Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Palermo_Stone"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A fragment of the Royal Annals stele: predynastic kings of Lower Egypt, then year-by-year records of kings of the 1st-5th Dynasties (Nile flood heights, festivals, taxation, buildings, warfare); probably the oldest surviving Egyptian historical text.",
+   "source": {
+    "title": "Palermo Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Palermo_Stone"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "747 BC",
+    "to": "656 BC",
+    "proposed_by": "Some Egyptologists (unnamed in the source)",
+    "basis": "The stele may be a much later copy, perhaps of the Twenty-fifth Dynasty, based on an Old Kingdom original.",
+    "source": {
+     "title": "Palermo Stone (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Palermo_Stone"
+    }
+   }
+  ],
+  "alternative_readings": [],
+  "notes": "No fragment has a secure provenance; it is unclear whether all seven fragments come from one stele, and some smaller Cairo fragments may not be genuine. If it is a later copy, errors may have crept in."
+ },
+ {
+  "name": "Turin King List",
+  "category": "object",
+  "alt_names": [
+   "Turin Royal Canon",
+   "Turin Canon",
+   "Papyrus Turin 1874"
+  ],
+  "enwiki": "Turin King List",
+  "wikidata": "Q622770",
+  "kinds": [
+   "text"
+  ],
+  "material": "papyrus, hieratic script, written on the back of a discarded tax register",
+  "found_at": {
+   "place": "Thebes, Egypt (bought there; archaeological context lost; Wikidata suggests Thebes/Deir el-Medina with a query)",
+   "lat": 25.720556,
+   "lon": 32.610278,
+   "year_found": 1818,
+   "how": "bought by Bernardino Drovetti in Thebes c. 1818; reached Turin in 1824 in fragments",
+   "source": {
+    "title": "Turin King List (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Turin_King_List"
+   }
+  },
+  "held_at": "Museo Egizio, Turin",
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1279 BC",
+   "to": "1213 BC",
+   "basis": "The tax register on the front dates to Ramesses II (r. 1279-1213 BC); the list may have been copied then or as late as the 20th Dynasty.",
+   "source": {
+    "title": "Turin King List (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Turin_King_List"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The most extensive Egyptian king list: more than 200 rulers with reign lengths, beginning with gods, demigods and spirits before human kings. It was probably an administrative aid and is basic to pre-Ramesside chronology, though Redford and others note discrepancies with monuments.",
+   "source": {
+    "title": "Turin King List (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Turin_King_List"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The divine and semi-divine reigns at the start of the papyrus (a total of 36,620 years is cited) are taken as a chronology preserving memory of a remote 'First Time' (Zep Tepi) epoch, used to support a much older origin for Egyptian civilisation.",
+    "proposed_by": "Robert Bauval and Graham Hancock, Keeper of Genesis (1996)",
+    "source": {
+     "title": "Keeper Of Genesis (h2g2 entry)",
+     "url": "https://www.h2g2.com/edited_entry/A277661"
+    }
+   }
+  ],
+  "notes": "About half the papyrus is missing (over 160 fragments); reconstructions by Seyffarth, Farina (1938) and Ryholt (1997), with new fragments found in the museum stores in 2009."
+ },
+ {
+  "name": "Sumerian King List (Weld-Blundell Prism)",
+  "category": "object",
+  "alt_names": [
+   "Weld-Blundell Prism",
+   "WB 444",
+   "Ashmolean AN1923.444",
+   "Chronicle of the One Monarchy"
+  ],
+  "enwiki": "Weld-Blundell Prism",
+  "wikidata": "Q7980851",
+  "kinds": [
+   "inscription",
+   "text"
+  ],
+  "material": "baked clay four-sided prism, Sumerian cuneiform",
+  "found_at": {
+   "place": "Larsa, Iraq",
+   "lat": 31.285833,
+   "lon": 45.853611,
+   "year_found": 1922,
+   "how": "found during a 1922 expedition to Larsa by Herbert Weld Blundell",
+   "source": {
+    "title": "Weld-Blundell Prism (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Weld-Blundell_Prism"
+   }
+  },
+  "held_at": "Ashmolean Museum, Oxford (AN1923.444)",
+  "country": "Iraq",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1800 BC",
+   "to": null,
+   "basis": "Old Babylonian (Isin dynasty) copy, probably written in the last year of Sin-magir of Isin or soon after; c. 1800 BC.",
+   "source": {
+    "title": "Weld-Blundell Prism, c. 1800 BCE (Center for Online Judaic Studies)",
+    "url": "https://cojs.org/?p=8534"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The best-preserved copy of the Sumerian King List, a political-literary composition that passes kingship from city to city to legitimise later rulers. It begins with eight antediluvian kings reigning 241,200 years in total, then a flood, and ends with the Isin dynasty; scholars treat the early reigns as fictional and the list as a weak historical source.",
+   "source": {
+    "title": "Sumerian King List (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Sumerian_King_List"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The huge reigns should be read with sar (3,600) and ner (600) taken as years and months rather than years, giving human-scale reigns.",
+    "proposed_by": "Unnamed proposal reported in the source",
+    "source": {
+     "title": "Weld-Blundell Prism (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Weld-Blundell_Prism"
+    }
+   },
+   {
+    "summary": "All listed rulers were historical, drawn from older administrative lists, with exaggerated reign lengths to be replaced by averages of 20-30 years.",
+    "proposed_by": "Thorkild Jacobsen (1939)",
+    "source": {
+     "title": "Sumerian King List (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Sumerian_King_List"
+    }
+   }
+  ],
+  "notes": "The oldest version of the list (Ur III) lacks the antediluvian section, which appears only in some Old Babylonian copies; only seven pre-Sargonic kings on the list are attested in contemporary inscriptions."
+ },
+ {
+  "name": "Enuma Elish tablets",
+  "category": "object",
+  "alt_names": [
+   "Enūma Eliš",
+   "Seven Tablets of Creation",
+   "When on High"
+  ],
+  "enwiki": "Enūma Eliš",
+  "wikidata": "Q206063",
+  "kinds": [
+   "tablet",
+   "text"
+  ],
+  "material": "clay tablets (seven), Akkadian cuneiform",
+  "found_at": {
+   "place": "Library of Ashurbanipal, Kuyunjik (Nineveh), near Mosul, Iraq",
+   "lat": 36.3594,
+   "lon": 43.1528,
+   "year_found": 1849,
+   "how": "fragments recovered by Austen Henry Layard in 1849, with further finds by Hormuzd Rassam and George Smith; Smith first published the myth in 1876",
+   "source": {
+    "title": "Enūma Eliš (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1"
+   }
+  },
+  "held_at": "British Museum, London (Nineveh copies)",
+  "country": "Iraq",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1200 BC",
+   "to": "1000 BC",
+   "basis": "Composition generally dated to the late 2nd millennium BC (Second Dynasty of Isin, after Nebuchadnezzar I brought back Marduk's statue); the earliest manuscript, from Assur, is 9th century BC; the Nineveh copies come from Ashurbanipal's library (668-626 BC).",
+   "source": {
+    "title": "Enūma Eliš (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The Babylonian creation epic, about 1,000 lines on seven tablets: primordial waters, the gods' battle in which Marduk defeats Tiamat and makes heaven and earth from her body, the creation of humans to serve the gods, and praise of Marduk; it may have been recited at the Akitu festival.",
+   "source": {
+    "title": "Enūma Eliš (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Stephanie Dalley",
+    "basis": "Composed in the Old Babylonian period; other scholars find this unlikely.",
+    "source": {
+     "title": "Enūma Eliš (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1"
+    }
+   },
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Walter Sommerfeld",
+    "basis": "Composed in the Kassite period; countered by W. G. Lambert.",
+    "source": {
+     "title": "Enūma Eliš (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "The epic describes a real planetary collision: the rogue planet Nibiru (renamed Marduk) struck Tiamat, a planet between Mars and Jupiter, forming Earth, the asteroid belt and comets; Nibiru returns about every 3,600 years.",
+    "proposed_by": "Zecharia Sitchin, The 12th Planet (1976)",
+    "source": {
+     "title": "Zecharia Sitchin (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Zecharia_Sitchin"
+    }
+   }
+  ],
+  "notes": "Sitchin's readings are rejected by Assyriologists and astronomers (Michael Heiser, Ronald Fritze, Peter James; a 3,600-year orbit would be unstable). Most of Tablet V is still missing, and some late Assyrian versions replace Marduk with Ashur."
+ },
+ {
+  "name": "Pyramid Texts (Pyramid of Unas)",
+  "category": "object",
+  "alt_names": [
+   "Pyramid Texts of Unas",
+   "Utterances of Unas"
+  ],
+  "enwiki": "Pyramid Texts",
+  "wikidata": "Q645882",
+  "kinds": [
+   "inscription",
+   "text"
+  ],
+  "material": "hieroglyphic columns carved on the limestone walls of the burial chamber, antechamber and passage",
+  "found_at": {
+   "place": "Pyramid of Unas, North Saqqara, Egypt",
+   "lat": 29.868333,
+   "lon": 31.214722,
+   "year_found": 1881,
+   "how": "Gaston Maspero's 1880-81 investigations at Saqqara; texts were found in the pyramids of Unas, Teti and Pepi II during 1881",
+   "source": {
+    "title": "Pyramid Texts (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Pyramid_Texts"
+   }
+  },
+  "held_at": "In situ, Pyramid of Unas, Saqqara",
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "2400 BC",
+   "to": "2300 BC",
+   "basis": "The oldest texts, in the pyramid of Unas (last king of the Fifth Dynasty), are dated c. 2400-2300 BC; some archaic apotropaic spells are thought to be older in composition.",
+   "source": {
+    "title": "Pyramid Texts (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Pyramid_Texts"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The earliest corpus of Egyptian religious funerary texts, 283 spells in Unas's pyramid, reserved for the king: rituals, provisioning texts and spells guiding his transformation into an akh and his ascent to the sky (including the 'Cannibal Hymn').",
+   "source": {
+    "title": "Pyramid Texts (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Pyramid_Texts"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The texts' star religion, with the dead king joining Orion (Sah) and a celestial 'Winding Waterway' (the Milky Way), is used to argue that the three Giza pyramids were laid out to mirror Orion's Belt, with the Nile as the Milky Way.",
+    "proposed_by": "Robert Bauval (Discussions in Egyptology 13, 1989; The Orion Mystery with Adrian Gilbert, 1994)",
+    "source": {
+     "title": "Bauval, A Master-Plan for the Three Pyramids of Giza Based on the Configuration of the Three Stars of the Belt of Orion (1989)",
+     "url": "https://gizamedia.rc.fas.harvard.edu/documents/bauval_de_13_1989.pdf"
+    }
+   }
+  ],
+  "notes": "Bauval and Hancock later tied the Orion correlation to a 10,500 BC 'First Time'; astronomers Ed Krupp and Anthony Fairall criticised the match (the plan must be inverted, and the angles differ: 38 degrees versus 47-50 degrees). See https://en.wikipedia.org/wiki/Orion_correlation_theory."
+ },
+ {
+  "name": "Rosetta Stone",
+  "category": "object",
+  "alt_names": [
+   "Memphis Decree of Ptolemy V (Rosetta copy)",
+   "EA 24"
+  ],
+  "enwiki": "Rosetta Stone",
+  "wikidata": "Q48584",
+  "kinds": [
+   "inscription"
+  ],
+  "material": "granodiorite (probably from Gebel Tingar near Aswan)",
+  "found_at": {
+   "place": "Fort Julien, near Rashid (Rosetta), Nile Delta, Egypt",
+   "lat": 31.439722,
+   "lon": 30.389444,
+   "year_found": 1799,
+   "how": "spotted in July 1799 by Lieutenant Pierre-François Bouchard when French soldiers demolished a wall of Fort Julien, where it had been reused as building material",
+   "source": {
+    "title": "Rosetta Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+   }
+  },
+  "held_at": "British Museum, London (EA 24)",
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "196 BC",
+   "to": null,
+   "basis": "Inscribed with a decree issued in 196 BC for Ptolemy V Epiphanes.",
+   "source": {
+    "title": "Rosetta Stone, EA24 (British Museum collection)",
+    "url": "https://www.britishmuseum.org/collection/object/Y_EA24"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A stele with the same priestly decree in hieroglyphic, Demotic and Ancient Greek; the parallel texts were key to Champollion's decipherment of Egyptian scripts (announced 1822).",
+   "source": {
+    "title": "Rosetta Stone (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Probably first set up in a temple, possibly at Sais, then moved and reused. Three other fragmentary copies of the decree and several similar bilingual decrees are known."
+ },
+ {
+  "name": "Emerald Tablet",
+  "category": "object",
+  "alt_names": [
+   "Tabula Smaragdina",
+   "Smaragdine Table",
+   "Emerald Tablet of Hermes Trismegistus"
+  ],
+  "enwiki": "Emerald Tablet",
+  "wikidata": "Q181681",
+  "kinds": [
+   "text"
+  ],
+  "material": "text only (no physical emerald tablet is known); earliest versions survive in Arabic treatises",
+  "found_at": null,
+  "held_at": null,
+  "country": null,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 700",
+   "to": "AD 1000",
+   "basis": "Earliest known versions are four Arabic recensions in 8th- to 10th-century treatises; the oldest, in the Book of the Secret of Creation (Sirr al-Khaliqa), is believed compiled in the late 8th or early 9th century. Latin translations from the 12th century.",
+   "source": {
+    "title": "Emerald Tablet (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Emerald_Tablet"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A short, cryptic Hermetic text attributed to Hermes Trismegistus, often framed by a story of an emerald tablet found in Hermes' tomb (by Balinus/Apollonius). Medieval commentators read it as alchemical instructions for the philosopher's stone; it is the source of the maxim 'as above, so below'.",
+   "source": {
+    "title": "Emerald Tablet (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Emerald_Tablet"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Some modern scholars",
+    "basis": "The Secret of Creation may translate a much older Greek or Syriac original from late antiquity (no such manuscript is known); others think it is an Arabic composition based on older materials.",
+    "source": {
+     "title": "Emerald Tablet (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Emerald_Tablet"
+    }
+   },
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Traditional Hermetic attribution; Renaissance alchemists (e.g. Ole Borch, 1668)",
+    "basis": "Written by Hermes Trismegistus (identified with Thoth) in remote Egyptian antiquity; Renaissance writers made him a contemporary of Noah or Moses.",
+    "source": {
+     "title": "Emerald Tablet (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Emerald_Tablet"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "A coded laboratory recipe in which sun and moon stand for gold and silver, describing the making of the philosopher's stone.",
+    "proposed_by": "Hortulanus (14th century) and Albertus Magnus",
+    "source": {
+     "title": "Emerald Tablet (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Emerald_Tablet"
+    }
+   },
+   {
+    "summary": "A metaphysical statement of cosmic correspondence ('as above, so below'), read through Neoplatonism, Theosophy and New Age thought.",
+    "proposed_by": "Johannes Trithemius; later Helena Blavatsky and The Kybalion",
+    "source": {
+     "title": "Emerald Tablet (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Emerald_Tablet"
+    }
+   }
+  ],
+  "notes": "Scholars still debate whether the Arabic text is original or translated. Athanasius Kircher and others rejected the Hermes attribution in the 17th century. Distinct from Doreal's 20th-century 'Emerald Tablets of Thoth'."
+ },
+ {
+  "name": "The Kybalion",
+  "category": "object",
+  "alt_names": [
+   "The Kybalion: A Study of the Hermetic Philosophy of Ancient Egypt and Greece"
+  ],
+  "enwiki": "The Kybalion",
+  "wikidata": "Q664103",
+  "kinds": [
+   "text"
+  ],
+  "material": "printed book (Yogi Publication Society, Chicago)",
+  "found_at": null,
+  "held_at": null,
+  "country": null,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1908",
+   "to": null,
+   "basis": "First published in 1908 by 'Three Initiates' (Yogi Publication Society, Chicago).",
+   "source": {
+    "title": "The Kybalion (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/The_Kybalion"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A modern Hermetic tract usually attributed to the New Thought writer William Walker Atkinson. Its seven 'Hermetic principles' borrow some ancient and medieval Hermetic ideas (mentalism, 'as above, so below') but owe more to early 20th-century New Thought and occultism.",
+   "source": {
+    "title": "The Kybalion (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/The_Kybalion"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "The Kybalion itself (Three Initiates, 1908) and later esoteric readers",
+    "basis": "Presents itself as conveying the teachings of Hermes Trismegistus and the Hermetic philosophy of ancient Egypt and Greece.",
+    "source": {
+     "title": "The Kybalion (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/The_Kybalion"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "An authentic transmission of ancient Hermetic teaching; Mitch Horowitz argues its mentalism was inspired by broadly similar ideas in the Greek Hermetica.",
+    "proposed_by": "Esoteric and New Age tradition; Mitch Horowitz (on its first principle)",
+    "source": {
+     "title": "The Kybalion (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/The_Kybalion"
+    }
+   }
+  ],
+  "notes": "The title looks like an ancient Greek word but has no known meaning in that language. Nicholas Chapel (2013) shows that its principle of vibration comes from David Hartley (1705-1757) and that it differs sharply from the theological Hermetica."
+ },
+ {
+  "name": "Flood Tablet (Epic of Gilgamesh, Tablet XI)",
+  "category": "object",
+  "alt_names": [
+   "The Flood Tablet",
+   "Gilgamesh Tablet XI",
+   "K.3375"
+  ],
+  "enwiki": "Gilgamesh flood myth",
+  "wikidata": null,
+  "kinds": [
+   "tablet",
+   "text"
+  ],
+  "material": "clay, Akkadian cuneiform",
+  "found_at": {
+   "place": "Kouyunjik (Nineveh), Library of Ashurbanipal, near Mosul, Iraq",
+   "lat": 36.359444,
+   "lon": 43.152778,
+   "year_found": null,
+   "how": "excavated by Hormuzd Rassam; identified and translated by George Smith of the British Museum in 1872",
+   "source": {
+    "title": "The Flood Tablet, K.3375 (British Museum collection)",
+    "url": "https://www.britishmuseum.org/collection/object/W_K-3375"
+   }
+  },
+  "held_at": "British Museum, London (K.3375)",
+  "country": "Iraq",
+  "status": "established",
+  "mainstream_date": {
+   "from": "700 BC",
+   "to": "600 BC",
+   "basis": "Neo-Assyrian tablet of the 7th century BC from Ashurbanipal's library; the flood story itself is older and largely adapted from the Atrahasis epic (whose copy dates to the 18th century BC).",
+   "source": {
+    "title": "The Flood Tablet, K.3375 (British Museum collection)",
+    "url": "https://www.britishmuseum.org/collection/object/W_K-3375"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Tablet 11 of the Standard Babylonian Epic of Gilgamesh: Utnapishtim tells how the god Ea warned him to build a boat to survive a flood sent by the gods. Scholars see it as an editor's adaptation of the Atrahasis flood story; its likeness to the Genesis flood caused a sensation when first read in the 19th century.",
+   "source": {
+    "title": "Gilgamesh flood myth (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Gilgamesh_flood_myth"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The Mesopotamian flood story preserves memory of a real local river flood, such as the alluvial layer at Shuruppak (Tell Fara) dated c. 2900 BC, possibly from river avulsion.",
+    "proposed_by": "Proposal based on 1930s Shuruppak excavation data",
+    "source": {
+     "title": "Flood myth (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Flood_myth"
+    }
+   },
+   {
+    "summary": "Flood myths record a catastrophe at the end of the Ice Age caused by a Younger Dryas cosmic impact; the source calls this controversial and refuted (Holliday et al. 2023).",
+    "proposed_by": "Proponents of the Younger Dryas impact hypothesis",
+    "source": {
+     "title": "Flood myth (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Flood_myth"
+    }
+   }
+  ],
+  "notes": "Tigay argues the editor turned the Atrahasis river flood into an ocean deluge, while Lambert, Millard and A. R. George read the Atrahasis flood as universal. Smith found further flood fragments at Nineveh in 1873."
+ },
+ {
+  "name": "Olmec colossal heads",
+  "category": "object",
+  "alt_names": [
+   "Olmec heads"
+  ],
+  "enwiki": "Olmec colossal heads",
+  "wikidata": "Q3062269",
+  "kinds": [
+   "statue"
+  ],
+  "material": "basalt, mostly Cerro Cintepec basalt from the Sierra de los Tuxtlas",
+  "found_at": {
+   "place": "Tres Zapotes, Veracruz, Mexico (first head; 17 known in total from San Lorenzo, La Venta, Tres Zapotes and La Cobata)",
+   "lat": 18.466667,
+   "lon": -95.433333,
+   "year_found": 1862,
+   "how": "first head reported by José María Melgar y Serrano in 1862 and excavated by Matthew Stirling in 1938; others excavated at San Lorenzo and La Venta in the 20th century",
+   "source": {
+    "title": "Olmec colossal heads (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Olmec_colossal_heads"
+   }
+  },
+  "held_at": "Museums in Mexico: Museo de Antropología de Xalapa, Museo Nacional de Antropología (Mexico City), Parque-Museo La Venta (Villahermosa), and local museums at Santiago Tuxtla, Tres Zapotes and San Lorenzo",
+  "country": "Mexico",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1500 BC",
+   "to": "400 BC",
+   "basis": "Most are assigned to the Early Preclassic (1500-1000 BC) and some to the Middle Preclassic (1000-400 BC); the San Lorenzo heads were buried by 900 BC. Exact dating is hard because many were moved from their original contexts.",
+   "source": {
+    "title": "Olmec colossal heads (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Olmec_colossal_heads"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Monumental portraits, probably of Olmec rulers, each with a distinctive headdress, carved from boulders moved more than 150 km; some were re-carved from thrones. Their features match phenotypes still common in Tabasco and Veracruz.",
+   "source": {
+    "title": "Olmec colossal heads (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Olmec_colossal_heads"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The heads show African features and are evidence of pre-Columbian African contact or origin for the Olmec.",
+    "proposed_by": "José Melgar y Serrano (19th century, 'Ethiopian' features); Alfonso Medellín Zenil (1960); Ivan van Sertima (1970s)",
+    "source": {
+     "title": "Olmec colossal heads (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Olmec_colossal_heads"
+    }
+   }
+  ],
+  "notes": "Mesoamerican scholars such as Richard Diehl and Ann Cyphers reject the African-origin idea, and genetic studies tie the earliest Americans to ancient Paleo-Siberian ancestry. Workshop evidence points to percussion, hammerstones and abrasives."
+ },
+ {
+  "name": "The Emerald Tablets of Thoth the Atlantean",
+  "category": "object",
+  "alt_names": [
+   "Emerald Tablets of Thoth",
+   "Doreal's Emerald Tablets"
+  ],
+  "enwiki": "Emerald Tablets of Thoth the Atlantean",
+  "wikidata": "Q125145830",
+  "kinds": [
+   "text"
+  ],
+  "material": "printed book; presented as a translation of tablets known only from Doreal's account",
+  "found_at": null,
+  "held_at": null,
+  "country": null,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1930",
+   "to": "AD 1953",
+   "basis": "Wikidata describes it as a 1930 book; Wikipedia says first publication is uncertain, probably 1940s or early 1950s and most likely before 1953, while citing a 1930 edition.",
+   "source": {
+    "title": "Emerald Tablets of Thoth the Atlantean (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Emerald_Tablets_of_Thoth_the_Atlantean"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 20th-century esoteric text by Maurice Doreal (born Claude Doggins), founder of the Brotherhood of the White Temple (1930), classified as pseudohistory. It draws on Egyptian themes, the medieval Emerald Tablet, the Book of Thoth and H. P. Lovecraft stories such as 'The Dunwich Horror'.",
+   "source": {
+    "title": "Emerald Tablets of Thoth the Atlantean (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Emerald_Tablets_of_Thoth_the_Atlantean"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Maurice Doreal",
+    "basis": "Claimed the text translates ancient tablets of Thoth, whom he made a king of Atlantis, discovered during a 1925 visit to the Great Pyramid of Giza.",
+    "source": {
+     "title": "Maurice Doreal (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Maurice_Doreal"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "An authentic translation of Atlantean wisdom tablets written by Thoth.",
+    "proposed_by": "Maurice Doreal; later esoteric readers (David Icke used Doreal's work for his reptilian theory)",
+    "source": {
+     "title": "Emerald Tablets of Thoth the Atlantean (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Emerald_Tablets_of_Thoth_the_Atlantean"
+    }
+   }
+  ],
+  "notes": "Not to be confused with the medieval Hermetic Emerald Tablet. The tablets are known only from Doreal's own account; he also claimed in 1931 to have met Atlanteans who took him beneath Mount Shasta."
+ }
+]

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Truth-Decoder</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cg fill='none' stroke='%23D9B45A' stroke-width='9' stroke-linecap='round'%3E%3Ccircle cx='50' cy='58' r='20'/%3E%3Cline x1='50' y1='78' x2='50' y2='130'/%3E%3Cline x1='28' y1='104' x2='72' y2='104'/%3E%3Cpath d='M26 14 A24 24 0 0 0 74 14'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- John Dee's Monas Hieroglyphica (1564): moon, sun, cross of the elements, Aries -->
+      <symbol id="g-monas" viewBox="0 0 100 150">
+        <path d="M28 12 A22 22 0 0 0 72 12 A30 30 0 0 1 28 12 Z" fill="currentColor"/>
+        <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round">
+          <circle cx="50" cy="58" r="20"/>
+          <line x1="50" y1="78" x2="50" y2="124"/>
+          <line x1="31" y1="100" x2="69" y2="100"/>
+          <path d="M50 124 C50 112 41 108 34 111 C27 114 28 125 35 127"/>
+          <path d="M50 124 C50 112 59 108 66 111 C73 114 72 125 65 127"/>
+        </g>
+        <circle cx="50" cy="58" r="4" fill="currentColor"/>
+      </symbol>
+      <!-- The seven planetary metals -->
+      <symbol id="g-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/></g><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
+      <symbol id="g-moon" viewBox="0 0 24 24"><path d="M14 4 A8 8 0 1 0 14 20 A6.4 6.4 0 1 1 14 4 Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+      <symbol id="g-mercury" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 2.5 A4 4 0 0 0 16 2.5"/><circle cx="12" cy="10.5" r="4.2"/><line x1="12" y1="14.7" x2="12" y2="22"/><line x1="9" y1="18.6" x2="15" y2="18.6"/></g></symbol>
+      <symbol id="g-venus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="8.5" r="5.5"/><line x1="12" y1="14" x2="12" y2="22"/><line x1="8.5" y1="18.5" x2="15.5" y2="18.5"/></g></symbol>
+      <symbol id="g-mars" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="5.5"/><line x1="14" y1="10" x2="20" y2="4"/><polyline points="14.5,4 20,4 20,9.5"/></g></symbol>
+      <symbol id="g-jupiter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6.5 C8 2.5 13 4.5 11 9.5 C10 12 8 14 6 16 L19 16"/><line x1="15.5" y1="4" x2="15.5" y2="21"/></g></symbol>
+      <symbol id="g-saturn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="2.5" x2="8" y2="15"/><line x1="4.5" y1="6" x2="11.5" y2="6"/><path d="M8 11 C10 8.5 15.5 9 15 13.5 C14.6 17 12 18.5 15.5 21.5"/></g></symbol>
+    </defs>
+  </svg>
+
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <a class="skip" href="#view">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="#/" aria-label="Truth-Decoder home"><svg aria-hidden="true"><use href="#g-monas"/></svg><span>Truth-Decoder</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/dashboard" data-nav="dashboard">Dashboard</a>
+      <a href="#/claims" data-nav="claims">Claims</a>
+      <a href="#/anomalies" data-nav="anomalies">Anomalies</a>
+      <a href="#/sky" data-nav="sky">Sky</a>
+      <a href="#/sites" data-nav="sites">Atlas</a>
+      <a href="#/constellation" data-nav="constellation">Constellation</a>
+      <a href="#/coincidence" data-nav="coincidence">Coincidences</a>
+      <a href="#/lexicon" data-nav="lexicon">Lexicon</a>
+      <a href="#/skills" data-nav="skills">Skills</a>
+      <a href="#/models" data-nav="models">Models</a>
+    </nav>
+    <form class="find" id="find" role="search" action="#/search">
+      <label class="visually-hidden" for="find-q">Search everything</label>
+      <input id="find-q" type="search" placeholder="Search everything" autocomplete="off">
+      <button class="find-go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </form>
+    <p class="mode" id="mode" role="status"></p>
+  </header>
+  <div id="view" tabindex="-1"></div>
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script src="world.js"></script>
+  <script src="coincidence.js"></script>
+  <script src="constellation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

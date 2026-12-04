@@ -1,0 +1,1039 @@
+[
+ {
+  "name": "Wassu stone circles",
+  "alt_names": [
+   "Wassu Stone Circles",
+   "Senegambian stone circles (Wassu)"
+  ],
+  "enwiki": null,
+  "wikidata": "Q2946555",
+  "country": "The Gambia",
+  "kinds": [
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 927",
+   "to": "AD 1305",
+   "basis": "dates from burials found in the 1964-65 Anglo-Gambian excavations (Evans and Ozanne); UNESCO gives the Senegambian circles overall as 3rd century BC to 16th century AD",
+   "source": {
+    "title": "UNESCO World Heritage Centre: Stone Circles of Senegambia",
+    "url": "https://whc.unesco.org/en/list/1226"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "frontal stones relative to circles",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "east (qualitative; frontal stones generally on the east side of the circles)",
+    "source": {
+     "title": "Senegambian stone circles (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Senegambian_stone_circles"
+    }
+   }
+  ],
+  "notes": "It is not settled whether the dated burials predate or postdate the circles.",
+  "lat": 13.7,
+  "lon": -14.87,
+  "coordinates_from": "Wikidata Q2946555 (P625)"
+ },
+ {
+  "name": "Sine Ngayène",
+  "alt_names": [
+   "Sine Ngayene",
+   "Senegambian stone circles (Sine Ngayène)"
+  ],
+  "enwiki": null,
+  "wikidata": "Q3484900",
+  "country": "Senegal",
+  "kinds": [
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 700",
+   "to": "AD 1350",
+   "basis": "four-cycle chronology from the 2002 Sine Ngayene Archaeological Project (Holl et al. 2007, Journal of African Archaeology 5(1))",
+   "source": {
+    "title": "Senegambian stone circles (Wikipedia, citing Holl et al. 2007)",
+    "url": "https://en.wikipedia.org/wiki/Senegambian_stone_circles"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "frontal stones relative to circles",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "east (qualitative; frontal stones often erected on the east side)",
+    "source": {
+     "title": "Senegambian stone circles (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Senegambian_stone_circles"
+    }
+   }
+  ],
+  "notes": "The largest Senegambian circle site, with 52 stone circles including one double circle and over 1,100 carved stones, laid out along a Y-shaped axis. Excavations show the circles were funerary monuments built and reused over several centuries.",
+  "lat": 13.6953,
+  "lon": -15.5353,
+  "coordinates_from": "Wikidata Q3484900 (P625)"
+ },
+ {
+  "name": "Tondidarou",
+  "alt_names": [],
+  "enwiki": "Tondidarou",
+  "wikidata": "Q772388",
+  "country": "Mali",
+  "kinds": [
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 670",
+   "to": "AD 790",
+   "basis": "date given in Wikipedia; the reference list includes Saliege et al. 1980, 'Premieres datations de tumulus pre-islamiques au Mali: site megalithique de Tondidarou' (Comptes rendus de l'Academie des Sciences), though the date is not explicitly tied to it",
+   "source": {
+    "title": "Tondidarou (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Tondidarou"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Three groups of phalliform standing stones near Lac Tagadji in the Niger inland delta, recorded in 1904 and excavated around 1980. Their purpose and links to nearby pre-Islamic tumuli are debated.",
+  "lat": 16.011944,
+  "lon": -4.114444,
+  "coordinates_from": "Wikidata Q772388 (P625)"
+ },
+ {
+  "name": "Tiya stelae",
+  "alt_names": [
+   "Tiya",
+   "Yegragn Dingay"
+  ],
+  "enwiki": "Tiya (archaeological site)",
+  "wikidata": "Q6130080",
+  "country": "Ethiopia",
+  "kinds": [
+   "stele"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1000",
+   "to": "AD 1300",
+   "basis": "11th to 13th centuries CE according to Joussaume (ed.) 1995, 'Tiya, l'Ethiopie des megalithes'; Wikipedia also gives a broader 10th-15th century range",
+   "source": {
+    "title": "Tiya (archaeological site) (Wikipedia, citing Joussaume 1995)",
+    "url": "https://en.wikipedia.org/wiki/Tiya_(archaeological_site)"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A World Heritage Site with 46 carved stelae, many engraved with sword symbols, marking a medieval burial ground in the Gurage zone. Its local name attributes the stones to Ahmad ibn Ibrahim (Gran), but they predate him.",
+  "lat": 8.434917,
+  "lon": 38.612111,
+  "coordinates_from": "Wikidata Q6130080 (P625)"
+ },
+ {
+  "name": "Aksum stelae (King Ezana's Stele and the Great Stele)",
+  "alt_names": [
+   "King Ezana's Stele",
+   "Stele 3",
+   "Great Stele",
+   "Stele 1",
+   "Northern Stelae Field",
+   "Axum obelisks",
+   "hawilt"
+  ],
+  "enwiki": "King Ezana's Stele",
+  "wikidata": "Q2259366",
+  "country": "Ethiopia",
+  "kinds": [
+   "stele"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 200",
+   "to": "AD 400",
+   "basis": "the monumental stelae were erected in the 3rd-4th centuries AD; King Ezana's Stele is probably the last one erected, during Ezana's reign in the 4th century",
+   "source": {
+    "title": "The Monumental Stelae of Aksum (3rd-4th century), Metropolitan Museum of Art essay",
+    "url": "https://www.metmuseum.org/zh/essays/the-monumental-stelae-of-aksum-3rd-4th-century"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Carved granite funerary stelae in the Northern Stelae Field at Aksum: King Ezana's Stele (about 21 m) still stands, while the Great Stele (about 33 m, roughly 520 t) probably cracked and fell during erection. Coordinates are those of King Ezana's Stele; the Great Stele lies beside it.",
+  "lat": 14.1321,
+  "lon": 38.7195,
+  "coordinates_from": "Wikidata Q2259366 (P625)"
+ },
+ {
+  "name": "Namoratunga II",
+  "alt_names": [
+   "Namoratunga",
+   "Nasura pillar site",
+   "GcJh3",
+   "Ng'amoritung'a"
+  ],
+  "enwiki": "Kalokol Pillar Site",
+  "wikidata": "Q1215326",
+  "country": "Kenya",
+  "kinds": [
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "2398 BC",
+   "to": null,
+   "basis": "Wikipedia reports a radiocarbon sample of 2398 +/- 44 BC from recent excavations (citing Hildebrand, Shea and Grillo 2011); caution: the article merges Namoratunga II with the Kalokol pillar site, which that study dates to about 3800 BP uncalibrated",
+   "source": {
+    "title": "Kalokol Pillar Site (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Kalokol_Pillar_Site"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "300 BC",
+    "to": null,
+    "proposed_by": "B. M. Lynch and L. H. Robbins (1978, Science)",
+    "basis": "original estimate from radiocarbon dating of bone, used to set the star positions for their calendar interpretation",
+    "source": {
+     "title": "Ancient African Skies (Space.com)",
+     "url": "https://www.space.com/935-ancient-african-skies.html"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "alignments between the 19 basalt pillars (25 alignments claimed)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "rising points c. 300 BC of seven Borana/Cushitic calendar stars: Triangulum, Pleiades, Aldebaran, Bellatrix, central Orion, Saiph, Sirius",
+    "source": {
+     "title": "Ancient African Skies (Space.com)",
+     "url": "https://www.space.com/935-ancient-african-skies.html"
+    }
+   }
+  ],
+  "notes": "Nineteen basalt pillars inside a stone circle west of Lake Turkana, proposed by Lynch and Robbins in 1978 as an astronomical site tied to a 354-day Cushitic lunar calendar. Later reanalyses (e.g. Doyle and Wilcox 1986) and an older radiocarbon date have called the interpretation into question.",
+  "lat": 3.422778,
+  "lon": 35.802778,
+  "coordinates_from": "Wikidata Q1215326 (P625)"
+ },
+ {
+  "name": "Bouar megaliths",
+  "alt_names": [
+   "Tazunu",
+   "Tanzunu",
+   "Megalithes de Bouar"
+  ],
+  "enwiki": null,
+  "wikidata": "Q65722133",
+  "country": "Central African Republic",
+  "kinds": [
+   "menhir",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3500 BC",
+   "to": "2700 BC",
+   "basis": "Wikipedia's Bouar article gives 'very late Neolithic (c. 3500-2700 BC)', citing the UNESCO Tentative List entry, but that entry's text gives no date; dating not otherwise confirmed here",
+   "source": {
+    "title": "Bouar (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Bouar"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "monuments (general)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "always toward the east or toward the watercourse (qualitative)",
+    "source": {
+     "title": "UNESCO Tentative List: Les megalithes de Bouar",
+     "url": "https://whc.unesco.org/fr/listesindicatives/4003/"
+    }
+   }
+  ],
+  "notes": "Around seventy groups of standing-stone mounds (tazunu) over about 7,500 km2 around Bouar, studied by Pierre Vidal from 1966 and later by Zangato and David.",
+  "lat": 5.8902,
+  "lon": 15.25,
+  "coordinates_from": "Wikidata Q65722133 (P625)"
+ },
+ {
+  "name": "Mzora stone circle",
+  "alt_names": [
+   "Msoura",
+   "Mzoura",
+   "Mezora",
+   "M'Zorah",
+   "Cromlech of Mzoura",
+   "El Uted"
+  ],
+  "enwiki": "Msoura",
+  "wikidata": "Q1140859",
+  "country": "Morocco",
+  "kinds": [
+   "stone_circle",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "400 BC",
+   "to": "200 BC",
+   "basis": "4th or 3rd century BC, from amphora found in the mound; interpreted (Tarradell, Camps) as the burial mound of a Mauri chief or king",
+   "source": {
+    "title": "Msoura (Wikipedia, citing D. L. Stone, 'Burial Mounds and State Formation in North Africa')",
+    "url": "https://en.wikipedia.org/wiki/Msoura"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "at least seven stones of the ring",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer and winter solstice and equinox sunrises and sunsets (James W. Mavor Jr., 1970s survey)",
+    "source": {
+     "title": "Stone Pages archaeo news: Mzora",
+     "url": "https://www.stonepages.com/news/archives/004222.html"
+    }
+   }
+  ],
+  "notes": "An elliptical ring of about 167 monoliths (one, El Uted, over 5 m tall) around a tumulus near Asilah, damaged by unpublished 1935-36 excavations. Mavor's survey compared its geometry to British stone ellipses, while Tarradell and Camps rejected any link to Atlantic European megalith builders.",
+  "lat": 35.404,
+  "lon": -5.944,
+  "coordinates_from": "Wikidata Q1140859 (P625)"
+ },
+ {
+  "name": "Roknia necropolis",
+  "alt_names": [
+   "Roknia"
+  ],
+  "enwiki": "Roknia",
+  "wikidata": "Q1235954",
+  "country": "Algeria",
+  "kinds": [
+   "dolmen",
+   "rock_cut"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "no absolute dates found; classed as a protohistoric necropolis (Encyclopedie berbere) or Late Neolithic/Bronze Age (Megalithic Portal)",
+   "source": {
+    "title": "Roknia necropolis (The Megalithic Portal)",
+    "url": "https://www.megalithic.co.uk/article.php?sid=59975"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A dense cemetery of dolmens and rock-cut tombs along about 2 km of cliff near Guelma; counts range from about 3,000 tombs to more than 7,000 dolmens. Bourguignat excavated 28 dolmens in 1868.",
+  "lat": 36.5481,
+  "lon": 7.22963,
+  "coordinates_from": "Wikidata Q1235954 (P625)"
+ },
+ {
+  "name": "Hire Benakal",
+  "alt_names": [
+   "Hirebenakal",
+   "Hirebenkal",
+   "Moryar gudda",
+   "Elu guddagalu"
+  ],
+  "enwiki": "Hire Benakal",
+  "wikidata": "Q5769587",
+  "country": "India",
+  "kinds": [
+   "dolmen",
+   "cist",
+   "menhir",
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "800 BC",
+   "to": "200 BC",
+   "basis": "Iron Age megalithic burials; Wikipedia cites The Hindu (2011) and Deccan Herald (2012); Archaeology magazine describes use spanning the South Indian Iron Age (c. 1200-500 BC) into the Early Historic period",
+   "source": {
+    "title": "Hire Benakal (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Hire_Benakal"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "One of the largest megalithic necropolises in South India, with several hundred to about 1,000 structures, mostly port-holed dolmens, in three clusters on a granite hill in Koppal district. On UNESCO's Tentative List.",
+  "lat": 15.437811,
+  "lon": 76.456003,
+  "coordinates_from": "Wikidata Q5769587 (P625)"
+ },
+ {
+  "name": "Brahmagiri megalithic site",
+  "alt_names": [
+   "Brahmagiri"
+  ],
+  "enwiki": "Brahmagiri archaeological site",
+  "wikidata": "Q4955533",
+  "country": "India",
+  "kinds": [
+   "cist",
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1000 BC",
+   "to": "500 BC",
+   "basis": "conventional range for Wheeler's Megalithic/Iron Age culture at Brahmagiri, resting on limited radiocarbon samples (Morrison); Wheeler originally placed Period II in the 1st millennium BC to 2nd century BC",
+   "source": {
+    "title": "Brahmagiri Re-analysis (Kathleen D. Morrison, University of Chicago)",
+    "url": "https://paleoecology.uchicago.edu/brahmagiri-re-analysis"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "sightlines from the centre of one stone circle to the outer tangent of another",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "solstice and equinox sunrises and full moonrises (Kameswara Rao 1993)",
+    "source": {
+     "title": "Archaeoastronomy in India (Subhash Kak, arXiv:1002.4513)",
+     "url": "https://arxiv.org/pdf/1002.4513"
+    }
+   }
+  ],
+  "notes": "Wheeler's 1947 excavation found about 300 megalithic burials (cists, cist-circles and pit-circles) in Chitradurga district, Karnataka. An astronomical sightline interpretation of the stone circles was proposed by Kameswara Rao.",
+  "lat": 14.813889,
+  "lon": 76.806389,
+  "coordinates_from": "Wikidata Q4955533 (P625)"
+ },
+ {
+  "name": "Mudumal menhirs",
+  "alt_names": [
+   "Mudumal Megalithic Menhirs",
+   "Niluralla Thimmappa"
+  ],
+  "enwiki": "Mudumal Megalithic Menhirs",
+  "wikidata": "Q137671412",
+  "country": "India",
+  "kinds": [
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2000 BC",
+   "to": "1500 BC",
+   "basis": "UNESCO Tentative List entry gives 'about 3,500 to 4,000 years old' without stating a dating method (converted here to approximate BC)",
+   "source": {
+    "title": "UNESCO Tentative List: Mudumal Megalithic Menhirs",
+    "url": "https://whc.unesco.org/en/tentativelists/6802"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "menhirs in the lower-lying area",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer and winter solstice sunrises and sunsets",
+    "source": {
+     "title": "UNESCO Tentative List: Mudumal Megalithic Menhirs",
+     "url": "https://whc.unesco.org/en/tentativelists/6802"
+    }
+   },
+   {
+    "feature": "cup-marked rock on hillock summit about 400 m west of the menhirs (interpreted as Ursa Major)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "winter solstice sunrise",
+    "source": {
+     "title": "UNESCO Tentative List: Mudumal Megalithic Menhirs",
+     "url": "https://whc.unesco.org/en/tentativelists/6802"
+    }
+   }
+  ],
+  "notes": "About 80 menhirs, roughly 3-5 m tall, near the Krishna river in Narayanpet district, Telangana, many removed for irrigation; added to India's Tentative List in 2025. The solstice and Ursa Major interpretations come from the nomination text and give no measured azimuths.",
+  "lat": 16.379217,
+  "lon": 77.41105,
+  "coordinates_from": "Wikidata Q137671412 (P625)"
+ },
+ {
+  "name": "Burzahom",
+  "alt_names": [
+   "Burzahom archaeological site"
+  ],
+  "enwiki": "Burzahom archaeological site",
+  "wikidata": "Q19787278",
+  "country": "India",
+  "kinds": [
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": "1000 BC",
+   "basis": "four excavated phases (Neolithic Periods I-II, Megalithic Period III with menhirs, then early historic); earliest occupation dated before 2357 BC; no separate date found for the menhir phase",
+   "source": {
+    "title": "Burzahom archaeological site (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Burzahom_archaeological_site"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A Neolithic settlement in the Kashmir Valley with pit dwellings and a later Megalithic phase of menhirs. A carved slab from Period II (dated about 2125 BC) has been interpreted by Joglekar, Vahia and Sule as a record of a supernova (HB9), and by Kameswara Rao as a double star; both readings are disputed.",
+  "lat": 34.16915,
+  "lon": 74.866985,
+  "coordinates_from": "Wikidata Q19787278 (P625)"
+ },
+ {
+  "name": "Marayoor dolmens",
+  "alt_names": [
+   "Muniyara",
+   "Marayur dolmens"
+  ],
+  "enwiki": "Marayur",
+  "wikidata": "Q6755124",
+  "country": "India",
+  "kinds": [
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "described as Iron Age (Wikipedia, uncited) and 'Megalithic age' (Kerala Tourism); no site-specific absolute dates found",
+   "source": {
+    "title": "Marayur (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Marayur"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Dozens of dolmens (local name muniyara) of four uprights and a capstone around Marayur in Idukki district, Kerala. Local promotional sources claim a Stone Age civilisation as old as 10,000 BC for the area, which is not a dating of the dolmens.",
+  "lat": 10.2762,
+  "lon": 77.1614,
+  "coordinates_from": "Wikidata Q6755124 (P625)"
+ },
+ {
+  "name": "Willong Khullen",
+  "alt_names": [
+   "Stonehenge of Manipur",
+   "Willong Megalithic Memorial Stones"
+  ],
+  "enwiki": "Stonehenge of Manipur",
+  "wikidata": "Q107695076",
+  "country": "India",
+  "kinds": [
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "not scientifically dated; oral tradition attributes the stones to ancestors of the Maram people",
+   "source": {
+    "title": "Manipur's silent Stonehenge: the standing stones that remember where the Nagas came from (Imphal Review of Arts and Politics)",
+    "url": "https://imphalreviews.in/manipurs-silent-stonehenge-the-standing-stones-that-remember-where-the-nagas-came-from/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "About 150 standing stones (counts vary), some 6-7 m tall, on a hill slope in Senapati district, Manipur, erected according to Maram tradition to commemorate events and ancestors. Suggestions of a calendar function rest only on the comparison to Stonehenge.",
+  "lat": 25.4701,
+  "lon": 93.9731,
+  "coordinates_from": "Wikidata Q107695076 (P625)"
+ },
+ {
+  "name": "Gochang dolmen site",
+  "alt_names": [
+   "Gochang Dolmen Site",
+   "Jungnim-ri dolmens",
+   "Jukrim-ri dolmens"
+  ],
+  "enwiki": null,
+  "wikidata": "Q66197761",
+  "country": "South Korea",
+  "kinds": [
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "700 BC",
+   "to": "600 BC",
+   "basis": "the Jungnim-ri group is 'believed to have been constructed around the seventh century BCE' (no radiocarbon dates given); UNESCO places the Korean dolmen sites in the 1st millennium BC",
+   "source": {
+    "title": "Gochang, Hwasun and Ganghwa Dolmen Sites (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Gochang,_Hwasun_and_Ganghwa_Dolmen_Sites"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "The most varied group in the World Heritage Site, with over 440 dolmens at Jungnim-ri at the foot of hills.",
+  "lat": 35.4418,
+  "lon": 126.6523,
+  "coordinates_from": "Wikidata Q66197761 (P625)"
+ },
+ {
+  "name": "Hwasun dolmen site",
+  "alt_names": [
+   "Hwasun Dolmen Site",
+   "Hyosan-ri and Daesin-ri dolmens"
+  ],
+  "enwiki": null,
+  "wikidata": "Q66197765",
+  "country": "South Korea",
+  "kinds": [
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1000 BC",
+   "to": "1 BC",
+   "basis": "UNESCO dates the Gochang, Hwasun and Ganghwa dolmens to the 1st millennium BC; no Hwasun-specific date found",
+   "source": {
+    "title": "UNESCO World Heritage Centre: Gochang, Hwasun and Ganghwa Dolmen Sites",
+    "url": "https://whc.unesco.org/en/list/977"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "More than 500 dolmens along a valley at Hyosan-ri and Daesin-ri, including the quarry outcrops from which capstones were cut and one of Korea's largest capstones (about 280 t).",
+  "lat": 34.9775,
+  "lon": 126.9316,
+  "coordinates_from": "Wikidata Q66197765 (P625)"
+ },
+ {
+  "name": "Ganghwa dolmen site",
+  "alt_names": [
+   "Ganghwa Island Dolmen Site",
+   "Bugeun-ri dolmen",
+   "Gocheon-ri dolmens"
+  ],
+  "enwiki": null,
+  "wikidata": "Q66197770",
+  "country": "South Korea",
+  "kinds": [
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1000 BC",
+   "to": "1 BC",
+   "basis": "UNESCO dates the group to the 1st millennium BC and describes the Bugeun-ri and Gocheon-ri dolmens as stylistically early; no site-specific absolute date found",
+   "source": {
+    "title": "UNESCO World Heritage Centre: Gochang, Hwasun and Ganghwa Dolmen Sites",
+    "url": "https://whc.unesco.org/en/list/977"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "About 150 dolmens on hill slopes of Ganghwa Island, including the large table-type Bugeun-ri dolmen (Historic Site 137).",
+  "lat": 37.7731,
+  "lon": 126.4369,
+  "coordinates_from": "Wikidata Q66197770 (P625)"
+ },
+ {
+  "name": "Oyu stone circles",
+  "alt_names": [
+   "Ōyu Stone Circles",
+   "Oyu Kanjo Resseki",
+   "Manza and Nonakado circles"
+  ],
+  "enwiki": "Ōyu Stone Circles",
+  "wikidata": "Q11437550",
+  "country": "Japan",
+  "kinds": [
+   "stone_circle"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2000 BC",
+   "to": "1500 BC",
+   "basis": "Late Jomon period",
+   "source": {
+    "title": "Ōyu Stone Circles (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/%C5%8Cyu_Stone_Circles"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "radial 'sundial' stone settings (standing stone with radiating elongated stones) in each circle",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunset",
+    "source": {
+     "title": "Ōyu Stone Circles (Wikipedia, citing Habu 2000, Ancient Jomon of Japan, p. 184)",
+     "url": "https://en.wikipedia.org/wiki/%C5%8Cyu_Stone_Circles"
+    }
+   }
+  ],
+  "notes": "Two Late Jomon circles, Manza (46 m) and Nonakado (42 m), built of many small river stones around grave settings; part of the Jomon Prehistoric Sites World Heritage Site. The megalithic flag is set to false as a judgement call, since the circles are made of many relatively small stones rather than large blocks.",
+  "lat": 40.271667,
+  "lon": 140.803889,
+  "coordinates_from": "Wikidata Q11437550 (P625)"
+ },
+ {
+  "name": "Ishibutai Kofun",
+  "alt_names": [
+   "Ishibutai",
+   "Ishibutoya Kofun"
+  ],
+  "enwiki": "Ishibutai Kofun",
+  "wikidata": "Q3816159",
+  "country": "Japan",
+  "kinds": [
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 626",
+   "to": null,
+   "basis": "inferred to be the tomb of Soga no Umako, who died in 626 according to the Nihon Shoki; no independent absolute date given",
+   "source": {
+    "title": "Ishibutai Kofun (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Ishibutai_Kofun"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "An exposed stone burial chamber of about 30 granite blocks (about 2,300 t in total, the largest ceiling stone about 77 t) at Asuka, Nara, with the chamber opening to the southwest. Excavated from 1933.",
+  "lat": 34.416789,
+  "lon": 135.82615,
+  "coordinates_from": "Wikidata Q3816159 (P625)"
+ },
+ {
+  "name": "Shipengshan dolmen",
+  "alt_names": [
+   "Shipengshan Dolmen",
+   "Shipeng Mountain dolmen",
+   "Gaizhou dolmen"
+  ],
+  "enwiki": null,
+  "wikidata": "Q20687895",
+  "country": "China",
+  "kinds": [
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "no sourced date found; the national protection list gives no period",
+   "source": {
+    "title": "List of Major National Historical and Cultural Sites in Liaoning (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/List_of_Major_National_Historical_and_Cultural_Sites_in_Liaoning"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A large table-type dolmen at Gaizhou on the Liaodong Peninsula, a Major National Historical and Cultural Site (4th batch, 1996). Liaodong dolmens are generally linked to the Bronze Age dolmen tradition shared with Korea, but no site-specific date was found.",
+  "lat": 40.0668,
+  "lon": 122.0593,
+  "coordinates_from": "Wikidata Q20687895 (P625)"
+ },
+ {
+  "name": "Plain of Jars (Site 1)",
+  "alt_names": [
+   "Plain of Jars Site 1",
+   "Ban Ang",
+   "Thong Hai Hin"
+  ],
+  "enwiki": "Plain of Jars",
+  "wikidata": "Q870258",
+  "country": "Laos",
+  "kinds": [
+   "stone_jar"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1240 BC",
+   "to": "660 BC",
+   "basis": "optically stimulated luminescence dating of sediments beneath jars for jar placement (Shewan et al. 2021); burials around the jars date to the 8th-13th centuries AD (O'Reilly et al. 2023), showing later reuse",
+   "source": {
+    "title": "Plain of Jars (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Plain_of_Jars"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "The best-known of the Xiengkhuang jar sites, with hundreds of carved stone jars whose stone came from a quarry about 8 km away, part of a World Heritage Site since 2019. Colani's 1930s work and later excavations associate the jars with mortuary practices.",
+  "lat": 19.431111,
+  "lon": 103.1525,
+  "coordinates_from": "Wikidata Q870258 (P625)"
+ },
+ {
+  "name": "Hintang archaeological park",
+  "alt_names": [
+   "Hintang",
+   "Sao Hin Tang",
+   "San Kong Phan",
+   "Houaphanh standing stones",
+   "Stonehenge of Laos"
+  ],
+  "enwiki": null,
+  "wikidata": "Q3135771",
+  "country": "Laos",
+  "kinds": [
+   "menhir",
+   "other"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "menhirs described as about 2,000 years old (Lonely Planet Laos, 2007, cited by Wikipedia); first recorded in 1931 and studied by Madeleine Colani; no scientific dates found",
+   "source": {
+    "title": "Houaphanh province (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Houaphanh_province"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Clusters of slab standing stones, stone discs and burial pits along a 12 km ridge in Houaphanh province, northern Laos. Local tradition links the discs to offerings to a sky spirit.",
+  "lat": 20.28,
+  "lon": 103.82,
+  "coordinates_from": "Wikidata Q3135771 (P625)"
+ },
+ {
+  "name": "Gunung Padang",
+  "alt_names": [
+   "Gunung Padang Megalithic Site",
+   "Situs Megalitikum Gunung Padang"
+  ],
+  "enwiki": "Gunung Padang",
+  "wikidata": "Q3120910",
+  "country": "Indonesia",
+  "kinds": [
+   "platform"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "117 BC",
+   "to": "AD 500",
+   "basis": "Radiocarbon dates on charcoal beneath the terrace retaining walls (about 117 BC under Terrace 1, about 50 BC under Terraces 2 and 4; Lutfi Yondri's team) give the earliest possible building date. The terraces took more than a generation and were used for centuries; Yondri estimates the 2nd to 5th centuries AD, and pottery from the site is dated 45 BC to AD 22. (Corrected after an independent fact-check, 8 October 2026.)",
+   "source": {
+    "title": "Java's Megalithic Mountain (Archaeology magazine, July/August 2024)",
+    "url": "https://archaeology.org/issues/july-august-2024/features/javas-megalithic-mountain/"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "25000 BC",
+    "to": "14000 BC",
+    "proposed_by": "Danny Hilman Natawidjaja et al. (2023, Archaeological Prospection)",
+    "basis": "radiocarbon dates on soil from drill cores, read as the earliest construction phase (Unit 4, reported as c. 27,000-16,000 years ago) of a buried pyramid; the paper was RETRACTED on 18 March 2024 because the dated soils were not associated with artifacts or features that could be reliably interpreted as human-made",
+    "source": {
+     "title": "Natawidjaja et al. 2023, Geo-archaeological prospecting of Gunung Padang buried prehistoric pyramid, Archaeological Prospection (retracted)",
+     "url": "https://doi.org/10.1002/arp.1912"
+    }
+   },
+   {
+    "from": "7900 BC",
+    "to": "6100 BC",
+    "proposed_by": "Danny Hilman Natawidjaja et al. (2023, Archaeological Prospection)",
+    "basis": "Unit 3 of the same paper, 7900-6100 BC, followed by Unit 2 (6000-5500 BC) and Unit 1 (2000-1100 BC); RETRACTED on 18 March 2024 because the dated soils weren't associated with artifacts or features. (Corrected after an independent fact-check, 8 October 2026.)",
+    "source": {
+     "title": "Retraction notice, Archaeological Prospection, 18 March 2024",
+     "url": "https://doi.org/10.1002/arp.1932"
+    }
+   },
+   {
+    "from": "6000 BC",
+    "to": "5500 BC",
+    "proposed_by": "Danny Hilman Natawidjaja et al. (2023, Archaeological Prospection)",
+    "basis": "Unit 2 construction phase in the same paper; RETRACTED on 18 March 2024 with the rest of the paper. (Corrected after an independent fact-check, 8 October 2026.)",
+    "source": {
+     "title": "Retraction notice, Archaeological Prospection, 18 March 2024",
+     "url": "https://doi.org/10.1002/arp.1932"
+    }
+   },
+   {
+    "from": "AD 500",
+    "to": "AD 800",
+    "proposed_by": "Harry Truman Simanjuntak",
+    "basis": "minority academic estimate of 6th-8th centuries CE for the structures",
+    "source": {
+     "title": "Gunung Padang (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Gunung_Padang"
+    }
+   }
+  ],
+  "orientations": [],
+  "notes": "A megalithic site of five terraces built from columnar andesite on a hilltop in West Java, laid out along a NW-SE axis. The 2023 claim, promoted by Graham Hancock among others, that it hides an Ice Age pyramid was retracted in 2024 (see artnet, 'A Controversial Paper on an Alleged Prehistoric Pyramid in Indonesia Is Retracted'). Some geologists consider the hill the neck of an extinct volcano.",
+  "lat": -6.99385,
+  "lon": 107.056083,
+  "coordinates_from": "Wikidata Q3120910 (P625)"
+ },
+ {
+  "name": "Bada Valley megaliths (Palindo)",
+  "alt_names": [
+   "Palindo",
+   "Torumpana",
+   "Tarae Roe",
+   "Lembah Bada megaliths",
+   "Lore Lindu megaliths"
+  ],
+  "enwiki": "Bada Valley",
+  "wikidata": "Q959717",
+  "country": "Indonesia",
+  "kinds": [
+   "statue",
+   "stone_jar"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": "AD 1300",
+   "basis": "range of estimates for the Lore Lindu megaliths from various archaeological studies (Wikipedia citing The Jakarta Post 2005 and National Geographic 2001); Palindo itself is not directly dated",
+   "source": {
+    "title": "Lore Lindu National Park (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Lore_Lindu_National_Park"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Hundreds of granite megaliths in Central Sulawesi, including anthropomorphic statues such as Palindo (about 4.5 m) and lidded stone vats (kalamba); kalamba at nearby Pokekea in the Behoa valley gave dates of AD 766-898 and 1146-1272 (Kirleis et al.). Dates for the statues remain uncertain.",
+  "lat": -1.88,
+  "lon": 120.25,
+  "coordinates_from": "Wikidata Q959717 (P625)"
+ },
+ {
+  "name": "Pasemah megaliths",
+  "alt_names": [
+   "Pasemah megalithic site",
+   "Besemah megaliths",
+   "Megalit Pasemah"
+  ],
+  "enwiki": null,
+  "wikidata": "Q3391908",
+  "country": "Indonesia",
+  "kinds": [
+   "statue",
+   "dolmen",
+   "cist",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "described as remnants of a Bronze Age culture (Wikipedia, Pagar Alam); no absolute dates found",
+   "source": {
+    "title": "Pagar Alam (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Pagar_Alam"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Megaliths scattered around the Pasemah plateau near Pagar Alam, South Sumatra, including carved boulder sculptures, dolmens, menhirs and painted stone-slab graves, first studied systematically by van der Hoop (1932).",
+  "lat": -4.069,
+  "lon": 103.33,
+  "coordinates_from": "Wikidata Q3391908 (P625)"
+ },
+ {
+  "name": "Bawömataluo (Nias megaliths)",
+  "alt_names": [
+   "Bawomataluo",
+   "Bawomataluo village",
+   "Nias megaliths"
+  ],
+  "enwiki": "Bawomataluo village",
+  "wikidata": "Q12475433",
+  "country": "Indonesia",
+  "kinds": [
+   "menhir",
+   "other"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "megaliths belong to a living tradition and are undated; the chief's house is estimated to have been built in the 18th century",
+   "source": {
+    "title": "UNESCO Tentative List: Bawomataluo Site",
+    "url": "https://whc.unesco.org/en/tentativelists/5463/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A hilltop village in South Nias with hundreds of vertical (naitaro) and horizontal (daro-daro) stones, stone seats and tables, and the stone-jumping wall; the settlement runs southeast-northwest. Nias is often cited as one of the few surviving megalithic cultures, which is debated.",
+  "lat": 0.617,
+  "lon": 97.787,
+  "coordinates_from": "Wikidata Q12475433 (P625)"
+ },
+ {
+  "name": "Deer stones of Uushigiin Övör",
+  "alt_names": [
+   "Uushigiin Uvur",
+   "Ushkiin-Uver",
+   "Uushigiin Ovor deer stones"
+  ],
+  "enwiki": null,
+  "wikidata": "Q136659732",
+  "country": "Mongolia",
+  "kinds": [
+   "stele",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1200 BC",
+   "to": "700 BC",
+   "basis": "deer stones and khirigsuurs dated as a single Late Bronze Age mortuary system (Fitzhugh 2009a); Mongolian sources give the 13th-8th centuries BC",
+   "source": {
+    "title": "Deer stones culture (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Deer_stones_culture"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "carved face of deer stones (general rule)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "east (qualitative; deer stones are usually set with the face to the east)",
+    "source": {
+     "title": "Deer stones culture (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Deer_stones_culture"
+    }
+   }
+  ],
+  "notes": "One of the most important deer stone groups, near Mörön in Khövsgöl province, set among khirigsuur mounds. The eastward facing is reported for deer stones in general, not measured at this site.",
+  "lat": 49.655361,
+  "lon": 99.928333,
+  "coordinates_from": "Wikidata Q136659732 (P625)"
+ }
+]

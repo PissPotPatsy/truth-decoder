@@ -1,0 +1,13 @@
+{
+  "name": "truth-decoder-desktop",
+  "version": "0.1.0",
+  "description": "Desktop shell for the Truth-Decoder FastAPI service",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

@@ -1,0 +1,1542 @@
+[
+ {
+  "name": "Ġgantija",
+  "alt_names": [
+   "Ggantija"
+  ],
+  "enwiki": "Ġgantija",
+  "wikidata": "Q216862",
+  "country": "Malta",
+  "kinds": [
+   "megalithic_temple"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3400 BC",
+   "to": "3100 BC",
+   "basis": "Both temples assigned to the Ġgantija phase, dated 3400-3100 BC by the McLaughlin et al. 2020 Bayesian radiocarbon chronology (older literature and Wikipedia give c. 3600 BC for the South temple)",
+   "source": {
+    "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+    "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "South temple entrance axis, midpoint of published entrance-frame window 127.57-131.36 deg",
+    "azimuth_deg": 129.47,
+    "azimuth_range_deg": [
+     127.57,
+     131.36
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "North temple entrance axis, midpoint of published entrance-frame window 128.89-135.35 deg",
+    "azimuth_deg": 132.12,
+    "azimuth_range_deg": [
+     128.89,
+     135.35
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "Main axes of the temples (no azimuth given in source)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "rising of the Southern Cross and Alpha/Beta Centauri (Hoskin 2001); left-hand altar towards winter solstice sunrise (Albrecht 2001)",
+    "source": {
+     "title": "Magli, On the possible discovery of precessional effects in ancient astronomy (arXiv:physics/0407108), summarising Hoskin 2001 and Albrecht 2001",
+     "url": "https://arxiv.org/pdf/physics/0407108"
+    }
+   },
+   {
+    "feature": "South temple main axis (Ventura et al. theodolite set)",
+    "azimuth_deg": 125.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Lomsdalen 2013, Is There Evidence of Intentionality of Sky Involvement in the Prehistoric Megalithic Sites of Mnajdra in Malta? (MA dissertation, UWTSD), citing Ventura's theodolite surveys",
+     "url": "https://repository.uwtsd.ac.uk/427/1/TORE%20LOMSDALEN.pdf"
+    }
+   }
+  ],
+  "notes": "Two adjoining lobed limestone temples on Gozo, among the oldest free-standing stone buildings known. Debate concerns whether their south-east orientations target the winter-solstice sun, southern stars (Crux/Centaurus) or merely terrain and shelter; Silva & Lomsdalen (2025) find Ġgantija-phase clusters best matched to Centaurus/Crux-region stars.",
+  "lat": 36.047265,
+  "lon": 14.269095,
+  "coordinates_from": "Wikidata Q216862 (P625)"
+ },
+ {
+  "name": "Ħaġar Qim",
+  "alt_names": [
+   "Hagar Qim"
+  ],
+  "enwiki": "Ħaġar Qim",
+  "wikidata": "Q343053",
+  "country": "Malta",
+  "kinds": [
+   "megalithic_temple"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3400 BC",
+   "to": "2400 BC",
+   "basis": "Main (east-facing) temple assigned to the Ġgantija phase (3400-3100 BC) with Tarxien-phase additions (2800-2400 BC), per McLaughlin et al. 2020 phase dates; Heritage Malta/Wikipedia give the main temple as 3600-3200 BC",
+   "source": {
+    "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+    "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "East (main) temple entrance axis, midpoint of published entrance-frame window 123.93-134.44 deg",
+    "azimuth_deg": 129.19,
+    "azimuth_range_deg": [
+     123.93,
+     134.44
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "'Oracle hole' in the northern temple's second recess",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunrise (popular claim, cited by Wikipedia to Sacred Sites)",
+    "source": {
+     "title": "Wikipedia: Ħaġar Qim",
+     "url": "https://en.wikipedia.org/wiki/%C4%A6a%C4%A1ar_Qim"
+    }
+   }
+  ],
+  "notes": "Globigerina-limestone temple complex on Malta's south coast, including one of the largest slabs in the Maltese temples. Solstice light effects through a perforated slab are widely publicised but not quantified in the academic surveys found.",
+  "lat": 35.827778,
+  "lon": 14.442222,
+  "coordinates_from": "Wikidata Q343053 (P625)"
+ },
+ {
+  "name": "Mnajdra",
+  "alt_names": [],
+  "enwiki": "Mnajdra",
+  "wikidata": "Q584366",
+  "country": "Malta",
+  "kinds": [
+   "megalithic_temple"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3400 BC",
+   "to": "2400 BC",
+   "basis": "South and East temples assigned to the Ġgantija phase (3400-3100 BC), Central temple to the Tarxien phase (2800-2400 BC), per McLaughlin et al. 2020 phase dates (Wikipedia instead places the lowest/south temple in the early Tarxien phase)",
+   "source": {
+    "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+    "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "South (lower) temple entrance axis, midpoint of published entrance-frame window 90.94-99.14 deg",
+    "azimuth_deg": 95.04,
+    "azimuth_range_deg": [
+     90.94,
+     99.14
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "Central (middle) temple entrance axis, midpoint of published entrance-frame window 135.24-140.45 deg",
+    "azimuth_deg": 137.84,
+    "azimuth_range_deg": [
+     135.24,
+     140.45
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "East (upper) temple entrance axis, midpoint of published entrance-frame window 197.91-211.77 deg",
+    "azimuth_deg": 204.84,
+    "azimuth_range_deg": [
+     197.91,
+     211.77
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "South (lower) temple central axis, Ventura theodolite survey Dec 1979",
+    "azimuth_deg": 92.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunrise (Ventura & Agius 2017 report the main axis of Mnajdra I matches equinox sunrise)",
+    "source": {
+     "title": "Lomsdalen 2013, Is There Evidence of Intentionality of Sky Involvement in the Prehistoric Megalithic Sites of Mnajdra in Malta? (MA dissertation, UWTSD), citing Ventura's theodolite surveys",
+     "url": "https://repository.uwtsd.ac.uk/427/1/TORE%20LOMSDALEN.pdf"
+    }
+   },
+   {
+    "feature": "East (upper, trefoil) temple axis (Ventura et al. set)",
+    "azimuth_deg": 204.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Lomsdalen 2013, Is There Evidence of Intentionality of Sky Involvement in the Prehistoric Megalithic Sites of Mnajdra in Malta? (MA dissertation, UWTSD), citing Ventura's theodolite surveys",
+     "url": "https://repository.uwtsd.ac.uk/427/1/TORE%20LOMSDALEN.pdf"
+    }
+   },
+   {
+    "feature": "South (lower) temple doorway",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunrise along the main axis; a possible posthole foresight for winter solstice sunrise; a second posthole about 3° off summer solstice sunrise",
+    "source": {
+     "title": "Ventura & Agius 2017, An Investigation of the possible Equinox Alignment at Mnajdra, Malta, Journal of Skyscape Archaeology 3(1):79-92",
+     "url": "https://journal.equinoxpub.com/JSA/article/view/10738"
+    }
+   }
+  ],
+  "notes": "Three temples on a terrace above the sea; the lower temple's east-facing doorway is the best-known equinox light alignment in Malta. Whether the alignment is intentional is debated (Ventura & Agius vs. the 2025 statistical study, which finds clustering explicable only partly by sky targets).",
+  "lat": 35.826667,
+  "lon": 14.436389,
+  "coordinates_from": "Wikidata Q584366 (P625)"
+ },
+ {
+  "name": "Tarxien Temples",
+  "alt_names": [
+   "Tarxien"
+  ],
+  "enwiki": "Tarxien Temples",
+  "wikidata": "Q1064331",
+  "country": "Malta",
+  "kinds": [
+   "megalithic_temple"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3400 BC",
+   "to": "2400 BC",
+   "basis": "Far East temple assigned to the Ġgantija phase (3400-3100 BC); South and Central temples to the Tarxien phase (2800-2400 BC), per McLaughlin et al. 2020 phase dates (Wikipedia infobox: c. 3250-2800 BC)",
+   "source": {
+    "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+    "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "South temple entrance axis, midpoint of published entrance-frame window 196.5-202.7 deg",
+    "azimuth_deg": 199.6,
+    "azimuth_range_deg": [
+     196.5,
+     202.7
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "Central temple entrance axis, midpoint of published entrance-frame window 226.2-233.2 deg",
+    "azimuth_deg": 229.7,
+    "azimuth_range_deg": [
+     226.2,
+     233.2
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "East temple (phase uncertain) entrance axis, midpoint of published entrance-frame window 193.88-206.41 deg",
+    "azimuth_deg": 200.14,
+    "azimuth_range_deg": [
+     193.88,
+     206.41
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   },
+   {
+    "feature": "Far East temple entrance axis, midpoint of published entrance-frame window 165.56-172.51 deg",
+    "azimuth_deg": 169.03,
+    "azimuth_range_deg": [
+     165.56,
+     172.51
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Silva & Lomsdalen 2025, 'No easy way from the earth to the stars': a new statistical approach to the orientation of the Maltese temples, Archaeological and Anthropological Sciences 17:96 (Table 1 phase dates after McLaughlin et al. 2020; Table 2 entrance azimuths)",
+     "url": "https://eprints.bournemouth.ac.uk/40855/17/s12520-025-02208-4.pdf"
+    }
+   }
+  ],
+  "notes": "Complex of four temple structures in Paola, later reused as a Bronze Age cremation cemetery. Its south-west-facing temples are outliers to the Maltese south-east norm.",
+  "lat": 35.869167,
+  "lon": 14.511945,
+  "coordinates_from": "Wikidata Q1064331 (P625)"
+ },
+ {
+  "name": "Ħal Saflieni Hypogeum",
+  "alt_names": [
+   "Hypogeum of Paola"
+  ],
+  "enwiki": "Ħal Saflieni Hypogeum",
+  "wikidata": "Q755514",
+  "country": "Malta",
+  "kinds": [
+   "rock_cut"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4000 BC",
+   "to": "2500 BC",
+   "basis": "UNESCO: underground cemetery in use throughout Maltese prehistory from around 4000 BC to 2500 BC",
+   "source": {
+    "title": "UNESCO World Heritage Centre: Ħal Saflieni Hypogeum",
+    "url": "https://whc.unesco.org/en/list/130"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Three levels of chambers cut into globigerina limestone, some carved to imitate the trilithon doorways and corbelled roofs of the above-ground temples. Not megalithic in construction; included for its relation to the temple culture.",
+  "lat": 35.869558,
+  "lon": 14.506883,
+  "coordinates_from": "Wikidata Q755514 (P625)"
+ },
+ {
+  "name": "Su Nuraxi di Barumini",
+  "alt_names": [
+   "Su Nuraxi"
+  ],
+  "enwiki": "Su Nuraxi (Barumini)",
+  "wikidata": "Q253241",
+  "country": "Italy",
+  "kinds": [
+   "nuraghe"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1600 BC",
+   "to": "1200 BC",
+   "basis": "UNESCO: nuraghi date from the Middle to Late Bronze Age (c. 1600-1200 BC); Su Nuraxi occupied from its 2nd-millennium BC construction, reinforced in the first half of the 1st millennium BC, abandoned 6th century BC",
+   "source": {
+    "title": "UNESCO World Heritage Centre: Su Nuraxi di Barumini",
+    "url": "https://whc.unesco.org/en/list/833"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "The best-known nuraghe complex: a central tower with a four-towered bastion and surrounding village. Nuraghe orientations have been studied statistically (Zedda, Belmonte, Magli), but no site-specific azimuth for Su Nuraxi was found.",
+  "lat": 39.702856,
+  "lon": 8.999884,
+  "coordinates_from": "Wikidata Q253241 (P625)"
+ },
+ {
+  "name": "Monte d'Accoddi",
+  "alt_names": [],
+  "enwiki": "Monte d'Accoddi",
+  "wikidata": "Q1945976",
+  "country": "Italy",
+  "kinds": [
+   "platform"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4000 BC",
+   "to": "3650 BC",
+   "basis": "Oldest part of the monument dated to c. 4000-3650 BC (Wikipedia; excavations by Contu and Tinè)",
+   "source": {
+    "title": "Wikipedia: Monte d'Accoddi",
+    "url": "https://en.wikipedia.org/wiki/Monte_d'Accoddi"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A stepped platform with an access ramp near Sassari, variously described as an altar, temple or step pyramid; unique in western Mediterranean prehistory. No published azimuth was found.",
+  "lat": 40.790697,
+  "lon": 8.448927,
+  "coordinates_from": "Wikidata Q1945976 (P625)"
+ },
+ {
+  "name": "Coddu Vecchiu",
+  "alt_names": [
+   "Giants' grave of Coddu Vecchiu",
+   "Tomba di Giganti di Coddu Vecchiu"
+  ],
+  "enwiki": "Giants' grave of Coddu Vecchiu",
+  "wikidata": "Q27503671",
+  "country": "Italy",
+  "kinds": [
+   "gallery_grave",
+   "stele"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1800 BC",
+   "to": "1600 BC",
+   "basis": "Built early in the Nuragic period on the evidence of Bonnanaro-culture vase fragments, and later expanded",
+   "source": {
+    "title": "Wikipedia: Giants' grave of Coddu Vecchiu",
+    "url": "https://en.wikipedia.org/wiki/Giants'_grave_of_Coddu_Vecchiu"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Facade/entrance axis",
+    "azimuth_deg": 95.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox-period sunrise (claim on source page; table attributed to Lilliu 1982)",
+    "source": {
+     "title": "prehistory.it: Giants Tombs (Tombe di Giganti) - Sardinian archaeoastronomy table",
+     "url": "https://prehistory.it/sitoininglese/proto-storia/archeo-astr_sarda/archeo-astr_sarda3.htm"
+    }
+   }
+  ],
+  "notes": "A Sardinian giants' tomb with a semicircular forecourt and a carved central stele about 4 m high. Giants' tombs as a class face between east and south (Zedda, Hoskin et al. 1996); the single azimuth here comes from a non-peer-reviewed table.",
+  "lat": 41.050139,
+  "lon": 9.355833,
+  "coordinates_from": "Wikidata Q27503671 (P625)"
+ },
+ {
+  "name": "Filitosa",
+  "alt_names": [],
+  "enwiki": "Filitosa",
+  "wikidata": "Q1025950",
+  "country": "France",
+  "kinds": [
+   "statue",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1500 BC",
+   "to": null,
+   "basis": "Statue-menhirs (2-3 m, carved with faces and weapons) erected around 1500 BC; site inhabited from c. 3300 BC to Roman times",
+   "source": {
+    "title": "Wikipedia: Filitosa",
+    "url": "https://en.wikipedia.org/wiki/Filitosa"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Corsican site known for its Bronze Age statue-menhirs, later toppled and reused by the builders of the 'torre' structures. Grosjean's Torrean-invasion interpretation has been disputed.",
+  "lat": 41.747222,
+  "lon": 8.871389,
+  "coordinates_from": "Wikidata Q1025950 (P625)"
+ },
+ {
+  "name": "Taula of Torralba d'en Salord",
+  "alt_names": [
+   "Torralba d'en Salort"
+  ],
+  "enwiki": null,
+  "wikidata": "Q2444476",
+  "country": "Spain",
+  "kinds": [
+   "taula"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1000 BC",
+   "to": null,
+   "basis": "Talayotic village inhabited from the 10th century BC to the Roman era (the taula enclosure was built after the talayot); a settlement bone sample gave 2830 +/- 40 BP (QL-1164)",
+   "source": {
+    "title": "Visit Menorca: Torralba d'en Salort",
+    "url": "https://visitmenorca.com/menorca/torralba-den-salort-3/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Taula precinct entrance (general finding for Menorcan taulas; no site-specific azimuth found)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "Hoskin: taulas face roughly south, framing the seasonal rising of Crux and Alpha/Beta Centauri",
+    "source": {
+     "title": "Astronomy study reveals ancient places of healing (New Scientist report, 2004, reproduced on The Modern Antiquarian)",
+     "url": "https://www.themodernantiquarian.com/post/26280/news/british-isles"
+    }
+   }
+  ],
+  "notes": "One of the best-preserved taula sanctuaries (a T-shaped stone setting inside a horseshoe precinct) in a Talayotic village. Hoskin measured the taulas' orientations (JHA Archaeoastronomy supplements, 1985), but those values were not accessible here. No English Wikipedia article exists.",
+  "lat": 39.9124,
+  "lon": 4.16316,
+  "coordinates_from": "Wikidata Q2444476 (P625)"
+ },
+ {
+  "name": "Naveta des Tudons",
+  "alt_names": [
+   "Naveta d'Es Tudons"
+  ],
+  "enwiki": "Naveta d'Es Tudons",
+  "wikidata": "Q1972356",
+  "country": "Spain",
+  "kinds": [
+   "naveta"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1200 BC",
+   "to": "750 BC",
+   "basis": "Used as a collective ossuary 1200-750 BC (Chapman & Grant 1997); radiocarbon on bones from Menorcan navetas indicates use c. 1130-820 BC (Micó 2006); construction possibly earlier",
+   "source": {
+    "title": "Wikipedia: Naveta d'Es Tudons",
+    "url": "https://en.wikipedia.org/wiki/Naveta_d'Es_Tudons"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Long axis / entrance (entrance at the SSW end; Wikipedia gives 'SWS/ENE')",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Wikipedia: Naveta d'Es Tudons",
+     "url": "https://en.wikipedia.org/wiki/Naveta_d'Es_Tudons"
+    }
+   }
+  ],
+  "notes": "A boat-shaped collective tomb of dressed limestone, the best-preserved Menorcan naveta. Hoskin & Morales Núñez (1991) measured naveta orientations; no numeric value for this one was accessible.",
+  "lat": 40.003128,
+  "lon": 3.891558,
+  "coordinates_from": "Wikidata Q1972356 (P625)"
+ },
+ {
+  "name": "Lion Gate and Cyclopean walls of Mycenae",
+  "alt_names": [
+   "Lion Gate",
+   "Mycenae"
+  ],
+  "enwiki": "Lion Gate",
+  "wikidata": "Q1450403",
+  "country": "Greece",
+  "kinds": [
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1250 BC",
+   "to": null,
+   "basis": "Gate erected around 1250 BC during the second (LH IIIB) extension of the citadel's Cyclopean circuit",
+   "source": {
+    "title": "Wikipedia: Lion Gate",
+    "url": "https://en.wikipedia.org/wiki/Lion_Gate"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Main entrance of the Mycenae citadel, a monolithic lintel topped by a relieving triangle carved with two lions, set in Cyclopean walls. Approached along a NW-SE axis; no astronomical claims found.",
+  "lat": 37.730808,
+  "lon": 22.7564,
+  "coordinates_from": "Wikidata Q1450403 (P625)"
+ },
+ {
+  "name": "Treasury of Atreus",
+  "alt_names": [
+   "Tomb of Agamemnon"
+  ],
+  "enwiki": "Treasury of Atreus",
+  "wikidata": "Q1262524",
+  "country": "Greece",
+  "kinds": [
+   "chamber_tomb",
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1400 BC",
+   "to": "1250 BC",
+   "basis": "Most scholars date it c. 1400-1250 BC on ceramic evidence (Wace's terminus post quem from the LH IIIA1 Bothros deposit); Wikipedia's lead gives 1300-1250 BC",
+   "source": {
+    "title": "Wikipedia: Treasury of Atreus",
+    "url": "https://en.wikipedia.org/wiki/Treasury_of_Atreus"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Dromos (36 m), running east-west to the west-end facade, so the entrance faces east",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Wikipedia: Treasury of Atreus",
+     "url": "https://en.wikipedia.org/wiki/Treasury_of_Atreus"
+    }
+   }
+  ],
+  "notes": "A corbelled tholos tomb whose inner lintel weighs about 120 t, the heaviest single block in Greek architecture. Its precise date within LH IIA-IIIB is debated; no astronomical study was found.",
+  "lat": 37.726805,
+  "lon": 22.753603,
+  "coordinates_from": "Wikidata Q1262524 (P625)"
+ },
+ {
+  "name": "Tiryns",
+  "alt_names": [],
+  "enwiki": "Tiryns",
+  "wikidata": "Q217379",
+  "country": "Greece",
+  "kinds": [
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1300 BC",
+   "to": "1200 BC",
+   "basis": "Surviving Cyclopean citadel ruins belong to the third building phase, at the end of LH IIIB (1300-1200 BC) (Davis, Maran & Wirghová 2014)",
+   "source": {
+    "title": "Wikipedia: Tiryns",
+    "url": "https://en.wikipedia.org/wiki/Tiryns"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Mycenaean citadel whose Cyclopean walls were already proverbial in Homer and Pausanias. Entrance always on the east side; no astronomical claims found.",
+  "lat": 37.596719,
+  "lon": 22.799814,
+  "coordinates_from": "Wikidata Q217379 (P625)"
+ },
+ {
+  "name": "Baalbek: Temple of Jupiter and Trilithon",
+  "alt_names": [
+   "Heliopolis",
+   "Trilithon"
+  ],
+  "enwiki": "Temple of Jupiter (Baalbek)",
+  "wikidata": "Q21079381",
+  "country": "Lebanon",
+  "kinds": [
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "16 BC",
+   "to": "AD 60",
+   "basis": "Construction probably began soon after Baalbek became a Roman colony around 16 BC; largely complete by AD 60 (graffito on a top column drum)",
+   "source": {
+    "title": "Wikipedia: Temple of Jupiter (Baalbek)",
+    "url": "https://en.wikipedia.org/wiki/Temple_of_Jupiter_(Baalbek)"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "AD 138",
+    "to": "AD 161",
+    "proposed_by": "John Malalas (6th-century chronicler)",
+    "basis": "Malalas attributes the temple to Antoninus Pius; Wikipedia treats this as an alternative dating",
+    "source": {
+     "title": "Wikipedia: Temple of Jupiter (Baalbek)",
+     "url": "https://en.wikipedia.org/wiki/Temple_of_Jupiter_(Baalbek)"
+    }
+   }
+  ],
+  "orientations": [],
+  "notes": "Roman temple on a podium whose west wall includes the 'Trilithon', three limestone blocks of about 800 t each. The hill itself was inhabited since the Neolithic, a fact sometimes cited in non-academic claims of a pre-Roman podium, but no published alternative dating of the podium was sourced here.",
+  "lat": 34.006667,
+  "lon": 36.203333,
+  "coordinates_from": "Wikidata Q21079381 (P625)"
+ },
+ {
+  "name": "Baalbek quarry monoliths (Stone of the Pregnant Woman)",
+  "alt_names": [
+   "Hajar al-Hibla",
+   "Baalbek Stones",
+   "Stone of the South",
+   "Forgotten Stone"
+  ],
+  "enwiki": "Baalbek Stones",
+  "wikidata": "Q662865",
+  "country": "Lebanon",
+  "kinds": [
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "Roman worked blocks, probably intended for the Jupiter sanctuary (built c. 16 BC-AD 60) and never moved; no direct date given in the source",
+   "source": {
+    "title": "Wikipedia: Baalbek Stones",
+    "url": "https://en.wikipedia.org/wiki/Baalbek_Stones"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Three monoliths still in the ancient quarry: the Stone of the Pregnant Woman (c. 1,000 t), the Stone of the South (c. 1,242 t) and a block found by the German Archaeological Institute in 2014 (19.6 x 6 x 5.5+ m; estimates of 1,500-1,650 t). Debate concerns how such blocks were moved, not their date.",
+  "lat": 33.99845,
+  "lon": 36.198792,
+  "coordinates_from": "Wikidata Q662865 (P625)"
+ },
+ {
+  "name": "Göbekli Tepe",
+  "alt_names": [
+   "Gobekli Tepe",
+   "Portasar"
+  ],
+  "enwiki": "Göbekli Tepe",
+  "wikidata": "Q214944",
+  "country": "Turkey",
+  "kinds": [
+   "enclosure",
+   "megalithic_temple"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "9500 BC",
+   "to": "8000 BC",
+   "basis": "Absolute chronology 9500-8000 BC (late PPNA-PPNB) from radiocarbon dates; earliest exposed enclosures built 9500-9000 BC (Dietrich et al.; Kinzel & Clare 2020)",
+   "source": {
+    "title": "Wikipedia: Göbekli Tepe",
+    "url": "https://en.wikipedia.org/wiki/G%C3%B6bekli_Tepe"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "10950 BC",
+    "to": null,
+    "proposed_by": "Martin Sweatman & Dimitrios Tsikritsis (2017)",
+    "basis": "Read Pillar 43 ('Vulture Stone', Enclosure D) as a star map recording a Younger Dryas cometary encounter at 10950 BC +/- 250; this dates the event they say is depicted, not the construction. The excavation team (DAI) rejects the reading",
+    "source": {
+     "title": "Sweatman & Tsikritsis 2017, Decoding Göbekli Tepe with archaeoastronomy: What does the fox say? (Mediterranean Archaeology and Archaeometry)",
+     "url": "https://core.ac.uk/works/9003344"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Enclosure D axis (mid-line between the twin central pillars)",
+    "azimuth_deg": 172.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "rising of Sirius, c. 9227 BC (Magli; compass readings corrected for declination, +/-0.5 deg)",
+    "source": {
+     "title": "Magli, Sirius and the project of the megalithic enclosures at Gobekli Tepe, Nexus Network Journal, doi:10.1007/s00004-015-0277-1 (Table 1)",
+     "url": "https://re.public.polimi.it/retrieve/e0c31c08-d898-4599-e053-1705fe0aef77/NNJSIRIO10.1007_s00004-015-0277-1.pdf"
+    }
+   },
+   {
+    "feature": "Enclosure C axis (mid-line between the central pillars)",
+    "azimuth_deg": 165.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "rising of Sirius, c. 8850 BC (Magli)",
+    "source": {
+     "title": "Magli, Sirius and the project of the megalithic enclosures at Gobekli Tepe, Nexus Network Journal, doi:10.1007/s00004-015-0277-1 (Table 1)",
+     "url": "https://re.public.polimi.it/retrieve/e0c31c08-d898-4599-e053-1705fe0aef77/NNJSIRIO10.1007_s00004-015-0277-1.pdf"
+    }
+   },
+   {
+    "feature": "Enclosure B axis (mid-line between the central pillars)",
+    "azimuth_deg": 159.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "rising of Sirius, c. 8400 BC (Magli)",
+    "source": {
+     "title": "Magli, Sirius and the project of the megalithic enclosures at Gobekli Tepe, Nexus Network Journal, doi:10.1007/s00004-015-0277-1 (Table 1)",
+     "url": "https://re.public.polimi.it/retrieve/e0c31c08-d898-4599-e053-1705fe0aef77/NNJSIRIO10.1007_s00004-015-0277-1.pdf"
+    }
+   },
+   {
+    "feature": "Enclosures C and D twin central pillars and holed stones, viewed north-northwest",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "setting of Deneb (Cygnus), c. 9500-9000 BC (Collins)",
+    "source": {
+     "title": "Collins (c. 2014), Karahan Tepe: Göbekli Tepe's Sister Site - Another Temple of the Stars?",
+     "url": "https://www.academia.edu/8030198"
+    }
+   }
+  ],
+  "notes": "Monumental Pre-Pottery Neolithic enclosures of carved T-shaped limestone pillars in south-east Turkey. Astronomical readings (Magli's Sirius, Collins's Deneb, Sweatman's Pillar 43 star map) are published but largely rejected by the excavation team; Magli's azimuths are preliminary compass values.",
+  "lat": 37.223056,
+  "lon": 38.9225,
+  "coordinates_from": "Wikidata Q214944 (P625)"
+ },
+ {
+  "name": "Karahan Tepe",
+  "alt_names": [
+   "Karahantepe"
+  ],
+  "enwiki": "Karahan Tepe",
+  "wikidata": "Q5996986",
+  "country": "Turkey",
+  "kinds": [
+   "enclosure",
+   "megalithic_temple",
+   "rock_cut"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "10000 BC",
+   "to": "9500 BC",
+   "basis": "Pre-Pottery Neolithic; Wikipedia gives 10,000-9500 BC (infobox c. 9750-9400 BC); excavations by Karul since 2019",
+   "source": {
+    "title": "Wikipedia: Karahan Tepe",
+    "url": "https://en.wikipedia.org/wiki/Karahan_Tepe"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Sightline from Karahan Tepe to the summit of Keçili North Tepe (summit edges 338-341.25 deg; mean given by author)",
+    "azimuth_deg": 339.63,
+    "horizon_altitude_deg": null,
+    "claimed_target": "setting of Deneb, c. 8685-8375 BC (Collins)",
+    "source": {
+     "title": "Collins (c. 2014), Karahan Tepe: Göbekli Tepe's Sister Site - Another Temple of the Stars?",
+     "url": "https://www.academia.edu/8030198"
+    }
+   }
+  ],
+  "notes": "Sister site of Göbekli Tepe with T-pillars and structures cut into bedrock, including a chamber with a carved human head and phallic pillars. The only orientation claim found is a landscape sightline proposed by Andrew Collins.",
+  "lat": 37.0916,
+  "lon": 39.3027,
+  "coordinates_from": "Wikidata Q5996986 (P625)"
+ },
+ {
+  "name": "Nevalı Çori",
+  "alt_names": [
+   "Nevali Cori"
+  ],
+  "enwiki": "Nevalı Çori",
+  "wikidata": "Q1151606",
+  "country": "Turkey",
+  "kinds": [
+   "megalithic_temple",
+   "enclosure"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "8400 BC",
+   "to": "8100 BC",
+   "basis": "Early-middle PPNB; three of four radiocarbon dates from Stratum II fall in the second half of the 9th millennium BC (one outlier in the 10th millennium)",
+   "source": {
+    "title": "Wikipedia: Nevalı Çori",
+    "url": "https://en.wikipedia.org/wiki/Neval%C4%B1_%C3%87ori"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Early Neolithic settlement with a cult building of T-shaped pillars, excavated 1983-1991 by Harald Hauptmann before being flooded by the Atatürk Dam. No orientation study was found.",
+  "lat": 37.518333,
+  "lon": 38.605556,
+  "coordinates_from": "Wikidata Q1151606 (P625)"
+ },
+ {
+  "name": "Rujm el-Hiri",
+  "alt_names": [
+   "Gilgal Refaim",
+   "Wheel of Ghosts"
+  ],
+  "enwiki": "Rujm el-Hiri",
+  "wikidata": "Q1914227",
+  "country": "Golan Heights",
+  "kinds": [
+   "stone_circle",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": "2700 BC",
+   "basis": "Established with nearby settlements in Early Bronze Age II (Negev & Gibson 2005); the central cairn tomb is often dated c. 1,000 years later, though Freikman argues it is contemporary with the rings",
+   "source": {
+    "title": "Wikipedia: Rujm el-Hiri",
+    "url": "https://en.wikipedia.org/wiki/Rujm_el-Hiri"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "North-east entrance (29 m wide) and accessway",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "June solstice sunrise (Aveni & Mizrachi 1998, Journal of Field Archaeology 25(4))",
+    "source": {
+     "title": "Wikipedia: Rujm el-Hiri",
+     "url": "https://en.wikipedia.org/wiki/Rujm_el-Hiri"
+    }
+   },
+   {
+    "feature": "Gap between two boulders on the eastern edge",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunrise (Aveni & Mizrachi 1998)",
+    "source": {
+     "title": "Wikipedia: Rujm el-Hiri",
+     "url": "https://en.wikipedia.org/wiki/Rujm_el-Hiri"
+    }
+   }
+  ],
+  "notes": "Concentric basalt rings about 150 m across with a central cairn. A 2024 Remote Sensing study (Khabarova, Eppelbaum & Birkenfeld) argues that tectonic movement has rotated the site, so its entrances did not match solstice or equinox directions when built (Tel Aviv University: https://english.tau.ac.il/research/rujm-el-hiri-site).",
+  "lat": 32.908611,
+  "lon": 35.801111,
+  "coordinates_from": "Wikidata Q1914227 (P625)"
+ },
+ {
+  "name": "Atlit Yam",
+  "alt_names": [
+   "Atlit-Yam"
+  ],
+  "enwiki": "Atlit Yam",
+  "wikidata": "Q2896085",
+  "country": "Israel",
+  "kinds": [
+   "submerged",
+   "stone_circle"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "6900 BC",
+   "to": "6300 BC",
+   "basis": "Submerged late PPNB/PPNC village dated to the late 7th-early 6th millennia BC (Galili et al. 1993, Journal of Field Archaeology 20(2))",
+   "source": {
+    "title": "Wikipedia: Atlit Yam",
+    "url": "https://en.wikipedia.org/wiki/Atlit_Yam"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Neolithic village now 8-12 m under the sea off Atlit, with a semicircle of seven c. 600 kg cup-marked stones around a freshwater spring. Its megaliths are modest; no orientation claims found.",
+  "lat": 32.710828,
+  "lon": 34.93515,
+  "coordinates_from": "Wikidata Q2896085 (P625)"
+ },
+ {
+  "name": "Zorats Karer",
+  "alt_names": [
+   "Carahunge",
+   "Karahunj"
+  ],
+  "enwiki": "Carahunge",
+  "wikidata": "Q2479712",
+  "country": "Armenia",
+  "kinds": [
+   "menhir",
+   "stone_circle",
+   "cist"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "2000 LMU Munich survey: a necropolis dating mainly from the Middle Bronze Age to the Iron Age; Kroll suggested the stone lines may be a (perhaps Hellenistic) city wall. No numeric range in the source",
+   "source": {
+    "title": "Wikipedia: Carahunge",
+    "url": "https://en.wikipedia.org/wiki/Carahunge"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "5500 BC",
+    "to": null,
+    "proposed_by": "Paris Herouni",
+    "basis": "Called the site a 7,500-year-old astronomical observatory (i.e. c. 5500 BC) from the supposed sightlines of holed stones and precession; Ruggles calls sixth-millennium claims speculative and González-García (2015) finds them untenable",
+    "source": {
+     "title": "Media.am: fact check on Carahunge's 7,500-year age claim (2019)",
+     "url": "https://media.am/en/verified/2019/06/24/11928/"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "North-east avenue (c. 50 m) and holed-stone sightlines",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunrise, a major northern lunistice or Venus rising (inconsistent claims after Herouni); 17 stones linked to solstice/equinox and 14 to lunar extremes",
+    "source": {
+     "title": "Wikipedia: Carahunge",
+     "url": "https://en.wikipedia.org/wiki/Carahunge"
+    }
+   }
+  ],
+  "notes": "About 223 standing basalt stones, roughly 80 holed, around Bronze-Iron Age cists in Syunik. The observatory interpretation and early date are promoted locally (2004 government decree) but rejected in critical archaeoastronomy literature; some holes may not be prehistoric.",
+  "lat": 39.5507,
+  "lon": 46.0286,
+  "coordinates_from": "Wikidata Q2479712 (P625)"
+ },
+ {
+  "name": "Zhane valley dolmens",
+  "alt_names": [
+   "Dolmens of the Zhane River",
+   "West Caucasian dolmens"
+  ],
+  "enwiki": "Dolmens of the North Caucasus",
+  "wikidata": "Q4165131",
+  "country": "Russia",
+  "kinds": [
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": "2000 BC",
+   "basis": "West Caucasian dolmens are dated from the end of the 4th millennium to the beginning of the 2nd millennium BC, from Bronze and Iron Age pottery in their courtyards (no site-specific date for the Zhane group)",
+   "source": {
+    "title": "Wikipedia: Dolmens of the North Caucasus",
+    "url": "https://en.wikipedia.org/wiki/Dolmens_of_the_North_Caucasus"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A row of three dolmens on a hill above the Zhane River near Gelendzhik (a rectangular centre dolmen about 4 x 4 m flanked by two circular ones, partly bulldozed in the 1950s). Its exact position isn't on file yet, and no orientation measurement was found.",
+  "lat": null,
+  "lon": null,
+  "coordinates_from": null
+ },
+ {
+  "name": "Great Pyramid of Giza",
+  "alt_names": [
+   "Pyramid of Khufu",
+   "Pyramid of Cheops"
+  ],
+  "enwiki": "Great Pyramid of Giza",
+  "wikidata": "Q37200",
+  "country": "Egypt",
+  "kinds": [
+   "pyramid",
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "2700 BC",
+   "to": "2500 BC",
+   "basis": "Attributed to Khufu (4th Dynasty); most recent chronologies place Khufu and his pyramid between 2700 and 2500 BC. Mortar radiocarbon samples (1984, 1995) calibrated to 2871-2604 BC, read as an old-wood offset; a reanalysis gave completion 2620-2484 BC",
+   "source": {
+    "title": "Wikipedia: Great Pyramid of Giza",
+    "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "10500 BC",
+    "to": null,
+    "proposed_by": "Robert Bauval and Graham Hancock (Orion correlation theory)",
+    "basis": "Claim that the Giza layout mirrors Orion's Belt as it appeared around 10,500 BC, so the site plan (not necessarily the masonry) encodes that epoch; disputed by Krupp and Fairall on the angles",
+    "source": {
+     "title": "Wikipedia: Orion correlation theory",
+     "url": "https://en.wikipedia.org/wiki/Orion_correlation_theory"
+    }
+   },
+   {
+    "from": "2480 BC",
+    "to": null,
+    "proposed_by": "Kate Spence (2000)",
+    "basis": "Minority academic astronomical chronology: orientation set by the simultaneous transit of Mizar and Kochab, fixing the pyramid's alignment at 2478 BC and Khufu's accession at 2480 BC +/- 5, later than conventional chronologies",
+    "source": {
+     "title": "Spence 2000, Ancient Egyptian chronology and the astronomical orientation of pyramids, Nature 408 (Table 1; Khufu values from Dorner)",
+     "url": "https://boinc.sk/sites/default/files/node/2018/08/Spence%202000.pdf"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "North side, extended casing line: 89deg 56.4' (survey)",
+    "azimuth_deg": 89.94,
+    "horizon_altitude_deg": null,
+    "claimed_target": "cardinal east-west",
+    "source": {
+     "title": "Nell & Ruggles, The orientations of the Giza pyramids and associated structures (Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622)",
+     "url": "https://arxiv.org/pdf/1302.5622"
+    }
+   },
+   {
+    "feature": "East side, casing foundation: 359deg 56.6' (mean deviation -3.4')",
+    "azimuth_deg": 359.943,
+    "horizon_altitude_deg": null,
+    "claimed_target": "true north",
+    "source": {
+     "title": "Nell & Ruggles, The orientations of the Giza pyramids and associated structures (Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622)",
+     "url": "https://arxiv.org/pdf/1302.5622"
+    }
+   },
+   {
+    "feature": "South side, casing foundation: 89deg 59.5'",
+    "azimuth_deg": 89.992,
+    "horizon_altitude_deg": null,
+    "claimed_target": "cardinal east-west",
+    "source": {
+     "title": "Nell & Ruggles, The orientations of the Giza pyramids and associated structures (Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622)",
+     "url": "https://arxiv.org/pdf/1302.5622"
+    }
+   },
+   {
+    "feature": "West side, casing base: 359deg 56.3'",
+    "azimuth_deg": 359.938,
+    "horizon_altitude_deg": null,
+    "claimed_target": "true north",
+    "source": {
+     "title": "Nell & Ruggles, The orientations of the Giza pyramids and associated structures (Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622)",
+     "url": "https://arxiv.org/pdf/1302.5622"
+    }
+   },
+   {
+    "feature": "West side, Dorner's measurement: -2.8' from true north (converted)",
+    "azimuth_deg": 359.953,
+    "horizon_altitude_deg": null,
+    "claimed_target": "true north via simultaneous transit of Mizar and Kochab (Spence)",
+    "source": {
+     "title": "Spence 2000, Ancient Egyptian chronology and the astronomical orientation of pyramids, Nature 408 (Table 1; Khufu values from Dorner)",
+     "url": "https://boinc.sk/sites/default/files/node/2018/08/Spence%202000.pdf"
+    }
+   },
+   {
+    "feature": "East side, Dorner's measurement: -3.4' from true north (converted)",
+    "azimuth_deg": 359.943,
+    "horizon_altitude_deg": null,
+    "claimed_target": "true north via simultaneous transit of Mizar and Kochab (Spence)",
+    "source": {
+     "title": "Spence 2000, Ancient Egyptian chronology and the astronomical orientation of pyramids, Nature 408 (Table 1; Khufu values from Dorner)",
+     "url": "https://boinc.sk/sites/default/files/node/2018/08/Spence%202000.pdf"
+    }
+   }
+  ],
+  "notes": "The largest Giza pyramid, with sides within about 4 arc-minutes of the cardinal directions. Debate concerns the stellar method of alignment and its chronological implications (Spence), and the Orion correlation claim of an encoded 10,500 BC plan.",
+  "lat": 29.97915,
+  "lon": 31.13422,
+  "coordinates_from": "Wikidata Q37200 (P625)"
+ },
+ {
+  "name": "Valley Temple of Khafre",
+  "alt_names": [
+   "Khafre Valley Temple"
+  ],
+  "enwiki": null,
+  "wikidata": "Q23977421",
+  "country": "Egypt",
+  "kinds": [
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "2558 BC",
+   "to": "2532 BC",
+   "basis": "Part of Khafre's pyramid complex (reign c. 2558-2532 BC). Surface-luminescence dating (Liritzis & Vafiadou) gave the Valley Temple 3000 ± 420 BC, and 1050 ± 540 BC for a later phase; see https://liritzis.eu/wp-content/uploads/2019/01/EGYPTIAN-MONUMENTS-DATED-BY-SURFACE-LUMINESCENCE-DATING.pdf. (Corrected after an independent fact-check, 8 October 2026.)",
+   "source": {
+    "title": "Wikipedia: Pyramid of Khafre",
+    "url": "https://en.wikipedia.org/wiki/Pyramid_of_Khafre"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": "5000 BC",
+    "proposed_by": "Robert Schoch",
+    "basis": "Argues the granite facing covers deeply weathered limestone core blocks, implying the core is as old as his pre-5000 BC Sphinx dating; Lehner replies the limestone was cut back to fit the granite",
+    "source": {
+     "title": "Wikipedia: Sphinx water erosion hypothesis",
+     "url": "https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Temple walls, mean north-south orientation about +0deg 05' (converted)",
+    "azimuth_deg": 0.083,
+    "horizon_altitude_deg": null,
+    "claimed_target": "cardinal (true meridian)",
+    "source": {
+     "title": "Nell & Ruggles, The orientations of the Giza pyramids and associated structures (Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622)",
+     "url": "https://arxiv.org/pdf/1302.5622"
+    }
+   }
+  ],
+  "notes": "Limestone-core temple faced with red granite at the foot of Khafre's causeway, with blocks over 100 t. Next to the Sphinx Temple and central to the Schoch-West weathering debate.",
+  "lat": 29.97479,
+  "lon": 31.13825,
+  "coordinates_from": "Wikidata Q23977421 (P625)"
+ },
+ {
+  "name": "Great Sphinx of Giza and the Sphinx Temple",
+  "alt_names": [
+   "Great Sphinx",
+   "Sphinx Temple",
+   "Sphinx"
+  ],
+  "enwiki": "Great Sphinx of Giza",
+  "wikidata": "Q130958",
+  "country": "Egypt",
+  "kinds": [
+   "statue",
+   "rock_cut",
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "2600 BC",
+   "to": "2500 BC",
+   "basis": "Archaeological evidence points to construction c. 2600-2500 BC under Khufu or (most often) Khafre; attribution is circumstantial. Surface-luminescence dating gave the Sphinx Temple an early 3rd millennium BC date with possible reuse in the 13th century BC, and the Valley Temple 3000 ± 420 BC (Liritzis & Vafiadou). (Corrected after an independent fact-check, 8 October 2026.)",
+   "source": {
+    "title": "Wikipedia: Great Sphinx of Giza",
+    "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": "5000 BC",
+    "proposed_by": "Robert Schoch (1992)",
+    "basis": "Water-erosion hypothesis: precipitation-induced weathering of the enclosure walls implies the core body is older than 5000 BC",
+    "source": {
+     "title": "Wikipedia: Sphinx water erosion hypothesis",
+     "url": "https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis"
+    }
+   },
+   {
+    "from": null,
+    "to": "9700 BC",
+    "proposed_by": "Robert Schoch (2017, Origins of the Sphinx)",
+    "basis": "Revised minimum age to 9700 BC, later to around the end of the last ice age",
+    "source": {
+     "title": "Wikipedia: Sphinx water erosion hypothesis",
+     "url": "https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis"
+    }
+   },
+   {
+    "from": "15000 BC",
+    "to": "10000 BC",
+    "proposed_by": "John Anthony West (Serpent in the Sky, 1979)",
+    "basis": "Attributed the erosion to Nile floods between 15,000 and 10,000 BC",
+    "source": {
+     "title": "Wikipedia: Sphinx water erosion hypothesis",
+     "url": "https://en.wikipedia.org/wiki/Sphinx_water_erosion_hypothesis"
+    }
+   },
+   {
+    "from": "10500 BC",
+    "to": null,
+    "proposed_by": "Robert Bauval and Graham Hancock",
+    "basis": "Orion correlation / Leo claim: the lion-bodied Sphinx faced the constellation Leo rising at the vernal equinox around 10,500 BC",
+    "source": {
+     "title": "Wikipedia: Orion correlation theory",
+     "url": "https://en.wikipedia.org/wiki/Orion_correlation_theory"
+    }
+   },
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Colin Reader (2001, 2002)",
+    "basis": "Geomorphology: runoff erosion suggests the Sphinx predates the Khafre-era quarries by no more than a few centuries (late Predynastic or Early Dynastic)",
+    "source": {
+     "title": "Wikipedia: Great Sphinx of Giza",
+     "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+    }
+   },
+   {
+    "from": "2528 BC",
+    "to": "2520 BC",
+    "proposed_by": "Vassil Dobrev (2004)",
+    "basis": "Attributes the Sphinx to Djedefre, possibly in his father Khufu's image",
+    "source": {
+     "title": "Wikipedia: Great Sphinx of Giza",
+     "url": "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Sphinx Temple east main wall (N-S), 359deg 58.8'; the authors' best estimate of the temple's axial orientation",
+    "azimuth_deg": 359.98,
+    "horizon_altitude_deg": null,
+    "claimed_target": "cardinal",
+    "source": {
+     "title": "Nell & Ruggles, The orientations of the Giza pyramids and associated structures (Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622)",
+     "url": "https://arxiv.org/pdf/1302.5622"
+    }
+   },
+   {
+    "feature": "Sphinx Temple north main wall (E-W), 90deg 22'",
+    "azimuth_deg": 90.367,
+    "horizon_altitude_deg": null,
+    "claimed_target": "cardinal east-west",
+    "source": {
+     "title": "Nell & Ruggles, The orientations of the Giza pyramids and associated structures (Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622)",
+     "url": "https://arxiv.org/pdf/1302.5622"
+    }
+   },
+   {
+    "feature": "Sphinx facing direction (due east)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunset over the Sphinx's right shoulder seen from the east (Egyptian Ministry of Antiquities); Bauval/Hancock: Leo rising at the vernal equinox c. 10,500 BC",
+    "source": {
+     "title": "Archaeology (AIA), Does Equinox Sunset Highlight Egypt's Sphinx? (2020)",
+     "url": "https://archaeology.org/news/2020/03/24/200325-egypt-equinox-sphinx/"
+    }
+   }
+  ],
+  "notes": "A lion-bodied figure carved from bedrock with a temple built of blocks quarried from its enclosure. Its age is the focus of the Schoch-West water-erosion debate, which mainstream geology and Egyptology reject; no measured azimuth of the Sphinx body axis was found.",
+  "lat": 29.97527,
+  "lon": 31.13768,
+  "coordinates_from": "Wikidata Q130958 (P625)"
+ },
+ {
+  "name": "Osireion",
+  "alt_names": [
+   "Osirion",
+   "Cenotaph of Seti I"
+  ],
+  "enwiki": "Osireion",
+  "wikidata": "Q2033435",
+  "country": "Egypt",
+  "kinds": [
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "1294 BC",
+   "to": "1279 BC",
+   "basis": "Built in the reign of Seti I (c. 1294-1279 BC) per the EES excavation report (Frankfort, de Buck & Gunn 1933) and Brand 2000, including the construction mark naming Menmaatre (Seti I)",
+   "source": {
+    "title": "Wikipedia: Osireion",
+    "url": "https://en.wikipedia.org/wiki/Osireion"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Unnamed proponents (noted by Wikipedia without attribution)",
+    "basis": "The building's depth, atypical megalithic style and unclear role led to suggestions that it is a much older structure incorporated into Seti I's temple; archaeologists generally reject this",
+    "source": {
+     "title": "Wikipedia: Osireion",
+     "url": "https://en.wikipedia.org/wiki/Osireion"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Central hall on the east-west axis behind the Temple of Seti I",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Wikipedia: Osireion",
+     "url": "https://en.wikipedia.org/wiki/Osireion"
+    }
+   }
+  ],
+  "notes": "A sunken granite-and-sandstone cenotaph behind Seti I's temple at Abydos, often flooded by groundwater. Its plain megalithic style feeds claims of great antiquity, but construction marks tie it to Seti I.",
+  "lat": 26.184025,
+  "lon": 31.918253,
+  "coordinates_from": "Wikidata Q2033435 (P625)"
+ },
+ {
+  "name": "Nabta Playa",
+  "alt_names": [
+   "Nabta Playa calendar circle"
+  ],
+  "enwiki": "Nabta Playa",
+  "wikidata": "Q1535226",
+  "country": "Egypt",
+  "kinds": [
+   "stone_circle",
+   "stone_row"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "4800 BC",
+   "to": "3600 BC",
+   "basis": "Stone 'calendar circle' built around 4800 BC; megalith alignments dated to the megalith period c. 4500-3600 BC (Wendorf & Malville 2001; Malville et al. 2007)",
+   "source": {
+    "title": "Wikipedia: Nabta Playa",
+    "url": "https://en.wikipedia.org/wiki/Nabta_Playa"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "6270 BC",
+    "to": null,
+    "proposed_by": "Thomas Brophy & Paul Rosen (2005)",
+    "basis": "Argue the megalith alignments share a single stellar epoch c. 6270 BC and Sirius aligned with the C-line c. 6000 BC; Malville et al. reply this is about 1,500 years before the Terminal Neolithic megaliths",
+    "source": {
+     "title": "Wikipedia: Nabta Playa",
+     "url": "https://en.wikipedia.org/wiki/Nabta_Playa"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Calendar circle gate sightline",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunrise (approximate; Wendorf & Malville 2001 note the 'calendar' label may be a misnomer)",
+    "source": {
+     "title": "Wikipedia: Nabta Playa",
+     "url": "https://en.wikipedia.org/wiki/Nabta_Playa"
+    }
+   },
+   {
+    "feature": "Megalith 'C-line'",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "rising of Sirius c. 4820 BC (Wendorf & Malville 2001); Malville et al. 2007 also propose Arcturus, Alpha Centauri and Orion's Belt",
+    "source": {
+     "title": "Wikipedia: Nabta Playa",
+     "url": "https://en.wikipedia.org/wiki/Nabta_Playa"
+    }
+   }
+  ],
+  "notes": "Neolithic ceremonial centre in the Nubian Desert with a small slab circle and lines of megaliths. Belmonte's 2010 UNESCO/IAU thematic study rates its solar and stellar alignments as hypothetical; the C-line stones may not be in their original positions.",
+  "lat": 22.507917,
+  "lon": 30.725694,
+  "coordinates_from": "Wikidata Q1535226 (P625)"
+ },
+ {
+  "name": "Karnak: Temple of Amun-Re axis",
+  "alt_names": [
+   "Karnak",
+   "Ipet-Sut",
+   "Precinct of Amun-Re"
+  ],
+  "enwiki": "Precinct of Amun-Re",
+  "wikidata": "Q1306397",
+  "country": "Egypt",
+  "kinds": [
+   "other"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1971 BC",
+   "to": "30 BC",
+   "basis": "Construction began under Senusret I (r. 1971-1926 BC) in the Middle Kingdom and continued into the Ptolemaic period (305-30 BC); a 2025 Antiquity study (Pennington et al.) places the earliest possible occupation of the site in the Old Kingdom (OSL 2520 BC +/- 420)",
+   "source": {
+    "title": "Wikipedia: Karnak",
+    "url": "https://en.wikipedia.org/wiki/Karnak"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Main east-west axis of the Amun-Re temple (south-east direction)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "winter solstice sunrise; at Karnak this direction is also perpendicular to the Nile (Belmonte & Shaltout)",
+    "source": {
+     "title": "Belmonte & Shaltout 2009, Estableciendo la Maat en el Egipto antiguo. La orientación de los templos, Trabajos de Egiptología 5(1):75-88",
+     "url": "https://riull.ull.es/xmlui/bitstream/handle/915/21533/TdE_5_1_%282009%29_06.pdf?sequence=1&isAllowed=y"
+    }
+   },
+   {
+    "feature": "Main axis viewed to the north-west",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunset (Lockyer, The Dawn of Astronomy, 1894)",
+    "source": {
+     "title": "NASA Sun-Earth Day 2005: Karnak (on Lockyer's midsummer-sunset alignment)",
+     "url": "https://science.gsfc.nasa.gov/attic/sunearthday.nasa.gov/2005/locations/elkarnak.htm"
+    }
+   }
+  ],
+  "notes": "Vast temple precinct at Thebes (Luxor) built over two millennia of dressed-stone masonry. Lockyer's summer-sunset reading has been displaced by the winter-solstice-sunrise interpretation, which is now celebrated on site; a reliable published numeric azimuth was not found.",
+  "lat": 25.71875,
+  "lon": 32.657608,
+  "coordinates_from": "Wikidata Q1306397 (P625)"
+ },
+ {
+  "name": "Abu Simbel: Great Temple of Ramesses II",
+  "alt_names": [
+   "Abu Simbel temples"
+  ],
+  "enwiki": "Abu Simbel",
+  "wikidata": "Q134140",
+  "country": "Egypt",
+  "kinds": [
+   "rock_cut"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1264 BC",
+   "to": "1244 BC",
+   "basis": "Construction began around 1264 BC and lasted about 20 years under Ramesses II (Wikipedia, flagged 'citation needed'); the temple was cut up and moved 208 m inland and 65 m higher in 1964-1968",
+   "source": {
+    "title": "Wikipedia: Abu Simbel",
+    "url": "https://en.wikipedia.org/wiki/Abu_Simbel"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Temple axis into the sanctuary (rock-cut; relocated 1964-68)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "sunrise lighting the sanctuary statues c. 22 February and 22 October; Belmonte & Shaltout tie these to the starts of the Peret and Shemu seasons (declination family about +/-11 deg)",
+    "source": {
+     "title": "Belmonte & Shaltout 2009, Estableciendo la Maat en el Egipto antiguo. La orientación de los templos, Trabajos de Egiptología 5(1):75-88",
+     "url": "https://riull.ull.es/xmlui/bitstream/handle/915/21533/TdE_5_1_%282009%29_06.pdf?sequence=1&isAllowed=y"
+    }
+   }
+  ],
+  "notes": "Rock-cut temple whose sanctuary is lit by the rising sun twice a year (the 'sun festival'). The UNESCO relocation means the present alignment is a reconstruction; the precise original dates of illumination are debated.",
+  "lat": 22.336944,
+  "lon": 31.625556,
+  "coordinates_from": "Wikidata Q134140 (P625)"
+ }
+]

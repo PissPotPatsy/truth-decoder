@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://truth-decoder.local/contracts/analysis.schema.json",
+  "title": "Filing a skill's output",
+  "description": "POST /api/analyses. Send the skill's full output as text (the app pulls out the JSON block), structured payload, or both. File it on a claim, an anomaly, or a site or object in the atlas. Analyses sit beside the record as context; they never change a claim's verdict.",
+  "type": "object",
+  "required": [
+    "skill"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "text"
+      ]
+    },
+    {
+      "required": [
+        "payload"
+      ]
+    }
+  ],
+  "properties": {
+    "skill": {
+      "enum": [
+        "esoteric-truth-decoder",
+        "archaeoastronomy-verifier",
+        "memetic-epidemiologist",
+        "archaeological-intelligence-orchestrator",
+        "geological-weathering-evaluator",
+        "megalithic-engineering-calculator",
+        "anomalous-archaeometry-analyzer",
+        "universal-symbol-tracer"
+      ]
+    },
+    "claim_id": {
+      "type": "string"
+    },
+    "anomaly_id": {
+      "type": "string"
+    },
+    "site_id": {
+      "type": "string",
+      "description": "A site or object in the atlas, such as SITE-Q37200 or OBJ-Q182324. Alignments without a latitude take the record's. A dossier with no id is filed on the record its site_or_artifact_id names exactly."
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "text": {
+      "type": "string",
+      "maxLength": 120000
+    },
+    "produced_by": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "payload": {
+      "type": "object",
+      "description": "Per skill. Decoder: {report, graph: {nodes: [{id, label, group, weight 1-10, threat_level 0-10, description}], edges: [{source, target, label, weight, directionality}]}, threat_level}. Archaeoastronomy: {report, target: {name, lat, lon}, orthodox_date, alternative_date, tolerance, alignments: [{label, star, value, quantity: meridian_altitude|rising_azimuth, side: north|south|auto}], numbers}. Memetic: {report, original_isolate, transmission_vectors, modern_presentation, inoculation_strategy}. Engineering: {blocks: [{label, mass_t | volume_m3 + material, surface, incline_deg, mu, claimed_crew, claimed_force_kn, contact_area_m2, granite_removed_cm3, claimed_copper_loss_kg, claimed_charcoal_kg}]}. Weathering: {dissolution: {area_m2, depth_m, coverage_factor, density_kg_m3, purity_fraction, c_eff_kg_m3, q_total_m3}, diffusion: {z1_m, z2_m, d1, d2, t1_years}, vp_profiles: [{label, vp_m_s}]}. Archaeometry: {metrology: {runout_mm, instrument, calibrated}, composition: [{material, required_temp_c, method}], tool_wear: {removed_cm3, claimed_copper_loss_kg}, hypotheses: {A, B, C: {name, score 0-1}}}. Symbols: {symbol_id, global_occurrences: [{site, country, date, substrate, context, qid}], earliest_known_datum, dual_paradigm_analysis: {orthodox, alternative}, open_anomalies}. Orchestrator dossier: {site_or_artifact_id, geological_baseline, engineering_physics, metrology_and_tooling, archaeoastronomy (as the archaeoastronomy payload), symbolic_and_textual_links, dual_paradigm_scorecard: {orthodox_model, alternative_model: {hypothesis, feasibility_score 0-1, ...}}, key_anomalies}. The exact keys each check reads are in backend/app/skill_checks.py."
+    }
+  }
+}

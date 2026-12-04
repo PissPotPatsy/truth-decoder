@@ -1,0 +1,1339 @@
+[
+ {
+  "name": "Antikythera mechanism",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Antikythera mechanism",
+  "wikidata": "Q182324",
+  "kinds": [
+   "device",
+   "mechanism",
+   "astronomical_instrument",
+   "calendar"
+  ],
+  "material": "bronze gears and plates; remains of a wooden case",
+  "found_at": {
+   "place": "Antikythera shipwreck, off Point Glyphadia, Antikythera, Greece",
+   "lat": 35.8897,
+   "lon": 23.3078,
+   "year_found": 1901,
+   "how": "recovered by sponge divers and the Hellenic Royal Navy from a 1st-century BC Roman-era cargo wreck at about 45 m depth; gear noticed in 1902",
+   "source": {
+    "title": "Wikipedia: Antikythera mechanism",
+    "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+   }
+  },
+  "held_at": "National Archaeological Museum, Athens",
+  "country": "Greece",
+  "status": "established",
+  "mainstream_date": {
+   "from": "205 BC",
+   "to": "60 BC",
+   "basis": "Construction variously placed c. 205 BC, 150-100 BC or c. 87 BC; it must predate the shipwreck, dated by multiple lines of evidence to c. 70-60 BC. Proposed calibration (start-up) dates of 205/204 BC and 178 BC are epochs, not construction dates.",
+   "source": {
+    "title": "Wikipedia: Antikythera mechanism",
+    "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A hand-cranked Hellenistic Greek geared astronomical calculator (analogue computer) that modelled the motions of the Sun and Moon (including lunar anomaly), predicted eclipses, tracked calendar and games cycles, and probably displayed the planets.",
+   "source": {
+    "title": "UCL News (12 Mar 2021): Experts recreate a mechanical Cosmos for the world's first computer (Freeth et al., Scientific Reports)",
+    "url": "https://www.ucl.ac.uk/news/2021/mar/experts-recreate-mechanical-cosmos-worlds-first-computer"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "A navigational instrument from extraterrestrial spacecraft, evidence of knowledge given by 'the gods'; no supporting evidence offered.",
+    "proposed_by": "Erich von Däniken (Chariots of the Gods; Odyssey of the Gods)",
+    "source": {
+     "title": "Jo Marchant, Decoding the Heavens blog: 'Alien hands' (2009)",
+     "url": "https://decodingtheheavens.jomarchant.com/blog/post/2009/02/04/Alien-hands.html"
+    }
+   }
+  ],
+  "notes": "Its function is reconstructed from X-ray and gamma radiography (Price and Karakalos, 1971) and 2005 CT and surface imaging (Antikythera Mechanism Research Project), which read inscriptions incl. Venus and Saturn cycle numbers (2016); debate continues over the exact construction date, place of origin (Rhodes, Corinthian colony) and the planetary gearing."
+ },
+ {
+  "name": "Nebra sky disc",
+  "category": "object",
+  "alt_names": [
+   "Himmelsscheibe von Nebra",
+   "Nebra sky disk"
+  ],
+  "enwiki": "Nebra sky disc",
+  "wikidata": "Q157094",
+  "kinds": [
+   "metalwork",
+   "astronomical_instrument",
+   "ritual_object"
+  ],
+  "material": "bronze with gold inlays",
+  "found_at": {
+   "place": "Mittelberg hill enclosure, Ziegelroda Forest, near Nebra, Saxony-Anhalt, Germany",
+   "lat": 51.2839,
+   "lon": 11.52,
+   "year_found": 1999,
+   "how": "illegally dug by metal detectorists with swords, axes, a chisel and arm-spirals; recovered in a 2002 police sting; find spot later confirmed by excavation and soil matching",
+   "source": {
+    "title": "Wikipedia: Nebra sky disc",
+    "url": "https://en.wikipedia.org/wiki/Nebra_sky_disc"
+   }
+  },
+  "held_at": "State Museum of Prehistory, Halle (Saale)",
+  "country": "Germany",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1800 BC",
+   "to": "1600 BC",
+   "basis": "Typology of the associated swords and axes (c. 1700-1500 BC) and radiocarbon dating of birch bark in the sword hilts (1600-1560 BC) give the burial date; metal and corrosion analyses support an Early Bronze Age (Únětice) date.",
+   "source": {
+    "title": "Wikipedia: Nebra sky disc",
+    "url": "https://en.wikipedia.org/wiki/Nebra_sky_disc"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "An Early Bronze Age depiction of the sky (Sun or full Moon, crescent, stars including probably the Pleiades), later given horizon arcs spanning the solstice sunset angle at the find latitude and a 'sun boat'; widely read as encoding a lunisolar intercalation rule as well as having religious meaning.",
+   "source": {
+    "title": "Wikipedia: Nebra sky disc",
+    "url": "https://en.wikipedia.org/wiki/Nebra_sky_disc"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "1000 BC",
+    "to": "1 BC",
+    "proposed_by": "Rupert Gebhard and Rüdiger Krause (2020, Archäologische Informationen)",
+    "basis": "Argue the looters' find spot and the hoard association are unreliable and that the motifs fit the Iron Age (1st millennium BC) better; rebutted the same year by Ernst Pernicka and colleagues.",
+    "source": {
+     "title": "Goethe University Frankfurt news: New dating of Nebra sky disk (Gebhard & Krause 2020)",
+     "url": "https://aktuelles.uni-frankfurt.de/?p=46047"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "A modern forgery whose patina could be produced with urine, hydrochloric acid and a blowtorch.",
+    "proposed_by": "Peter Schauer (University of Regensburg, 2005)",
+    "source": {
+     "title": "Wikipedia: Nebra sky disc",
+     "url": "https://en.wikipedia.org/wiki/Nebra_sky_disc"
+    }
+   }
+  ],
+  "notes": "Schauer conceded in court he had never handled the disc, and scientific analyses of the corrosion layer support authenticity; the 2020 Iron Age redating was contested by Pernicka et al., and mainstream opinion retains the Early Bronze Age date. Trace-element analyses link the copper to Bischofshofen (Austria), and later work traces the gold of the first phase and the tin to Cornwall."
+ },
+ {
+  "name": "Berlin Gold Hat",
+  "category": "object",
+  "alt_names": [
+   "Berliner Goldhut",
+   "Berlin Golden Hat"
+  ],
+  "enwiki": "Berlin Gold Hat",
+  "wikidata": "Q318813",
+  "kinds": [
+   "metalwork",
+   "ritual_object"
+  ],
+  "material": "sheet gold (gold-silver alloy) with a bronze reinforcing band",
+  "found_at": null,
+  "held_at": "Neues Museum (Museum für Vor- und Frühgeschichte), Berlin",
+  "country": null,
+  "status": "established",
+  "mainstream_date": {
+   "from": "1000 BC",
+   "to": "800 BC",
+   "basis": "No find context; dated by comparison of its ornament and technique with datable Late Bronze Age finds.",
+   "source": {
+    "title": "Wikipedia: Berlin Gold Hat",
+    "url": "https://en.wikipedia.org/wiki/Berlin_Gold_Hat"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The sheet-gold outer covering of a tall conical brimmed headdress, generally thought to be insignia of deities or priests in a Late Bronze Age sun cult.",
+   "source": {
+    "title": "Wikipedia: Gold hat",
+    "url": "https://en.wikipedia.org/wiki/Gold_hat"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The counted rings of its stamped ornament bands encode a lunisolar calendar, allowing conversion between lunar and solar counts of up to 57 months (and by extension the Metonic cycle); whether it was used as a calendar is unresolved.",
+    "proposed_by": "Wilfried Menghin (2000, 2010)",
+    "source": {
+     "title": "Wikipedia (de): Berliner Goldhut",
+     "url": "https://de.wikipedia.org/wiki/Berliner_Goldhut"
+    }
+   }
+  ],
+  "notes": "Bought by the Berlin museum in 1996 from the art trade; the seller cited an anonymous Swiss collection and the findspot is assumed to be southern Germany or Switzerland, so date and context rest on typology only."
+ },
+ {
+  "name": "Schifferstadt golden hat",
+  "category": "object",
+  "alt_names": [
+   "Golden Hat of Schifferstadt",
+   "Goldener Hut von Schifferstadt"
+  ],
+  "enwiki": "Golden Hat of Schifferstadt",
+  "wikidata": "Q326362",
+  "kinds": [
+   "metalwork",
+   "ritual_object"
+  ],
+  "material": "sheet gold (c. 86% gold, 13% silver)",
+  "found_at": {
+   "place": "Field 'Reuschlache', about 1 km north of Schifferstadt, Rhineland-Palatinate, Germany",
+   "lat": 49.4,
+   "lon": 8.3664,
+   "year_found": 1835,
+   "how": "found on 29 April 1835 during farm work, buried upright on a clay slab with three bronze axes leaning against it",
+   "source": {
+    "title": "Wikipedia: Golden Hat of Schifferstadt",
+    "url": "https://en.wikipedia.org/wiki/Golden_Hat_of_Schifferstadt"
+   }
+  },
+  "held_at": "Historisches Museum der Pfalz, Speyer",
+  "country": "Germany",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1400 BC",
+   "to": "1300 BC",
+   "basis": "Three associated bronze axes and comparison with other Bronze Age metalwork.",
+   "source": {
+    "title": "Wikipedia: Golden Hat of Schifferstadt",
+    "url": "https://en.wikipedia.org/wiki/Golden_Hat_of_Schifferstadt"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The oldest of the four known Bronze Age conical gold hats: the gold covering of a ceremonial headdress, assumed to be religious insignia of a sun cult; calendrical functions have also been suggested.",
+   "source": {
+    "title": "Wikipedia: Golden Hat of Schifferstadt",
+    "url": "https://en.wikipedia.org/wiki/Golden_Hat_of_Schifferstadt"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "The careful upright burial is read as a cult deposition; the calendar interpretation developed for the Berlin hat is extended to this group but remains unproven."
+ },
+ {
+  "name": "Avanton gold cone",
+  "category": "object",
+  "alt_names": [
+   "Avanton Gold Cone",
+   "Cône d'Avanton",
+   "Avanton gold hat"
+  ],
+  "enwiki": "Avanton Gold Cone",
+  "wikidata": "Q931751",
+  "kinds": [
+   "metalwork",
+   "ritual_object"
+  ],
+  "material": "sheet gold",
+  "found_at": {
+   "place": "A field near Avanton, about 12 km north of Poitiers, Vienne, France (coordinates are the village's)",
+   "lat": 46.6628,
+   "lon": 0.3036,
+   "year_found": 1844,
+   "how": "found in a field; brim missing",
+   "source": {
+    "title": "Wikipedia: Avanton Gold Cone",
+    "url": "https://en.wikipedia.org/wiki/Avanton_Gold_Cone"
+   }
+  },
+  "held_at": "Musée d'Archéologie nationale, Saint-Germain-en-Laye",
+  "country": "France",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1500 BC",
+   "to": "900 BC",
+   "basis": "No precise dating; published estimates differ: c. 1400 BC (Wikipedia 'Gold hat' list), 1500-1200 BC, and 1000-900 BC (gold.fr; Wikipedia hat cross-references). Originally dated to the Middle Bronze Age.",
+   "source": {
+    "title": "Wikipedia: Gold hat",
+    "url": "https://en.wikipedia.org/wiki/Gold_hat"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "An incomplete Bronze Age conical gold hat of the Schifferstadt type, once taken as a fertility symbol and now grouped with the ceremonial gold hats of a sun cult.",
+   "source": {
+    "title": "Wikipedia: Avanton Gold Cone",
+    "url": "https://en.wikipedia.org/wiki/Avanton_Gold_Cone"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Sources disagree on its date by several centuries; it survives as a 55 cm, 285 g cone without its brim."
+ },
+ {
+  "name": "Ezelsdorf-Buch golden hat",
+  "category": "object",
+  "alt_names": [
+   "Golden Cone of Ezelsdorf-Buch",
+   "Goldblechkegel von Ezelsdorf-Buch"
+  ],
+  "enwiki": "Golden Cone of Ezelsdorf-Buch",
+  "wikidata": "Q881740",
+  "kinds": [
+   "metalwork",
+   "ritual_object"
+  ],
+  "material": "sheet gold (c. 88% gold, 11% silver), bronze reinforcing ring(s)",
+  "found_at": {
+   "place": "Between Ezelsdorf (Middle Franconia) and Buch (Upper Palatinate), Bavaria, Germany",
+   "lat": 49.3254,
+   "lon": 11.3646,
+   "year_found": 1953,
+   "how": "found by accident while removing tree stumps; torn by digging tools and later reconstructed",
+   "source": {
+    "title": "Wikipedia: Golden Cone of Ezelsdorf-Buch",
+    "url": "https://en.wikipedia.org/wiki/Golden_Cone_of_Ezelsdorf-Buch"
+   }
+  },
+  "held_at": "Germanisches Nationalmuseum, Nuremberg",
+  "country": "Germany",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1000 BC",
+   "to": "900 BC",
+   "basis": "Typological comparison with Late Bronze Age material.",
+   "source": {
+    "title": "Wikipedia: Golden Cone of Ezelsdorf-Buch",
+    "url": "https://en.wikipedia.org/wiki/Golden_Cone_of_Ezelsdorf-Buch"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "The tallest known Bronze Age gold hat (c. 88 cm as reconstructed), presumably worn by cult functionaries on ceremonial occasions; calendrical functions have been suggested.",
+   "source": {
+    "title": "Wikipedia: Golden Cone of Ezelsdorf-Buch",
+    "url": "https://en.wikipedia.org/wiki/Golden_Cone_of_Ezelsdorf-Buch"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Recognised as one of the 'golden hats' only in the 1990s; damage during recovery means its original height and brim are uncertain."
+ },
+ {
+  "name": "Baghdad Battery",
+  "category": "object",
+  "alt_names": [
+   "Parthian Battery",
+   "Khujut Rabu jar"
+  ],
+  "enwiki": "Baghdad Battery",
+  "wikidata": "Q643309",
+  "kinds": [
+   "vessel"
+  ],
+  "material": "ceramic jar, copper cylinder, iron rod, bitumen",
+  "found_at": {
+   "place": "Khujut Rabu, near Ctesiphon, east of Baghdad, Iraq",
+   "lat": null,
+   "lon": null,
+   "year_found": 1936,
+   "how": "excavated in 1936 (dig led by Sherif Yousif and Jawad al-Saffar); poorly recorded context",
+   "source": {
+    "title": "Wikipedia: Baghdad Battery",
+    "url": "https://en.wikipedia.org/wiki/Baghdad_Battery"
+   }
+  },
+  "held_at": "Formerly National Museum of Iraq; current whereabouts unknown since 2003",
+  "country": "Iraq",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "150 BC",
+   "to": "AD 650",
+   "basis": "Attributed to the Parthian or Sasanian period; St John Simpson (British Museum) notes the context evidence is weak and the pottery style is Sasanian (224-640).",
+   "source": {
+    "title": "Wikipedia: Baghdad Battery",
+    "url": "https://en.wikipedia.org/wiki/Baghdad_Battery"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Purpose unclear; archaeologists compare it with similar sealed jars from Seleucia and Ctesiphon that held rolled papyrus or other organic material and read them as containers for sacred texts or magical/protective deposits.",
+   "source": {
+    "title": "Wikipedia: Baghdad Battery",
+    "url": "https://en.wikipedia.org/wiki/Baghdad_Battery"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "A galvanic cell, possibly used to electroplate gold onto silver objects or for electrotherapy.",
+    "proposed_by": "Wilhelm König (1938)",
+    "source": {
+     "title": "Wikipedia: Baghdad Battery",
+     "url": "https://en.wikipedia.org/wiki/Baghdad_Battery"
+    }
+   },
+   {
+    "summary": "A weak battery using an acidic electrolyte such as vinegar, too feeble for electroplating but possibly used for mild electrotherapy or electro-acupuncture.",
+    "proposed_by": "Paul T. Keyser (1993)",
+    "source": {
+     "title": "Wikipedia: Baghdad Battery",
+     "url": "https://en.wikipedia.org/wiki/Baghdad_Battery"
+    }
+   }
+  ],
+  "notes": "Replicas with acidic electrolytes produce small voltages (W. Gray, after 1939; MythBusters 2005: 4.33 V from ten cells in series), but no wiring, electroplated objects or electrolyte residues are known, the copper tube cannot be connected, and Paszthory found the bitumen sealing stops current; König's 'electroplated' items appear to be fire-gilded."
+ },
+ {
+  "name": "Saqqara Bird",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Saqqara Bird",
+  "wikidata": "Q2342614",
+  "kinds": [
+   "figurine"
+  ],
+  "material": "sycamore wood",
+  "found_at": {
+   "place": "Tomb of Pa-di-Imen, Saqqara, Egypt (site coordinates)",
+   "lat": 29.8711,
+   "lon": 31.2164,
+   "year_found": 1898,
+   "how": "excavation of the tomb of Pa-di-Imen",
+   "source": {
+    "title": "Wikipedia: Saqqara Bird",
+    "url": "https://en.wikipedia.org/wiki/Saqqara_Bird"
+   }
+  },
+  "held_at": "Egyptian Museum, Cairo",
+  "country": "Egypt",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "200 BC",
+   "to": null,
+   "basis": "Dated to approximately 200 BC.",
+   "source": {
+    "title": "Wikipedia: Saqqara Bird",
+    "url": "https://en.wikipedia.org/wiki/Saqqara_Bird"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A wooden model of a bird (probably a falcon) mounted on a stick, 18 cm wingspan; purpose unknown, with proposals including a cult object, a child's toy, a weather vane or a masthead ornament for sacred boats.",
+   "source": {
+    "title": "Wikipedia: Saqqara Bird",
+    "url": "https://en.wikipedia.org/wiki/Saqqara_Bird"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "A scale model of a glider, showing that ancient Egyptians understood aerodynamics and developed early aircraft.",
+    "proposed_by": "Khalil Messiha (e.g. 'African Experimental Aeronautics: A 2,000-Year-old model glider')",
+    "source": {
+     "title": "Wikipedia: Saqqara Bird",
+     "url": "https://en.wikipedia.org/wiki/Saqqara_Bird"
+    }
+   }
+  ],
+  "notes": "Flight claims rely on replicas in balsa with an added vertical tail; a 2023 CFD study from a 3D scan (Zierow & Lesemann) found a poor glide ratio, a centre of mass behind the neutral point and asymmetric lift, so it could not fly stably."
+ },
+ {
+  "name": "Phaistos Disc",
+  "category": "object",
+  "alt_names": [
+   "Phaistos Disk",
+   "Phaestos Disc"
+  ],
+  "enwiki": "Phaistos Disc",
+  "wikidata": "Q465338",
+  "kinds": [
+   "inscription"
+  ],
+  "material": "fired clay, stamped signs",
+  "found_at": {
+   "place": "Minoan palace of Phaistos, building 101, room 8 basement, Crete, Greece",
+   "lat": 35.0514,
+   "lon": 24.8136,
+   "year_found": 1908,
+   "how": "excavated by Luigi Pernier on 3 July 1908",
+   "source": {
+    "title": "Wikipedia: Phaistos Disc",
+    "url": "https://en.wikipedia.org/wiki/Phaistos_Disc"
+   }
+  },
+  "held_at": "Heraklion Archaeological Museum",
+  "country": "Greece",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "1850 BC",
+   "to": "1600 BC",
+   "basis": "Duhoux (1977), from Pernier's report of an undisturbed Middle Minoan context; Godart (1990) allows anywhere in Middle or Late Minoan times.",
+   "source": {
+    "title": "Wikipedia: Phaistos Disc",
+    "url": "https://en.wikipedia.org/wiki/Phaistos_Disc"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A Minoan clay disc bearing 242 impressions of 45 distinct stamped signs in a spiral on both sides, in an undeciphered script and unknown language; generally accepted as authentic and of Cretan origin.",
+   "source": {
+    "title": "Wikipedia: Phaistos Disc",
+    "url": "https://en.wikipedia.org/wiki/Phaistos_Disc"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "1400 BC",
+    "to": null,
+    "proposed_by": "Jeppesen (1963)",
+    "basis": "Late Minoan (LM II-LM III) dating.",
+    "source": {
+     "title": "Wikipedia: Phaistos Disc",
+     "url": "https://en.wikipedia.org/wiki/Phaistos_Disc"
+    }
+   },
+   {
+    "from": "AD 1908",
+    "to": null,
+    "proposed_by": "Jerome Eisenberg (Minerva, 2008)",
+    "basis": "Argues it is a modern hoax possibly made by the excavator Luigi Pernier.",
+    "source": {
+     "title": "Eisenberg (2008), Minerva addendum on 'The Phaistos Disk: A 100-Year-Old Hoax?' (PDF)",
+     "url": "https://sites.utexas.edu/scripts/files/2016/07/eisenberg_2008a.pdf"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "A modern forgery planted to impress excavation sponsors.",
+    "proposed_by": "Jerome Eisenberg (2008)",
+    "source": {
+     "title": "Eisenberg (2008), Minerva addendum on 'The Phaistos Disk: A 100-Year-Old Hoax?' (PDF)",
+     "url": "https://sites.utexas.edu/scripts/files/2016/07/eisenberg_2008a.pdf"
+    }
+   },
+   {
+    "summary": "A record of astronomical symbols.",
+    "proposed_by": "Leon Pomerance (1976)",
+    "source": {
+     "title": "Wikipedia: Phaistos Disc",
+     "url": "https://en.wikipedia.org/wiki/Phaistos_Disc"
+    }
+   },
+   {
+    "summary": "A document from Atlantis.",
+    "proposed_by": "Axel Hausmann (2002)",
+    "source": {
+     "title": "Wikipedia: Phaistos Disc",
+     "url": "https://en.wikipedia.org/wiki/Phaistos_Disc"
+    }
+   },
+   {
+    "summary": "A votive miniature game board similar to the Egyptian Mehen.",
+    "proposed_by": "Helène Whittaker (2005)",
+    "source": {
+     "title": "Wikipedia: Phaistos Disc",
+     "url": "https://en.wikipedia.org/wiki/Phaistos_Disc"
+    }
+   }
+  ],
+  "notes": "Dozens of decipherments have been proposed (Greek, Luwian, Semitic, Indo-European via Linear A); none is accepted, and the disc has never been thermoluminescence dated. Later Cretan finds with matching signs support authenticity."
+ },
+ {
+  "name": "Lebombo bone",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Lebombo bone",
+  "wikidata": "Q581731",
+  "kinds": [
+   "tool",
+   "counting_device"
+  ],
+  "material": "baboon fibula",
+  "found_at": {
+   "place": "Border Cave, Lebombo Mountains, KwaZulu-Natal, South Africa",
+   "lat": -27.0258,
+   "lon": 31.9889,
+   "year_found": null,
+   "how": "excavations at Border Cave by Peter Beaumont",
+   "source": {
+    "title": "Wikipedia: Lebombo bone",
+    "url": "https://en.wikipedia.org/wiki/Lebombo_bone"
+   }
+  },
+  "held_at": null,
+  "country": "South Africa",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "41,000 BC",
+   "to": "40,000 BC",
+   "basis": "Stated as 42,000-43,000 years old from 24 radiocarbon dates (converted to BC approximately).",
+   "source": {
+    "title": "Wikipedia: Lebombo bone",
+    "url": "https://en.wikipedia.org/wiki/Lebombo_bone"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A notched bone tool about 8 cm long; Beaumont saw the notches as ritual marks, and it is conjectured to be a tally stick, though the purpose of prehistoric notches cannot be determined reliably.",
+   "source": {
+    "title": "Wikipedia: Lebombo bone",
+    "url": "https://en.wikipedia.org/wiki/Lebombo_bone"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "35,000 BC",
+    "to": null,
+    "proposed_by": "Wolfram MathWorld (reference entry)",
+    "basis": "Older/popular figure, no basis given.",
+    "source": {
+     "title": "Wolfram MathWorld: Lebombo Bone",
+     "url": "https://mathworld.wolfram.com/LebomboBone.html"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Its 29 notches suggest a lunar phase counter, possibly used by women to track menstrual cycles.",
+    "proposed_by": "David Darling, The Universal Book of Mathematics",
+    "source": {
+     "title": "Wikipedia: History of ancient numeral systems",
+     "url": "https://en.wikipedia.org/wiki/History_of_ancient_numeral_systems"
+    }
+   }
+  ],
+  "notes": "The bone is broken at one end, so the 29 notches may be part of a longer sequence; Border Cave also yielded other notched bones in a Later Stone Age assemblage dated c. 44,000-42,000 years ago (PNAS 2012)."
+ },
+ {
+  "name": "Ishango bone",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Ishango bone",
+  "wikidata": "Q1077717",
+  "kinds": [
+   "tool",
+   "counting_device"
+  ],
+  "material": "mammal bone with a quartz fragment at one end",
+  "found_at": {
+   "place": "Ishango 'Fisherman Settlement', near the Semliki River outlet of Lake Edward, Democratic Republic of the Congo",
+   "lat": -0.1486,
+   "lon": 29.55,
+   "year_found": 1950,
+   "how": "excavated by Jean de Heinzelin de Braucourt among human remains and stone tools",
+   "source": {
+    "title": "Wikipedia: Ishango bone",
+    "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+   }
+  },
+  "held_at": "Royal Belgian Institute of Natural Sciences, Brussels",
+  "country": "Democratic Republic of the Congo",
+  "status": "contested_interpretation",
+  "mainstream_date": {
+   "from": "20,000 BC",
+   "to": "18,000 BC",
+   "basis": "Re-evaluation of the site dating gives about 20,000 years; radiocarbon dating is complicated by nearby volcanic activity.",
+   "source": {
+    "title": "Wikipedia: Ishango bone",
+    "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "An Upper Palaeolithic engraved bone tool with 168 notches in three columns; often read as a tally or simple counting tool, though non-numerical explanations (e.g. grip marks) are also considered.",
+   "source": {
+    "title": "Wikipedia: Ishango bone",
+    "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "9000 BC",
+    "to": "6500 BC",
+    "proposed_by": "Early estimate after discovery",
+    "basis": "Initial dating of the site.",
+    "source": {
+     "title": "Wikipedia: Ishango bone",
+     "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+    }
+   },
+   {
+    "from": "42,000 BC",
+    "to": null,
+    "proposed_by": "Various analyses cited on Wikipedia",
+    "basis": "Suggested ages up to 44,000 years.",
+    "source": {
+     "title": "Wikipedia: Ishango bone",
+     "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Evidence of arithmetic, with one column showing the primes between 10 and 20.",
+    "proposed_by": "Jean de Heinzelin",
+    "source": {
+     "title": "Wikipedia: Ishango bone",
+     "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+    }
+   },
+   {
+    "summary": "A six-month lunar calendar.",
+    "proposed_by": "Alexander Marshack",
+    "source": {
+     "title": "Wikipedia: Ishango bone",
+     "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+    }
+   },
+   {
+    "summary": "A counting tool using base 12 with sub-bases 3 and 4.",
+    "proposed_by": "Dirk Huylebrouck and Vladimir Pletser",
+    "source": {
+     "title": "Wikipedia: Ishango bone",
+     "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+    }
+   },
+   {
+    "summary": "A woman's record of lunar phases related to the menstrual cycle.",
+    "proposed_by": "Claudia Zaslavsky",
+    "source": {
+     "title": "Wikipedia: Ishango bone",
+     "url": "https://en.wikipedia.org/wiki/Ishango_bone"
+    }
+   }
+  ],
+  "notes": "Critics (e.g. Olivier Keller, Peter Rudman) warn against projecting modern number concepts; a second bone from the same layer shows no mathematically suggestive marks, and Marshack's lunar reading is criticised as pattern-seeking without a test."
+ },
+ {
+  "name": "Coligny calendar",
+  "category": "object",
+  "alt_names": [
+   "Gaulish calendar of Coligny"
+  ],
+  "enwiki": "Coligny calendar",
+  "wikidata": "Q3209",
+  "kinds": [
+   "calendar",
+   "inscription",
+   "metalwork"
+  ],
+  "material": "bronze",
+  "found_at": {
+   "place": "Coligny, Ain, France",
+   "lat": 46.3831,
+   "lon": 5.3461,
+   "year_found": 1897,
+   "how": "found with fragments of a life-size bronze statue (probably Mars); survives as 73 fragments, about 40% of the plaque",
+   "source": {
+    "title": "Wikipedia: Coligny calendar",
+    "url": "https://en.wikipedia.org/wiki/Coligny_calendar"
+   }
+  },
+  "held_at": "Lugdunum - Gallo-Roman Museum of Lyon-Fourvière",
+  "country": "France",
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 100",
+   "to": "AD 200",
+   "basis": "Lettering style and the associated statue; most likely the end of the 2nd century AD, though copying errors suggest the calendar system is older.",
+   "source": {
+    "title": "Wikipedia: Coligny calendar",
+    "url": "https://en.wikipedia.org/wiki/Coligny_calendar"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A peg calendar in the Gaulish language (Latin script) laying out a 5-year lunisolar cycle of 62 lunar months with two intercalary months; the main evidence for an ancient Celtic calendar.",
+   "source": {
+    "title": "Wikipedia: Coligny calendar",
+    "url": "https://en.wikipedia.org/wiki/Coligny_calendar"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Scholars debate whether the 5-year plaque formed part of a 30-year cycle (six 5-year cycles; Ricci 1898, cf. Pliny) or a 19-year Metonic cycle (four 5-year cycles; McKay 2016), and the length of the intercalary months."
+ },
+ {
+  "name": "MUL.APIN tablets",
+  "category": "object",
+  "alt_names": [
+   "MUL.APIN",
+   "The Plough star (series)",
+   "BM 86378"
+  ],
+  "enwiki": "MUL.APIN",
+  "wikidata": "Q83076",
+  "kinds": [
+   "tablet",
+   "text"
+  ],
+  "material": "clay",
+  "found_at": {
+   "place": "Southern Iraq (representative tablet BM 86378; exact findspot unrecorded)",
+   "lat": null,
+   "lon": null,
+   "year_found": null,
+   "how": "BM 86378 was purchased by the British Museum (registered 1899) from Messrs Mann & Bishop",
+   "source": {
+    "title": "British Museum collection: tablet 86378 (MUL.APIN tablet 1), reg. 1899,0610.108",
+    "url": "https://www.britishmuseum.org/collection/object/W_1899-0610-108"
+   }
+  },
+  "held_at": "British Museum (BM 86378, tablet 1); other copies in various collections",
+  "country": "Iraq",
+  "status": "established",
+  "mainstream_date": {
+   "from": "686 BC",
+   "to": "300 BC",
+   "basis": "Surviving copies: earliest dated copy 686 BC, latest c. 300 BC; most scholars place the original compilation around 1000 BC (Hunger and Pingree).",
+   "source": {
+    "title": "Wikipedia: MUL.APIN",
+    "url": "https://en.wikipedia.org/wiki/MUL.APIN"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A two-tablet Babylonian astronomical compendium listing 66 stars and constellations with rising, setting and culmination dates, the Moon's path, planetary periods, intercalation rules and gnomon shadow tables.",
+   "source": {
+    "title": "Wikipedia: MUL.APIN",
+    "url": "https://en.wikipedia.org/wiki/MUL.APIN"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "2300 BC",
+    "to": null,
+    "proposed_by": "Werner Papke; B. L. van der Waerden",
+    "basis": "Earlier compilation date from the star data; criticised by Hunger and Pingree.",
+    "source": {
+     "title": "Wikipedia: MUL.APIN",
+     "url": "https://en.wikipedia.org/wiki/MUL.APIN"
+    }
+   },
+   {
+    "from": "1470 BC",
+    "to": "1270 BC",
+    "proposed_by": "Bradley Schaefer",
+    "basis": "Heliacal rising/setting dates fit the latitude of Assur around 1370 ± 100 BC (de Jong: roughly 1400-1100 BC).",
+    "source": {
+     "title": "Wikipedia: MUL.APIN",
+     "url": "https://en.wikipedia.org/wiki/MUL.APIN"
+    }
+   }
+  ],
+  "alternative_readings": [],
+  "notes": "The observational data use an idealised 360-day year and carry 3-5 day uncertainties, which feeds the debate over when and where the underlying observations were made."
+ },
+ {
+  "name": "Babylonian astronomical diaries",
+  "category": "object",
+  "alt_names": [
+   "Astronomical Diaries"
+  ],
+  "enwiki": "Babylonian astronomical diaries",
+  "wikidata": "Q751861",
+  "kinds": [
+   "tablet",
+   "text"
+  ],
+  "material": "clay",
+  "found_at": {
+   "place": "Babylon, Iraq (collection; individual findspots largely unrecorded)",
+   "lat": 32.5425,
+   "lon": 44.4211,
+   "year_found": null,
+   "how": "texts from Babylon now mostly in the British Museum",
+   "source": {
+    "title": "Livius.org: Astronomical Diaries",
+    "url": "https://www.livius.org/articles/concept/astronomical-diaries/"
+   }
+  },
+  "held_at": "British Museum (most of the several hundred surviving tablets)",
+  "country": "Iraq",
+  "status": "established",
+  "mainstream_date": {
+   "from": "652 BC",
+   "to": "61 BC",
+   "basis": "Dated tablets and astronomical retrocalculation; most date between 400 and 60 BC.",
+   "source": {
+    "title": "Wikipedia: Babylonian astronomical diaries",
+    "url": "https://en.wikipedia.org/wiki/Babylonian_astronomical_diaries"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "Systematic Babylonian records, usually covering 4-6 months each, of nightly astronomical observations plus Euphrates river levels, commodity prices, weather and political events, probably linked to divination.",
+   "source": {
+    "title": "Wikipedia: Babylonian astronomical diaries",
+    "url": "https://en.wikipedia.org/wiki/Babylonian_astronomical_diaries"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Published by Sachs and Hunger (Astronomical Diaries and Related Texts from Babylonia); they are a key source for Achaemenid and Hellenistic history and record e.g. Halley's Comet in 164/163 BC."
+ },
+ {
+  "name": "Merkhet (Science Museum example)",
+  "category": "object",
+  "alt_names": [
+   "Merkhet of Bes",
+   "Science Museum object 1929-585"
+  ],
+  "enwiki": "Merkhet",
+  "wikidata": "Q1648270",
+  "kinds": [
+   "astronomical_instrument",
+   "tool"
+  ],
+  "material": "bronze with electrum inlay; textile; replica plumb bob",
+  "found_at": null,
+  "held_at": "Science Museum, London (1929-585)",
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "600 BC",
+   "to": null,
+   "basis": "Museum catalogue date.",
+   "source": {
+    "title": "Science Museum Group collection: Egyptian Merkhet, object 1929-585",
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co500/egyptian-merkhet"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A plumb-line sighting instrument inscribed for Bes, son of Khonsirtis, an astronomer-priest of Horus of Edfu; used with a sighting rod to fix the meridian, tell the hours at night from star transits, and lay out building axes.",
+   "source": {
+    "title": "Science Museum Group collection: Egyptian Merkhet, object 1929-585",
+    "url": "https://collection.sciencemuseumgroup.org.uk/objects/co500/egyptian-merkhet"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Find site unrecorded (credited to Howard Carter); the Wikidata/Wikipedia entries describe the instrument type, not this specific object. A Berlin merkhet with an astronomical inscription is also known."
+ },
+ {
+  "name": "Valley of the Kings sundial",
+  "category": "object",
+  "alt_names": [
+   "Kings' Valley sundial ostracon"
+  ],
+  "enwiki": null,
+  "wikidata": null,
+  "kinds": [
+   "device",
+   "astronomical_instrument"
+  ],
+  "material": "limestone ostracon with black paint",
+  "found_at": {
+   "place": "Workmen's stone huts, Valley of the Kings, Luxor West Bank, Egypt (site coordinates)",
+   "lat": 25.7403,
+   "lon": 32.6024,
+   "year_found": 2013,
+   "how": "found by a University of Basel team (Susanne Bickel) while clearing the entrance of a tomb",
+   "source": {
+    "title": "ScienceDaily (14 Mar 2013): One of world's oldest sun dials dug up in Kings' Valley (University of Basel)",
+    "url": "https://www.sciencedaily.com/releases/2013/03/130314085052.htm"
+   }
+  },
+  "held_at": null,
+  "country": "Egypt",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1300 BC",
+   "to": "1200 BC",
+   "basis": "13th century BC, from the period of use of the workmen's huts.",
+   "source": {
+    "title": "ScienceDaily (14 Mar 2013): One of world's oldest sun dials dug up in Kings' Valley (University of Basel)",
+    "url": "https://www.sciencedaily.com/releases/2013/03/130314085052.htm"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "One of the oldest known Egyptian sundials: a semicircle divided into 12 sections of about 15 degrees with a central hole for a shadow-casting peg, possibly used to time workmen's hours.",
+   "source": {
+    "title": "Archaeology magazine (15 Mar 2013): Early Egyptian Sundial Discovered",
+    "url": "https://archaeology.org/news/2013/03/15/130315-egypt-valley-kings-workers-sundial/"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "Wikipedia's 'History of timekeeping devices in Egypt' gives about 1500 BC for this dial, which conflicts with the excavators' 13th-century BC date."
+ },
+ {
+  "name": "Lycurgus Cup",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Lycurgus Cup",
+  "wikidata": "Q3000066",
+  "kinds": [
+   "vessel"
+  ],
+  "material": "dichroic glass (colloidal gold-silver nanoparticles); later silver-gilt rim and foot",
+  "found_at": null,
+  "held_at": "British Museum, London (1958,1202.1)",
+  "country": null,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 290",
+   "to": "AD 325",
+   "basis": "Style and cage-cup technique; 'perhaps made in Alexandria or Rome'. British Museum gives 4th century.",
+   "source": {
+    "title": "Wikipedia: Lycurgus Cup",
+    "url": "https://en.wikipedia.org/wiki/Lycurgus_Cup"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A Roman cage cup (diatretum) showing the myth of King Lycurgus, made of dichroic glass that looks green in reflected light and red in transmitted light because of tiny gold-silver nanoparticles.",
+   "source": {
+    "title": "Wikipedia: Lycurgus Cup",
+    "url": "https://en.wikipedia.org/wiki/Lycurgus_Cup"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [],
+  "notes": "The c. 70 nm metal particles can only be seen by transmission electron microscopy; the effect was probably not well understood or controlled by its makers, possibly arising from accidental gold and silver contamination. Early history unknown before c. 1845; acquired by the British Museum from the Rothschild family in 1958."
+ },
+ {
+  "name": "Iron pillar of Delhi",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Iron pillar of Delhi",
+  "wikidata": "Q543419",
+  "kinds": [
+   "metalwork",
+   "inscription"
+  ],
+  "material": "forge-welded high-phosphorus wrought iron",
+  "found_at": {
+   "place": "Qutb complex, Mehrauli, Delhi, India (present location; probably moved from elsewhere, possibly Udayagiri)",
+   "lat": 28.5247,
+   "lon": 77.1851,
+   "year_found": null,
+   "how": "standing monument, moved to Delhi in the 11th-13th centuries (Anangpal Tomar or Iltutmish proposed)",
+   "source": {
+    "title": "Wikipedia: Iron pillar of Delhi",
+    "url": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi"
+   }
+  },
+  "held_at": "In situ, Qutb Minar complex, Delhi",
+  "country": "India",
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 375",
+   "to": "AD 415",
+   "basis": "Sanskrit inscription of King Chandra, identified with Gupta emperor Chandragupta II (r. c. 375-415) on palaeographic and other grounds.",
+   "source": {
+    "title": "Wikipedia: Iron pillar of Delhi",
+    "url": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 7.21 m, over-6-tonne Gupta-period iron column (a Vishnu standard) whose corrosion resistance comes from a protective passive film (misawite, then crystalline iron hydrogen phosphate) favoured by its high phosphorus content.",
+   "source": {
+    "title": "Veazey (2005), Chemistry International (IUPAC): the Delhi iron pillar and Balasubramaniam's work",
+    "url": "https://old.iupac.org/publications/ci/2005/2706/3_veazey.html"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "Its supposed absence of rust and unknown manufacture were cited as evidence of extraterrestrial visitation.",
+    "proposed_by": "Erich von Däniken (Chariots of the Gods?, 1969)",
+    "source": {
+     "title": "Wikipedia: Iron pillar of Delhi",
+     "url": "https://en.wikipedia.org/wiki/Iron_pillar_of_Delhi"
+    }
+   }
+  ],
+  "notes": "Von Däniken said in 1974 he no longer considered it a mystery after being told it does rust and its manufacture is understood; Balasubramaniam's metallurgical studies explain the slow corrosion, and 2009 research found corrosion developing evenly over the surface."
+ },
+ {
+  "name": "Trundholm sun chariot",
+  "category": "object",
+  "alt_names": [
+   "Solvognen"
+  ],
+  "enwiki": "Trundholm sun chariot",
+  "wikidata": "Q1137682",
+  "kinds": [
+   "metalwork",
+   "ritual_object"
+  ],
+  "material": "bronze, gold leaf on one face of the disc",
+  "found_at": {
+   "place": "Trundholm Mose (bog), Odsherred, north-west Zealand, Denmark",
+   "lat": 55.9167,
+   "lon": 11.6167,
+   "year_found": 1902,
+   "how": "found in a peat bog in 1902 (when it was first ploughed, per the National Museum of Denmark); 21 further parts recovered in 1998",
+   "source": {
+    "title": "Wikipedia: Trundholm sun chariot",
+    "url": "https://en.wikipedia.org/wiki/Trundholm_sun_chariot"
+   }
+  },
+  "held_at": "National Museum of Denmark, Copenhagen",
+  "country": "Denmark",
+  "status": "established",
+  "mainstream_date": {
+   "from": "1500 BC",
+   "to": "1300 BC",
+   "basis": "About 1400 BC, Montelius period II (c. 1500-1300 BC).",
+   "source": {
+    "title": "Wikipedia: Trundholm sun chariot",
+    "url": "https://en.wikipedia.org/wiki/Trundholm_sun_chariot"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A Nordic Bronze Age cult model of a divine horse drawing the sun across the sky; the disc is gilded on one side only, often read as the day and night sides of the sun.",
+   "source": {
+    "title": "Wikipedia: Trundholm sun chariot",
+    "url": "https://en.wikipedia.org/wiki/Trundholm_sun_chariot"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The ornament on both faces of the disc numerically encodes the 19-year lunisolar Metonic cycle.",
+    "proposed_by": "Christoph Sommerfeld",
+    "source": {
+     "title": "Wikipedia: Trundholm sun chariot",
+     "url": "https://en.wikipedia.org/wiki/Trundholm_sun_chariot"
+    }
+   }
+  ],
+  "notes": "Coordinates are the approximate bog location given on Wikipedia. Comparable discs (Cooke disc, Ireland) suggest similar wheeled sun models elsewhere."
+ },
+ {
+  "name": "Dresden Codex",
+  "category": "object",
+  "alt_names": [
+   "Codex Dresdensis",
+   "Mscr. Dresd. R 310"
+  ],
+  "enwiki": "Dresden Codex",
+  "wikidata": "Q200944",
+  "kinds": [
+   "text",
+   "calendar"
+  ],
+  "material": "amate (fig-bark) paper, painted with black, red and other pigments",
+  "found_at": {
+   "place": "Vienna, Austria (acquired from a private owner; Maya place of origin, probably the Chichen Itza region of Yucatán, Mexico)",
+   "lat": null,
+   "lon": null,
+   "year_found": 1739,
+   "how": "purchased by Johann Christian Götze for the Royal Library at Dresden",
+   "source": {
+    "title": "Wikipedia: Dresden Codex",
+    "url": "https://en.wikipedia.org/wiki/Dresden_Codex"
+   }
+  },
+  "held_at": "Saxon State and University Library (SLUB), Dresden",
+  "country": "Mexico",
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1200",
+   "to": "AD 1250",
+   "basis": "J. Eric S. Thompson's estimate; other estimates range from the 11th-12th centuries to no later than 1345 (Satterthwaite); thought to copy an earlier original.",
+   "source": {
+    "title": "Wikipedia: Dresden Codex",
+    "url": "https://en.wikipedia.org/wiki/Dresden_Codex"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A 78-page Maya screenfold book of almanacs and astronomical tables, including Venus and eclipse tables tied to the 260-day calendar, ritual and divinatory content.",
+   "source": {
+    "title": "Wikipedia: Dresden Codex",
+    "url": "https://en.wikipedia.org/wiki/Dresden_Codex"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "The flood scene on its final page (p. 74) depicts the end of the world, later linked by 2012-apocalypse proponents to the 13.0.0.0.0 Long Count date of December 2012.",
+    "proposed_by": "Ernst Förstemann (1906, 'end of the world'); 2012 phenomenon authors",
+    "source": {
+     "title": "FAMSI, Mark Van Stone, '2012' questions and comments",
+     "url": "https://www.famsi.org/research/vanstone/2012/comments.html"
+    }
+   }
+  ],
+  "notes": "Mayanists such as Mark Van Stone note the codex has no reference to the 2012 date and that the final page shows no destruction of people; the codex was water-damaged in World War II. 'Country' gives the presumed place of origin."
+ },
+ {
+  "name": "Salamis Tablet",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Salamis Tablet",
+  "wikidata": "Q1714587",
+  "kinds": [
+   "counting_device"
+  ],
+  "material": "white marble",
+  "found_at": {
+   "place": "Salamis Island, Greece (island coordinates)",
+   "lat": 37.9333,
+   "lon": 23.5,
+   "year_found": 1846,
+   "how": "discovered on the island of Salamis",
+   "source": {
+    "title": "Wikipedia: Salamis Tablet",
+    "url": "https://en.wikipedia.org/wiki/Salamis_Tablet"
+   }
+  },
+  "held_at": "Epigraphical Museum, Athens",
+  "country": "Greece",
+  "status": "established",
+  "mainstream_date": {
+   "from": "300 BC",
+   "to": null,
+   "basis": "Dated to around 300 BC.",
+   "source": {
+    "title": "Wikipedia: Salamis Tablet",
+    "url": "https://en.wikipedia.org/wiki/Salamis_Tablet"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A marble counting board (c. 150 x 75 cm), a precursor of the abacus, on which pebbles were moved along ruled lines labelled with Greek acrophonic numerals; first thought to be a gaming board.",
+   "source": {
+    "title": "Wikipedia: Salamis Tablet",
+    "url": "https://en.wikipedia.org/wiki/Salamis_Tablet"
+   }
+  },
+  "alternative_dates": [],
+  "alternative_readings": [
+   {
+    "summary": "Counters on either side of the dividing line represented positive and negative quantities, and the two ruled areas worked like the exponent and mantissa of a floating-point number.",
+    "proposed_by": "Stephen Stephenson (retired engineer)",
+    "source": {
+     "title": "Wikipedia: Salamis Tablet",
+     "url": "https://en.wikipedia.org/wiki/Salamis_Tablet"
+    }
+   }
+  ],
+  "notes": "The exact method of use is unknown; reconstructions are by analogy with medieval European counting boards."
+ },
+ {
+  "name": "Kish tablet",
+  "category": "object",
+  "alt_names": [],
+  "enwiki": "Kish tablet",
+  "wikidata": "Q2574855",
+  "kinds": [
+   "tablet",
+   "inscription"
+  ],
+  "material": "limestone",
+  "found_at": {
+   "place": "Kish (Tell al-Uhaymir), Babylon Governorate, Iraq",
+   "lat": 32.5403,
+   "lon": 44.6047,
+   "year_found": null,
+   "how": "excavated at Kish",
+   "source": {
+    "title": "Wikipedia: Kish tablet",
+    "url": "https://en.wikipedia.org/wiki/Kish_tablet"
+   }
+  },
+  "held_at": "Iraq Museum, Baghdad (plaster cast in the Ashmolean Museum, Oxford)",
+  "country": "Iraq",
+  "status": "established",
+  "mainstream_date": {
+   "from": "3200 BC",
+   "to": "3000 BC",
+   "basis": "Late Uruk period.",
+   "source": {
+    "title": "Wikipedia: Kish tablet",
+    "url": "https://en.wikipedia.org/wiki/Kish_tablet"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "A limestone tablet with purely pictographic signs possibly related to proto-cuneiform; undeciphered and not shown to record any known language.",
+   "source": {
+    "title": "Wikipedia: Kish tablet",
+    "url": "https://en.wikipedia.org/wiki/Kish_tablet"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "3500 BC",
+    "to": null,
+    "proposed_by": "Popular media (e.g. Open Culture, 2024)",
+    "basis": "Presented as 'the oldest written text in the world'; no dating basis cited.",
+    "source": {
+     "title": "Open Culture (Nov 2024): Behold the Oldest Written Text in the World: The Kish Tablet, Circa 3500 BC",
+     "url": "https://openculture.com/2024/11/behold-the-oldest-written-text-in-the-world-the-kish-tablet-circa-3500-bc.html"
+    }
+   }
+  ],
+  "alternative_readings": [],
+  "notes": "Not to be confused with the Scheil dynastic tablet, also called the Kish tablet."
+ },
+ {
+  "name": "Venus tablet of Ammisaduqa",
+  "category": "object",
+  "alt_names": [
+   "Enuma Anu Enlil Tablet 63",
+   "K.160"
+  ],
+  "enwiki": "Venus tablet of Ammisaduqa",
+  "wikidata": "Q1309635",
+  "kinds": [
+   "tablet",
+   "text"
+  ],
+  "material": "clay",
+  "found_at": {
+   "place": "Kouyunjik (Nineveh), Library of Ashurbanipal, Iraq",
+   "lat": 36.3594,
+   "lon": 43.1528,
+   "year_found": 1850,
+   "how": "excavated by Austen Henry Layard",
+   "source": {
+    "title": "Biblical Archaeology Society: The Venus Tablets (sidebar)",
+    "url": "https://library.biblicalarchaeology.org/sidebar/the-venus-tablets/"
+   }
+  },
+  "held_at": "British Museum (K.160); about 20 copies known",
+  "country": "Iraq",
+  "status": "established",
+  "mainstream_date": {
+   "from": "700 BC",
+   "to": "601 BC",
+   "basis": "K.160 is a 7th-century BC Neo-Assyrian copy; the oldest copy (Source B, found at Kish in 1924) was copied from a Babylon tablet in 720-704 BC; the observations are attributed to the reign of Ammisaduqa (mid-17th century BC on the Middle Chronology).",
+   "source": {
+    "title": "Wikipedia: Venus tablet of Ammisaduqa",
+    "url": "https://en.wikipedia.org/wiki/Venus_tablet_of_Ammisaduqa"
+   }
+  },
+  "mainstream_reading": {
+   "summary": "An omen text recording first and last visibilities of Venus over 21 years, used by historians to anchor Old Babylonian chronology.",
+   "source": {
+    "title": "Wikipedia: Venus tablet of Ammisaduqa",
+    "url": "https://en.wikipedia.org/wiki/Venus_tablet_of_Ammisaduqa"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "1702 BC",
+    "to": null,
+    "proposed_by": "High Chronology",
+    "basis": "Start of the Venus observations under a high chronology (Middle: 1646 BC; Low: 1582 BC).",
+    "source": {
+     "title": "Wikipedia: Venus tablet of Ammisaduqa",
+     "url": "https://en.wikipedia.org/wiki/Venus_tablet_of_Ammisaduqa"
+    }
+   },
+   {
+    "from": "1550 BC",
+    "to": null,
+    "proposed_by": "Vahe Gurzadyan; Gasche et al. (Ultra-Low Chronology, 1998)",
+    "basis": "Reanalysis of the Venus data and lunar eclipses gives a chronology 96 years shorter than the Middle Chronology.",
+    "source": {
+     "title": "Gurzadyan, 'Astronomy and the Fall of Babylon' (arXiv:physics/0311114)",
+     "url": "https://arxiv.org/abs/physics/0311114"
+    }
+   }
+  ],
+  "alternative_readings": [
+   {
+    "summary": "Scribal irregularities in the record show that Venus' orbit was perturbed in historical times, supporting his theory that Venus was a recent comet-like body.",
+    "proposed_by": "Immanuel Velikovsky (Worlds in Collision, 1950)",
+    "source": {
+     "title": "Wikipedia mirror (2008 snapshot): Venus tablet of Ammisaduqa",
+     "url": "https://wikipedia.classicistranieri.com/en/articles/v/e/n/Venus_tablet_of_Ammisaduqa_29b8.html"
+    }
+   }
+  ],
+  "notes": "Some entries (years 13 and 21) are physically impossible and treated as copying errors; uncertainty in Earth's rotation slowdown and refraction affects which chronology fits best."
+ }
+]

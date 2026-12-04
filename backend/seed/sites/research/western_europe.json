@@ -1,0 +1,1182 @@
+[
+ {
+  "name": "Ménec alignments (Carnac)",
+  "alt_names": [
+   "Alignements du Ménec",
+   "Le Ménec"
+  ],
+  "enwiki": null,
+  "wikidata": "Q2179460",
+  "country": "France",
+  "kinds": [
+   "stone_row",
+   "enclosure"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4500 BC",
+   "to": "3300 BC",
+   "basis": "General Neolithic dating given for the Carnac alignments as a whole ('probably around 3300 BC', some 'as early as 4500 BC'); no alignment-specific absolute date found",
+   "source": {
+    "title": "Carnac stones (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Carnac_stones"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "10000 BC",
+    "to": null,
+    "proposed_by": "Marcel Baudouin (1914)",
+    "basis": "Claimed construction age of 12,000 years before present for the Ménec alignment (converted here only approximately to a BC date); reported in French Wikipedia's 'Alignements de Carnac' (note 5) without detail of the method",
+    "source": {
+     "title": "Alignements de Carnac (French Wikipedia)",
+     "url": "https://fr.wikipedia.org/wiki/Alignements_de_Carnac"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "rows of the Ménec and Kermario alignments (range given as N 50–75°)",
+    "azimuth_deg": null,
+    "azimuth_range_deg": [
+     50,
+     75
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Alignement de Kerlescan (French Wikipedia; cites Sellier 1991, Revue archéologique de l'Ouest 8)",
+     "url": "https://fr.wikipedia.org/wiki/Alignement_de_Kerlescan"
+    }
+   },
+   {
+    "feature": "general axis of the Carnac alignment complex (whole group, SW–NE)",
+    "azimuth_deg": 65.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Alignements de Carnac (French Wikipedia), citing Lageat, Sellier & Twidale 1994, Géographie physique et Quaternaire 48(1), p. 109",
+     "url": "https://fr.wikipedia.org/wiki/Alignements_de_Carnac"
+    }
+   }
+  ],
+  "notes": "About 1,050 menhirs in 11 converging rows roughly 950–1,165 m long, with an egg-shaped enclosure of 71 stones at the western end; part of the Carnac complex. No site-specific absolute date has been published in the sources consulted; early astronomical datings (Baudouin 1914) are far older than the Neolithic consensus. No English Wikipedia article of its own (covered in 'Carnac stones').",
+  "lat": 47.593333,
+  "lon": -3.079722,
+  "coordinates_from": "Wikidata Q2179460 (P625)"
+ },
+ {
+  "name": "Kermario alignments (Carnac)",
+  "alt_names": [
+   "Alignements de Kermario"
+  ],
+  "enwiki": null,
+  "wikidata": "Q1739286",
+  "country": "France",
+  "kinds": [
+   "stone_row"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4500 BC",
+   "to": "3300 BC",
+   "basis": "General Neolithic dating given for the Carnac alignments as a whole ('probably around 3300 BC', some 'as early as 4500 BC'); no alignment-specific absolute date found",
+   "source": {
+    "title": "Carnac stones (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Carnac_stones"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "6000 BC",
+    "to": null,
+    "proposed_by": "Marcel Baudouin (1914)",
+    "basis": "Claimed construction age of 8,000 years before present for the Kermario alignment (converted here only approximately to a BC date); reported in French Wikipedia's 'Alignements de Carnac' (note 5) without detail of the method",
+    "source": {
+     "title": "Alignements de Carnac (French Wikipedia)",
+     "url": "https://fr.wikipedia.org/wiki/Alignements_de_Carnac"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "rows of the Ménec and Kermario alignments (range given as N 50–75°)",
+    "azimuth_deg": null,
+    "azimuth_range_deg": [
+     50,
+     75
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Alignement de Kerlescan (French Wikipedia; cites Sellier 1991, Revue archéologique de l'Ouest 8)",
+     "url": "https://fr.wikipedia.org/wiki/Alignement_de_Kerlescan"
+    }
+   },
+   {
+    "feature": "general axis of the Carnac alignment complex (whole group, SW–NE)",
+    "azimuth_deg": 65.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Alignements de Carnac (French Wikipedia), citing Lageat, Sellier & Twidale 1994, Géographie physique et Quaternaire 48(1), p. 109",
+     "url": "https://fr.wikipedia.org/wiki/Alignements_de_Carnac"
+    }
+   }
+  ],
+  "notes": "982 menhirs (Le Rouzic) in ten rows about 1,100 m long running SW–NE, stones decreasing in size toward the east. Alexander Thom surveyed the Carnac rows and proposed geometric and astronomical interpretations, later challenged by Heggie and Ruggles. No English Wikipedia article of its own (covered in 'Carnac stones').",
+  "lat": 47.598056,
+  "lon": -3.062222,
+  "coordinates_from": "Wikidata Q1739286 (P625)"
+ },
+ {
+  "name": "Kerlescan alignments (Carnac)",
+  "alt_names": [
+   "Alignements de Kerlescan"
+  ],
+  "enwiki": null,
+  "wikidata": "Q1739261",
+  "country": "France",
+  "kinds": [
+   "stone_row",
+   "enclosure"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4500 BC",
+   "to": "3300 BC",
+   "basis": "General Neolithic dating given for the Carnac alignments as a whole ('probably around 3300 BC', some 'as early as 4500 BC'); no alignment-specific absolute date found",
+   "source": {
+    "title": "Carnac stones (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Carnac_stones"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "4000 BC",
+    "to": null,
+    "proposed_by": "Marcel Baudouin (1914)",
+    "basis": "Claimed construction age of 6,000 years before present for the Kerlescan alignment (converted here only approximately to a BC date); reported in French Wikipedia's 'Alignements de Carnac' (note 5) without detail of the method",
+    "source": {
+     "title": "Alignements de Carnac (French Wikipedia)",
+     "url": "https://fr.wikipedia.org/wiki/Alignements_de_Carnac"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "13 rows of menhirs, ESE–WNW (range given as N 100–120°)",
+    "azimuth_deg": null,
+    "azimuth_range_deg": [
+     100,
+     120
+    ],
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Alignement de Kerlescan (French Wikipedia; cites Sellier 1991, Revue archéologique de l'Ouest 8)",
+     "url": "https://fr.wikipedia.org/wiki/Alignement_de_Kerlescan"
+    }
+   }
+  ],
+  "notes": "Thirteen rows (Le Rouzic counted 540 menhirs; fewer than 300 counted recently) with a rectangular enclosure of 39 stones at the western end; the best-preserved Carnac alignment and oriented differently from Ménec and Kermario. No English Wikipedia article of its own (covered in 'Carnac stones').",
+  "lat": 47.604368,
+  "lon": -3.049853,
+  "coordinates_from": "Wikidata Q1739261 (P625)"
+ },
+ {
+  "name": "Grand Menhir Brisé (Er Grah)",
+  "alt_names": [
+   "Broken Menhir of Er Grah",
+   "Men er Hroëc'h",
+   "Locmariaquer megaliths"
+  ],
+  "enwiki": "Locmariaquer megaliths",
+  "wikidata": "Q508651",
+  "country": "France",
+  "kinds": [
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4700 BC",
+   "to": null,
+   "basis": "Erected around 4700 BC with about 18 other blocks nearby; thought to have been broken around 4000 BC",
+   "source": {
+    "title": "Locmariaquer megaliths (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Locmariaquer_megaliths"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "menhir as a proposed universal lunar foresight viewed from distant backsights (Alexander Thom's hypothesis)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "lunar standstill moonrises/moonsets (multiple sightlines)",
+    "source": {
+     "title": "Hadingham, E. (1981) 'The lunar observatory hypothesis at Carnac: a reconsideration', Antiquity 55(213): 35–42",
+     "url": "https://www.cambridge.org/core/product/80AEF694CEBAE329FF5C8B1B15B94803"
+    }
+   }
+  ],
+  "notes": "A 20.6 m, roughly 330-tonne menhir, now lying broken beside the Er Grah long mound and the Table des Marchand. Thom's idea that it served as a lunar foresight across the Gulf of Morbihan was re-examined in the field by Hadingham (1981), who found it seriously doubtful.",
+  "lat": 47.571306,
+  "lon": -2.950222,
+  "coordinates_from": "Wikidata Q508651 (P625)"
+ },
+ {
+  "name": "Table des Marchand",
+  "alt_names": [
+   "Table des Marchands",
+   "Dolmen de la Table des Marchand"
+  ],
+  "enwiki": null,
+  "wikidata": "Q991810",
+  "country": "France",
+  "kinds": [
+   "dolmen",
+   "passage_tomb",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3900 BC",
+   "to": "3800 BC",
+   "basis": "Construction of the dolmen and cairn placed at the start of the 4th millennium BC; adopted dating 3900–3800 BC",
+   "source": {
+    "title": "Table des Marchand (techno-science.net glossary, mirroring French Wikipedia)",
+    "url": "https://www.techno-science.net/glossaire-definition/Table-des-Marchand.html"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Passage tomb at Locmariaquer, about 12 m long on a roughly north–south axis with its entrance on the south-east side; its carved capstone is a re-used stone, said to come from a broken decorated menhir. No measured azimuth found. No separate English Wikipedia article (covered in 'Locmariaquer megaliths').",
+  "lat": 47.571611,
+  "lon": -2.949778,
+  "coordinates_from": "Wikidata Q991810 (P625)"
+ },
+ {
+  "name": "Gavrinis",
+  "alt_names": [
+   "Cairn de Gavrinis"
+  ],
+  "enwiki": "Gavrinis",
+  "wikidata": "Q1496494",
+  "country": "France",
+  "kinds": [
+   "passage_tomb",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4200 BC",
+   "to": "4000 BC",
+   "basis": "Radiocarbon dates for construction (Cassen et al. 2014, PAST 77); use ceased c. 3000 BC when the entrance was sealed",
+   "source": {
+    "title": "Gavrinis (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Gavrinis"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "sightline from Stone 19 (left of chamber entrance) to Stone 1",
+    "azimuth_deg": 128.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "midwinter sunrise",
+    "source": {
+     "title": "Aubrey Burl, Megalithic Brittany (1985), as quoted on knowth.com 'Gavrinis'",
+     "url": "https://www.knowth.com/gavrinis.htm"
+    }
+   },
+   {
+    "feature": "passage main axis",
+    "azimuth_deg": 134.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "major southern moonrise (lunar)",
+    "source": {
+     "title": "Aubrey Burl, Megalithic Brittany (1985), as quoted on knowth.com 'Gavrinis'",
+     "url": "https://www.knowth.com/gavrinis.htm"
+    }
+   }
+  ],
+  "notes": "Passage tomb on an island in the Gulf of Morbihan with a 14 m passage lined by 29 orthostats, 23 of them densely carved. Burl reported a solar line and a lunar line within the passage; neither is a formally published survey azimuth in the sources consulted.",
+  "lat": 47.5734,
+  "lon": -2.89803,
+  "coordinates_from": "Wikidata Q1496494 (P625)"
+ },
+ {
+  "name": "Barnenez",
+  "alt_names": [
+   "Cairn de Barnenez",
+   "Cairn of Barnenez",
+   "Great Cairn of Barnenez"
+  ],
+  "enwiki": "Barnenez",
+  "wikidata": "Q808456",
+  "country": "France",
+  "kinds": [
+   "cairn",
+   "passage_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4850 BC",
+   "to": "4000 BC",
+   "basis": "Radiocarbon dates: first phase 4850–4250 BC, second-phase extension 4450–4000 BC (Wikipedia citing Hoskin 2003, JHA 34)",
+   "source": {
+    "title": "Barnenez (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Barnenez"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "general orientation of the primary cairn",
+    "azimuth_deg": 70.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Cairn de Barnenez (French Wikipedia), citing Giot, Barnenez, Carn, Guennoc (1987)",
+     "url": "https://fr.wikipedia.org/wiki/Cairn_de_Barnenez"
+    }
+   },
+   {
+    "feature": "general orientation of the secondary cairn",
+    "azimuth_deg": 57.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "Cairn de Barnenez (French Wikipedia), citing Giot, Barnenez, Carn, Guennoc (1987)",
+     "url": "https://fr.wikipedia.org/wiki/Cairn_de_Barnenez"
+    }
+   }
+  ],
+  "notes": "A 72–75 m stepped cairn on the Bay of Morlaix built in two phases, covering 11 parallel passage graves that all open to the south-south-east; among the oldest megalithic monuments in Europe. The azimuths listed are for the cairns' long axes, not the passages.",
+  "lat": 48.6675,
+  "lon": -3.858611,
+  "coordinates_from": "Wikidata Q808456 (P625)"
+ },
+ {
+  "name": "Tumulus of Bougon",
+  "alt_names": [
+   "Tumulus de Bougon",
+   "Bougon necropolis"
+  ],
+  "enwiki": "Tumulus of Bougon",
+  "wikidata": "Q1310277",
+  "country": "France",
+  "kinds": [
+   "passage_tomb",
+   "chamber_tomb",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4940 BC",
+   "to": "3975 BC",
+   "basis": "Twenty radiocarbon dates (University of Lyon) define six phases; the round chambers F0 and E1 were built 4940–4530 and 4940–4395 BC, the quadrangular dolmens (A, B, F2) built and used c. 4357–3975 BC; reuse continued until 2580–2340 BC (Mohen & Scarre 2002)",
+   "source": {
+    "title": "Tumulus de Bougon (French Wikipedia)",
+    "url": "https://fr.wikipedia.org/wiki/Tumulus_de_Bougon"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A necropolis of five long and round mounds (A, B, C, E, F) in Deux-Sèvres, among the oldest dated megalithic tombs in Europe. Passages of E and F open east or north and those of A, B and C south or east; no measured azimuths found.",
+  "lat": 46.374,
+  "lon": -0.0675,
+  "coordinates_from": "Wikidata Q1310277 (P625)"
+ },
+ {
+  "name": "Dolmen de Bagneux",
+  "alt_names": [
+   "Grand Dolmen de Bagneux"
+  ],
+  "enwiki": "Dolmen de Bagneux",
+  "wikidata": "Q1235906",
+  "country": "France",
+  "kinds": [
+   "dolmen",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": null,
+   "basis": "General Neolithic attribution ('likely ... c. 3000 BC'); no site-specific radiocarbon date found",
+   "source": {
+    "title": "Dolmen de Bagneux (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Dolmen_de_Bagneux"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "One of the largest dolmens in France, at Saumur: a chamber about 17.3 m long and up to 5.4 m wide built of sandstone slabs. It opens to the south-east like most Anjou dolmens; no measured azimuth found.",
+  "lat": 47.243083,
+  "lon": -0.094861,
+  "coordinates_from": "Wikidata Q1235906 (P625)"
+ },
+ {
+  "name": "Menhir de Champ-Dolent",
+  "alt_names": [
+   "Champ-Dolent menhir"
+  ],
+  "enwiki": "Menhir de Champ-Dolent",
+  "wikidata": "Q2661337",
+  "country": "France",
+  "kinds": [
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "5000 BC",
+   "to": "4000 BC",
+   "basis": "Not precisely dated; general estimate that Brittany's menhirs were erected c. 5000–4000 BC",
+   "source": {
+    "title": "Menhir de Champ-Dolent (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Menhir_de_Champ-Dolent"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A granite menhir about 9.3–9.5 m tall near Dol-de-Bretagne, one of the tallest in Brittany. Local legends attach to it, but it has no direct date and no published orientation claim was found.",
+  "lat": 48.53531,
+  "lon": -1.73936,
+  "coordinates_from": "Wikidata Q2661337 (P625)"
+ },
+ {
+  "name": "Kercado tumulus",
+  "alt_names": [
+   "Dolmen de Kercado",
+   "Tumulus de Kercado"
+  ],
+  "enwiki": "Kercado tumulus",
+  "wikidata": "Q2459716",
+  "country": "France",
+  "kinds": [
+   "passage_tomb",
+   "cairn"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "5200 BC",
+   "to": "4360 BC",
+   "basis": "Radiocarbon date on charcoal collected by Le Rouzic; L'Helgouach (1965) doubted dates from old excavations but later (1979) accepted a date of 4670 BC (5840 ± 300 BP, SA 95)",
+   "source": {
+    "title": "Kercado tumulus (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Kercado_tumulus"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A round cairn about 30 m across near Carnac covering a passage grave that opens to the south-south-east, ringed by small menhirs. The early radiocarbon date rests on old excavation material; no measured azimuth found.",
+  "lat": 47.595833,
+  "lon": -3.053889,
+  "coordinates_from": "Wikidata Q2459716 (P625)"
+ },
+ {
+  "name": "Dolmen of Menga",
+  "alt_names": [
+   "Dolmen de Menga",
+   "Menga"
+  ],
+  "enwiki": "Dolmen of Menga",
+  "wikidata": "Q1143218",
+  "country": "Spain",
+  "kinds": [
+   "dolmen",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4000 BC",
+   "to": "3000 BC",
+   "basis": "ICOMOS: 'Menga was built during the 4th millennium cal. BCE' (Wikipedia gives c. 3750–3650 BC)",
+   "source": {
+    "title": "ICOMOS evaluation: Antequera Dolmens Site (Spain) No 1501 (2016)",
+    "url": "https://whc.unesco.org/document/152811"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "chamber/corridor axis",
+    "azimuth_deg": 45.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "Peña de los Enamorados (terrestrial landmark, Matacabras rock shelter)",
+    "source": {
+     "title": "Menga Dolmen, Antequera (Bob Cromwell travel page; no survey source named)",
+     "url": "https://cromwell-intl.com/travel/spain/antequera/menga-dolmen/"
+    }
+   },
+   {
+    "feature": "chamber/corridor axis (Hoskin's survey)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "Peña de los Enamorados; faces north-east, further north than the sun ever rises",
+    "source": {
+     "title": "Michael Hoskin, interpreter of a prehistoric code written in stone and stars (Fundación Descubre, 2017)",
+     "url": "https://idescubre.fundaciondescubre.es/noticias/michael-hoskin-interpreter-of-a-prehistoric-code-written-in-stone-and-stars/"
+    }
+   },
+   {
+    "feature": "entrance axis (geometric analysis)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunrise (axis described as slightly shifted from it) and Peña de los Enamorados",
+    "source": {
+     "title": "Lozano et al. (2014) 'Prehistoric engineering and astronomy of the great Menga Dolmen', Journal of Archaeological Science 41: 759–771",
+     "url": "https://www.academia.edu/10225993"
+    }
+   }
+  ],
+  "notes": "A huge gallery-like dolmen, about 27.5 m long, built from about 32 megaliths, the largest about 180 tonnes. Its unusual north-east orientation toward the Peña de los Enamorados is widely cited (Hoskin) as a terrestrial rather than celestial target. A numeric 45° azimuth was found only on a secondary web page.",
+  "lat": 37.024016,
+  "lon": -4.548457,
+  "coordinates_from": "Wikidata Q1143218 (P625)"
+ },
+ {
+  "name": "Dolmen of Viera",
+  "alt_names": [
+   "Dolmen de Viera"
+  ],
+  "enwiki": "Dolmen de Viera",
+  "wikidata": "Q963503",
+  "country": "Spain",
+  "kinds": [
+   "dolmen",
+   "passage_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3510 BC",
+   "to": "3020 BC",
+   "basis": "Copper Age, 3510–3020 BC approx. (Fernández Ruiz & Márquez Romero 2010, official site guide); ICOMOS gives 'last third of the 4th millennium BCE'",
+   "source": {
+    "title": "Dolmen de Viera (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Dolmen_de_Viera"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "corridor axis",
+    "azimuth_deg": 96.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "sunrise (slightly south of east)",
+    "source": {
+     "title": "Dolmen de Viera (English Wikipedia), citing Junta de Andalucía site guide",
+     "url": "https://en.wikipedia.org/wiki/Dolmen_de_Viera"
+    }
+   },
+   {
+    "feature": "corridor axis (Hoskin)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunrise",
+    "source": {
+     "title": "Michael Hoskin, interpreter of a prehistoric code written in stone and stars (Fundación Descubre, 2017)",
+     "url": "https://idescubre.fundaciondescubre.es/noticias/michael-hoskin-interpreter-of-a-prehistoric-code-written-in-stone-and-stars/"
+    }
+   }
+  ],
+  "notes": "A passage dolmen with a corridor of just over 21 m in a 50 m mound, part of the Antequera Dolmens World Heritage Site. Its orientation is the conventional sunrise type, unlike Menga's; one popular guide also claims a summer-solstice illumination.",
+  "lat": 37.023418,
+  "lon": -4.54908,
+  "coordinates_from": "Wikidata Q963503 (P625)"
+ },
+ {
+  "name": "Tholos of El Romeral",
+  "alt_names": [
+   "Tholos de El Romeral",
+   "El Romeral"
+  ],
+  "enwiki": "Tholos de El Romeral",
+  "wikidata": "Q5812486",
+  "country": "Spain",
+  "kinds": [
+   "passage_tomb",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3300 BC",
+   "to": "2200 BC",
+   "basis": "ICOMOS attributes construction to the Chalcolithic (c. 3300–2200 BCE) and notes that finer chronology is 'essentially unknown'; Wikipedia gives c. 1800 BC and the official guide 3000–2200 BC",
+   "source": {
+    "title": "ICOMOS evaluation: Antequera Dolmens Site (Spain) No 1501 (2016)",
+    "url": "https://whc.unesco.org/document/152811"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "corridor axis",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "El Camorro de las Siete Mesas in the El Torcal range (terrestrial landmark)",
+    "source": {
+     "title": "ICOMOS evaluation: Antequera Dolmens Site (Spain) No 1501 (2016)",
+     "url": "https://whc.unesco.org/document/152811"
+    }
+   },
+   {
+    "feature": "corridor axis (Hoskin)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "noon sun at the winter solstice",
+    "source": {
+     "title": "Antequera Dolmens Site (English Wikipedia), citing Diario Sur 2016 on Hoskin",
+     "url": "https://en.wikipedia.org/wiki/Antequera_Dolmens_Site"
+    }
+   }
+  ],
+  "notes": "A Chalcolithic tholos with a drystone corridor, megalithic roof slabs and two corbelled round chambers. It faces a landmark in the El Torcal range rather than a sunrise direction; no numeric azimuth was found in the sources consulted.",
+  "lat": 37.034464,
+  "lon": -4.534945,
+  "coordinates_from": "Wikidata Q5812486 (P625)"
+ },
+ {
+  "name": "Dolmen of Guadalperal",
+  "alt_names": [
+   "Dolmen de Guadalperal",
+   "Spanish Stonehenge",
+   "Treasure of Guadalperal"
+  ],
+  "enwiki": "Dolmen of Guadalperal",
+  "wikidata": "Q20170929",
+  "country": "Spain",
+  "kinds": [
+   "dolmen",
+   "passage_tomb",
+   "menhir",
+   "submerged"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4000 BC",
+   "to": "2000 BC",
+   "basis": "Typology and associated material, including bell beakers: 'between the fourth and third millennium BCE', with earlier finds suggesting a first phase of use (Spanish Wikipedia cites Cerrillo-Cuenca et al. 2021 for construction c. 4000 BC)",
+   "source": {
+    "title": "Villa González (2022) 'The Guadalperal Dolmen (Cáceres, Spain)...', Internet Archaeology 60",
+    "url": "https://intarch.ac.uk/journal/issue60/4/full-text.html"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A passage dolmen of about 150 granite orthostats with an oval chamber about 5 m across and a decorated menhir. It was excavated by Obermaier in 1925–27 and later submerged by the Valdecañas reservoir; it resurfaces in droughts. A 'solar temple' interpretation circulates, but no measured orientation was found.",
+  "lat": 39.835737,
+  "lon": -5.404481,
+  "coordinates_from": "Wikidata Q20170929 (P625)"
+ },
+ {
+  "name": "Almendres Cromlech",
+  "alt_names": [
+   "Cromeleque dos Almendres",
+   "Cromlech of the Almendres"
+  ],
+  "enwiki": "Almendres Cromlech",
+  "wikidata": "Q1969432",
+  "country": "Portugal",
+  "kinds": [
+   "stone_circle",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "5000 BC",
+   "to": "3000 BC",
+   "basis": "Portugal's heritage chronology places construction from the end of the 6th millennium BC (about 5000 BC) to the early 3rd millennium BC; English Wikipedia's 6000-4000 BC phases are earlier than the national heritage dating. (Corrected after an independent fact-check, 8 October 2026.)",
+   "source": {
+    "title": "Cromeleque dos Almendres (Portuguese Wikipedia, citing the Portuguese heritage directorate)",
+    "url": "https://pt.wikipedia.org/wiki/Cromeleque_dos_Almendres"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "line from the cromlech to the isolated Almendres menhir (about 1.4 km away)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "roughly summer solstice sunrise (the menhir lies about 1.3-1.4 km north-east of the cromlech; a north-east line can only meet the summer solstice sunrise here)",
+    "source": {
+     "title": "Menir dos Almendres (Portuguese Wikipedia)",
+     "url": "https://pt.wikipedia.org/wiki/Menir_dos_Almendres"
+    }
+   },
+   {
+    "feature": "two stone groups / ellipse axis (NW–SE)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox directions",
+    "source": {
+     "title": "Almendres Cromlech (English Wikipedia), citing C. Marciano da Silva",
+     "url": "https://en.wikipedia.org/wiki/Almendres_Cromlech"
+    }
+   }
+  ],
+  "notes": "About 95 granite monoliths arranged in two enclosures near Évora, with an outlying 4.5 m menhir; one of the largest and earliest megalithic complexes in Iberia. Its astronomical readings (equinox, winter solstice, lunar latitude) are published but given without measured azimuths in the sources consulted.",
+  "lat": 38.557497,
+  "lon": -8.061077,
+  "coordinates_from": "Wikidata Q1969432 (P625)"
+ },
+ {
+  "name": "Anta Grande do Zambujeiro",
+  "alt_names": [
+   "Great Dolmen of Zambujeiro"
+  ],
+  "enwiki": "Great Dolmen of Zambujeiro",
+  "wikidata": "Q570513",
+  "country": "Portugal",
+  "kinds": [
+   "dolmen",
+   "passage_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "4000 BC",
+   "to": "3000 BC",
+   "basis": "Dated to between 4000 and 3000 BC (SIPA / IGESPAR); 1989–90 excavation results unpublished",
+   "source": {
+    "title": "Great Dolmen of Zambujeiro (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Great_Dolmen_of_Zambujeiro"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "One of the largest dolmens in Europe, near Évora: a polygonal chamber of seven pillar-like orthostats about 8 m high and a 12 m corridor facing east. No measured azimuth found, although Alentejo antas were surveyed as a group by Hoskin and colleagues.",
+  "lat": 38.539253,
+  "lon": -8.014397,
+  "coordinates_from": "Wikidata Q570513 (P625)"
+ },
+ {
+  "name": "Los Millares",
+  "alt_names": [],
+  "enwiki": "Los Millares",
+  "wikidata": "Q1579766",
+  "country": "Spain",
+  "kinds": [
+   "enclosure",
+   "passage_tomb",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3220 BC",
+   "to": "2290 BC",
+   "basis": "44 calibrated radiocarbon dates: first tombs built 3220–3125 BC, settlement from c. 3090–2955 BC, latest phases (fortines) ending 2420–2290 BC",
+   "source": {
+    "title": "Los Millares (Spanish Wikipedia)",
+    "url": "https://es.wikipedia.org/wiki/Los_Millares"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "entrances of the tholos tombs (group)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "easterly / sunrise range (Hoskin's survey)",
+    "source": {
+     "title": "Michael Hoskin, interpreter of a prehistoric code written in stone and stars (Fundación Descubre, 2017)",
+     "url": "https://idescubre.fundaciondescubre.es/noticias/michael-hoskin-interpreter-of-a-prehistoric-code-written-in-stone-and-stars/"
+    }
+   }
+  ],
+  "notes": "A Chalcolithic fortified settlement in Almería with three concentric stone walls, outlying forts and a necropolis of about 80 collective tholos tombs, some with port-hole slabs and orthostats. It is a stone-built rather than a purely megalithic site; Hoskin found the tombs all face easterly.",
+  "lat": 36.962611,
+  "lon": -2.52164,
+  "coordinates_from": "Wikidata Q1579766 (P625)"
+ },
+ {
+  "name": "Hunebed D27 (Borger)",
+  "alt_names": [
+   "D27",
+   "Hunebed van Borger",
+   "Grootste hunebed"
+  ],
+  "enwiki": null,
+  "wikidata": "Q2688481",
+  "country": "Netherlands",
+  "kinds": [
+   "passage_tomb",
+   "dolmen"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3470 BC",
+   "to": "3250 BC",
+   "basis": "General construction period of the Dutch hunebeds (Funnelbeaker West Group), used until c. 2760 BC (Mennenga 2017; Brindley 1986); no D27-specific date found",
+   "source": {
+    "title": "Megaliths in the Netherlands (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Megaliths_in_the_Netherlands"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "long axis of the chamber",
+    "azimuth_deg": 76.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": null,
+    "source": {
+     "title": "John Kuipers, Hunebed Atlas: D27 Borger",
+     "url": "https://www.johnkuipers.ca/map/hunebed_d27.shtml"
+    }
+   }
+  ],
+  "notes": "The largest hunebed in the Netherlands (22.6 × 4.1 m), next to the Hunebedcentrum at Borger, Drenthe; first excavated by Titia Brongersma in 1685. Dutch hunebeds generally lie roughly east–west with a south-facing entrance. No English Wikipedia article of its own.",
+  "lat": 52.93001,
+  "lon": 6.79744,
+  "coordinates_from": "Wikidata Q2688481 (P625)"
+ },
+ {
+  "name": "Wéris megaliths",
+  "alt_names": [
+   "Wéris I",
+   "Wéris II",
+   "Dolmen de Wéris",
+   "Dolmen d'Oppagne"
+  ],
+  "enwiki": "Wéris megaliths",
+  "wikidata": "Q1713756",
+  "country": "Belgium",
+  "kinds": [
+   "dolmen",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3000 BC",
+   "to": null,
+   "basis": "Remains 'generally date to around 3000 BC', contemporary with the Seine-Oise-Marne culture (Wingfield 2009)",
+   "source": {
+    "title": "Wéris megaliths (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/W%C3%A9ris_megaliths"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Two dolmens (Wéris I and II) and several menhirs in the Belgian Ardennes, arranged along a line about 8 km long and 300 m wide. Calendar or solstice interpretations of the alignment are raised only as open questions in the sources consulted, with no measured azimuth.",
+  "lat": 50.33759,
+  "lon": 5.53277,
+  "coordinates_from": "Wikidata Q1713756 (P625)"
+ },
+ {
+  "name": "Ale's Stones",
+  "alt_names": [
+   "Ales stenar",
+   "Kåseberga ship setting"
+  ],
+  "enwiki": "Ale's Stones",
+  "wikidata": "Q686510",
+  "country": "Sweden",
+  "kinds": [
+   "ship_setting"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 600",
+   "to": null,
+   "basis": "Six of seven radiocarbon dates on charcoal cluster around AD 600 and are considered the most likely construction date (Strömberg 1997); a seventh sample gave 3600–3300 BC",
+   "source": {
+    "title": "Roslund & Lindström, 'Det stora guidebråket på Ales stenar', Folkvett 2002:2",
+    "url": "https://www.vof.se/wp-content/uploads/folkvett/20022ale.pdf"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": null,
+    "proposed_by": "Bob G. Lind",
+    "basis": "Bronze Age date for the monument, interpreted as a solar calendar and sundial; no specific year given in the source, which reports no radiocarbon support",
+    "source": {
+     "title": "Roslund & Lindström, Folkvett 2002:2",
+     "url": "https://www.vof.se/wp-content/uploads/folkvett/20022ale.pdf"
+    }
+   },
+   {
+    "from": "500 BC",
+    "to": null,
+    "proposed_by": "Nils-Axel Mörner and co-authors (International Journal of Astronomy and Astrophysics, 2012)",
+    "basis": "Argued the ship setting is about 2,500 years old (Scandinavian Bronze Age) and an astronomical calendar; BC year is an approximate conversion of '2,500 years old'",
+    "source": {
+     "title": "Swedish Stonehenge? Well, that's debatable (LiveScience via NBC News)",
+     "url": "https://www.nbcnews.com/id/wbna47102902"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "north-west end of the ship's long axis",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunset (Lind)",
+    "source": {
+     "title": "Roslund & Lindström, Folkvett 2002:2",
+     "url": "https://www.vof.se/wp-content/uploads/folkvett/20022ale.pdf"
+    }
+   },
+   {
+    "feature": "south-east end of the ship's long axis",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "winter solstice sunrise (Lind)",
+    "source": {
+     "title": "Roslund & Lindström, Folkvett 2002:2",
+     "url": "https://www.vof.se/wp-content/uploads/folkvett/20022ale.pdf"
+    }
+   },
+   {
+    "feature": "ship's long axis",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunset",
+    "source": {
+     "title": "Sparavigna, A. C. (2013) 'On the solar orientation of Ales Stenar site'",
+     "url": "https://iris.polito.it/retrieve/handle/11583/2507517/59710/141191230-On-the-solar-orientation-of-Ales-Stenar-site.pdf"
+    }
+   }
+  ],
+  "notes": "A 67 m ship setting of 59 boulders at Kåseberga, Skåne. Archaeologists regard it as a Late Iron Age monument of c. AD 600; Bob Lind and Nils-Axel Mörner argue for a Bronze Age solar calendar, which academic archaeologists reject.",
+  "lat": 55.3827,
+  "lon": 14.0544,
+  "coordinates_from": "Wikidata Q686510 (P625)"
+ },
+ {
+  "name": "Visbeker Bräutigam",
+  "alt_names": [
+   "Visbek Bridegroom",
+   "Sprockhoff-Nr. 936"
+  ],
+  "enwiki": null,
+  "wikidata": "Q1541941",
+  "country": "Germany",
+  "kinds": [
+   "dolmen",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3400 BC",
+   "to": "2800 BC",
+   "basis": "Attributed to the Neolithic Funnelbeaker culture (ca. 3400–2800 BC)",
+   "source": {
+    "title": "Visbeker Bräutigam (German Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Visbeker_Br%C3%A4utigam"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "long axis of the stone enclosure (Hünenbett)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunrise and sunset (as stated; the axis is described as east–west)",
+    "source": {
+     "title": "Visbeker Bräutigam (German Wikipedia)",
+     "url": "https://de.wikipedia.org/wiki/Visbeker_Br%C3%A4utigam"
+    }
+   }
+  ],
+  "notes": "A megalithic tomb in a 104 m by 8–9 m stone-kerbed long barrow (about 130 of some 170 kerb stones survive) in Großenkneten near Visbek, Lower Saxony, with a 10 m chamber at the western end. Its source describes the axis as east–west yet links it to the solstice, so the claim is internally inconsistent and unmeasured.",
+  "lat": 52.8784,
+  "lon": 8.2664,
+  "coordinates_from": "Wikidata Q1541941 (P625)"
+ },
+ {
+  "name": "Visbeker Braut",
+  "alt_names": [
+   "Visbek Bride",
+   "Sprockhoff-Nr. 952"
+  ],
+  "enwiki": null,
+  "wikidata": "Q2528100",
+  "country": "Germany",
+  "kinds": [
+   "dolmen",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3500 BC",
+   "to": "2800 BC",
+   "basis": "One of the Funnelbeaker-culture megalithic tombs of the Visbek area (3,500–2,800 BC); no site-specific date found",
+   "source": {
+    "title": "Visbek (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Visbek"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A closed 5.5 × 1.5 m chamber inside an 80 m by 9 m kerbed long barrow (originally 105 kerb stones) at Wildeshausen, a few kilometres from the Visbeker Bräutigam. No orientation measurement was found.",
+  "lat": 52.8919,
+  "lon": 8.32444,
+  "coordinates_from": "Wikidata Q2528100 (P625)"
+ },
+ {
+  "name": "Poskær Stenhus",
+  "alt_names": [],
+  "enwiki": "Poskær Stenhus",
+  "wikidata": "Q12332088",
+  "country": "Denmark",
+  "kinds": [
+   "dolmen",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "3500 BC",
+   "to": "3300 BC",
+   "basis": "Early Neolithic (Funnelbeaker) round dolmen; built 3500–3300 BC, its pentagonal chamber and passage suggesting the later part of that span",
+   "source": {
+    "title": "Poskær Stenhus (Lex.dk / Den Store Danske)",
+    "url": "https://lex.dk/Posk%C3%A6r_Stenhus"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Denmark's largest round dolmen, on Mols: a five-sided chamber under a roughly 12-tonne capstone inside a kerb about 15 m across (23 of 24 kerb stones survive). The passage opening lines up with a gap in the eastern part of the kerb; no measured azimuth found.",
+  "lat": 56.218511,
+  "lon": 10.502006,
+  "coordinates_from": "Wikidata Q12332088 (P625)"
+ },
+ {
+  "name": "Lejre ship setting",
+  "alt_names": [
+   "Lejre stone ship",
+   "Skibssætningen ved Gammel Lejre",
+   "Ship-formed burial place at Gammel Lejre"
+  ],
+  "enwiki": null,
+  "wikidata": null,
+  "country": "Denmark",
+  "kinds": [
+   "ship_setting"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 500",
+   "to": "AD 1000",
+   "basis": "Built in Gammel Lejre's heyday as a power centre in the late Iron Age and Viking Age (AD 500–1000); the burial ground was used in the Viking Age and abandoned around the conversion to Christianity in the late 900s",
+   "source": {
+    "title": "Gl. Lejre (Slots- og Kulturstyrelsen visitor folder)",
+    "url": "https://slks.dk/fileadmin/user_upload/dokumenter/KS/kulturarv/fortidsminder/DOIL/Gl_lejre_folder.pdf"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "The best-preserved of the Gammel Lejre stone ships is about 80–100 m long and 20 m wide, with 28 surviving granite stones, beside the Grydehøj mound and the royal halls of Lejre. VisitDenmark describes it as aligned south-east to north-west; no measured azimuth or astronomical claim was found.",
+  "lat": null,
+  "lon": null,
+  "coordinates_from": null
+ },
+ {
+  "name": "Externsteine",
+  "alt_names": [],
+  "enwiki": "Externsteine",
+  "wikidata": "Q319172",
+  "country": "Germany",
+  "kinds": [
+   "natural_formation",
+   "rock_cut"
+  ],
+  "megalithic": false,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 1115",
+   "to": "AD 1160",
+   "basis": "Human modifications are medieval: a consecration inscription dated 1115 (authenticity questioned) and the Deposition relief dated by art historians to c. 1130–1160; excavations show activity only from the early High Middle Ages (oldest thermoluminescence-dated hearth c. AD 735 ± 180). The rocks themselves are natural Cretaceous sandstone",
+   "source": {
+    "title": "Externsteine (German Wikipedia)",
+    "url": "https://de.wikipedia.org/wiki/Externsteine"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": null,
+    "to": "AD 772",
+    "proposed_by": "Wilhelm Teudt (Germanische Heiligtümer, 1931)",
+    "basis": "Identified the site as a pre-Christian Germanic sanctuary and solar observatory, the Saxon Irminsul destroyed by Charlemagne (772); taken up by Nazi-era propaganda and the Ahnenerbe; no archaeological evidence confirms it",
+    "source": {
+     "title": "Externsteine (English Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Externsteine"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "round hole/window above the 'altar' niche in the upper chamber (Höhenkammer, 'Sacellum')",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunrise",
+    "source": {
+     "title": "Externsteine (English Wikipedia), citing Schlosser & Cierny (1996) Sterne und Steine, pp. 93–95",
+     "url": "https://en.wikipedia.org/wiki/Externsteine"
+    }
+   }
+  ],
+  "notes": "A natural sandstone outcrop in the Teutoburg Forest with medieval rock-cut chambers and a 12th-century relief. The rock is undisputedly natural; the debate is over a prehistoric Germanic or astronomical use, since Palaeolithic and Mesolithic finds show only visits and there is no secure Neolithic-to-Iron Age evidence.",
+  "lat": 51.868889,
+  "lon": 8.9175,
+  "coordinates_from": "Wikidata Q319172 (P625)"
+ },
+ {
+  "name": "Sion Petit-Chasseur necropolis",
+  "alt_names": [
+   "Le Petit-Chasseur",
+   "Nécropole du Petit-Chasseur"
+  ],
+  "enwiki": "Le Petit-Chasseur",
+  "wikidata": "Q28040407",
+  "country": "Switzerland",
+  "kinds": [
+   "dolmen",
+   "stele"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2900 BC",
+   "to": "2200 BC",
+   "basis": "The dolmens are dated to between 2900 and 2200 BC, with younger Bell Beaker-horizon burials (e.g. Dolmen M XII); see Harrison & Heyd 2007, Prähistorische Zeitschrift 82",
+   "source": {
+    "title": "Le Petit-Chasseur (English Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Le_Petit-Chasseur"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "A late Neolithic to Bell Beaker necropolis in Sion, Valais, with dolmens and carved anthropomorphic stelae, some of them deliberately broken. Six more aligned stelae were found in 2019; no orientation measurements were found.",
+  "lat": 46.231292,
+  "lon": 7.348209,
+  "coordinates_from": "Wikidata Q28040407 (P625)"
+ }
+]

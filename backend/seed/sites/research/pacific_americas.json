@@ -1,0 +1,1189 @@
+[
+ {
+  "name": "Ahu Tongariki",
+  "alt_names": [
+   "Tongariki"
+  ],
+  "enwiki": "Ahu Tongariki",
+  "wikidata": "Q3448354",
+  "country": "Chile (Rapa Nui / Easter Island)",
+  "kinds": [
+   "platform",
+   "statue"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1300",
+   "to": null,
+   "basis": "No published site-specific date found. Island-wide Bayesian model of radiocarbon dates and ahu stratigraphy: ahu construction began soon after colonization, increased rapidly between the early 14th and mid-15th centuries AD, and continued beyond European contact in 1722.",
+   "source": {
+    "title": "DiNapoli, Rieth, Lipo & Hunt 2020, A model-based approach to the tempo of 'collapse': The case of Rapa Nui (Easter Island), Journal of Archaeological Science 116:105094",
+    "url": "https://par.nsf.gov/servlets/purl/10194938"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "row of 15 moai (direction faced)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "sunset at the (southern) winter solstice, i.e. June solstice; no measured azimuth given",
+    "source": {
+     "title": "Ahu Tongariki - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahu_Tongariki"
+    }
+   },
+   {
+    "feature": "central platform axis (seaward side)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "sunrise at the (southern) summer solstice, i.e. December solstice; no measured azimuth given",
+    "source": {
+     "title": "Ahu Tongariki - Imagina Rapa Nui",
+     "url": "https://imaginarapanui.com/en/easter-island-sightseeing/easter-island-archaeology/ahu-tongariki/"
+    }
+   }
+  ],
+  "notes": "The largest ahu on Rapa Nui, with 15 moai quarried at nearby Rano Raraku; toppled before the 1960 tsunami scattered it, and re-erected in 1992-1996 by Claudio Cristino and Patricia Vargas with Japanese (Tadano) support. Solstice orientation is asserted in popular sources but no published survey azimuth was found.",
+  "lat": -27.125833,
+  "lon": -109.276945,
+  "coordinates_from": "Wikidata Q3448354 (P625)"
+ },
+ {
+  "name": "Rano Raraku",
+  "alt_names": [
+   "Rano Raraku moai quarry"
+  ],
+  "enwiki": "Rano Raraku",
+  "wikidata": "Q937167",
+  "country": "Chile (Rapa Nui / Easter Island)",
+  "kinds": [
+   "statue",
+   "other"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1455",
+   "to": "AD 1645",
+   "basis": "Five calibrated radiocarbon dates (Broussonetia papyrifera charcoal, Beta-410634 to -410638) from deposits around moai RR-001-156 in the quarry, suggested to bracket a peak of moai carving; the quarry is generally described as in use for about 500 years until the early 18th century.",
+   "source": {
+    "title": "Simpson, Van Tilburg & Dussubieux 2018, Geochemical and radiometric analyses of archaeological remains from Easter Island's moai (statue) quarry, Journal of Pacific Archaeology 9(2):12-34",
+    "url": "https://pacificarchaeology.org/index.php/journal/article/view/230"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Volcanic tuff crater that supplied about 95% of Rapa Nui's moai; hundreds of statues remain in or below the quarry, many partly buried by quarry spoil and colluvium. Debate concerns the tempo of carving and the end of statue production rather than the date range.",
+  "lat": -27.121944,
+  "lon": -109.288889,
+  "coordinates_from": "Wikidata Q937167 (P625)"
+ },
+ {
+  "name": "Ahu Akivi",
+  "alt_names": [
+   "Seven Moai",
+   "A Kivi"
+  ],
+  "enwiki": "Ahu Akivi",
+  "wikidata": "Q2011739",
+  "country": "Chile (Rapa Nui / Easter Island)",
+  "kinds": [
+   "platform",
+   "statue"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1420",
+   "to": "AD 1730",
+   "basis": "Bayesian estimate (95.4% HPD, cal AD) for initial platform construction from published radiocarbon dates; Mulloy and Figueroa (1978) had proposed initial construction ca. AD 1450.",
+   "source": {
+    "title": "DiNapoli, Rieth, Lipo & Hunt 2020, A model-based approach to the tempo of 'collapse': The case of Rapa Nui (Easter Island), Journal of Archaeological Science 116:105094 (Table 1)",
+    "url": "https://par.nsf.gov/servlets/purl/10194938"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "seven inland-facing moai",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox sunset in the direction the moai face (backs to equinox sunrise); no measured azimuth given",
+    "source": {
+     "title": "Ahu Akivi - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahu_Akivi"
+    }
+   }
+  ],
+  "notes": "Inland ahu with seven moai facing the sea, restored in 1960 by William Mulloy and Gonzalo Figueroa. Its equinox alignment is widely repeated but no published survey azimuth was found.",
+  "lat": -27.115,
+  "lon": -109.395,
+  "coordinates_from": "Wikidata Q2011739 (P625)"
+ },
+ {
+  "name": "Nan Madol",
+  "alt_names": [],
+  "enwiki": "Nan Madol",
+  "wikidata": "Q846967",
+  "country": "Federated States of Micronesia",
+  "kinds": [
+   "megalithic_masonry",
+   "platform",
+   "enclosure"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1180",
+   "to": "AD 1200",
+   "basis": "Start of monument building, from 230Th/U dating of coral in the tomb of the island's first chief combined with geochemical sourcing of the basalt architectural stone.",
+   "source": {
+    "title": "McCoy, Alderson, Hemi, Cheng & Edwards 2016, Earliest direct evidence of monument building at the archaeological site of Nan Madol (Pohnpei, Micronesia), Quaternary Research 86(3):295-303",
+    "url": "https://doi.org/10.1016/j.yqres.2016.08.002"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Complex of artificial islets built of stacked columnar basalt and coral fill off Pohnpei, seat of the Saudeleur dynasty. It features in lost-continent speculation, but no dated alternative proposal with a citable source was found.",
+  "lat": 6.841944,
+  "lon": 158.332222,
+  "coordinates_from": "Wikidata Q846967 (P625)"
+ },
+ {
+  "name": "Haʻamonga ʻa Maui",
+  "alt_names": [
+   "Ha'amonga 'a Maui",
+   "Haamonga a Maui trilithon"
+  ],
+  "enwiki": "Haʻamonga ʻa Maui",
+  "wikidata": "Q1433433",
+  "country": "Tonga",
+  "kinds": [
+   "trilithon"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1200",
+   "to": null,
+   "basis": "Tongan historical tradition: built in the 13th century, around AD 1200, under Tuʻitātui, the eleventh Tuʻi Tonga (Craig 2004, Handbook of Polynesian Mythology).",
+   "source": {
+    "title": "Haʻamonga ʻa Maui - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Ha%CA%BBamonga_%CA%BBa_Maui"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "V-shaped mark on top of the lintel",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "sunrise at the solstices and equinoxes (proposed by King Tāufaʻāhau Tupou IV in 1967; supported by Tevita Fale 1990, Tongan Astronomy)",
+    "source": {
+     "title": "Haʻamonga ʻa Maui - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ha%CA%BBamonga_%CA%BBa_Maui"
+    }
+   },
+   {
+    "feature": "main axis of the lintel (the V mark points along it; Velt gives 'about ESE, 117°5 E of N')",
+    "azimuth_deg": 117.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "none; Velt argues the 10 cm mark is too short to be a reliable direction indicator",
+    "source": {
+     "title": "Haʻamonga ʻa Maui - Wikipedia (citing C. F. Velt 1990, Stars over Tonga)",
+     "url": "https://en.wikipedia.org/wiki/Ha%CA%BBamonga_%CA%BBa_Maui"
+    }
+   }
+  ],
+  "notes": "Stone trilithon on Tongatapu, traditionally a gateway to the royal compound at Heketā. Whether it marks solstice and equinox sunrises (Tupou IV, Fale) is disputed (Velt).",
+  "lat": -21.136667,
+  "lon": -175.048055,
+  "coordinates_from": "Wikidata Q1433433 (P625)"
+ },
+ {
+  "name": "House of Taga",
+  "alt_names": [
+   "Guma' Taga",
+   "Taga latte stones"
+  ],
+  "enwiki": "House of Taga",
+  "wikidata": "Q15226028",
+  "country": "Northern Mariana Islands (United States)",
+  "kinds": [
+   "other"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1200",
+   "to": null,
+   "basis": "Latte Era attribution only: latte first appeared in the Mariana Islands 'about 800 years ago'; no site-specific radiocarbon date found.",
+   "source": {
+    "title": "Don Farrell, Taga - Guampedia",
+    "url": "https://www.guampedia.com/taga/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Largest latte site in the Marianas: two parallel rows of coral-limestone pillars with hemispherical capstones (about 15 ft long overall), of which one still stands. Function (house supports) is generally accepted; no orientation study found.",
+  "lat": 14.965556,
+  "lon": 145.619722,
+  "coordinates_from": "Wikidata Q15226028 (P625)"
+ },
+ {
+  "name": "Yonaguni Monument",
+  "alt_names": [
+   "Yonaguni underwater pyramid",
+   "Iseki Point"
+  ],
+  "enwiki": "Yonaguni Monument",
+  "wikidata": "Q995511",
+  "country": "Japan",
+  "kinds": [
+   "submerged",
+   "natural_formation"
+  ],
+  "megalithic": false,
+  "status": "contested_origin",
+  "mainstream_date": {
+   "from": null,
+   "to": null,
+   "basis": "Mainstream geological view: a natural formation of Early Miocene Yaeyama Group sandstones and mudstones (deposited about 20 million years ago) shaped by jointing, weathering and erosion, so there is no construction date (Wichmann; Ogata et al. 2020; Schoch).",
+   "source": {
+    "title": "Yonaguni Monument - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Yonaguni_Monument"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "8000 BC",
+    "to": null,
+    "proposed_by": "Masaaki Kimura",
+    "basis": "Initial claim that the stepped 'monoliths' are man-made and at least 10,000 years old, carved while above sea level and drowned by post-glacial sea-level rise; linked by him to Mu.",
+    "source": {
+     "title": "Yonaguni Monument - Wikipedia (citing Kimura 1991, 2004)",
+     "url": "https://en.wikipedia.org/wiki/Yonaguni_Monument"
+    }
+   },
+   {
+    "from": "1000 BC",
+    "to": "AD 1",
+    "proposed_by": "Masaaki Kimura",
+    "basis": "Revised claim (2007, 21st Pacific Science Congress) that the structures were built 2,000-3,000 years ago and submerged by tectonic activity; linked by him to Yamatai culture.",
+    "source": {
+     "title": "Yonaguni Monument - Wikipedia (citing Kimura's own report)",
+     "url": "https://en.wikipedia.org/wiki/Yonaguni_Monument"
+    }
+   },
+   {
+    "from": "3000 BC",
+    "to": null,
+    "proposed_by": "Masaaki Kimura (as reported by Ryall, National Geographic, 2007)",
+    "basis": "Ruins at least 5,000 years old, sunk by an earthquake about 2,000 years ago. (Corrected after an independent fact-check, 8 October 2026.)",
+    "source": {
+     "title": "National Geographic: Yonaguni-jima, Japan, underwater city",
+     "url": "https://www.nationalgeographic.com/history/article/yonaguni-jima-japan-underwater-city"
+    }
+   },
+   {
+    "from": "6000 BC",
+    "to": null,
+    "proposed_by": "Robert Schoch",
+    "basis": "Conditional: Schoch regards the formation as primarily natural, but says that if it was used or modified by humans it must be at least 8,000 years old, since it may have been above sea level 8,000-10,000 years ago.",
+    "source": {
+     "title": "Robert M. Schoch 1999, Yonaguni Enigmatic Underwater Monuments",
+     "url": "http://www.robertschoch.net/Enigmatic%20Yonaguni%20Underwater%20RMS%20CT.htm"
+    }
+   }
+  ],
+  "orientations": [],
+  "notes": "Submerged stepped sandstone formation off Yonaguni whose right-angled terraces Kimura (and Graham Hancock) read as artificial, while geologists including Schoch and Wichmann attribute them to natural parallel jointing and erosion.",
+  "lat": 24.435833,
+  "lon": 123.011389,
+  "coordinates_from": "Wikidata Q995511 (P625)"
+ },
+ {
+  "name": "Tiwanaku (Kalasasaya, Gate of the Sun, Akapana)",
+  "alt_names": [
+   "Tiahuanaco",
+   "Tiahuanacu",
+   "Kalasasaya",
+   "Gate of the Sun",
+   "Puerta del Sol",
+   "Akapana"
+  ],
+  "enwiki": "Tiwanaku",
+  "wikidata": "Q61750",
+  "country": "Bolivia",
+  "kinds": [
+   "megalithic_temple",
+   "platform",
+   "pyramid",
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 300",
+   "to": "AD 950",
+   "basis": "Radiocarbon dates on construction material and debris of the monumental core; the settlement was founded around AD 110 (Marsh 2012, per Wikipedia: Tiwanaku; the EGU abstract says settlement began at least about 3,000 years ago) and collapsed in the 12th century. Preliminary 10Be exposure ages suggest Kalasasaya blocks were quarried roughly 1,500-3,000 years ago.",
+   "source": {
+    "title": "Fink, Levchenko & Fujioka 2025, Cosmogenic exposure dating the Pre-Columbian archaeological structures at Tiwanaku, Bolivia, EGU25-5262",
+    "url": "https://meetingorganizer.copernicus.org/EGU25/EGU25-5262.html"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "15000 BC",
+    "to": null,
+    "proposed_by": "Arthur Posnansky",
+    "basis": "Archaeoastronomical dating of the initial Kalasasaya construction: he took its solstice alignment as recording an obliquity of the ecliptic of 23°8'48\", which he equated with c. 15,000 BC (Tihuanacu, the Cradle of American Man, 1945). Critics such as Jason Colavito read his figure as 15,000 years before present.",
+    "source": {
+     "title": "Martin Gray, Tiahuanaco (Tiwanaku) - World Pilgrimage Guide (summarizing Posnansky)",
+     "url": "https://sacredsites.com/americas/bolivia/tiahuanaco.html"
+    }
+   },
+   {
+    "from": "15000 BC",
+    "to": null,
+    "proposed_by": "Graham Hancock",
+    "basis": "Fingerprints of the Gods (1995) endorses the Posnansky solar-alignment dating: 'These alignments suggested the controversial date of 15,000 BC - about seventeen thousand years ago.'",
+    "source": {
+     "title": "Fingerprints of the Gods - reader highlight (Goodreads)",
+     "url": "https://www.goodreads.com/notes/18940116-fingerprints-of-the-gods/55660633-edwin-setiadi/b07c2a9e-969f-46b9-9d7c-4220631549ad"
+    }
+   },
+   {
+    "from": "1580 BC",
+    "to": null,
+    "proposed_by": "Carlos Ponce Sanginés",
+    "basis": "First occupation placed at the site's oldest radiocarbon date (1970s); still repeated in some Bolivian publications but considered unreliable by researchers since the 1980s.",
+    "source": {
+     "title": "Tiwanaku - Wikipedia (citing Ponce Sanginés 1971, Tiwanaku: Espacio, Tiempo y Cultura)",
+     "url": "https://en.wikipedia.org/wiki/Tiwanaku"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Kalasasaya western ('balcony') wall pillars",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "solar calendar based on sunset positions; Kalasasaya said to mark solstices, equinoxes, zenith and nadir passages (Benitez, 2004 field season; no angles published there)",
+    "source": {
+     "title": "Interactive Dig Tiwanaku - Field Notes 2004: Archaeoastronomy (Archaeology magazine)",
+     "url": "https://interactive.archaeology.org/tiwanaku/fieldnotes/astronomy1.html"
+    }
+   },
+   {
+    "feature": "Akapana platform",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "aligned with the peak of Quimsachata (no angle given)",
+    "source": {
+     "title": "Tiwanaku - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tiwanaku"
+    }
+   }
+  ],
+  "notes": "Monumental core of the Tiwanaku polity near Lake Titicaca, including the Kalasasaya platform enclosure, the monolithic Gate of the Sun (probably moved from its original location) and the Akapana stepped platform. Its age has been disputed since Posnansky's astronomical dating; radiocarbon places the monuments in the first millennium AD.",
+  "lat": -16.554722,
+  "lon": -68.673333,
+  "coordinates_from": "Wikidata Q61750 (P625)"
+ },
+ {
+  "name": "Pumapunku",
+  "alt_names": [
+   "Puma Punku"
+  ],
+  "enwiki": "Pumapunku",
+  "wikidata": "Q665223",
+  "country": "Bolivia",
+  "kinds": [
+   "platform",
+   "megalithic_masonry"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 536",
+   "to": "AD 600",
+   "basis": "Calibrated radiocarbon date (1510 ± 25 BP) on organic material from the deepest mound-fill layer, so the stonework is probably later (Vranich 1999; Vranich & Levine 2013).",
+   "source": {
+    "title": "Pumapunku - Wikipedia (citing Vranich 1999, 2006; Vranich & Levine 2013)",
+    "url": "https://en.wikipedia.org/wiki/Pumapunku"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "15000 BC",
+    "to": null,
+    "proposed_by": "Arthur Posnansky",
+    "basis": "Ice-age dating of Tiahuanaco as a whole; strictly, his astronomical argument concerned the Kalasasaya, not Pumapunku.",
+    "source": {
+     "title": "Arthur Posnansky - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Arthur_Posnansky"
+    }
+   },
+   {
+    "from": "15000 BC",
+    "to": null,
+    "proposed_by": "Ancient Aliens (History Channel, S04E06 'The Mysteries of Puma Punku')",
+    "basis": "Promoted Posnansky's figure that Tiwanaku/Puma Punku is about 17,000 years old, alongside extraterrestrial-construction claims; Colavito notes the show misread Posnansky's date and applied it to Puma Punku.",
+    "source": {
+     "title": "Jason Colavito, Review of Ancient Aliens S04E06: The Mysteries of Puma Punku",
+     "url": "https://www.jasoncolavito.com/blog/review-of-ancient-aliens-s04e06-the-mysteries-of-puma-punku"
+    }
+   }
+  ],
+  "orientations": [],
+  "notes": "Terraced platform mound at Tiwanaku known for precisely cut andesite and sandstone blocks with internal right angles and I-shaped cramp sockets. It is a focus of ancient-astronaut and lost-civilization claims; archaeologists date it to the Tiwanaku period.",
+  "lat": -16.561389,
+  "lon": -68.679444,
+  "coordinates_from": "Wikidata Q665223 (P625)"
+ },
+ {
+  "name": "Sacsayhuamán",
+  "alt_names": [
+   "Saksaywaman",
+   "Sacsahuaman"
+  ],
+  "enwiki": "Sacsayhuamán",
+  "wikidata": "Q828336",
+  "country": "Peru",
+  "kinds": [
+   "megalithic_masonry",
+   "enclosure"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1400",
+   "to": "AD 1500",
+   "basis": "Inca construction in the 15th century, begun under Pachacuti and continued by his successors (Inca oral history; Cieza de León); surface pottery shows the hilltop was first occupied around AD 900 (Killke period).",
+   "source": {
+    "title": "Sacsayhuamán - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sacsayhuam%C3%A1n"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Inca complex above Cusco with three tiers of zig-zag walls of very large, tightly fitted polygonal limestone blocks. Some alternative writers attribute the megalithic walls to a pre-Inca culture, but no dated proposal with a citable source was found.",
+  "lat": -13.507778,
+  "lon": -71.982222,
+  "coordinates_from": "Wikidata Q828336 (P625)"
+ },
+ {
+  "name": "Ollantaytambo (Temple of the Sun / Wall of the Six Monoliths)",
+  "alt_names": [
+   "Ollantaytambo Temple Hill",
+   "Wall of the Six Monoliths",
+   "Templo del Sol"
+  ],
+  "enwiki": "Ollantaytambo",
+  "wikidata": "Q916382",
+  "country": "Peru",
+  "kinds": [
+   "megalithic_masonry",
+   "megalithic_temple"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1450",
+   "to": null,
+   "basis": "Inca rebuilding after Pachacuti's conquest around the mid-15th century; the Sun Temple with its Wall of the Six Monoliths was still unfinished when construction stopped (Protzen 1993), possibly because of the Inca civil war or the Spanish conquest.",
+   "source": {
+    "title": "Ollantaytambo - Wikipedia (citing Protzen 1993, Inca Architecture and Construction at Ollantaytambo)",
+    "url": "https://en.wikipedia.org/wiki/Ollantaytambo"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "Wall of the Six Monoliths (Temple of the Sun)",
+    "azimuth_deg": 53.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "June solstice sunrise or Pleiades rise; rejected by the authors, since June solstice sunrise on the real horizon from the wall is at 58-59° and the Pleiades would need about 50°",
+    "source": {
+     "title": "Hanzalová, Klokočník & Kostelecký 2015, New discoveries on astronomical orientation of Inca site in Ollantaytambo, Peru, Geoinformatics FCE CTU 14(2):37-46",
+     "url": "https://www.ojs.cvut.cz/ojs/index.php/gi/article/view/gi.14.2.4"
+    }
+   },
+   {
+    "feature": "line from Pacaritanpu 'pyramid' platform via the Temple of the Sun to the 'Inca face' on Pinkuylluna",
+    "azimuth_deg": 62.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "June solstice sunrise (computed on the real horizon at 62-63°), after Salazar & Salazar 2005",
+    "source": {
+     "title": "Hanzalová, Klokočník & Kostelecký 2015, New discoveries on astronomical orientation of Inca site in Ollantaytambo, Peru",
+     "url": "https://www.ojs.cvut.cz/ojs/index.php/gi/article/view/gi.14.2.4"
+    }
+   },
+   {
+    "feature": "western slope of the Pacaritanpu 'pyramid'",
+    "azimuth_deg": 112.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "December solstice sunrise (profile gives about 112°)",
+    "source": {
+     "title": "Hanzalová, Klokočník & Kostelecký 2015, New discoveries on astronomical orientation of Inca site in Ollantaytambo, Peru",
+     "url": "https://www.ojs.cvut.cz/ojs/index.php/gi/article/view/gi.14.2.4"
+    }
+   }
+  ],
+  "notes": "Inca royal estate in the Sacred Valley whose unfinished Sun Temple incorporates six huge rhyolite monoliths separated by thin filler stones. Some have attributed the masonry to earlier Tiwanaku builders (a theory Protzen discusses), and solar alignments are debated.",
+  "lat": -13.258055,
+  "lon": -72.263333,
+  "coordinates_from": "Wikidata Q916382 (P625)"
+ },
+ {
+  "name": "Machu Picchu (Intihuatana and Torreón)",
+  "alt_names": [
+   "Intihuatana",
+   "Torreón",
+   "Temple of the Sun (Machu Picchu)"
+  ],
+  "enwiki": "Machu Picchu",
+  "wikidata": "Q676203",
+  "country": "Peru",
+  "kinds": [
+   "rock_cut",
+   "other"
+  ],
+  "megalithic": false,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 1420",
+   "to": "AD 1532",
+   "basis": "AMS radiocarbon dates on human bone and teeth from four cemeteries show occupation from c. AD 1420, about two decades before the textual date for Pachacuti's accession (AD 1438), until 1532.",
+   "source": {
+    "title": "Burger, Salazar, Nesbitt, Washburn & Fehren-Schmitz 2021, New AMS dates for Machu Picchu: results and implications, Antiquity 95(383):1265-1279",
+    "url": "https://cambridge.org/core/journals/antiquity/article/new-ams-dates-for-machu-picchu-results-and-implications/323804857B6EE4DD85B5B337F9E3C933"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "4000 BC",
+    "to": "2000 BC",
+    "proposed_by": "Rolf Müller (as reported by Graham Hancock)",
+    "basis": "Potsdam astronomer who argued that key features were astronomically aligned and, allowing for precession, dated the original layout to 4000-2000 BC; repeated in Fingerprints of the Gods (1995).",
+    "source": {
+     "title": "Fingerprints of the Gods - reader highlight (Goodreads)",
+     "url": "https://www.goodreads.com/notes/18940116-fingerprints-of-the-gods/47706988-potent-skittles/8c6ed48f-e3c6-43dd-b563-0c73c0c9cd68"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Torreón: straight edge cut into the rock/altar, seen through the east window",
+    "azimuth_deg": 64.5,
+    "horizon_altitude_deg": null,
+    "claimed_target": "June solstice sunrise (Müller 1972, direct sun observation)",
+    "source": {
+     "title": "Ziółkowski & Kościuk 2020, The Torreón of Machu Picchu: an astronomical observatory?, Teka Komisji Architektury 16(4):7-31, Table 2",
+     "url": "https://ph.pollub.pl/index.php/teka/article/view/2451"
+    }
+   },
+   {
+    "feature": "Torreón: straight edge cut into the rock/altar, seen through the east window",
+    "azimuth_deg": 65.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "June solstice sunrise (Dearborn & White 1983, direct sun observation; also Dearborn & Schreiber 1986)",
+    "source": {
+     "title": "Ziółkowski & Kościuk 2020, The Torreón of Machu Picchu: an astronomical observatory?, Table 2",
+     "url": "https://ph.pollub.pl/index.php/teka/article/view/2451"
+    }
+   },
+   {
+    "feature": "Torreón: straight edge cut into the rock/altar, seen through the east window",
+    "azimuth_deg": 61.0,
+    "horizon_altitude_deg": 14.6,
+    "claimed_target": "June solstice sunrise (Klokočník et al. 2012, magnetic compass)",
+    "source": {
+     "title": "Ziółkowski & Kościuk 2020, The Torreón of Machu Picchu: an astronomical observatory?, Table 2",
+     "url": "https://ph.pollub.pl/index.php/teka/article/view/2451"
+    }
+   },
+   {
+    "feature": "Torreón: straight edge cut into the rock/altar, seen through the east window",
+    "azimuth_deg": 60.91,
+    "horizon_altitude_deg": 14.0,
+    "claimed_target": "June solstice sunrise c. AD 1500 (first ray computed at 61.32° for a 14° horizon); authors conclude solar orientations were built in but the tower was not an observatory (3D laser scan 2012-2014)",
+    "source": {
+     "title": "Ziółkowski & Kościuk 2020, The Torreón of Machu Picchu: an astronomical observatory?, Table 2",
+     "url": "https://ph.pollub.pl/index.php/teka/article/view/2451"
+    }
+   }
+  ],
+  "notes": "Inca royal estate whose Torreón (a curved tower over a carved rock) and Intihuatana carved stone have long been interpreted as solar observing devices. Published measurements of the Torreón's solstice line differ by about 4°, and a 3D-scan study argues for symbolic solar orientation rather than an observatory.",
+  "lat": -13.163333,
+  "lon": -72.545556,
+  "coordinates_from": "Wikidata Q676203 (P625)"
+ },
+ {
+  "name": "Chavín de Huántar",
+  "alt_names": [
+   "Chavín"
+  ],
+  "enwiki": "Chavín de Huántar",
+  "wikidata": "Q732554",
+  "country": "Peru",
+  "kinds": [
+   "megalithic_temple",
+   "stele"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "950 BC",
+   "to": "400 BC",
+   "basis": "New radiocarbon sequence: site established around 950 cal BC and abandoned by 400 cal BC (Urabarriu 950-800, Chakinani 800-700, Janabarriu 700-400 cal BC). Rick's team argues construction began earlier, before 1200 BC.",
+   "source": {
+    "title": "Burger 2019, Understanding the Socioeconomic Trajectory of Chavín de Huántar: A New Radiocarbon Sequence and Its Wider Implications, Latin American Antiquity 30(2):373-392",
+    "url": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/abs/understanding-the-socioeconomic-trajectory-of-chavin-de-huantar-a-new-radiocarbon-sequence-and-its-wider-implications/5D63DAC926FCA75CAFE0F044632CC28B"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Highland temple centre with stone-built platforms, internal galleries and the Lanzón monolith, type-site of the Chavín culture. Scholars debate the start date and construction sequence (Burger vs Rick); no published astronomical orientation measurement was found.",
+  "lat": -9.592775,
+  "lon": -77.178453,
+  "coordinates_from": "Wikidata Q732554 (P625)"
+ },
+ {
+  "name": "Cerro Sechín",
+  "alt_names": [],
+  "enwiki": "Cerro Sechín",
+  "wikidata": "Q2045790",
+  "country": "Peru",
+  "kinds": [
+   "platform",
+   "stele"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "2100 BC",
+   "to": "1800 BC",
+   "basis": "Calibrated radiocarbon chronology (Fuchs' excavations): the central platform was remodelled in phases 2-4 between 2100 and 1800 cal BC, with the carved-stone facade added in phase 4; a hearth on the last phase-4 floor dates to 1901-1753 cal BC (Hd-11278), when the facade already stood.",
+   "source": {
+    "title": "Bischof 2009, Los periodos Arcaico Tardío, Arcaico Final y Formativo Temprano en el valle de Casma: evidencias e hipótesis, Boletín de Arqueología PUCP 13:9-54",
+    "url": "https://revistas.pucp.edu.pe/index.php/boletindearqueologia/article/download/977/944"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "Casma Valley platform whose stone facade carries hundreds of carved stone slabs and stelae showing a procession of warriors and dismembered victims. The relative chronology of Cerro Sechín and the neighbouring Sechín Alto/Pampa de las Llamas complexes is debated.",
+  "lat": -9.476333,
+  "lon": -78.256667,
+  "coordinates_from": "Wikidata Q2045790 (P625)"
+ },
+ {
+  "name": "Chankillo (Thirteen Towers)",
+  "alt_names": [
+   "Chanquillo",
+   "Thirteen Towers",
+   "Chankillo Archaeoastronomical Complex"
+  ],
+  "enwiki": "Chanquillo",
+  "wikidata": "Q1062357",
+  "country": "Peru",
+  "kinds": [
+   "observatory",
+   "enclosure"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "400 BC",
+   "to": "100 BC",
+   "basis": "32 radiocarbon dates falling within 2350-2150 cal BP, giving occupation of approximately 400-100 cal BC (late Early Horizon); UNESCO gives use between 250 and 200 BC.",
+   "source": {
+    "title": "Ghezzi & Ruggles 2011, The social and ritual context of horizon astronomical observations at Chankillo, Proc. IAU Symposium 278",
+    "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F324EF9E0FB0FC45FBFBD448B7B4583A/S1743921311012567a.pdf/the-social-and-ritual-context-of-horizon-astronomical-observations-at-chankillo.pdf"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "gaps between the northernmost towers",
+    "azimuth_deg": 90.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "gaps oriented toward the western observing buildings; the line of towers spans the annual sunrise arc seen from the western observing point (June solstice sun rises left of Tower 1, declination +24.0°). Value approximate ('approximately 90°-270°')",
+    "source": {
+     "title": "Ghezzi & Ruggles 2011, The social and ritual context of horizon astronomical observations at Chankillo",
+     "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F324EF9E0FB0FC45FBFBD448B7B4583A/S1743921311012567a.pdf/the-social-and-ritual-context-of-horizon-astronomical-observations-at-chankillo.pdf"
+    }
+   },
+   {
+    "feature": "gaps between the southernmost towers",
+    "azimuth_deg": 120.0,
+    "horizon_altitude_deg": null,
+    "claimed_target": "as above; gap azimuths vary progressively north to south up to 'approximately 120°-300°'",
+    "source": {
+     "title": "Ghezzi & Ruggles 2011, The social and ritual context of horizon astronomical observations at Chankillo",
+     "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/F324EF9E0FB0FC45FBFBD448B7B4583A/S1743921311012567a.pdf/the-social-and-ritual-context-of-horizon-astronomical-observations-at-chankillo.pdf"
+    }
+   }
+  ],
+  "notes": "Ceremonial complex in the Casma Valley whose 13 towers on a north-south ridge form an artificial toothed horizon spanning the sun's rising and setting arcs (Ghezzi & Ruggles 2007, Science 315:1239-1243); a UNESCO World Heritage Site since 2021. It is widely accepted as a solar observatory.",
+  "lat": -9.556667,
+  "lon": -78.235833,
+  "coordinates_from": "Wikidata Q1062357 (P625)"
+ },
+ {
+  "name": "San Agustín Archaeological Park",
+  "alt_names": [
+   "San Agustín"
+  ],
+  "enwiki": "San Agustín Archaeological Park",
+  "wikidata": "Q2887224",
+  "country": "Colombia",
+  "kinds": [
+   "statue",
+   "chamber_tomb"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1",
+   "to": "AD 900",
+   "basis": "Earthen mounds over large stone tombs with guardian statues built during the Regional Classic period (AD 1-900); UNESCO's summary also says the culture flourished from the 1st to the 8th century.",
+   "source": {
+    "title": "UNESCO World Heritage Centre - San Agustín Archaeological Park",
+    "url": "https://whc.unesco.org/en/list/744/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [],
+  "notes": "The largest group of megalithic religious statues and stone-slab funerary chambers in South America, in the upper Magdalena valley. The precise chronology of individual statues remains uncertain because much of the area is unexcavated.",
+  "lat": 1.884444,
+  "lon": -76.296111,
+  "coordinates_from": "Wikidata Q2887224 (P625)"
+ },
+ {
+  "name": "Rego Grande (Calçoene megalithic observatory)",
+  "alt_names": [
+   "Parque Arqueológico do Solstício",
+   "Calçoene stone circle",
+   "Amazon Stonehenge"
+  ],
+  "enwiki": "Parque Arqueológico do Solstício",
+  "wikidata": "Q1855906",
+  "country": "Brazil",
+  "kinds": [
+   "stone_circle",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1000",
+   "to": null,
+   "basis": "Three radiocarbon dates on charcoal from funerary wells at Rego Grande indicate occupation about 1,000 years ago (Mariana Petry Cabral and João Darcy de Moura Saldanha, IEPA); the stones themselves are undated.",
+   "source": {
+    "title": "Marcos Pivetta 2011, The Sun stones, Pesquisa FAPESP 186",
+    "url": "https://revistapesquisa.fapesp.br/en/the-sun-stones/"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "slim inclined granite monolith (with a holed block nearby)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "December solstice sun path (observations made on 21-22 December); no azimuth published in the source",
+    "source": {
+     "title": "Marcos Pivetta 2011, The Sun stones, Pesquisa FAPESP 186",
+     "url": "https://revistapesquisa.fapesp.br/en/the-sun-stones/"
+    }
+   }
+  ],
+  "notes": "Hilltop ring of granite blocks (reported as 127 blocks, some several metres tall) near the Rego Grande river in Amapá, associated with Aristé-style funerary urns. Its excavators propose a December-solstice marker; this is not yet supported by a published survey.",
+  "lat": 2.476667,
+  "lon": -51.010556,
+  "coordinates_from": "Wikidata Q1855906 (P625)"
+ },
+ {
+  "name": "El Castillo, Chichén Itzá",
+  "alt_names": [
+   "Temple of Kukulcán",
+   "El Castillo"
+  ],
+  "enwiki": "El Castillo, Chichen Itza",
+  "wikidata": "Q1128327",
+  "country": "Mexico",
+  "kinds": [
+   "pyramid"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 900",
+   "to": "AD 1100",
+   "basis": "Final construction phase usually placed around AD 900-1000, while Tejero-Andrade et al. (2018) estimate the 11th century; an inner substructure is earlier.",
+   "source": {
+    "title": "El Castillo, Chichen Itza - Wikipedia (citing Tejero-Andrade et al. 2018, Journal of Archaeological Science 90:1-11)",
+    "url": "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza"
+   }
+  },
+  "alternative_dates": [],
+  "orientations": [
+   {
+    "feature": "north (main) facade, east-west line",
+    "azimuth_deg": 111.72,
+    "horizon_altitude_deg": -0.12,
+    "claimed_target": "eastward: sunrises on 18 Jan and 23 Nov; in the opposite (western) direction, sunsets on 20 May and 24 Jul, which the authors favour (intervals of 65 and 300 days). Measured 111°43' ±0°12'",
+    "source": {
+     "title": "Šprajc & Sánchez Nava 2013, Astronomía en la arquitectura de Chichén Itzá: una reevaluación, Estudios de Cultura Maya 41:31-60, Table 1",
+     "url": "https://www.redalyc.org/pdf/2813/281327560002.pdf"
+    }
+   },
+   {
+    "feature": "south facade, east-west line",
+    "azimuth_deg": 113.7,
+    "horizon_altitude_deg": -0.12,
+    "claimed_target": "eastward: sunrises on 8 Jan and 4 Dec; westward: sunsets on 30 May and 14 Jul. Measured 113°42' ±0°15'",
+    "source": {
+     "title": "Šprajc & Sánchez Nava 2013, Astronomía en la arquitectura de Chichén Itzá: una reevaluación, Table 1",
+     "url": "https://www.redalyc.org/pdf/2813/281327560002.pdf"
+    }
+   },
+   {
+    "feature": "north stairway balustrade (light-and-shadow 'serpent')",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "equinox afternoons; it is not known whether the effect was designed (Šprajc & Sánchez Nava 2018)",
+    "source": {
+     "title": "El Castillo, Chichen Itza - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/El_Castillo,_Chichen_Itza"
+    }
+   }
+  ],
+  "notes": "Terminal Classic-Early Postclassic radial pyramid at Chichén Itzá, famous for the equinox 'descending serpent' shadow. Survey work finds the orientation fits May/July sunset dates better than the equinoxes.",
+  "lat": 20.682889,
+  "lon": -88.568611,
+  "coordinates_from": "Wikidata Q1128327 (P625)"
+ },
+ {
+  "name": "Pyramid of the Sun, Teotihuacan",
+  "alt_names": [
+   "Pirámide del Sol"
+  ],
+  "enwiki": "Pyramid of the Sun",
+  "wikidata": "Q29238",
+  "country": "Mexico",
+  "kinds": [
+   "pyramid"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 170",
+   "to": "AD 310",
+   "basis": "New ceramic and radiocarbon dating from the 2008-2011 Sun Pyramid Project tunnels; the subterranean tunnel dates to AD 140-240.",
+   "source": {
+    "title": "Sugiyama, Sugiyama & Sarabia 2013, Inside the Sun Pyramid at Teotihuacan, Mexico: 2008-2011 Excavations and Preliminary Results, Latin American Antiquity 24(4):403-432",
+    "url": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/inside-the-sun-pyramid-at-teotihuacan-mexico-20082011-excavations-and-preliminary-results/4232E8BB232F387DD12FF3516A9C4EA6"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "AD 1",
+    "to": "AD 100",
+    "proposed_by": "Rebecca Sload",
+    "basis": "Minority academic re-analysis: Bayesian modelling of cave and pyramid radiocarbon dates supports the traditional first-century AD start of construction, reading the third-century dates as later ritual and remodelling.",
+    "source": {
+     "title": "Sload, When was the Sun Pyramid Built? Maintaining the Status Quo at Teotihuacan, Mexico, Latin American Antiquity 26(2)",
+     "url": "https://digitalcommons.usf.edu/kip_articles/6005"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "east-west axis, west side (sunset direction)",
+    "azimuth_deg": 285.75,
+    "horizon_altitude_deg": 0.37,
+    "claimed_target": "sunsets on 30 Apr and 13 Aug (±3 d), declination 14°48'; measured 285°45' ±1° from the top of the pyramid",
+    "source": {
+     "title": "Šprajc 2000, Astronomical Alignments at Teotihuacan, Mexico, Latin American Antiquity 11(4):403-415, Table 1",
+     "url": "https://iaps.zrc-sazu.si/sites/default/files/Sprajc_AstronomicalAlignmentsTeotihuacan.pdf"
+    }
+   },
+   {
+    "feature": "east-west axis, east side (sunrise direction)",
+    "azimuth_deg": 105.75,
+    "horizon_altitude_deg": 2.02,
+    "claimed_target": "sunrises on 10 Feb and 30 Oct (±3 d), declination -14°11'; measured 105°45' ±1°",
+    "source": {
+     "title": "Šprajc 2000, Astronomical Alignments at Teotihuacan, Mexico, Table 1",
+     "url": "https://iaps.zrc-sazu.si/sites/default/files/Sprajc_AstronomicalAlignmentsTeotihuacan.pdf"
+    }
+   },
+   {
+    "feature": "north-south axis (parallel to the Street of the Dead, 15°28')",
+    "azimuth_deg": 15.47,
+    "horizon_altitude_deg": null,
+    "claimed_target": "Cerro Gordo to the north (Millon gives 15°25' east of north)",
+    "source": {
+     "title": "Šprajc 2000, Astronomical Alignments at Teotihuacan, Mexico",
+     "url": "https://iaps.zrc-sazu.si/sites/default/files/Sprajc_AstronomicalAlignmentsTeotihuacan.pdf"
+    }
+   }
+  ],
+  "notes": "The largest structure at Teotihuacan, a rubble-and-earth core faced with stone, built over an artificial tunnel. Its skew of about 15.5° east of north sets the city grid, and Šprajc interprets it as marking sunsets on 30 April and 13 August.",
+  "lat": 19.6925,
+  "lon": -98.8438,
+  "coordinates_from": "Wikidata Q29238 (P625)"
+ },
+ {
+  "name": "Bighorn Medicine Wheel",
+  "alt_names": [
+   "Medicine Wheel/Medicine Mountain National Historic Landmark",
+   "Medicine Mountain"
+  ],
+  "enwiki": "Medicine Wheel/Medicine Mountain National Historic Landmark",
+  "wikidata": "Q6806755",
+  "country": "United States",
+  "kinds": [
+   "cairn",
+   "other"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "AD 1200",
+   "to": "AD 1700",
+   "basis": "Researchers generally believe it was built 300-800 years before present (Wyoming SHPO, 1997); wood from cairn F gives only a minimum radiocarbon age in the 18th century, and 1950s excavation found early-19th-century beads.",
+   "source": {
+    "title": "Wyoming SHPO, 1997 Bighorn Medicine Wheel archaeology poster",
+    "url": "https://wyoshpo.wyo.gov/index.php/events-training/archaeology-awareness-month/archaeology-posters/view-our-award-winning-posters/445-1997-bighorn-medicine-wheel"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "AD 1200",
+    "to": "AD 1700",
+    "proposed_by": "John A. Eddy",
+    "basis": "Astronomical dating: allowing for precession, the cairn F-A (Aldebaran) heliacal-rising alignment works best between AD 1200 and 1700 (Eddy 1974, Science 184:1035-1043).",
+    "source": {
+     "title": "Medicine Wheel/Medicine Mountain National Historic Landmark - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Medicine_Wheel/Medicine_Mountain_National_Historic_Landmark"
+    }
+   },
+   {
+    "from": "AD 1050",
+    "to": "AD 1450",
+    "proposed_by": "Jack H. Robinson",
+    "basis": "Astronomical dating: proposed cairn pair F-D tracks the rising of Fomalhaut, best matching AD 1050-1450 (Robinson 1986).",
+    "source": {
+     "title": "Medicine Wheel/Medicine Mountain National Historic Landmark - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Medicine_Wheel/Medicine_Mountain_National_Historic_Landmark"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "cairn E through central cairn O",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunrise (Eddy 1974); no azimuth in source",
+    "source": {
+     "title": "Bighorn Medicine Wheel - Stanford SOLAR Center",
+     "url": "https://solar-center.stanford.edu/AO/bighorn.html"
+    }
+   },
+   {
+    "feature": "cairn C through central cairn O",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunset (Eddy 1974); no azimuth in source",
+    "source": {
+     "title": "Bighorn Medicine Wheel - Stanford SOLAR Center",
+     "url": "https://solar-center.stanford.edu/AO/bighorn.html"
+    }
+   },
+   {
+    "feature": "cairn F to other outer cairns",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "heliacal risings of Aldebaran, Rigel and Sirius (Eddy 1974); sources differ on which cairn pair goes with which star",
+    "source": {
+     "title": "Bighorn Medicine Wheel - Stanford SOLAR Center",
+     "url": "https://solar-center.stanford.edu/AO/bighorn.html"
+    }
+   },
+   {
+    "feature": "cairn F to cairn D",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "rising of Fomalhaut about 28 days before the summer solstice (Robinson)",
+    "source": {
+     "title": "Bighorn Medicine Wheel - Stanford SOLAR Center",
+     "url": "https://solar-center.stanford.edu/AO/bighorn.html"
+    }
+   }
+  ],
+  "notes": "Stone wheel with 28 spokes radiating from a central cairn plus six smaller peripheral cairns, at about 9,640 ft in the Bighorn Mountains; still a Native American sacred site. Eddy's solstice and star alignments are widely cited but debated, and the construction date is poorly constrained.",
+  "lat": 44.8261,
+  "lon": -107.922,
+  "coordinates_from": "Wikidata Q6806755 (P625)"
+ },
+ {
+  "name": "America's Stonehenge",
+  "alt_names": [
+   "Mystery Hill"
+  ],
+  "enwiki": "America's Stonehenge",
+  "wikidata": "Q2060780",
+  "country": "United States",
+  "kinds": [
+   "other",
+   "menhir"
+  ],
+  "megalithic": true,
+  "status": "contested_date",
+  "mainstream_date": {
+   "from": "AD 1700",
+   "to": "AD 1900",
+   "basis": "Archaeologists conclude the stone structures were assembled by local farmers in the 18th and 19th centuries, many attributing them to Jonathan Pattee (house on site 1825-1849); William Goodwin rearranged stones after 1937 (Starbuck 2006).",
+   "source": {
+    "title": "America's Stonehenge - Wikipedia (citing Starbuck 2006, The Archeology of New Hampshire)",
+    "url": "https://en.wikipedia.org/wiki/America%27s_Stonehenge"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "2000 BC",
+    "to": null,
+    "proposed_by": "America's Stonehenge site operators",
+    "basis": "Uncorrected radiocarbon dates on charcoal pits ranging from 2000 BC to 173 BC, several with no clear link to human activity; the separate Native American hearths nearby date to about 1910-1195 BP.",
+    "source": {
+     "title": "America's Stonehenge - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/America%27s_Stonehenge"
+    }
+   },
+   {
+    "from": "1500 BC",
+    "to": null,
+    "proposed_by": "Site owners / America's Stonehenge",
+    "basis": "Astronomical claim: alignments said to be 'fixed around 1,500 B.C.', for example a summer-solstice sunrise notch whose sun position has shifted since.",
+    "source": {
+     "title": "Mystery Hill / America's Stonehenge site description (F. Legner, UC Riverside)",
+     "url": "https://faculty.ucr.edu/~legneref/archeol/mystery2.htm"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "Winter Solstice Sunset Monolith (from central viewing point)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "winter solstice sunset (photographed by Robert E. Stone, 21 Dec 1970)",
+    "source": {
+     "title": "Mystery Hill / America's Stonehenge site description (F. Legner, UC Riverside)",
+     "url": "https://faculty.ucr.edu/~legneref/archeol/mystery2.htm"
+    }
+   },
+   {
+    "feature": "Summer Solstice Sunset Monolith",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "summer solstice sunset",
+    "source": {
+     "title": "Mystery Hill / America's Stonehenge site description (F. Legner, UC Riverside)",
+     "url": "https://faculty.ucr.edu/~legneref/archeol/mystery2.htm"
+    }
+   },
+   {
+    "feature": "Equinox sunset and sunrise stones",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "spring and autumn equinox sunsets/sunrises",
+    "source": {
+     "title": "Mystery Hill / America's Stonehenge site description (F. Legner, UC Riverside)",
+     "url": "https://faculty.ucr.edu/~legneref/archeol/mystery2.htm"
+    }
+   },
+   {
+    "feature": "True North Stone",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "true north / pole star",
+    "source": {
+     "title": "Mystery Hill / America's Stonehenge site description (F. Legner, UC Riverside)",
+     "url": "https://faculty.ucr.edu/~legneref/archeol/mystery2.htm"
+    }
+   }
+  ],
+  "notes": "Complex of stone chambers, walls and standing slabs in Salem, New Hampshire. Promoters claim it is a 4,000-year-old astronomical site (earlier attributed to Irish Culdee monks by William Goodwin), while archaeologists regard it as mainly colonial-era farm construction disturbed by 20th-century rearrangement.",
+  "lat": 42.843055,
+  "lon": -71.206945,
+  "coordinates_from": "Wikidata Q2060780 (P625)"
+ },
+ {
+  "name": "Monte Albán Building J",
+  "alt_names": [
+   "Edificio J",
+   "Mound J",
+   "The Observatory (Monte Albán)"
+  ],
+  "enwiki": "Monte Albán",
+  "wikidata": "Q464899",
+  "country": "Mexico",
+  "kinds": [
+   "platform"
+  ],
+  "megalithic": false,
+  "status": "established",
+  "mainstream_date": {
+   "from": "100 BC",
+   "to": "AD 200",
+   "basis": "The carved 'conquest slabs' set in its walls date to Monte Albán II (c. 100 BCE - CE 200, Terminal Formative).",
+   "source": {
+    "title": "Monte Albán - Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Monte_Alb%C3%A1n"
+   }
+  },
+  "alternative_dates": [
+   {
+    "from": "275 BC",
+    "to": null,
+    "proposed_by": "Anthony F. Aveni",
+    "basis": "Astronomical computation: the heliacal rising of Capella, toward which the building's stairway/doorway axis points, fell on the day of the first solar zenith passage at Monte Albán in 275 BC (Aveni 1978, cited in Schaefer 1987).",
+    "source": {
+     "title": "Astronomical Sanctuary of the Cloud People Atop the Hill - ARCHAEOTRAVEL.eu",
+     "url": "https://archaeotravel.eu/astronomical-sanctuary-atop-the-hill/"
+    }
+   }
+  ],
+  "orientations": [
+   {
+    "feature": "stairway/doorway axis (perpendicular to the steps)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "heliacal rising of Capella, within a day of the solar zenith passage (Aveni & Linsley 1972, American Antiquity 37:528-531)",
+    "source": {
+     "title": "Monte Albán - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monte_Alb%C3%A1n"
+    }
+   },
+   {
+    "feature": "arrowhead 'pointer' axis (remeasured)",
+    "azimuth_deg": null,
+    "horizon_altitude_deg": null,
+    "claimed_target": "no prominent star or star group; reinterpreted as a calendar temple",
+    "source": {
+     "title": "Peeler & Winter 1995, Building J at Monte Alban: A Correction and Reassessment of the Astronomical Hypothesis, Latin American Antiquity 6(4):362-369",
+     "url": "https://www.cambridge.org/core/journals/latin-american-antiquity/article/abs/building-j-at-monte-alban-a-correction-and-reassessment-of-the-astronomical-hypothesis/FBD733BDE4982646B68D85B7FD2D1D18"
+    }
+   }
+  ],
+  "notes": "Arrowhead-shaped platform in the Main Plaza of Monte Albán, set askew to the site's near-north-south grid and faced with carved conquest slabs. Its astronomical function (Capella, zenith passage) is debated; the 1995 remeasurement found no stellar target.",
+  "lat": 17.043889,
+  "lon": -96.767778,
+  "coordinates_from": "Wikidata Q464899 (P625)"
+ }
+]

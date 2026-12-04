@@ -1,0 +1,10 @@
+backend/.venv/
+backend/.env
+backend/*.db
+__pycache__/
+.pytest_cache/
+electron/node_modules/
+*.log
+backend/model_config.json
+*.pyc
+.DS_Store
