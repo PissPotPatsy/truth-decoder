@@ -453,3 +453,11 @@ def test_lists_and_strings_are_bounded():
                                  issues)
     assert len(payload["global_occurrences"]) == 50 and _only(checks, "symbols")["dated"] == 50
     assert _has(issues, "global_occurrences has 80 entries")
+
+
+def test_symbol_rows_keep_substrate_and_context():
+    issues = []
+    _, checks = sc.symbols({"symbol_id": "spiral", "global_occurrences": [
+        {"site": "Newgrange", "date": "3200 BC", "substrate": "kerbstone", "context": "entrance stone"}]}, issues)
+    row = checks[0]["result"]["occurrences"][0]
+    assert row["substrate"] == "kerbstone" and row["context"] == "entrance stone"

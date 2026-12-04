@@ -1051,7 +1051,7 @@ const fmtR = (r, unit = "", d = 3) => (Array.isArray(r) ? (r[0] === r[1] ? fmtN(
 function claimedList(claimed, unit = {}) {
   const rows = Object.entries(claimed || {}).filter(([, c]) => c && typeof c === "object" && "claimed" in c);
   if (!rows.length) return "";
-  return `<ul class="small a-claimed">${rows.map(([k, c]) => `<li>${c.flagged ? `<span class="error">Off by ${Math.round((c.off_by_fraction || 0) * 100)}%:</span> ` : "Within range: "}the skill gave ${esc(k.replace(/_/g, " "))} ${fmtN(c.claimed, 4)}${esc(unit[k] || "")}; the app gets ${fmtR(c.computed, esc(unit[k] || ""), 4)}.</li>`).join("")}</ul>`;
+  return `<ul class="small a-claimed">${rows.map(([k, c]) => `<li>${c.flagged ? `<span class="error">Off by ${Math.round((c.off_by_fraction || 0) * 100)}%:</span> ` : "Within range: "}the skill's ${esc(k.replace(/^claimed_/, "").replace(/_/g, " "))} was ${fmtN(c.claimed, 4)}${esc(unit[k] || "")}; the app gets ${fmtR(c.computed, esc(unit[k] || ""), 4)}.</li>`).join("")}</ul>`;
 }
 const assumedNote = (list) => (list?.length ? `<p class="small muted">Assumed: ${list.map(esc).join("; ")}.</p>` : "");
 function checkHtml(c) {
@@ -1074,7 +1074,7 @@ function checkHtml(c) {
   if (c.kind === "engineering") {
     return `<section class="a-check"><h3>Recomputed: moving the blocks</h3>${(r.blocks || []).map((b) => { const k = b.computed || {}, i = b.inputs || {};
       return `<div class="a-block"><h4>${esc(b.label || i.label || "Block")}</h4><dl class="a-dl">
-        <div><dt>Mass</dt><dd>${fmtR(k.mass_range_t || k.mass_t, " t")}</dd></div><div><dt>Friction μ</dt><dd>${fmtR(i.mu)}${i.mu_source ? ` <span class="muted small">${esc(i.mu_source)}</span>` : ""}</dd></div>
+        <div><dt>Mass</dt><dd>${fmtR(k.mass_range_t || k.mass_t, " t")}</dd></div><div><dt>Friction <span style="text-transform:none">μ</span></dt><dd>${fmtR(i.mu)}${i.mu_source ? ` <span class="muted small">${esc(i.mu_source)}</span>` : ""}</dd></div>
         <div><dt>Incline</dt><dd>${fmtN(i.incline_deg)}°</dd></div><div><dt>Pulling force</dt><dd>${fmtR(k.force_n ? k.force_n.map((x) => x / 1000) : null, " kN")}</dd></div>
         <div><dt>Crew at ${fmtR(i.pull_per_person_n, " N")} each</dt><dd>${fmtR(k.crew, "", 4)}</dd></div>
         ${k.contact_pressure_kpa != null ? `<div><dt>Ground pressure</dt><dd>${fmtR(k.contact_pressure_kpa, " kPa")}${k.exceeds_wet_soil_threshold ? ` <span class="error">above the ${fmtN(k.wet_soil_threshold_kpa)} kPa wet-soil limit</span>` : ""}</dd></div>` : ""}

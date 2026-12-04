@@ -1248,6 +1248,9 @@ def _one_symbol(obj, issues: list, find_site, where: str, standalone: bool):
         row = {"site": clean.get("site") or f"Occurrence {i + 1}", "country": clean.get("country"), "date": clean.get("date"),
                "year": _sig(years[0]) if years else None, "year_to": _sig(years[1]) if years and years[1] != years[0] else None,
                "year_label": year_label(years[0]) if years else None}
+        for k in ("substrate", "context"):  # shown beside each place in the app's table
+            if clean.get(k):
+                row[k] = clean[k]
         if find_site is not None:
             row["site_link"] = _link(find_site, clean.get("site"), clean.get("qid"), state, issues)
         rows.append(row)
