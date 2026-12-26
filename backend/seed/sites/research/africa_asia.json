@@ -265,10 +265,10 @@
     }
    }
   ],
-  "notes": "Around seventy groups of standing-stone mounds (tazunu) over about 7,500 km2 around Bouar, studied by Pierre Vidal from 1966 and later by Zangato and David.",
-  "lat": 5.8902,
-  "lon": 15.25,
-  "coordinates_from": "Wikidata Q65722133 (P625)"
+  "notes": "Around seventy groups of standing-stone mounds (tazunu) over about 7,500 km2 around Bouar, studied by Pierre Vidal from 1966 and later by Zangato and David. The position is the town of Bouar; the groups lie in the town and to its north and east.",
+  "lat": 5.9386,
+  "lon": 15.5928,
+  "coordinates_from": "Bouar town, from Wikipedia"
  },
  {
   "name": "Mzora stone circle",
@@ -722,9 +722,9 @@
   "alternative_dates": [],
   "orientations": [],
   "notes": "An exposed stone burial chamber of about 30 granite blocks (about 2,300 t in total, the largest ceiling stone about 77 t) at Asuka, Nara, with the chamber opening to the southwest. Excavated from 1933.",
-  "lat": 34.416789,
-  "lon": 135.82615,
-  "coordinates_from": "Wikidata Q3816159 (P625)"
+  "lat": 34.46686,
+  "lon": 135.82614,
+  "coordinates_from": "Wikipedia; UNESCO World Heritage component 1757-010 agrees (N34 28 1, E135 49 34)"
  },
  {
   "name": "Shipengshan dolmen",

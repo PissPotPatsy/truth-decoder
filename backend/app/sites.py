@@ -12,12 +12,15 @@ import json
 import math
 import re
 import unicodedata
+from collections import Counter
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
+from sqlalchemy import false, func, or_
 
-from app.models import Anomaly, Claim, Site, SiteImport, SiteKey
+from app.models import Analysis, Anomaly, Claim, Site, SiteImport, SiteKey
 
 SEED_DIR = Path(__file__).resolve().parent.parent / "seed" / "sites"
 
@@ -66,6 +69,7 @@ STATUSES = {
 ORIGINS = ("curated", "wikidata", "osm", "file", "user", "skill", "seed")
 # Lower is trusted more for a site's name and position.
 RANK = {"curated": 0, "wikidata": 1, "osm": 2, "file": 3, "skill": 4, "user": 4}
+PEOPLE = {"user", "skill", "file"}  # what came from a person or a skill rather than from research or a public database
 LICENSES = {"wikidata": "CC0-1.0", "osm": "ODbL-1.0 (© OpenStreetMap contributors)", "curated": "Truth-Decoder research notes"}
 STOP = {"the", "of", "de", "du", "la", "le", "les", "des", "di", "del", "della", "da", "do", "dos", "das", "und", "and", "et", "y", "e",
         "a", "an", "l", "d", "s", "von", "van", "het", "en"}
@@ -81,14 +85,41 @@ def _now():
     return datetime.now(timezone.utc)
 
 
+# Latin letters that don't come apart into a plain letter and an accent.
+PLAIN = str.maketrans({"ß": "ss", "ø": "o", "æ": "ae", "œ": "oe", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i", "ħ": "h", "ŧ": "t"})
+# Dropped: accents (Latin, Greek, Cyrillic), Hebrew and Arabic points, letter-like apostrophes such as the ʻokina, invisible joiners.
+ACCENTS = re.compile("[\u0300-\u036f\u0483-\u0489\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0610-\u061a\u064b-\u065f\u0670"
+                     "\u02b0-\u02ff\u1ab0-\u1aff\u1dc0-\u1dff\u20d0-\u20ff\ufe20-\ufe2f\u200b-\u200d\ufeff\u00ad]")
+# Vowel signs and the like in other scripts are part of the word.
+SIGNS = "".join(chr(c) for c in range(0x0900, 0x10000) if unicodedata.category(chr(c)).startswith("M"))
+NOT_WORD = re.compile(f"[^\\w{SIGNS}]+|_+")
+
+
 def fold(text: str | None) -> str:
-    """Lowercase, accents removed, punctuation to spaces: for matching and search."""
-    t = unicodedata.normalize("NFKD", str(text or "")).encode("ascii", "ignore").decode().lower()
-    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", t)).strip()
+    """Lowercase, accents removed, punctuation to spaces, letters of every script kept: for matching and search.
+    'Großsteingrab', 'Grosssteingrab' and 'Grossteingrab' all read the same."""
+    t = str(text or "")
+    if t.isascii():
+        t = re.sub(r"[^a-z0-9]+", " ", t.lower())
+    else:
+        t = ACCENTS.sub("", unicodedata.normalize("NFKD", t).casefold().translate(PLAIN))
+        t = NOT_WORD.sub(" ", unicodedata.normalize("NFC", t))
+    return re.sub(r"sss+", "ss", t).strip()
+
+
+ROMAN = {r: str(i + 1) for i, r in enumerate("i ii iii iv v vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx".split())}
+COMPASS = set("north south east west northern southern eastern western nord sud est ouest norte sur sul este oeste ost west ovest "
+              "noord zuid oost norra sodra ostra vastra nordre sondre ostre vestre".split())
 
 
 def tokens(name: str | None) -> set[str]:
-    return {w for w in fold(name).split() if w not in STOP and len(w) > 1}
+    return {ROMAN.get(w, w) for w in fold(name).split() if w not in STOP and (len(w) > 1 or w.isdigit() or w in ROMAN or not w.isascii())}
+
+
+def which_one(name: str | None) -> set[str]:
+    """What tells one monument of a group from the next: its numbers (II is 2), single letters and compass words."""
+    return {ROMAN.get(w, w) for w in fold(name).split()
+            if w.isdigit() or w in ROMAN or w in COMPASS or (len(w) == 1 and w.isascii() and w not in STOP)}
 
 
 def name_match(a: str | None, b: str | None) -> float:
@@ -98,8 +129,23 @@ def name_match(a: str | None, b: str | None) -> float:
     return len(ta & tb) / len(ta | tb)
 
 
+# '12.000 BP' is 12,000 to one reader and 12 to another.
+DOTTED_THOUSANDS = re.compile(r"(?<![\d.,])\d{1,3}(?:\.\d{3})+(?![\d.])(?!\s*(?:thousand|million|billion))", re.I)
+
+
 def year_value(v) -> int | None:
-    """'3200 BC' -> -3199 (astronomical), 'AD 600' -> 600, 'c. 15 BC', '12,000 BP', '66 million years ago'; numbers pass through."""
+    """'3200 BC' -> -3199 (astronomical), 'AD 600' -> 600, 'c. 15 BC', '12,000 BP', '66 million years ago'; numbers pass through.
+    None when it can't be read, could mean two things ('12.000 BP'), or lies before the universe."""
+    if isinstance(v, str) and DOTTED_THOUSANDS.search(v):
+        return None
+    try:
+        y = _read_year(v)
+        return None if y is None or abs(y) > 2e10 else int(round(y))
+    except (ValueError, OverflowError):
+        return None
+
+
+def _read_year(v) -> float | None:
     from app.skills import _year
 
     y = _year(v)
@@ -117,7 +163,7 @@ def year_value(v) -> int | None:
 
             r = _parse_date(v)
             y = r[0] if r else None
-    return None if y is None else int(round(y))
+    return y
 
 
 def date_label(y: int | None) -> str | None:
@@ -179,27 +225,36 @@ def _date(v) -> dict | None:
         return None
     out = {"from": v.get("from"), "to": v.get("to"), "basis": str(v.get("basis") or "")[:600], "source": _source_ref(v.get("source"))}
     for k in ("from", "to"):
+        if isinstance(out[k], str) and (m := DOTTED_THOUSANDS.search(out[k])):
+            raise SiteError(f"The date {out[k][:80]!r} could mean two different numbers; write it with a comma, like "
+                            f"{DOTTED_THOUSANDS.sub(m.group(0).replace('.', ','), out[k][:80])}.")
         if out[k] is not None and year_value(out[k]) is None:
-            raise SiteError(f"Can't read the date {out[k]!r}; write it like 3200 BC or AD 600.")
+            raise SiteError(f"Can't read the date {str(out[k])[:80]!r}; write it like 3200 BC or AD 600.")
     if "proposed_by" in v:
         out["proposed_by"] = str(v.get("proposed_by") or "")[:200]
     return out
 
 
+def _degrees(v) -> float | None:
+    try:
+        return None if v is None else float(v)
+    except (TypeError, ValueError):
+        raise SiteError(f"Can't read the angle {str(v)[:40]!r}; give it in degrees, as a number.") from None
+
+
 def _orientation(v) -> dict | None:
     if not isinstance(v, dict):
         return None
-    az = v.get("azimuth_deg", v.get("azimuth"))
+    az = _degrees(v.get("azimuth_deg", v.get("azimuth")))
     if az is not None:
-        az = float(az)
         if not 0 <= az < 360:
             raise SiteError("An azimuth is in degrees east of true north, from 0 to 360.")
-    alt = v.get("horizon_altitude_deg", v.get("horizon_altitude"))
+    alt = _degrees(v.get("horizon_altitude_deg", v.get("horizon_altitude")))
     out = {"feature": str(v.get("feature") or "")[:200], "azimuth_deg": az,
-           "horizon_altitude_deg": None if alt is None else float(alt), "claimed_target": str(v.get("claimed_target") or "")[:300],
+           "horizon_altitude_deg": alt, "claimed_target": str(v.get("claimed_target") or "")[:300],
            "source": _source_ref(v.get("source"))}
     if isinstance(v.get("azimuth_range_deg"), list) and len(v["azimuth_range_deg"]) == 2:
-        out["azimuth_range_deg"] = [float(v["azimuth_range_deg"][0]), float(v["azimuth_range_deg"][1])]
+        out["azimuth_range_deg"] = [_degrees(x) for x in v["azimuth_range_deg"]]
     if v.get("added_by"):
         out["added_by"] = str(v["added_by"])[:120]
     return out
@@ -279,6 +334,9 @@ def normalise(rec: dict, origin: str | None = None) -> dict:
                     "found_at": _found(found)})
         if rec.get("status") in ("contested_interpretation", "contested_date"):
             out["status"] = rec["status"]
+        if origin == "file":
+            out.update({"orientations": [o for o in (_orientation(x) for x in (rec.get("orientations") or [])[:30]) if o],
+                        "notes": str(rec.get("notes") or "")[:2000]})
     return out
 
 
@@ -327,7 +385,7 @@ def _site_id(rec: dict) -> str:
     return f"{pre}-{h.upper()}"
 
 
-def _search_text(site: Site) -> str:
+def _search_text(site) -> str:
     parts = [site.name, *site.alt_names, site.country or "", *(KINDS.get(k, k) for k in site.kinds), site.site_id,
              site.material or "", site.held_at or "", ((site.found_at or {}).get("place") or "")]
     return fold(" ".join(parts))
@@ -344,28 +402,40 @@ def _main_kind(kinds: list[str]) -> str:
 class _Index:
     """What's on file, for matching: identifiers, and a grid of positions and names for proximity matches."""
     CELL = 0.02  # degrees
+    AROUND = 18000  # cells in a full circle
 
     def __init__(self, s):
         self.s = s
         self.keys = dict(s.query(SiteKey.key, SiteKey.site_id).all())
         self.grid = None
+        self.idents = {}  # site id -> its identifiers by database, shared by every grid entry of that site
         self.ids = None
 
     def _cell(self, lat, lon):
-        return int(math.floor(lat / self.CELL)), int(math.floor(lon / self.CELL))
+        return int(math.floor(lat / self.CELL)), int(math.floor(lon / self.CELL)) % self.AROUND
+
+    def _near(self, lat, lon):
+        """The cells within 2 km: more of them side by side towards the poles, and across the date line."""
+        ci, cj = self._cell(lat, lon)
+        wide = min(self.AROUND // 2, math.ceil(0.018 / max(math.cos(math.radians(min(90, abs(lat) + self.CELL))), 1e-9) / self.CELL))
+        for cell in {(ci + di, (cj + dj) % self.AROUND) for di in (-1, 0, 1) for dj in range(-wide, wide + 1)}:
+            yield from self.grid.get(cell, [])
 
     def _build(self):
         self.grid = {}
         for sid, lat, lon, name, alts, kinds, ext, cat in self.s.query(Site.site_id, Site.lat, Site.lon, Site.name, Site.alt_names,
                                                                         Site.kinds, Site.external_ids, Site.category):
             if lat is not None:
-                self.grid.setdefault(self._cell(lat, lon), []).append((sid, lat, lon, [name, *(alts or [])], kinds or [], _idents(ext),
-                                                                       cat or "site"))
+                self.idents[sid] = _idents(ext)
+                self.grid.setdefault(self._cell(lat, lon), []).append((sid, lat, lon, [name, *(alts or [])], kinds or [], cat or "site"))
 
     def add(self, sid, rec):
-        if self.grid is not None and rec["lat"] is not None:
-            self.grid.setdefault(self._cell(rec["lat"], rec["lon"]), []).append(
-                (sid, rec["lat"], rec["lon"], [rec["name"], *rec["alt_names"]], rec["kinds"], _idents(rec["external_ids"]), rec["category"]))
+        if self.grid is not None:
+            for ns, ids in _idents(rec["external_ids"]).items():
+                self.idents.setdefault(sid, {}).setdefault(ns, set()).update(ids)
+            if rec["lat"] is not None:
+                self.grid.setdefault(self._cell(rec["lat"], rec["lon"]), []).append(
+                    (sid, rec["lat"], rec["lon"], [rec["name"], *rec["alt_names"]], rec["kinds"], rec["category"]))
         for k in rec["keys"]:
             self.keys.setdefault(k, sid)
 
@@ -379,30 +449,32 @@ class _Index:
             self._build()
         mine = _idents(rec["external_ids"])
         generic = is_generic(rec["name"])
-        ci, cj = self._cell(rec["lat"], rec["lon"])
+        folded, mark = fold(rec["name"]), which_one(rec["name"])
         best, best_score = None, 0.0
-        for di in (-1, 0, 1):
-            for dj in (-1, 0, 1):
-                for sid, lat, lon, names, kinds, theirs, cat in self.grid.get((ci + di, cj + dj), []):
-                    if cat != rec["category"]:  # an object found at a site is not the site
-                        continue
-                    # Two different records in the same database are two different places.
-                    if any(ns in theirs and theirs[ns] and not (theirs[ns] & ids) for ns, ids in mine.items() if ids):
-                        continue
-                    d = distance_m(rec["lat"], rec["lon"], lat, lon)
-                    if d > 2000:
-                        continue
-                    if rec["name"] and not generic and any(n and not is_generic(n) for n in names):
-                        score = max(name_match(rec["name"], n) for n in names if n)
-                        exact = any(fold(rec["name"]) == fold(n) for n in names if n)
-                        if (exact and d <= 2000) or (score >= 0.5 and d <= 300):
-                            s = score + (1 if exact else 0) - d / 10000
-                            if s > best_score:
-                                best, best_score = sid, s
-                    elif d <= 15 and set(kinds) & set(rec["kinds"]):  # unnamed: only the same kind of monument, a few metres away
-                        s = 0.5 - d / 100
-                        if s > best_score:
-                            best, best_score = sid, s
+        for sid, lat, lon, names, kinds, cat in self._near(rec["lat"], rec["lon"]):
+            if cat != rec["category"]:  # an object found at a site is not the site
+                continue
+            d = distance_m(rec["lat"], rec["lon"], lat, lon)
+            if d > 2000:
+                continue
+            # Two different records in the same database are two different places.
+            theirs = self.idents.get(sid) or {}
+            if any(theirs.get(ns) and not (theirs[ns] & ids) for ns, ids in mine.items() if ids):
+                continue
+            if rec["name"] and not generic and any(n and not is_generic(n) for n in names):
+                exact = any(folded == fold(n) for n in names if n)
+                # 'Koxtaran 2' is not 'Koxtaran 3', nor is the north dolmen the south one.
+                score = 1.0 if exact else max((name_match(rec["name"], n) for n in names if n and which_one(n) == mark), default=0.0)
+                if exact or (score >= 0.5 and d <= 300):
+                    s = score + (1 if exact else 0) - d / 10000
+                    if s > best_score:
+                        best, best_score = sid, s
+            elif d <= 15 and set(kinds) & set(rec["kinds"]):  # unnamed: only the same kind of monument, a few metres away
+                if mark and names[0] and which_one(names[0]) and which_one(names[0]) != mark:  # 'Menhir 1' and 'Menhir 2'
+                    continue
+                s = 0.5 - d / 100
+                if s > best_score:
+                    best, best_score = sid, s
         return best
 
 
@@ -415,7 +487,7 @@ GENERIC = {"dolmen", "dolmens", "menhir", "menhirs", "stone", "stones", "standin
 
 def is_generic(name: str | None) -> bool:
     """'Dolmen', 'Menhir 2', 'Nuraghe': names that say what a monument is, not which one."""
-    t = tokens(name)
+    t = {w for w in tokens(name) if len(w) > 1 or not w.isascii()}
     return not t or t <= GENERIC
 
 
@@ -429,11 +501,87 @@ def _idents(ext: dict | None) -> dict:
     return out
 
 
+def _older_research(rec: dict) -> list[dict]:
+    """Every version of a researched record the app has shipped before (seed/sites/curated_history.json), tidied like `rec`."""
+    path = SEED_DIR / "curated_history.json"
+    return _history(path, path.stat().st_mtime_ns).get(_research_id(rec), []) if path.exists() else []
+
+
+def _research_id(rec: dict) -> str:
+    """Four researched objects have no identifier the app can key on (their names hold brackets), so their name stands in."""
+    return rec["keys"][0] if rec["keys"] else "name:" + fold(rec["name"])
+
+
+@lru_cache(maxsize=2)
+def _history(path: Path, _changed: int) -> dict[str, list[dict]]:
+    out: dict[str, list[dict]] = {}
+    for raw in json.loads(path.read_text(encoding="utf-8"))["records"]:
+        r = normalise(raw, "curated")
+        out.setdefault(_research_id(r), []).append(r)
+    return out
+
+
+def _country_is_theirs(site: Site, earlier: set) -> bool:
+    """Whether a person, skill or file filled in the site's country. Their source entries say so under "gave"; ones from the
+    first release don't, so there it counts as theirs unless it is a value the app is known to have shipped (`earlier`)."""
+    people = [x for x in site.sources or [] if x["origin"] in PEOPLE]
+    return any("country" in x.get("gave", ()) for x in people) or (any("gave" not in x for x in people) and site.country not in earlier)
+
+
+def _shipped_countries(rec: dict) -> set:
+    """Countries Wikidata gave this record before they were put right."""
+    from app.site_sources import COUNTRY_NAMES, COUNTRY_WAS
+
+    return {COUNTRY_WAS.get(rec["source"]["record"]), *(old for old, now in COUNTRY_NAMES.items() if now == rec["country"])} - {None}
+
+
+def _apply_research(site: Site, rec: dict, was_curated: bool) -> None:
+    """Take the researched fields from `rec`. On a site that people or skills have added to, anything research never said
+    (in this list or an older one) is theirs and stays."""
+    fields = ("status", "mainstream_date", "alternative_dates", "orientations", "notes", "mainstream_reading", "alternative_readings",
+              "found_at")
+    new = {f: rec[f] for f in fields}
+    new.update({f: rec.get(f) or getattr(site, f) for f in ("material", "held_at", "country")})
+    if any(x["origin"] in PEOPLE for x in site.sources or []):
+        known = [rec, *_older_research(rec)]
+        theirs = lambda f: bool(getattr(site, f)) and all(getattr(site, f) != v[f] for v in known)  # noqa: E731
+        for f in ("alternative_dates", "orientations", "alternative_readings"):
+            research = [x for v in known for x in v[f]]
+            new[f] = rec[f] + [x for x in getattr(site, f) or [] if x not in research]
+        for f, beside in (("mainstream_date", "alternative_dates"), ("mainstream_reading", "alternative_readings")):
+            if theirs(f):
+                if rec[f] and (f != "mainstream_date" or date_mid(rec[f]) is not None):
+                    new[beside] = new[beside] + [{**getattr(site, f), "added_by": getattr(site, f).get("added_by") or "user"}]
+                else:
+                    new[f] = getattr(site, f)
+        # An imported or reported site starts as "recorded" or "reported"; on a researched one, someone chose it.
+        if theirs("status") and (was_curated or site.status not in ("recorded", "reported")):
+            new["status"] = site.status
+        if theirs("found_at"):
+            new["found_at"] = {**(rec["found_at"] or {}), **{k: v for k, v in site.found_at.items() if v is not None}}
+        for f in ("material", "held_at"):
+            if theirs(f):
+                new[f] = getattr(site, f)
+        if site.country and _country_is_theirs(site, {v["country"] for v in known}):
+            new["country"] = site.country
+        notes = site.notes or ""
+        for old in sorted((v["notes"] for v in known), key=len, reverse=True):
+            if notes.startswith(old):
+                notes = notes[len(old):].strip()
+                break
+        new["notes"] = "\n\n".join(x for x in (rec["notes"], notes) if x)
+    for f, v in new.items():
+        setattr(site, f, v)
+
+
 def _apply(site: Site, rec: dict, now) -> bool:
     """Fold a record into a site. Research fields only change through curated records, people or skills."""
     before = (site.name, site.lat, site.lon, tuple(site.kinds), site.country, len(site.sources), tuple(site.alt_names))
     origin = rec["origin"]
-    if rec["lat"] is not None and (site.lat is None or RANK[origin] < RANK.get(site.coords_from or "user", 9)):
+    first = next((x.get("record") for x in site.sources or [] if x["origin"] == origin), None)
+    # The record that gave a site its name and position may correct them; another record of the same database may not.
+    own = origin == site.coords_from and origin in ("curated", "wikidata", "osm") and first == rec["source"]["record"]
+    if rec["lat"] is not None and (site.lat is None or own or RANK[origin] < RANK.get(site.coords_from or "user", 9)):
         if rec["name"] and site.name and fold(site.name) != fold(rec["name"]) and site.name not in site.alt_names:
             site.alt_names = [*site.alt_names, site.name][:20]
         site.name = rec["name"] or site.name
@@ -445,16 +593,18 @@ def _apply(site: Site, rec: dict, now) -> bool:
         if n and fold(n) != fold(site.name) and n not in alts:
             alts.append(n)
     site.alt_names = alts[:20]
-    if not site.country and rec["country"]:
+    gave = ["country"] if origin in PEOPLE and rec["country"] and not site.country else []
+    if rec["country"] and (not site.country or (own and not site.curated and not _country_is_theirs(site, _shipped_countries(rec)))):
         site.country = rec["country"]
     kinds = list(site.kinds)
-    for k in rec["kinds"]:
+    alike = origin == "curated" or rec["category"] == (site.category or "site")  # a row about an object may not say it is one
+    for k in rec["kinds"] if alike else []:
         if k not in kinds:
             kinds.append(k)
     if len(kinds) > 1 and "megalith" in kinds:
         kinds.remove("megalith")
     site.kinds, site.kind = kinds, _main_kind(kinds)
-    site.megalithic = bool(site.megalithic or rec["megalithic"]) if origin != "curated" else rec["megalithic"]
+    site.megalithic = bool(site.megalithic or (alike and rec["megalithic"])) if origin != "curated" else rec["megalithic"]
     site.periods = list(dict.fromkeys([*site.periods, *rec["periods"]]))[:10]
     site.heritage = list(dict.fromkeys([*site.heritage, *rec["heritage"]]))[:10]
     ext = dict(site.external_ids or {})
@@ -468,39 +618,38 @@ def _apply(site: Site, rec: dict, now) -> bool:
     hit = next((x for x in srcs if x["origin"] == ref["origin"] and x.get("record") == ref["record"]), None)
     stamp = now.isoformat(timespec="seconds")
     if hit:
-        hit = dict(hit, last_seen=stamp, url=ref["url"] or hit.get("url"), name=ref.get("name") or hit.get("name", ""))
+        hit = dict(hit, last_seen=stamp, url=ref["url"] or hit.get("url"), name=ref.get("name") or hit.get("name", ""),
+                   **({"gave": gave} if gave else {}))
         srcs = [hit if (x["origin"] == ref["origin"] and x.get("record") == ref["record"]) else x for x in srcs]
     else:
-        srcs.append({**ref, "first_seen": stamp, "last_seen": stamp})
+        srcs.append({**ref, "first_seen": stamp, "last_seen": stamp, **({"gave": gave} if origin in PEOPLE else {})})
     site.sources = srcs
     if not site.material and rec.get("material"):
         site.material = rec["material"]
     if not site.held_at and rec.get("held_at"):
         site.held_at = rec["held_at"]
     if origin == "curated":
-        site.curated = True
-        for f in ("status", "mainstream_date", "alternative_dates", "orientations", "notes", "mainstream_reading",
-                  "alternative_readings", "found_at"):
-            setattr(site, f, rec[f])
-        site.material, site.held_at = rec.get("material") or site.material, rec.get("held_at") or site.held_at
+        was_curated, site.curated = bool(site.curated), True
+        _apply_research(site, rec, was_curated)
     elif origin in ("user", "skill"):
         if site.status in ("recorded", "reported") and rec.get("status"):
             site.status = rec["status"] if not site.curated else site.status
         if rec.get("mainstream_date") and not site.mainstream_date:
             site.mainstream_date = rec["mainstream_date"]
         site.alternative_dates = _union(site.alternative_dates, rec.get("alternative_dates") or [], ("from", "proposed_by"))
-        site.orientations = _union(site.orientations, rec.get("orientations") or [], ("feature", "azimuth_deg"))
         site.alternative_readings = _union(site.alternative_readings or [], rec.get("alternative_readings") or [], ("summary",))
         if rec.get("mainstream_reading") and not site.mainstream_reading:
             site.mainstream_reading = rec["mainstream_reading"]
         if rec.get("found_at") and not site.found_at:
             site.found_at = rec["found_at"]
-        if rec.get("notes") and rec["notes"] not in (site.notes or ""):
-            site.notes = ((site.notes + "\n\n") if site.notes else "") + rec["notes"]
     else:
         for f in ("mainstream_date", "mainstream_reading", "found_at"):
             if rec.get(f) and not getattr(site, f):
                 setattr(site, f, rec[f])
+    if origin in PEOPLE:
+        site.orientations = _union(site.orientations, rec.get("orientations") or [], ("feature", "azimuth_deg"))
+        if rec.get("notes") and rec["notes"] not in (site.notes or ""):
+            site.notes = ((site.notes + "\n\n") if site.notes else "") + rec["notes"]
     md = site.mainstream_date or {}
     site.date_from, site.date_to = year_value(md.get("from")), year_value(md.get("to"))
     site.orientation_count = sum(1 for o in site.orientations or [] if o.get("azimuth_deg") is not None)
@@ -554,14 +703,13 @@ def merge(s, records: list[dict], source: str, scope: str = "megalithic", params
                     skipped += 1
                     if len(errors) < 20:
                         errors.append(str(e))
-            targets = {r_i: idx.find(rec) for r_i, rec in enumerate(chunk)}
-            ids = sorted({t for t in targets.values() if t})
+            ids = sorted({idx.keys[k] for rec in chunk for k in rec["keys"] if k in idx.keys})
             loaded = {}
             for k in range(0, len(ids), 500):
                 for site in s.query(Site).filter(Site.site_id.in_(ids[k:k + 500])):
                     loaded[site.site_id] = site
-            for r_i, rec in enumerate(chunk):
-                sid = targets[r_i] or idx.find(rec)  # an earlier record in this batch may have created it
+            for rec in chunk:  # matched one at a time: each record may change what the next one matches
+                sid = idx.find(rec)
                 site = loaded.get(sid) if sid else None
                 if site is None and sid:
                     with s.no_autoflush:
@@ -618,6 +766,8 @@ REFRESH_SOURCES = {"wikidata": ("wikidata_megalithic.json", "wikidata"), "osm": 
 
 def seed_sites(s, mode: str = "full") -> list[dict]:
     """Merge the site files shipped with the app, once per version of each file."""
+    rebuild_search_text(s)
+    drop_category_pages(s)
     if mode == "none":
         return []
     runs = []
@@ -638,6 +788,34 @@ def seed_sites(s, mode: str = "full") -> list[dict]:
     if runs:
         link_records(s)
     return runs
+
+
+SEARCH_TEXT_VERSION = "index:2"  # raise it when fold() or _search_text() changes
+
+
+def rebuild_search_text(s) -> int:
+    """Rework the stored search words of every site once after the rules for them change. Touches nothing else."""
+    if s.query(SiteImport.id).filter_by(source=SEARCH_TEXT_VERSION).first():
+        return 0
+    now, cols = _now(), (Site.site_id, Site.name, Site.alt_names, Site.country, Site.kinds, Site.material, Site.held_at, Site.found_at)
+    stale = [{"site_id": x.site_id, "search_text": text} for x in s.query(*cols, Site.search_text) if (text := _search_text(x)) != x.search_text]
+    s.bulk_update_mappings(Site, stale)
+    s.add(SiteImport(source=SEARCH_TEXT_VERSION, scope="index", status="done", updated=len(stale), started_at=now, finished_at=_now()))
+    s.commit()
+    return len(stale)
+
+
+def drop_category_pages(s) -> int:
+    """Take out the Wikidata pages about categories that the first release listed as monuments, unless a person, a skill or
+    another database has added to them."""
+    gone = [x for x in s.query(Site).filter(Site.name.startswith("Category:"), Site.curated.is_(False))
+            if {y["origin"] for y in x.sources or []} == {"wikidata"} and not x.claim_ids and not x.anomaly_ids
+            and not s.query(Analysis.id).filter_by(site_id=x.site_id).first()]
+    for x in gone:
+        s.query(SiteKey).filter_by(site_id=x.site_id).delete()
+        s.delete(x)
+    s.commit()
+    return len(gone)
 
 
 def _link_names(site: Site) -> list[str]:
@@ -726,13 +904,17 @@ def _filtered(s, q=None, kind=None, country=None, status=None, curated=None, meg
     query = s.query(Site)
     if category:
         query = query.filter(Site.category == category)
-    if q:
-        for w in fold(q).split()[:6]:
+    if q and q.strip():
+        words = fold(q).split()[:6]
+        if not words:  # nothing but punctuation: no name matches it
+            query = query.filter(false())
+        for w in words:
             query = query.filter(Site.search_text.like(f"%{w}%"))
     if kind:
         query = query.filter(Site.kind == kind)
     if country:
-        query = query.filter(Site.country == country)
+        # 'United Kingdom' takes in 'United Kingdom (Scotland)'
+        query = query.filter(or_(Site.country == country, Site.country.startswith(f"{country} (", autoescape=True)))
     if status:
         query = query.filter(Site.status == status)
     if curated is not None:
@@ -744,9 +926,9 @@ def _filtered(s, q=None, kind=None, country=None, status=None, curated=None, meg
     if new_since is not None:
         query = query.filter(Site.first_seen >= new_since)
     if date_from is not None:
-        query = query.filter(Site.date_to.isnot(None), Site.date_to >= date_from)
+        query = query.filter(func.coalesce(Site.date_to, Site.date_from) >= date_from)
     if date_to is not None:
-        query = query.filter(Site.date_from.isnot(None), Site.date_from <= date_to)
+        query = query.filter(func.coalesce(Site.date_from, Site.date_to) <= date_to)
     return query
 
 
@@ -776,23 +958,23 @@ def points(s, **filters) -> dict:
 
 
 def facets(s) -> dict:
-    from sqlalchemy import func
-
-    total = s.query(func.count(Site.site_id)).scalar()
-    by = lambda col: dict(s.query(col, func.count(Site.site_id)).group_by(col).order_by(func.count(Site.site_id).desc()).all())  # noqa: E731
-    countries = s.query(Site.country, func.count(Site.site_id)).filter(Site.country.isnot(None)).group_by(Site.country) \
-        .order_by(func.count(Site.site_id).desc()).limit(80).all()
-    return {"total": total, "megalithic": s.query(func.count(Site.site_id)).filter(Site.megalithic.is_(True)).scalar(),
+    # count(*) is answered from each column's index alone; count(site_id) reads every row of the table.
+    total = s.query(func.count()).select_from(Site).scalar()
+    by = lambda col: dict(s.query(col, func.count()).group_by(col).order_by(func.count().desc()).all())  # noqa: E731
+    countries = Counter()
+    for c, n in s.query(Site.country, func.count()).filter(Site.country.isnot(None)).group_by(Site.country):
+        countries[c.split(" (")[0]] += n  # counted the way the country filter reads them
+    return {"total": total, "megalithic": s.query(func.count()).select_from(Site).filter(Site.megalithic.is_(True)).scalar(),
             "categories": by(Site.category), "category_labels": CATEGORIES,
-            "objects_curated": s.query(func.count(Site.site_id)).filter(Site.curated.is_(True), Site.category == "object").scalar(),
-            "curated": s.query(func.count(Site.site_id)).filter(Site.curated.is_(True)).scalar(),
-            "oriented": s.query(func.count(Site.site_id)).filter(Site.orientation_count > 0).scalar(),
+            "objects_curated": s.query(func.count()).select_from(Site).filter(Site.curated.is_(True), Site.category == "object").scalar(),
+            "curated": s.query(func.count()).select_from(Site).filter(Site.curated.is_(True)).scalar(),
+            "oriented": s.query(func.count()).select_from(Site).filter(Site.orientation_count > 0).scalar(),
             "kinds": {k: v for k, v in by(Site.kind).items() if k}, "statuses": by(Site.status),
-            "countries": [{"name": c, "sites": n} for c, n in countries], "kind_labels": KINDS, "status_text": STATUSES}
+            "countries": [{"name": c, "sites": n} for c, n in countries.most_common(80)], "kind_labels": KINDS, "status_text": STATUSES}
 
 
 def imports(s, limit: int = 20) -> list[dict]:
-    return [import_dict(r) for r in s.query(SiteImport).order_by(SiteImport.id.desc()).limit(limit)]
+    return [import_dict(r) for r in s.query(SiteImport).filter(~SiteImport.source.like("index:%")).order_by(SiteImport.id.desc()).limit(limit)]
 
 
 def last_refresh(s, source: str) -> datetime | None:
@@ -839,19 +1021,20 @@ def sun_moon_events(lat: float, year: float, horizon_alt: float = 0.0) -> list[d
 
 
 def pole_star(lat: float, year: float) -> dict | None:
-    """The bright star (magnitude 4 or brighter at the date) nearest the north celestial pole."""
+    """The bright star (magnitude 4 or brighter at the date) nearest the north celestial pole, out of the full star list."""
     from app import sky
 
-    rows = sky.compute(max(lat, 1.0), year, limit=2000)["stars"]
-    best = None
-    for r in rows:
-        mag = r.get("vmag_then", r.get("vmag"))
-        if mag is None or mag > 4.0:
-            continue
-        d = 90 - r["dec"]
-        if best is None or d < best["from_pole_deg"]:
-            best = {"name": r["name"], "vmag": round(mag, 2), "from_pole_deg": round(d, 2)}
-    return best
+    return sky.nearest_pole(year, 4.0)
+
+
+def _chance(there, back, tolerance: float) -> float:
+    """How often a randomly oriented axis, read both ways, comes within the tolerance of one of these azimuths:
+    `there` for the end that was measured, `back` for the other end."""
+    grid = np.arange(0, 360, 0.1)
+    hit = np.zeros(len(grid), bool)
+    for g, az in ((grid, there), ((grid + 180) % 360, back)):
+        hit |= (np.abs(_diff(g[:, None], np.array(az)[None, :])) <= tolerance).any(axis=1)
+    return round(float(hit.mean()), 3)
 
 
 def orientation_check(site: Site, tolerance: float = 1.0, extra_years: list[float] | None = None) -> dict:
@@ -879,8 +1062,9 @@ def orientation_check(site: Site, tolerance: float = 1.0, extra_years: list[floa
     axes = [o for o in site.orientations or [] if o.get("azimuth_deg") is not None]
     results = []
     for o in axes:
-        hz = o.get("horizon_altitude_deg") or 0.0
-        for direction, way in ((o["azimuth_deg"], "as published"), (round((o["azimuth_deg"] + 180) % 360, 3), "the opposite way")):
+        published = o.get("horizon_altitude_deg") or 0.0
+        chance = _chance(*([e["azimuth"] for e in sun_moon_events(lat, dates[0]["year"], h)] for h in (published, 0.0)), tolerance) if dates else None
+        for direction, way, hz in ((o["azimuth_deg"], "as published", published), (round((o["azimuth_deg"] + 180) % 360, 3), "the opposite way", 0.0)):
             per_date = []
             meridian = "north" if abs(_diff(direction, 0)) <= 15 else "south" if abs(_diff(direction, 180)) <= 15 else None
             for d in dates:
@@ -892,7 +1076,7 @@ def orientation_check(site: Site, tolerance: float = 1.0, extra_years: list[floa
                 rising = direction <= 180
                 star_az = direction if rising else 360 - direction
                 try:
-                    stars = sky.matches(lat, y, "rising_azimuth", star_az, tolerance, "south", hz, max_vmag=2.0)
+                    stars = sky.matches(lat, y, "rising_azimuth", star_az, tolerance, "south", hz, max_vmag=2.0, catalogue="full")
                 except sky.SkyError:
                     stars = []
                 stars = [{"name": x["name"], "vmag": x.get("vmag_then", x.get("vmag")), "event": "rising" if rising else "setting",
@@ -903,28 +1087,28 @@ def orientation_check(site: Site, tolerance: float = 1.0, extra_years: list[floa
                     if meridian == "north" and lat > 0:
                         extra["pole_star"] = pole_star(lat, y)
                 per_date.append({**d, **extra, "year_label": sky.year_label(y), "sun_moon": hits, "nearest": nearest, "stars": stars,
+                                 "stars_considered": sky.stars_considered(y, 2.0, "full"),
                                  "earth_model": sky.earth_model(y) if sky.is_deep(y) else None})
             results.append({"feature": o.get("feature"), "azimuth": direction, "way": way, "claimed_target": o.get("claimed_target"),
-                            "source": o.get("source"), "dates": per_date})
-    chance = None
+                            "source": o.get("source"), "horizon_deg": hz, "chance_sun_moon": chance, "dates": per_date})
+    flat = stars_chance = None
     if axes and dates:
-        ev = sun_moon_events(lat, dates[0]["year"])
-        grid = np.arange(0, 360, 0.1)
-        az = np.array([e["azimuth"] for e in ev])
-        hit = np.zeros(len(grid), bool)
-        for g0 in (grid, (grid + 180) % 360):
-            hit |= (np.abs(((g0[:, None] - az[None, :]) + 180) % 360 - 180) <= tolerance).any(axis=1)
-        chance = round(float(hit.mean()), 3)
+        ev = [e["azimuth"] for e in sun_moon_events(lat, dates[0]["year"])]
+        rises = [m["value"] for m in sky.matches(lat, dates[0]["year"], "rising_azimuth", 90.0, 90.0, max_vmag=2.0, catalogue="full")]
+        rises += [360 - a for a in rises]
+        flat, stars_chance = _chance(ev, ev, tolerance), _chance(rises, rises, tolerance)
     return {"site_id": site.site_id, "name": site.name, "lat": lat, "tolerance": tolerance, "dates": dates, "axes": results,
-            "chance_sun_moon": chance,
+            "chance_sun_moon": flat, "chance_stars": stars_chance,
             "notes": ["Azimuths are degrees east of true north, for a flat horizon unless the orientation gives one, with refraction. "
-                      "A real horizon a degree or two high moves a solstice sunrise by a degree or more, so check 'nearest' too.",
+                      "A real horizon a degree or two high moves a solstice sunrise by a degree or more, so check 'nearest' too. "
+                      "The other end of an axis is worked out for a flat horizon, since a published horizon height belongs to one end only.",
                       "Sun azimuths are for the first or last gleam of its upper edge; Moon azimuths for its centre, corrected for parallax.",
                       "Each axis is read both ways, since a published bearing doesn't always say which end faces the event.",
                       "An axis within 15° of true north or south points along the meridian, where nothing rises or sets; for a north-facing "
                       "axis the bright star nearest the celestial pole at each date is given instead.",
                       "chance_sun_moon is how often a randomly oriented axis, read both ways, would come within the tolerance of one of "
-                      "these Sun or Moon directions at this latitude. A high figure means a solar or lunar match says little on its own."]}
+                      "these Sun or Moon directions at this latitude, on a flat horizon; each axis carries its own figure for its own horizon. "
+                      "chance_stars is the same for stars to magnitude 2. A high figure means a match says little on its own."]}
 
 
 # ---------------------------------------------------------------- people, skills and refreshes
@@ -937,7 +1121,7 @@ def find_site(s, name: str | None, qid: str | None = None) -> dict | None:
         if site:
             return {"site_id": site.site_id, "name": site.name, "lat": site.lat, "lon": site.lon}
     target = fold(name)
-    if not target or len(target) < 3:
+    if len(target) < (3 if target.isascii() else 2):
         return None
     q = s.query(Site)
     for w in target.split()[:6]:
@@ -1001,23 +1185,36 @@ def refresh(session_factory, source: str, scope: str = "megalithic", country_qid
     """Fetch a public database now and merge it. Runs in a worker thread; returns the run record."""
     from app import site_sources as src
 
-    if source == "wikidata":
-        records = src.wikidata_records(scope, country_qid)
-    elif source == "osm":
-        records = src.osm_records(scope, tuple(bbox) if bbox else None)
-    elif source == "wikidata_objects":
-        records, scope = src.wikidata_object_records(), "objects"
-    else:
-        raise SiteError("Source must be wikidata, osm or wikidata_objects.")
+    params, started = {k: v for k, v in {"country": country_qid, "bbox": bbox}.items() if v}, _now()
+    try:
+        if source == "wikidata":
+            records = src.wikidata_records(scope, country_qid)
+        elif source == "osm":
+            records = src.osm_records(scope, tuple(bbox) if bbox else None)
+        elif source == "wikidata_objects":
+            records, scope = src.wikidata_object_records(), "objects"
+        else:
+            raise SiteError("Source must be wikidata, osm or wikidata_objects.")
+    except src.FetchError as e:  # noted, so that the next automatic try waits (see due_for_refresh)
+        with session_factory() as s:
+            s.add(SiteImport(source=f"refresh:{source}", scope=scope, params={**params, "retry_after": e.retry_after}, status="failed",
+                             error=str(e)[:2000], started_at=started, finished_at=_now()))
+            s.commit()
+        raise
     with session_factory() as s:
-        return merge(s, records, source=f"refresh:{source}", scope=scope,
-                     params={k: v for k, v in {"country": country_qid, "bbox": bbox}.items() if v}, origin=REFRESH_SOURCES[source][1])
+        return merge(s, records, source=f"refresh:{source}", scope=scope, params=params, origin=REFRESH_SOURCES[source][1])
 
 
 def due_for_refresh(s, source: str, days: int) -> bool:
-    """True when neither a refresh nor the shipped snapshot of this source is younger than `days`."""
+    """True when neither a refresh nor the shipped snapshot of this source is younger than `days`, and the last try didn't fail
+    within a day (or however long the database asked us to stay away)."""
     if days <= 0:
         return False
+    failed = s.query(SiteImport).filter_by(source=f"refresh:{source}", status="failed").order_by(SiteImport.id.desc()).first()
+    if failed and failed.finished_at:
+        at = failed.finished_at if failed.finished_at.tzinfo else failed.finished_at.replace(tzinfo=timezone.utc)
+        if (_now() - at).total_seconds() < max(86400, (failed.params or {}).get("retry_after") or 0):
+            return False
     times = []
     last = last_refresh(s, f"refresh:{source}")
     if last:
@@ -1035,8 +1232,27 @@ def due_for_refresh(s, source: str, days: int) -> bool:
     return (_now() - max(times)).days >= days
 
 
+# Only what an export shows: loading whole records means decoding 14 JSON fields for each of 20,000 sites.
+EXPORT_COLUMNS = (Site.site_id, Site.category, Site.name, Site.lat, Site.lon, Site.country, Site.material, Site.held_at, Site.kind,
+                  Site.kinds, Site.megalithic, Site.status, Site.mainstream_date, Site.alternative_dates, Site.orientation_count,
+                  Site.external_ids, Site.sources, Site.curated)
+
+
+OSM_CREDIT = "ODbL-1.0, © OpenStreetMap contributors, https://www.openstreetmap.org/copyright"
+# For the head of an export that holds records from every source.
+EXPORT_ATTRIBUTION = (f"OpenStreetMap records: {OSM_CREDIT}. Wikidata records: CC0-1.0, https://www.wikidata.org. "
+                      "Each record's 'licence' says which apply to it.")
+
+
+def _licence(sources: list[dict]) -> str:
+    """The terms of every source a record draws on, for people who pass an export along."""
+    texts = [OSM_CREDIT if x["origin"] == "osm" else f"{x.get('license') or LICENSES.get(x['origin'], '')}"
+             + (" (Wikidata)" if x["origin"] == "wikidata" else "") for x in sorted(sources, key=lambda x: x["origin"])]
+    return " | ".join(dict.fromkeys(t for t in texts if t))
+
+
 def export_rows(s, **filters):
-    q = _filtered(s, **filters).order_by(Site.site_id)
+    q = _filtered(s, **filters).order_by(Site.site_id).with_entities(*EXPORT_COLUMNS)
     for site in q.yield_per(2000):
         md = site.mainstream_date or {}
         yield {"site_id": site.site_id, "category": site.category or "site", "name": site.name, "lat": site.lat, "lon": site.lon,
@@ -1045,4 +1261,5 @@ def export_rows(s, **filters):
                "mainstream_from": md.get("from") or "", "mainstream_to": md.get("to") or "",
                "alternative_dates": len(site.alternative_dates or []), "orientations": site.orientation_count,
                "wikidata": (site.external_ids or {}).get("wikidata") or "", "osm": ";".join((site.external_ids or {}).get("osm") or []),
-               "sources": ";".join(sorted({x["origin"] for x in site.sources or []})), "curated": site.curated}
+               "sources": ";".join(sorted({x["origin"] for x in site.sources or []})), "curated": site.curated,
+               "licence": _licence(site.sources or [])}

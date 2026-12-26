@@ -57,7 +57,7 @@
   ],
   "alternative_readings": [
    {
-    "summary": "The finest hard-stone vessels are claimed to be precise to within a fraction of a hair's width, more precise than some aircraft-engine parts, which hand methods supposedly cannot explain; taken as evidence of lost advanced machining technology.",
+    "summary": "The finest hard-stone vessels are precise to within a fraction of a hair's width, more precise than some aircraft-engine parts, which he argues hand methods cannot explain; he takes this as evidence of lost advanced machining technology.",
     "proposed_by": "Christopher Dunn (e.g. Joe Rogan Experience #2142, 2024)",
     "source": {
      "title": "Transcript of Joe Rogan Experience #2142 - Christopher Dunn",
@@ -301,7 +301,7 @@
     "from": "7500 BC",
     "to": null,
     "proposed_by": "Initial 1990s radiocarbon dating (G. I. Zajtseva, Institute for the History of Material Culture, St Petersburg; Geological Institute RAS)",
-    "basis": "Radiocarbon age of about 9,500 years; later superseded by the older AMS dates.",
+    "basis": "Radiocarbon age of about 9,500 years.",
     "source": {
      "title": "Shigir Idol (Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/Shigir_Idol"
@@ -326,7 +326,7 @@
     }
    }
   ],
-  "notes": "The first radiocarbon date was doubted in the 1990s partly because such art was not expected from hunter-gatherers of that age; later AMS dating pushed the date older. The original reconstruction was 2.8 m tall; Tolmachev's 1914 reconstruction suggested 5.3 m, but some fragments are now lost."
+  "notes": "The first radiocarbon date was doubted in the 1990s partly because such art was not expected from hunter-gatherers of that age; later AMS dating pushed the date older. The original reconstruction was 2.8 m tall; Tolmachev's 1914 reconstruction suggested 5.3 m, but some fragments are now lost. Later AMS dating gave older results than the first radiocarbon dates."
  },
  {
   "name": "Löwenmensch figurine",
@@ -906,7 +906,7 @@
     "from": null,
     "to": null,
     "proposed_by": "Stephanie Dalley",
-    "basis": "Composed in the Old Babylonian period; other scholars find this unlikely.",
+    "basis": "Composed in the Old Babylonian period.",
     "source": {
      "title": "Enūma Eliš (Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/En%C5%ABma_Eli%C5%A1"
@@ -933,7 +933,7 @@
     }
    }
   ],
-  "notes": "Sitchin's readings are rejected by Assyriologists and astronomers (Michael Heiser, Ronald Fritze, Peter James; a 3,600-year orbit would be unstable). Most of Tablet V is still missing, and some late Assyrian versions replace Marduk with Ashur."
+  "notes": "Sitchin's readings are rejected by Assyriologists and astronomers (Michael Heiser, Ronald Fritze, Peter James; a 3,600-year orbit would be unstable). Most of Tablet V is still missing, and some late Assyrian versions replace Marduk with Ashur. Other scholars find Dalley's Old Babylonian date for the composition unlikely."
  },
  {
   "name": "Pyramid Texts (Pyramid of Unas)",
@@ -1227,7 +1227,7 @@
     }
    },
    {
-    "summary": "Flood myths record a catastrophe at the end of the Ice Age caused by a Younger Dryas cosmic impact; the source calls this controversial and refuted (Holliday et al. 2023).",
+    "summary": "Flood myths record a catastrophe at the end of the Ice Age caused by a Younger Dryas cosmic impact.",
     "proposed_by": "Proponents of the Younger Dryas impact hypothesis",
     "source": {
      "title": "Flood myth (Wikipedia)",
@@ -1235,7 +1235,7 @@
     }
    }
   ],
-  "notes": "Tigay argues the editor turned the Atrahasis river flood into an ocean deluge, while Lambert, Millard and A. R. George read the Atrahasis flood as universal. Smith found further flood fragments at Nineveh in 1873."
+  "notes": "Tigay argues the editor turned the Atrahasis river flood into an ocean deluge, while Lambert, Millard and A. R. George read the Atrahasis flood as universal. Smith found further flood fragments at Nineveh in 1873. Holliday et al. (2023) argue that the Younger Dryas impact hypothesis is refuted; its proponents replied in 2024 (Sweatman et al., Earth-Science Reviews)."
  },
  {
   "name": "Olmec colossal heads",
@@ -1319,7 +1319,7 @@
    }
   },
   "mainstream_reading": {
-   "summary": "A 20th-century esoteric text by Maurice Doreal (born Claude Doggins), founder of the Brotherhood of the White Temple (1930), classified as pseudohistory. It draws on Egyptian themes, the medieval Emerald Tablet, the Book of Thoth and H. P. Lovecraft stories such as 'The Dunwich Horror'.",
+   "summary": "A 20th-century esoteric text by Maurice Doreal (born Claude Doggins), founder of the Brotherhood of the White Temple (1930). No original tablets have been shown for study, so scholars date the text to Doreal's own time. It draws on Egyptian themes, the medieval Emerald Tablet, the Book of Thoth and H. P. Lovecraft stories such as 'The Dunwich Horror'.",
    "source": {
     "title": "Emerald Tablets of Thoth the Atlantean (Wikipedia)",
     "url": "https://en.wikipedia.org/wiki/Emerald_Tablets_of_Thoth_the_Atlantean"
@@ -1344,6 +1344,14 @@
     "source": {
      "title": "Emerald Tablets of Thoth the Atlantean (Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/Emerald_Tablets_of_Thoth_the_Atlantean"
+    }
+   },
+   {
+    "summary": "The work of Thoth himself, an Atlantean priest-king who founded a colony in ancient Egypt, dating from about 36,000 BC.",
+    "proposed_by": "Billy Carson",
+    "source": {
+     "title": "Compendium of the Emerald Tablets (Billy Carson)",
+     "url": "https://aalbc.com/books/9780578476162"
     }
    }
   ],

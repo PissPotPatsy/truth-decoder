@@ -62,6 +62,8 @@ Sources still marked "Detail to verify": 16, down to 11.
 - Herz-Fischler 2000, *The Shape of the Great Pyramid* (Wilfrid Laurier University Press)
 - Jurčič Zlobec and Rubiano 2016, *Dimensiones de las pirámides egipcias*, Boletín de Matemáticas 23(1)
 
+In December 2026 a second check went through the whole gold set. It corrected citations and summaries, gave every alternative claim its proponents' own published case, and added the strongest papers found on each side. Each new source was opened, and its abstract or text read, before it was filed; where only a description of a book, film or video was available, the source is marked "Detail to verify". No grade or confidence was changed, so claims with new evidence are waiting to be re-graded by hand.
+
 # Release 3: alternative research at the front
 
 You asked that alternative and non-mainstream research be at the centre of the work, not discounted, because mainstream archaeology and science may have things wrong. The changes below do that while keeping one rule: the verdict reports what the evidence shows.
@@ -76,7 +78,7 @@ An archive that grades only alternative claims treats the mainstream as the defa
 
 ## Keep the anomalies on file
 
-History has real cases of outsiders being right and the consensus resisting good evidence for decades: continental drift (rejected from 1912, confirmed by sea-floor magnetic stripes in 1963), Monte Verde (resisted for about twenty years until a 1997 site visit), and Göbekli Tepe (monuments before farming). The ledger keeps such observations whatever happens to them, with every explanation on offer and a status that can change in either direction.
+History has real cases of outsiders being right and the consensus resisting good evidence for decades: continental drift (rejected from 1912, explained by Vine and Matthews in 1963 and confirmed by symmetric sea-floor stripes in 1966), Monte Verde (resisted for about twenty years until a 1997 site visit, and disputed again since 2026), and Göbekli Tepe (monuments before farming). The ledger keeps such observations whatever happens to them, with every explanation on offer and a status that can change in either direction.
 
 ## Compute the sky instead of asserting it
 
@@ -86,7 +88,7 @@ Alignment claims are claims about where stars were. The sky engine computes that
 - Refraction: Bennett (1982) and Saemundsson (1986).
 - Checked against published values: Polaris's declination in 2000 (89.26°), Thuban's closest approach to the pole (about 2800 BC), the March equinox entering Pisces (about 68 BC) and Aquarius (AD 2597).
 
-The first result is worth stating plainly. The Great Pyramid's four shafts, at their commonly cited angles, fit Alnitak, Sirius, Thuban and Kochab between about 2500 and 2340 BC, and some bright star sits in all four directions at once in only about 3% of centuries. That supports a deliberate stellar design, which many Egyptologists already accept, at a date close to the conventional one. At 10,500 BC none of the four stars is anywhere near its shaft.
+The first result is worth stating plainly. The Great Pyramid's four shafts, at the angles Gantenbrink measured in 1993, fit Alnitak, Sirius, Thuban and Kochab between about 2500 and 2340 BC, and some bright star sits in all four directions at once in only about 3% of centuries. That supports a deliberate stellar design, which many Egyptologists already accept, at a date close to the conventional one. At 10,500 BC none of the four stars is anywhere near its shaft.
 
 ## How far back the sky can be trusted
 
@@ -112,12 +114,17 @@ A complete list of megalithic sites can't be typed out: Wikidata alone records a
 
 - Vondrák, Capitaine and Wallace 2011, *New precession expressions, valid for long time intervals*, Astronomy & Astrophysics 534, A22: https://doi.org/10.1051/0004-6361/201117274
 - ERFA (Essential Routines for Fundamental Astronomy), via pyerfa: https://github.com/liberfa/pyerfa
-- Roman 1987, *Identification of a constellation from a position*, PASP 99, 695; boundary data: https://cdsarc.cds.unistra.fr/viz-bin/Cat?VI/42
+- Roman 1987, *Identification of a constellation from a position*, PASP 99, 695; boundary data: https://cdsarc.cds.unistra.fr/viz-bin/cat/VI/42
 - SIMBAD astronomical database, CDS Strasbourg: https://simbad.cds.unistra.fr
 - Bennett 1982, *The calculation of astronomical refraction in marine navigation*, Journal of Navigation 35, 255
 - Open Library search API: https://openlibrary.org/dev/docs/api/search
 - Vine and Matthews 1963, *Magnetic anomalies over oceanic ridges*, Nature 199, 947: https://doi.org/10.1038/199947a0
+- Pitman and Heirtzler 1966, *Magnetic anomalies over the Pacific-Antarctic Ridge*, Science 154, 1164: https://doi.org/10.1126/science.154.3753.1164
 - Dillehay et al. 2008, *Monte Verde: seaweed, food, medicine, and the peopling of South America*, Science 320, 784: https://doi.org/10.1126/science.1156533
+- Surovell et al. 2026, *A mid-Holocene age for Monte Verde challenges the timeline of human colonization of South America*, Science 391, 1283: https://doi.org/10.1126/science.adw9217
+- Dillehay et al. 2026, *Archaeological and geological evidence at Monte Verde II, Chile, supports a human occupation at ∼14,500 years ago*, PaleoAmerica 12(2), 132: https://doi.org/10.1080/20555563.2026.2699017
+- Waters et al. 2026, *Evaluation of the geoarchaeological study that proposes a Middle Holocene age for Monte Verde II, Chile*, PaleoAmerica 12(2), 144: https://doi.org/10.1080/20555563.2026.2699013
+- Gantenbrink, *The Upuaut Project* (shaft angles): https://isida-project.org/upuaut-project/thefindings/thelowernorthshaft/lowernorth.html
 - Dietrich et al. 2012, *The role of cult and feasting in the emergence of Neolithic communities*, Antiquity 86, 674: https://doi.org/10.1017/S0003598X00047840
 - Laskar et al. 2004, *A long-term numerical solution for the insolation quantities of the Earth*, Astronomy & Astrophysics 428, 261: https://doi.org/10.1051/0004-6361:20041335
 - Laskar, Fienga, Gastineau and Manche 2011, *La2010: a new orbital solution for the long-term motion of the Earth*, Astronomy & Astrophysics 532, A89: https://doi.org/10.1051/0004-6361/201116836
@@ -130,4 +137,4 @@ A complete list of megalithic sites can't be typed out: Wikidata alone records a
 - Natural Earth, 1:110m and 1:50m land and country polygons (public domain): https://www.naturalearthdata.com
 - OpenAlex, for recent works on megalithic sites: https://openalex.org
 - Ray 1989, *The winter solstice phenomenon at Newgrange, Ireland: accident or design?*, Nature 337, 343: https://doi.org/10.1038/337343a0
-- Nell and Ruggles, *The orientations of the Giza pyramids and associated structures*, Archaeoastronomy: The Journal of Astronomy in Culture 25; arXiv:1302.5622: https://arxiv.org/abs/1302.5622
+- Nell and Ruggles, *The orientations of the Giza pyramids and associated structures*, Journal for the History of Astronomy 45(3), 304 (2014): https://doi.org/10.1177/0021828614533065 ; preprint arXiv:1302.5622: https://arxiv.org/abs/1302.5622

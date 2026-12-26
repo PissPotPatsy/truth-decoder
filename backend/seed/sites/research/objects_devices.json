@@ -45,7 +45,7 @@
   "alternative_dates": [],
   "alternative_readings": [
    {
-    "summary": "A navigational instrument from extraterrestrial spacecraft, evidence of knowledge given by 'the gods'; no supporting evidence offered.",
+    "summary": "A navigational instrument from extraterrestrial spacecraft, evidence of knowledge given by 'the gods'.",
     "proposed_by": "Erich von Däniken (Chariots of the Gods; Odyssey of the Gods)",
     "source": {
      "title": "Jo Marchant, Decoding the Heavens blog: 'Alien hands' (2009)",
@@ -53,7 +53,7 @@
     }
    }
   ],
-  "notes": "Its function is reconstructed from X-ray and gamma radiography (Price and Karakalos, 1971) and 2005 CT and surface imaging (Antikythera Mechanism Research Project), which read inscriptions incl. Venus and Saturn cycle numbers (2016); debate continues over the exact construction date, place of origin (Rhodes, Corinthian colony) and the planetary gearing."
+  "notes": "Its function is reconstructed from X-ray and gamma radiography (Price and Karakalos, 1971) and 2005 CT and surface imaging (Antikythera Mechanism Research Project), which read inscriptions incl. Venus and Saturn cycle numbers (2016); debate continues over the exact construction date, place of origin (Rhodes, Corinthian colony) and the planetary gearing. Von Däniken's reading was put forward without specific evidence from the device itself."
  },
  {
   "name": "Nebra sky disc",
@@ -1026,7 +1026,7 @@
   "alternative_dates": [],
   "alternative_readings": [
    {
-    "summary": "Its supposed absence of rust and unknown manufacture were cited as evidence of extraterrestrial visitation.",
+    "summary": "Its resistance to rust and unknown manufacture were cited as evidence of extraterrestrial visitation.",
     "proposed_by": "Erich von Däniken (Chariots of the Gods?, 1969)",
     "source": {
      "title": "Wikipedia: Iron pillar of Delhi",

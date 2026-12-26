@@ -2,6 +2,8 @@
 
   python -m scripts.build_site_seed --download                   fetch Wikidata (and OpenStreetMap) now
   python -m scripts.build_site_seed --wikidata-dir DIR --osm FILE  build from saved query results
+  python -m scripts.build_site_seed                              rebuild the researched list, and put known slips in the
+                                                                 shipped Wikidata lists right (site_sources.put_right)
 
 Inputs:
 - seed/sites/research/*.json: the researched core list (dates, alternative dates, orientations, sources).
@@ -124,6 +126,19 @@ def write(name: str, records: list[dict], **meta):
     print(f"{path.name}: {len(records)} records, {path.stat().st_size / 1e6:.2f} MB")
 
 
+def write_curated(records: list[dict], fetched: str):
+    """Write the researched list, keeping the old version of every record that changed in curated_history.json. The app uses
+    those to tell older research, which an update replaces, from what people and skills added, which it keeps."""
+    path, hist = SEED_DIR / "curated.json", SEED_DIR / "curated_history.json"
+    old = json.loads(path.read_text(encoding="utf-8"))["records"] if path.exists() else []
+    history = json.loads(hist.read_text(encoding="utf-8"))["records"] if hist.exists() else []
+    now = {r["keys"][0]: _compact(r) for r in records}
+    history += [r for r in old if r["keys"][0] in now and r != now[r["keys"][0]] and r not in history]
+    write("curated.json", records, scope="megalithic", fetched=fetched, license="see each record's sources",
+          source="Researched list (seed/sites/research)")
+    write("curated_history.json", history, source="Earlier shipped versions of researched records that have changed since")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--download", action="store_true", help="fetch Wikidata and OpenStreetMap now")
@@ -155,8 +170,14 @@ def main():
                 if found:
                     r["country"], filled = found, filled + 1
         print("countries filled:", filled)
-    write("curated.json", cur, scope="megalithic", fetched=a.fetched, license="see each record's sources",
-          source="Researched list (seed/sites/research)")
+    write_curated(cur, a.fetched)
+    for name, records in (("wikidata_megalithic.json", wd), ("wikidata_objects.json", objs)):
+        path = SEED_DIR / name
+        if not records and path.exists():
+            shipped = json.loads(path.read_text(encoding="utf-8"))
+            records = src.put_right(shipped.pop("records"))
+            shipped.pop("count", None)
+            write(name, records, **shipped)
     if wd:
         write("wikidata_megalithic.json", wd, scope="megalithic", fetched=a.fetched, license="CC0-1.0",
               source="Wikidata: instances of megalith classes with coordinates")

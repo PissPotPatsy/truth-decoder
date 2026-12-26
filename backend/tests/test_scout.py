@@ -70,7 +70,7 @@ def test_openalex_search_maps_works(scholarly, seen, monkeypatch):
     assert cands[0]["abstract"] == "The rings are eroded strata." and cands[0]["venue"] == "Geology"
     assert cands[1]["is_retracted"] is True
     assert seen[-1].headers["authorization"] == "Bearer oa-key"
-    assert "mailto=me%40example.org" in str(seen[-1].url)
+    assert "mailto" not in str(seen[-1].url)  # OpenAlex ignores it, so the address stays here
 
 
 def test_citing_contexts_keep_only_cited_sentences(scholarly, seen, monkeypatch):
@@ -123,7 +123,7 @@ def test_assess_caps_tier_and_handles_retraction(tmp_path, scholarly):
 
 def test_citing_endpoint_needs_a_doi(tmp_path, scholarly):
     with _client(tmp_path, scholarly) as c:
-        assert c.get("/api/sources/S-sweatman-2017/citing").status_code == 422  # gold source with no DOI
+        assert c.get("/api/sources/S-schoch-1991/citing").status_code == 422  # gold source with no DOI
         assert c.get("/api/sources/S-holliday-2023/citing").status_code == 200
 
 

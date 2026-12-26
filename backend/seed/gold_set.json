@@ -1,6 +1,6 @@
 {
  "version": 1,
- "notes": "Hand-graded seed corpus. Summaries are paraphrases, not quotes. Entries with needs_verification=true have a detail (DOI, title, locator, or secondhand quote) to confirm against the original before relying on it. JRE episode numbers come from the original spec and are unverified. Source checks run in October 2026 against OpenAlex and Crossref confirmed or corrected DOIs; the Biondi and Malanga 2022 DOI in the first version was wrong, and the paper turned out to be retracted. On 8 October 2026 evidence was re-ranked by type (replicated data, measurement, analysis, primary text, argument, testimony) instead of by venue, and the gold verdicts were re-graded under that rule. Anomalies record observations that challenge a standard account, with every explanation on offer and a status that can change, including 'overturned consensus' when the anomaly won.",
+ "notes": "Hand-graded seed corpus. Summaries are paraphrases, not quotes. Entries with needs_verification=true have a detail (DOI, title, locator, or secondhand quote) to confirm against the original before relying on it. JRE episode numbers haven't been checked against the episodes yet. Source checks run in October 2026 against OpenAlex and Crossref confirmed or corrected DOIs; the Biondi and Malanga 2022 DOI in the first version was wrong, and the paper turned out to be retracted. On 8 October 2026 evidence was re-ranked by type (replicated data, measurement, analysis, primary text, argument, testimony) instead of by venue, and the gold verdicts were re-graded under that rule. Anomalies record observations that challenge a standard account, with every explanation on offer and a status that can change, including 'overturned consensus' when the anomaly won. In December 2026 a second source check corrected citations and summaries and added missing evidence on both sides; no grade or confidence was changed, so claims with new evidence are waiting to be re-graded.",
  "sources": [
   {
    "source_id": "S-schoch-1991",
@@ -8,7 +8,8 @@
    "layer": "advocate",
    "title": "Redating the Great Sphinx of Giza (Geological Society of America annual meeting presentation)",
    "authors": [
-    "Robert M. Schoch"
+    "Robert M. Schoch",
+    "John Anthony West"
    ],
    "year": 1991
   },
@@ -98,23 +99,27 @@
    "source_id": "S-bunch-2021-retraction",
    "kind": "retraction",
    "layer": "counter",
-   "title": "Retraction of Bunch et al. 2021 Tall el-Hammam airburst paper (Scientific Reports)",
+   "title": "Retraction Note: A Tunguska sized airburst destroyed Tall el-Hammam a Middle Bronze Age city in the Jordan Valley near the Dead Sea (Scientific Reports 15:14291)",
    "authors": [
     "Scientific Reports"
    ],
-   "year": 2025
+   "year": 2025,
+   "doi": "10.1038/s41598-025-99265-5"
   },
   {
    "source_id": "S-moore-2026",
    "kind": "comment",
    "layer": "advocate",
-   "title": "Response to Holliday et al. 2023 (Airbursts and Cratering Impacts)",
+   "title": "Holliday et al. (2023): Systematic Misrepresentations of Younger Dryas Impact Evidence Undermine the Reliability of their Critique (Airbursts and Cratering Impacts 4(1))",
    "authors": [
-    "A. M. T. Moore",
+    "Christopher R. Moore",
+    "James L. Powell",
+    "Martin B. Sweatman",
     "et al."
    ],
    "year": 2026,
-   "needs_verification": true
+   "doi": "10.14293/aci.2026.0001",
+   "needs_verification": false
   },
   {
    "source_id": "S-sweatman-2017",
@@ -125,20 +130,22 @@
     "Martin B. Sweatman",
     "Dimitrios Tsikritsis"
    ],
-   "year": 2017
+   "year": 2017,
+   "doi": "10.5281/zenodo.400780"
   },
   {
    "source_id": "S-notroff-2017",
    "kind": "comment",
    "layer": "counter",
-   "title": "More Than a Vulture: A Response to Sweatman and Tsikritsis (Mediterranean Archaeology and Archaeometry 17(2):57-63)",
+   "title": "More Than a Vulture: A Response to Sweatman and Tsikritsis (Mediterranean Archaeology and Archaeometry 17(2):57-74)",
    "authors": [
     "Jens Notroff",
     "Oliver Dietrich",
     "Lee Clare",
     "et al."
    ],
-   "year": 2017
+   "year": 2017,
+   "doi": "10.5281/zenodo.581724"
   },
   {
    "source_id": "S-biondi-2022",
@@ -188,7 +195,7 @@
    ],
    "year": 1939,
    "provenance_status": "fabricated",
-   "provenance_note": "Claimed to be 36,000-year-old Atlantean tablets recovered and translated in 1925. No tablets have ever been produced. The text originates with Doreal's Brotherhood of the White Temple (founded c. 1930). Dates conflict: the Brotherhood sells a '1939 original'; Barkun dates publication to the 1940s or early 1950s. Not the medieval Emerald Tablet (Tabula Smaragdina).",
+   "provenance_note": "Claimed to be Atlantean tablets from about 36,000 BC, recovered and translated in 1925. No tablets have ever been produced. The text originates with Doreal's Brotherhood of the White Temple (founded c. 1930). Dates conflict: the Brotherhood sells a '1939 original'; Barkun dates publication to the 1940s or early 1950s. Not the medieval Emerald Tablet (Tabula Smaragdina).",
    "provenance_evidence": [
     "EV-thoth-doreal",
     "EV-thoth-barkun"
@@ -219,11 +226,11 @@
    "source_id": "S-heiser",
    "kind": "self_published",
    "layer": "counter",
-   "title": "Open letter to Zecharia Sitchin",
+   "title": "The Myth of a Sumerian 12th Planet: 'Nibiru' According to the Cuneiform Sources",
    "authors": [
     "Michael S. Heiser"
    ],
-   "url": "https://www.sitchiniswrong.com/letter/letter.htm"
+   "url": "https://www.sitchiniswrong.com/nibirunew.pdf"
   },
   {
    "source_id": "S-etcsl",
@@ -353,25 +360,26 @@
    "source_id": "S-sheldrake-2005",
    "kind": "peer_review",
    "layer": "advocate",
-   "title": "The sense of being stared at (Journal of Consciousness Studies)",
+   "title": "The sense of being stared at, part 1: Is it real or illusory? (Journal of Consciousness Studies 12(6))",
    "authors": [
     "Rupert Sheldrake"
    ],
    "year": 2005,
-   "needs_verification": true
+   "needs_verification": false
   },
   {
    "source_id": "S-colwell-2000",
    "kind": "peer_review",
    "layer": "counter",
-   "title": "The ability to detect unseen staring (British Journal of Psychology)",
+   "title": "The ability to detect unseen staring: A literature review and empirical tests (British Journal of Psychology 91(1):71-85)",
    "authors": [
     "John Colwell",
     "Sadi Schröder",
     "David Sladen"
    ],
    "year": 2000,
-   "needs_verification": true
+   "doi": "10.1348/000712600161682",
+   "needs_verification": false
   },
   {
    "source_id": "S-lobach-bierman-2004",
@@ -400,11 +408,11 @@
    "source_id": "S-juan-tresserras-1997",
    "kind": "lab_report",
    "layer": "advocate",
-   "title": "Residue analyses of vessels from Mas Castellar de Pontós",
+   "title": "Estudis dels residus orgànics per a la identificació de possibles ritus i ofrenes (in Mas Castellar de Pontós (Alt Empordà), ed. E. Pons i Brun, pp. 548-556)",
    "authors": [
     "Jordi Juan-Tresserras"
    ],
-   "year": 1997,
+   "year": 2002,
    "needs_verification": true
   },
   {
@@ -426,7 +434,8 @@
     "Patrick McGovern (quoted)"
    ],
    "year": 2025,
-   "needs_verification": true
+   "url": "https://reason.com/2025/02/09/the-strange-case-of-the-immortality-key/",
+   "needs_verification": false
   },
   {
    "source_id": "S-strassman-1994",
@@ -571,12 +580,13 @@
    "source_id": "S-brown-patent",
    "kind": "patent",
    "layer": "advocate",
-   "title": "US Patent 3,187,206",
+   "title": "Electrokinetic apparatus (US Patent 3,187,206)",
    "authors": [
     "Thomas Townsend Brown"
    ],
    "year": 1965,
-   "needs_verification": true
+   "url": "https://patents.google.com/patent/US3187206",
+   "needs_verification": false
   },
   {
    "source_id": "S-canning-2004",
@@ -738,12 +748,13 @@
   },
   {
    "source_id": "S-sheldrake-hitrates",
-   "kind": "self_published",
+   "kind": "peer_review",
    "layer": "advocate",
-   "title": "The Sense of Being Stared At: Do Hit Rates Improve as Tests Go On?",
+   "title": "The Sense of Being Stared At: Do Hit Rates Improve as Tests Go On? (Journal of the Society for Psychical Research 72:98-106)",
    "authors": [
     "Rupert Sheldrake"
    ],
+   "year": 2008,
    "url": "https://www.sheldrake.org/research/sense-of-being-stared-at/the-sense-of-being-stared-at-do-hit-rates-improve-as-tests-go-on"
   },
   {
@@ -790,13 +801,14 @@
    "source_id": "S-badawy-trimble-1964",
    "kind": "peer_review",
    "layer": "neutral",
-   "title": "The stellar destiny of Pharaoh and the so-called air-shafts of Cheops' pyramid; Astronomical investigation concerning the so-called air-shafts of Cheops' pyramid (Mitteilungen des Instituts für Orientforschung 10)",
+   "title": "Astronomical investigation concerning the so-called air-shafts of Cheops' pyramid (Trimble, pp. 183-187); The stellar destiny of Pharaoh and the so-called air-shafts of Cheops' pyramid (Badawy, pp. 189-206) (Mitteilungen des Instituts für Orientforschung 10)",
    "authors": [
     "Alexander Badawy",
     "Virginia Trimble"
    ],
    "year": 1964,
-   "needs_verification": true
+   "url": "https://giza.fas.harvard.edu/pubdocs/901/full/",
+   "needs_verification": false
   },
   {
    "source_id": "S-bauval-gilbert-1994",
@@ -809,6 +821,1245 @@
    ],
    "year": 1994,
    "needs_verification": true
+  },
+  {
+   "source_id": "S-surovell-2026",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "A mid-Holocene age for Monte Verde challenges the timeline of human colonization of South America (Science 391:1283-1288)",
+   "authors": [
+    "Todd A. Surovell",
+    "César Méndez",
+    "Juan-Luis García",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.1126/science.adw9217"
+  },
+  {
+   "source_id": "S-dillehay-2026",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Archaeological and Geological Evidence at Monte Verde II, Chile, Supports a Human Occupation at ∼14,500 Years Ago (PaleoAmerica 12(2):132-143)",
+   "authors": [
+    "Tom D. Dillehay",
+    "Mario Pino",
+    "Luis E. Lara",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.1080/20555563.2026.2699017"
+  },
+  {
+   "source_id": "S-waters-2026",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Evaluation of the Geoarchaeological Study that Proposes a Middle Holocene Age for Monte Verde II, Chile (PaleoAmerica 12(2):144-146)",
+   "authors": [
+    "Michael R. Waters",
+    "Jessi J. Halligan",
+    "Rolfe D. Mandel",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.1080/20555563.2026.2699013"
+  },
+  {
+   "source_id": "S-pitman-heirtzler-1966",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Magnetic Anomalies over the Pacific-Antarctic Ridge (Science 154:1164-1171)",
+   "authors": [
+    "W. C. Pitman",
+    "J. R. Heirtzler"
+   ],
+   "year": 1966,
+   "doi": "10.1126/science.154.3753.1164"
+  },
+  {
+   "source_id": "S-fomitchev-npj-2025",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "A metrological method for manufacturing quality assessment and classification of ancient Egyptian stone vessels (npj Heritage Science 13:659)",
+   "authors": [
+    "Max Fomitchev-Zamilov"
+   ],
+   "year": 2025,
+   "doi": "10.1038/s40494-025-02196-7"
+  },
+  {
+   "source_id": "S-tyrie-2026",
+   "kind": "preprint",
+   "layer": "neutral",
+   "title": "A shape comparison of excavated Egyptian predynastic jars (Petrie Museum) and privately held \"UnchartedX\" stone vases",
+   "authors": [
+    "C. J. Tyrie"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.25510424"
+  },
+  {
+   "source_id": "S-zhang-2026",
+   "kind": "preprint",
+   "layer": "neutral",
+   "title": "Form error scales with size in predynastic Egyptian stone vessels but not in lathe-turned vessels",
+   "authors": [
+    "Zhanyuan Zhang"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.24779635"
+  },
+  {
+   "source_id": "S-tressoldi-storm-ganzfeld",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Stage 2 Registered Report: Anomalous perception in a Ganzfeld condition - A meta-analysis of more than 40 years investigation (F1000Research 10:234, version 4)",
+   "authors": [
+    "Patrizio E. Tressoldi",
+    "Lance Storm"
+   ],
+   "year": 2024,
+   "doi": "10.12688/f1000research.51746.4"
+  },
+  {
+   "source_id": "S-bierman-2026",
+   "kind": "comment",
+   "layer": "neutral",
+   "title": "Is Publication Bias in Psi Research Really a Myth? A Statistical Comment on Tressoldi & Storm (2026) (Journal of Scientific Exploration 40(4):570-575)",
+   "authors": [
+    "Dick Bierman",
+    "James Spottiswoode",
+    "Peter Bancel",
+    "František Bartoš"
+   ],
+   "year": 2026,
+   "doi": "10.31275/20264139"
+  },
+  {
+   "source_id": "S-schmidt-2004",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Distant intentionality and the feeling of being stared at: Two meta-analyses (British Journal of Psychology 95(2):235-247)",
+   "authors": [
+    "Stefan Schmidt",
+    "Rainer Schneider",
+    "Jessica Utts",
+    "Harald Walach"
+   ],
+   "year": 2004,
+   "doi": "10.1348/000712604773952449"
+  },
+  {
+   "source_id": "S-bem-2015",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Feeling the future: A meta-analysis of 90 experiments on the anomalous anticipation of random future events (F1000Research 4:1188)",
+   "authors": [
+    "Daryl Bem",
+    "Patrizio E. Tressoldi",
+    "Thomas Rabeyron",
+    "Michael Duggan"
+   ],
+   "year": 2015,
+   "doi": "10.12688/f1000research.7177.2"
+  },
+  {
+   "source_id": "S-barker-2013",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "LC/MS/MS analysis of the endogenous dimethyltryptamine hallucinogens, their precursors, and major metabolites in rat pineal gland microdialysate (Biomedical Chromatography 27(12):1690-1700)",
+   "authors": [
+    "Steven A. Barker",
+    "Jimo Borjigin",
+    "Izabela Lomnicka",
+    "Rick Strassman"
+   ],
+   "year": 2013,
+   "doi": "10.1002/bmc.2981"
+  },
+  {
+   "source_id": "S-petaev-2013",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Large Pt anomaly in the Greenland ice core points to a cataclysm at the onset of Younger Dryas (PNAS 110(32):12917-12920)",
+   "authors": [
+    "Michail I. Petaev",
+    "Shichun Huang",
+    "Stein B. Jacobsen",
+    "Alan Zindler"
+   ],
+   "year": 2013,
+   "doi": "10.1073/pnas.1303924110"
+  },
+  {
+   "source_id": "S-moore-2017",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Widespread platinum anomaly documented at the Younger Dryas onset in North American sedimentary sequences (Scientific Reports 7:44031)",
+   "authors": [
+    "Christopher R. Moore",
+    "Allen West",
+    "Malcolm A. LeCompte",
+    "et al."
+   ],
+   "year": 2017,
+   "doi": "10.1038/srep44031"
+  },
+  {
+   "source_id": "S-green-2025",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "A possible volcanic origin for the Greenland ice core Pt anomaly near the Bølling-Allerød/Younger Dryas boundary (PLOS One 20(9):e0331811)",
+   "authors": [
+    "Charlotte E. Green",
+    "James U. L. Baldini",
+    "Richard J. Brown",
+    "et al."
+   ],
+   "year": 2025,
+   "doi": "10.1371/journal.pone.0331811"
+  },
+  {
+   "source_id": "S-ro-2026",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Large volcanic eruption at the onset of the Younger Dryas constrained by Greenland ice cores (Nature Communications 17:12473)",
+   "authors": [
+    "Seokhyun Ro",
+    "Ahhyung Lee",
+    "Changhee Han",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.1038/s41467-026-79916-5"
+  },
+  {
+   "source_id": "S-nana-yobo-2026",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Volcanic forcing of global climate cooling at the Younger Dryas onset preserved in North American sediments (Science Advances 12(18):eaec9030)",
+   "authors": [
+    "Lucien Nana Yobo",
+    "Alan D. Brandon",
+    "Sydney O’Brien",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.1126/sciadv.aec9030"
+  },
+  {
+   "source_id": "S-sweatman-2024-reply",
+   "kind": "comment",
+   "layer": "advocate",
+   "title": "Rejection of Holliday et al.'s alleged refutation of the Younger Dryas impact hypothesis (Earth-Science Reviews 258:104960)",
+   "authors": [
+    "Martin B. Sweatman",
+    "James L. Powell",
+    "Allen West"
+   ],
+   "year": 2024,
+   "doi": "10.1016/j.earscirev.2024.104960"
+  },
+  {
+   "source_id": "S-dobecki-schoch-1992",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Seismic investigations in the vicinity of the great Sphinx of Giza, Egypt (Geoarchaeology 7(6):527-544)",
+   "authors": [
+    "Thomas L. Dobecki",
+    "Robert M. Schoch"
+   ],
+   "year": 1992,
+   "doi": "10.1002/gea.3340070603"
+  },
+  {
+   "source_id": "S-reader-2001",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "A Geomorphological Study of the Giza Necropolis, with Implications for the Development of the Site (Archaeometry 43(1):149-165)",
+   "authors": [
+    "C. D. Reader"
+   ],
+   "year": 2001,
+   "doi": "10.1111/1475-4754.00009"
+  },
+  {
+   "source_id": "S-liritzis-2015",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Surface luminescence dating of some Egyptian monuments (Journal of Cultural Heritage 16(2):134-150)",
+   "authors": [
+    "Ioannis Liritzis",
+    "Asimina Vafiadou"
+   ],
+   "year": 2015,
+   "doi": "10.1016/j.culher.2014.05.007"
+  },
+  {
+   "source_id": "S-sweatman-2024",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Representations of calendars and time at Göbekli Tepe and Karahan Tepe support an astronomical interpretation of their symbolism (Time and Mind 17(3-4):191-247)",
+   "authors": [
+    "Martin B. Sweatman"
+   ],
+   "year": 2024,
+   "doi": "10.1080/1751696X.2024.2373876"
+  },
+  {
+   "source_id": "S-vaatainen-2026",
+   "kind": "preprint",
+   "layer": "counter",
+   "title": "A Pre-Registered Configuration Test for the Göbekli Tepe Pillar 43 \"Date Stamp\"",
+   "authors": [
+    "Ilpo Väätäinen"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.22823798"
+  },
+  {
+   "source_id": "S-antonopoulos-2026",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Investigating the psychedelic hypothesis of kykeon, the sacred elixir of the Eleusinian Mysteries (Scientific Reports 16:8757)",
+   "authors": [
+    "Romanos K. Antonopoulos",
+    "Evangelos Dadiotis",
+    "Kostas Ioannidis",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.1038/s41598-026-39568-3"
+  },
+  {
+   "source_id": "S-arce-winkelman-2021",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Psychedelics, Sociality, and Human Evolution (Frontiers in Psychology 12:729425)",
+   "authors": [
+    "José Manuel Rodríguez Arce",
+    "Michael James Winkelman"
+   ],
+   "year": 2021,
+   "doi": "10.3389/fpsyg.2021.729425"
+  },
+  {
+   "source_id": "S-biondi-volcano-2022",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Scanning Inside Volcanoes with Synthetic Aperture Radar Echography Tomographic Doppler Imaging (Remote Sensing 14(15):3828)",
+   "authors": [
+    "Filippo Biondi"
+   ],
+   "year": 2022,
+   "doi": "10.3390/rs14153828"
+  },
+  {
+   "source_id": "S-foreman-2026",
+   "kind": "preprint",
+   "layer": "counter",
+   "title": "No Reproducible Evidence for Deep Subsurface Structures Beneath the Giza Plateau: A Reproduction of Single-Pass SAR Doppler Micro-Motion Tomography, and an Audit of Its Published Imagery",
+   "authors": [
+    "Hassan Foreman"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.25553019"
+  },
+  {
+   "source_id": "S-bauval-gilbert-de28",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "The Adze of Upuaut: The Opening of the Mouth Ceremony and the Northern Shafts in Cheops's Pyramid (Discussions in Egyptology 28)",
+   "authors": [
+    "R. G. Bauval",
+    "A. G. Gilbert"
+   ],
+   "year": 1994,
+   "url": "https://www.gizapyramids.org/static/pdf%20library/bauval-gilbert_de_28.pdf"
+  },
+  {
+   "source_id": "S-gantenbrink-1999",
+   "kind": "dataset",
+   "layer": "neutral",
+   "title": "The Upuaut Project: measured angles of the Great Pyramid's shafts",
+   "authors": [
+    "Rudolf Gantenbrink"
+   ],
+   "year": 1999,
+   "url": "https://isida-project.org/upuaut-project/thefindings/thelowernorthshaft/lowernorth.html"
+  },
+  {
+   "source_id": "S-corsetti-2018",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "The Lost City of Atlantis - Hidden in Plain Sight? Lost Ancient Human Civilizations (Bright Insight video)",
+   "authors": [
+    "Jimmy Corsetti"
+   ],
+   "year": 2018,
+   "url": "https://www.youtube.com/watch?v=oDoM4BmoDQM",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-alexander-rosen-2011",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Visiting Atlantis (documentary film)",
+   "authors": [
+    "George S. Alexander",
+    "Natalis Rosen"
+   ],
+   "year": 2011,
+   "url": "https://gaia.com/video/visiting-atlantis",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-carson-2019",
+   "kind": "book_advocate",
+   "layer": "advocate",
+   "title": "Compendium of the Emerald Tablets (2nd edition; first published 2018)",
+   "authors": [
+    "Billy Carson"
+   ],
+   "year": 2019,
+   "url": "https://aalbc.com/books/9780578476162",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-horowitz-2025",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "The Kybalion Without Tears",
+   "authors": [
+    "Mitch Horowitz"
+   ],
+   "year": 2025,
+   "url": "https://mitchhorowitz.substack.com/p/the-kybalion-without-tears"
+  },
+  {
+   "source_id": "S-puthoff-1996",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "CIA-Initiated Remote Viewing Program at Stanford Research Institute (Journal of Scientific Exploration 10(1):63-76)",
+   "authors": [
+    "H. E. Puthoff"
+   ],
+   "year": 1996,
+   "url": "https://newdualism.org/papers/H.Puthoff/CIA-Initiated%20Remote%20Viewing%20At%20Stanford%20Research%20Institute.htm"
+  },
+  {
+   "source_id": "S-may-marwaha-2019",
+   "kind": "book_specialist",
+   "layer": "advocate",
+   "title": "The Star Gate Archives: Reports of the United States Government Sponsored Psi Program, 1972-1995. Volume 4: Operational Remote Viewing: Memorandums and Reports",
+   "authors": [
+    "Edwin C. May (ed.)",
+    "Sonali Bhatt Marwaha (ed.)"
+   ],
+   "year": 2019,
+   "url": "https://doi.org/10.31275/20263865",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-tressoldi-katz-2023",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Remote Viewing: A 1974-2022 Systematic Review and Meta-Analysis (Journal of Scientific Exploration 37(3):467-489)",
+   "authors": [
+    "Patrizio E. Tressoldi",
+    "Debra Katz"
+   ],
+   "year": 2023,
+   "doi": "10.31275/20232931"
+  },
+  {
+   "source_id": "S-escola-gascon-2023",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Follow-up on the U.S. Central Intelligence Agency's (CIA) remote viewing experiments (Brain and Behavior 13(6):e3026)",
+   "authors": [
+    "Álex Escolà-Gascón",
+    "James Houran",
+    "Neil Dagnall",
+    "et al."
+   ],
+   "year": 2023,
+   "doi": "10.1002/brb3.3026"
+  },
+  {
+   "source_id": "S-hoffman-2008",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Conscious Realism and the Mind-Body Problem (Mind and Matter 6(1):87-121)",
+   "authors": [
+    "Donald D. Hoffman"
+   ],
+   "year": 2008,
+   "url": "https://sites.socsci.uci.edu/~ddhoff/ConsciousRealism2.pdf"
+  },
+  {
+   "source_id": "S-hoffman-2023",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Fusions of Consciousness (Entropy 25(1):129)",
+   "authors": [
+    "Donald D. Hoffman",
+    "Chetan Prakash",
+    "Robert Prentner"
+   ],
+   "year": 2023,
+   "doi": "10.3390/e25010129"
+  },
+  {
+   "source_id": "S-prakash-fff-2020",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Fact, Fiction, and Fitness (Entropy 22(5):514)",
+   "authors": [
+    "Chetan Prakash",
+    "Chris Fields",
+    "Donald D. Hoffman",
+    "Robert Prentner",
+    "Manish Singh"
+   ],
+   "year": 2020,
+   "doi": "10.3390/e22050514"
+  },
+  {
+   "source_id": "S-berke-2022",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Flexible Goals Require that Inflexible Perceptual Systems Produce Veridical Representations: Implications for Realism as Revealed by Evolutionary Simulations (Cognitive Science 46(10):e13195)",
+   "authors": [
+    "Marlene D. Berke",
+    "Robert Walter-Terrill",
+    "Julian Jara-Ettinger",
+    "Brian J. Scholl"
+   ],
+   "year": 2022,
+   "doi": "10.1111/cogs.13195"
+  },
+  {
+   "source_id": "S-mattes-2026",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "The Case Against The Case Against Reality (Biological Theory)",
+   "authors": [
+    "Josef Mattes"
+   ],
+   "year": 2026,
+   "doi": "10.1007/s13752-026-00531-0"
+  },
+  {
+   "source_id": "S-parsons-letter-1946",
+   "kind": "primary_text",
+   "layer": "advocate",
+   "title": "Letter to Aleister Crowley, 6 March 1946",
+   "authors": [
+    "John Whiteside Parsons"
+   ],
+   "year": 1946,
+   "url": "https://www.aleistercrowleytimeline.com/Correspondence/1946/1946-03-06-Parsons-to-Crowley.htm"
+  },
+  {
+   "source_id": "S-leitch-2010",
+   "kind": "book_advocate",
+   "layer": "advocate",
+   "title": "The Angelical Language, Volume I: The Complete History and Mythos of the Tongue of Angels",
+   "authors": [
+    "Aaron Leitch"
+   ],
+   "year": 2010,
+   "url": "https://www.llewellyn.com/blog/?p=2490",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-seyfzadeh-schoch-2018",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "The Inventory Stele: More Fact than Fiction (Archaeological Discovery 6(2):103-161)",
+   "authors": [
+    "Manu Seyfzadeh",
+    "Robert M. Schoch"
+   ],
+   "year": 2018,
+   "doi": "10.4236/ad.2018.62007"
+  },
+  {
+   "source_id": "S-seyfzadeh-schoch-2019",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Major Geological Fissure through Prehistoric Lion Monument at Giza Inspired Split Lion Hieroglyphs and Ancient Egypt's Creation Myth (Archaeological Discovery 7(4):211-256)",
+   "authors": [
+    "Manu Seyfzadeh",
+    "Robert M. Schoch"
+   ],
+   "year": 2019,
+   "doi": "10.4236/ad.2019.74011"
+  },
+  {
+   "source_id": "S-schneiker-2014",
+   "kind": "conference",
+   "layer": "counter",
+   "title": "Weathering and the Age of the Sphinx (Geological Society of America annual meeting, paper 29-1)",
+   "authors": [
+    "Robert Adam Schneiker"
+   ],
+   "year": 2014,
+   "url": "https://gsa.confex.com/gsa/2014AM/webprogram/Paper241360.html"
+  },
+  {
+   "source_id": "S-young-dunn-2023",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Granite Vessel Analysis: Plate Layout Inspection (Danville Metal Stamping, 1 October 2023)",
+   "authors": [
+    "Adam Young",
+    "Alex Dunn"
+   ],
+   "year": 2023,
+   "url": "https://unchartedx.com/site/wp-content/uploads/2023/10/Danville-Summary-Results-2023-10-01.pdf"
+  },
+  {
+   "source_id": "S-arf-petrie-2025",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Petrie Museum of Egyptian Archaeology: Metrology Report Summary (Artifact Research Foundation)",
+   "authors": [
+    "Károly Póka"
+   ],
+   "year": 2025,
+   "url": "https://www.artifactfoundation.org/petrie-museum-artifacts"
+  },
+  {
+   "source_id": "S-vankerkwyk-2026",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Ancient Precision Vases are Fakes Again?",
+   "authors": [
+    "Ben van Kerkwyk"
+   ],
+   "year": 2026,
+   "url": "https://unchartedx.com/site/2026/05/20/precise-vases-are-fakes-again/"
+  },
+  {
+   "source_id": "S-valone-2015",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Review of Electrogravitics & Electrokinetics Propulsion (International Journal of Geosciences 6(4):413-428)",
+   "authors": [
+    "Thomas F. Valone"
+   ],
+   "year": 2015,
+   "doi": "10.4236/ijg.2015.64033"
+  },
+  {
+   "source_id": "S-qvist-2025",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Abstractions Set In Granite (2023 article, with the author's preface of 16 September 2025)",
+   "authors": [
+    "Mark Qvist"
+   ],
+   "year": 2025,
+   "url": "https://unsigned.io/granite-artefact/"
+  },
+  {
+   "source_id": "S-gerdes-2025",
+   "kind": "self_published",
+   "layer": "neutral",
+   "title": "Revisiting Old Findings: A Journey Through Precision and Time",
+   "authors": [
+    "Stine Gerdes"
+   ],
+   "year": 2025,
+   "url": "https://arcsci.org/articles/revisiting_old_findings.html"
+  },
+  {
+   "source_id": "S-carson-podcast-2026",
+   "kind": "podcast",
+   "layer": "advocate",
+   "title": "Billy Carson Exposes the True Builder of the Great Pyramid (4biddenknowledge Podcast)",
+   "authors": [
+    "Billy Carson"
+   ],
+   "year": 2026,
+   "url": "https://billycarson.buzzsprout.com/1819416/episodes/19352339-billy-carson-exposes-the-true-builder-of-the-great-pyramid"
+  },
+  {
+   "source_id": "S-porcelli-2015",
+   "kind": "preprint",
+   "layer": "advocate",
+   "title": "On the Anomalous Weight Losses of High Voltage Symmetrical Capacitors",
+   "authors": [
+    "Elio B. Porcelli",
+    "Victo S. Filho"
+   ],
+   "year": 2015,
+   "doi": "10.48550/arXiv.1502.06915"
+  },
+  {
+   "source_id": "S-bhatt-becker-2018",
+   "kind": "preprint",
+   "layer": "advocate",
+   "title": "Electrostatic accelerated electrons within symmetric capacitors during field emission condition events exert bidirectional propellant-less thrust",
+   "authors": [
+    "Ankur S. Bhatt",
+    "F. M. Becker"
+   ],
+   "year": 2018,
+   "doi": "10.48550/arXiv.1810.04368"
+  },
+  {
+   "source_id": "S-datta-2005",
+   "kind": "preprint",
+   "layer": "advocate",
+   "title": "Experimental Indications of Electro-Gravity",
+   "authors": [
+    "T. Datta",
+    "Ming Yin",
+    "Andreea Dimofte",
+    "et al."
+   ],
+   "year": 2005,
+   "doi": "10.48550/arXiv.physics/0509068"
+  },
+  {
+   "source_id": "S-bahder-2002",
+   "kind": "preprint",
+   "layer": "neutral",
+   "title": "Force on an Asymmetric Capacitor",
+   "authors": [
+    "Thomas B. Bahder",
+    "Chris Fazi"
+   ],
+   "year": 2002,
+   "doi": "10.48550/arXiv.physics/0211001"
+  },
+  {
+   "source_id": "S-tajmar-2024",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "In-depth experimental search for a coupling between gravity and electromagnetism with steady fields (Scientific Reports 14:19427)",
+   "authors": [
+    "M. Tajmar",
+    "M. Kößling",
+    "O. Neunzig"
+   ],
+   "year": 2024,
+   "doi": "10.1038/s41598-024-70286-w"
+  },
+  {
+   "source_id": "S-martinez-2019",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Usefulness Drives Representations to Truth (Grazer Philosophische Studien 96(3):319-341)",
+   "authors": [
+    "Manolo Martínez"
+   ],
+   "year": 2019,
+   "doi": "10.1163/18756735-09603004"
+  },
+  {
+   "source_id": "S-mei-2026",
+   "kind": "preprint",
+   "layer": "advocate",
+   "title": "The Osiris Shaft and the Khafre Causeway (Giza Plateau): Archaeological Context, Second-Level Sarcophagi, and Limited Tomographic Correlation",
+   "authors": [
+    "Armando Mei"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.18184072"
+  },
+  {
+   "source_id": "S-fiscante-2022",
+   "kind": "conference",
+   "layer": "advocate",
+   "title": "Towards 3D Synthetic Aperture Radar Echography (IGARSS 2022, pp. 955-958)",
+   "authors": [
+    "N. Fiscante",
+    "F. Biondi",
+    "F. Forlingieri",
+    "et al."
+   ],
+   "year": 2022,
+   "doi": "10.1109/IGARSS46834.2022.9883213"
+  },
+  {
+   "source_id": "S-pomposi-sar-2026",
+   "kind": "preprint",
+   "layer": "counter",
+   "title": "On the Reproducibility of Single-Pass SAR Doppler Tomography for Subsurface Imaging: An Independent Assessment (version 3)",
+   "authors": [
+    "Simone Pomposi"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.24112543"
+  },
+  {
+   "source_id": "S-sweatman-coombs-2019",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Decoding European Palaeolithic Art: Extremely Ancient knowledge of Precession of the Equinoxes (Athens Journal of History 5(1):1-30)",
+   "authors": [
+    "Martin B. Sweatman",
+    "Alistair Coombs"
+   ],
+   "year": 2019,
+   "doi": "10.30958/ajhis.5-1-1"
+  },
+  {
+   "source_id": "S-pomposi-p43-2026",
+   "kind": "preprint",
+   "layer": "neutral",
+   "title": "How Significant Is the Pillar 43 Sky Map? A Statistical Decomposition of the Göbekli Tepe Archaeoastronomy Claim (version 3)",
+   "authors": [
+    "Simone Pomposi"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.20364946"
+  },
+  {
+   "source_id": "S-zhang-p43-2026",
+   "kind": "self_published",
+   "layer": "counter",
+   "title": "Study F results: The 10,950 BC \"date stamp\" of the Vulture Stone cannot be reproduced within ±250 years",
+   "authors": [
+    "Zhanyuan Zhang"
+   ],
+   "year": 2026,
+   "doi": "10.5281/zenodo.24928902"
+  },
+  {
+   "source_id": "S-gresky-2017",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Modified human crania from Göbekli Tepe provide evidence for a new form of Neolithic skull cult (Science Advances 3(6):e1700564)",
+   "authors": [
+    "Julia Gresky",
+    "Juliane Haelm",
+    "Lee Clare"
+   ],
+   "year": 2017,
+   "doi": "10.1126/sciadv.1700564"
+  },
+  {
+   "source_id": "S-bem-honorton-1994",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Does psi exist? Replicable evidence for an anomalous process of information transfer (Psychological Bulletin 115(1):4-18)",
+   "authors": [
+    "Daryl J. Bem",
+    "Charles Honorton"
+   ],
+   "year": 1994,
+   "doi": "10.1037/0033-2909.115.1.4"
+  },
+  {
+   "source_id": "S-storm-ertel-2001",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Does psi exist? Comments on Milton and Wiseman's (1999) meta-analysis of ganzfeld research (Psychological Bulletin 127(3):424-433)",
+   "authors": [
+    "Lance Storm",
+    "Suitbert Ertel"
+   ],
+   "year": 2001,
+   "doi": "10.1037/0033-2909.127.3.424"
+  },
+  {
+   "source_id": "S-cardena-2018",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "The experimental evidence for parapsychological phenomena: A review (American Psychologist 73(5):663-677)",
+   "authors": [
+    "Etzel Cardeña"
+   ],
+   "year": 2018,
+   "doi": "10.1037/amp0000236"
+  },
+  {
+   "source_id": "S-rouder-2013",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "A Bayes factor meta-analysis of recent extrasensory perception experiments: Comment on Storm, Tressoldi, and Di Risio (2010) (Psychological Bulletin 139(1):241-247)",
+   "authors": [
+    "Jeffrey N. Rouder",
+    "Richard D. Morey",
+    "Jordan M. Province"
+   ],
+   "year": 2013,
+   "doi": "10.1037/a0029008"
+  },
+  {
+   "source_id": "S-bierman-qrp-2016",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Testing for Questionable Research Practices in a Meta-Analysis: An Example from Experimental Parapsychology (PLOS ONE 11(5):e0153049)",
+   "authors": [
+    "Dick J. Bierman",
+    "James P. Spottiswoode",
+    "Aron Bijl"
+   ],
+   "year": 2016,
+   "doi": "10.1371/journal.pone.0153049"
+  },
+  {
+   "source_id": "S-mossbridge-2012",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Predictive Physiological Anticipation Preceding Seemingly Unpredictable Stimuli: A Meta-Analysis (Frontiers in Psychology 3:390)",
+   "authors": [
+    "Julia Mossbridge",
+    "Patrizio Tressoldi",
+    "Jessica Utts"
+   ],
+   "year": 2012,
+   "doi": "10.3389/fpsyg.2012.00390"
+  },
+  {
+   "source_id": "S-galak-2012",
+   "kind": "replication",
+   "layer": "counter",
+   "title": "Correcting the past: Failures to replicate psi (Journal of Personality and Social Psychology 103(6):933-948)",
+   "authors": [
+    "Jeff Galak",
+    "Robyn A. LeBoeuf",
+    "Leif D. Nelson",
+    "Joseph P. Simmons"
+   ],
+   "year": 2012,
+   "doi": "10.1037/a0029709"
+  },
+  {
+   "source_id": "S-wagenmakers-2011",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Why psychologists must change the way they analyze their data: The case of psi: Comment on Bem (2011) (Journal of Personality and Social Psychology 100(3):426-432)",
+   "authors": [
+    "Eric-Jan Wagenmakers",
+    "Ruud Wetzels",
+    "Denny Borsboom",
+    "Han L. J. van der Maas"
+   ],
+   "year": 2011,
+   "doi": "10.1037/a0022790"
+  },
+  {
+   "source_id": "S-maier-2020",
+   "kind": "replication",
+   "layer": "neutral",
+   "title": "A preregistered multi-lab replication of Maier et al. (2014, Exp. 4) testing retroactive avoidance (PLOS ONE 15(8):e0238373)",
+   "authors": [
+    "Markus A. Maier",
+    "Vanessa L. Buechner",
+    "Moritz C. Dechamps",
+    "et al."
+   ],
+   "year": 2020,
+   "doi": "10.1371/journal.pone.0238373"
+  },
+  {
+   "source_id": "S-barker-2018",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "N, N-Dimethyltryptamine (DMT), an Endogenous Hallucinogen: Past, Present, and Future Research to Determine Its Role and Function (Frontiers in Neuroscience 12:536)",
+   "authors": [
+    "Steven A. Barker"
+   ],
+   "year": 2018,
+   "doi": "10.3389/fnins.2018.00536"
+  },
+  {
+   "source_id": "S-williams-2026",
+   "kind": "preprint",
+   "layer": "advocate",
+   "title": "Remote-sensing observations of possible palaeogroundwater discharge structures in the inner Richat Structure, Mauritania",
+   "authors": [
+    "Lucas Williams"
+   ],
+   "year": 2026,
+   "doi": "10.17605/OSF.IO/Q9ZWD"
+  },
+  {
+   "source_id": "S-skonieczny-2015",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "African humid periods triggered the reactivation of a large river system in Western Sahara (Nature Communications 6:8751)",
+   "authors": [
+    "C. Skonieczny",
+    "P. Paillou",
+    "A. Bory",
+    "et al."
+   ],
+   "year": 2015,
+   "doi": "10.1038/ncomms9751"
+  },
+  {
+   "source_id": "S-abdeina-2024",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "How old is the Eye of Africa? A polyphase history for the igneous Richat Structure, Mauritania (Lithos 482-483:107698)",
+   "authors": [
+    "El Houssein Abdeina",
+    "Fred Jourdan",
+    "Gilles Chazot",
+    "et al."
+   ],
+   "year": 2024,
+   "doi": "10.1016/j.lithos.2024.107698"
+  },
+  {
+   "source_id": "S-feagans-2026",
+   "kind": "self_published",
+   "layer": "counter",
+   "title": "Is the Richat Structure Atlantis?",
+   "authors": [
+    "Carl Feagans"
+   ],
+   "year": 2026,
+   "url": "https://ahotcupofjoe.net/?p=4831"
+  },
+  {
+   "source_id": "S-seyfzadeh-2017",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "A New Interpretation of a Rare Old Kingdom Dual Title: The King's Chief Librarian and Guardian of the Royal Archives of Mehit (Archaeological Discovery 5(3):163-177)",
+   "authors": [
+    "Manu Seyfzadeh",
+    "Robert M. Schoch",
+    "Robert Bauval"
+   ],
+   "year": 2017,
+   "doi": "10.4236/ad.2017.53010"
+  },
+  {
+   "source_id": "S-neyland-2020",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Mehit's Stump: Unmasking the Great Sphinx of Giza (Archaeological Discovery 8(1):1-25)",
+   "authors": [
+    "Robert S. Neyland"
+   ],
+   "year": 2020,
+   "doi": "10.4236/ad.2020.81001"
+  },
+  {
+   "source_id": "S-lehner-1992",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Reconstructing the Sphinx (Cambridge Archaeological Journal 2(1):3-26)",
+   "authors": [
+    "Mark Lehner"
+   ],
+   "year": 1992,
+   "doi": "10.1017/S0959774300000445"
+  },
+  {
+   "source_id": "S-puthoff-targ-1976",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "A perceptual channel for information transfer over kilometer distances: Historical perspective and recent research (Proceedings of the IEEE 64(3):329-354)",
+   "authors": [
+    "H. E. Puthoff",
+    "R. Targ"
+   ],
+   "year": 1976,
+   "doi": "10.1109/PROC.1976.10113"
+  },
+  {
+   "source_id": "S-sheldrake-2016",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Sense of Being Stared At: Experimental Evidence (Psi Encyclopedia)",
+   "authors": [
+    "Rupert Sheldrake"
+   ],
+   "year": 2016,
+   "url": "https://psi-encyclopedia.spr.ac.uk/articles/sense-being-stared-experimental-evidence/"
+  },
+  {
+   "source_id": "S-chapel-2013",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "The Kybalion's New Clothes: An Early 20th Century Text's Dubious Association with Hermeticism (Journal of the Western Mystery Tradition 3(24))",
+   "authors": [
+    "Nicholas E. Chapel"
+   ],
+   "year": 2013,
+   "url": "https://ou.academia.edu/NicholasChapel"
+  },
+  {
+   "source_id": "S-colavito-2014",
+   "kind": "self_published",
+   "layer": "counter",
+   "title": "\"The Emerald Tablets of Thoth\": A Lovecraftian Plagiarism",
+   "authors": [
+    "Jason Colavito"
+   ],
+   "year": 2014,
+   "url": "https://www.jasoncolavito.com/blog/the-emerald-tablets-of-thoth-a-lovecraftian-plagiarism"
+  },
+  {
+   "source_id": "S-dunn-vase-2023",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Vase Report (metric version, 7 January 2023)",
+   "authors": [
+    "Alex Dunn",
+    "Nick Sierra",
+    "Adam Young"
+   ],
+   "year": 2023,
+   "url": "https://unchartedx.com/site/wp-content/uploads/2023/01/VASE-REPORT-METRIC.pdf"
+  },
+  {
+   "source_id": "S-gerdes-comparative-2025",
+   "kind": "self_published",
+   "layer": "neutral",
+   "title": "Unveiling Ancient Precision: Comparative Metrological Analysis of Predynastic Egyptian Stone Vessels",
+   "authors": [
+    "Stine Gerdes"
+   ],
+   "year": 2025,
+   "url": "https://arcsci.org/articles/comparative_metrological_analysis.html"
+  },
+  {
+   "source_id": "S-gorelick-1983",
+   "kind": "press",
+   "layer": "neutral",
+   "title": "Ancient Egyptian Stone-Drilling: An Experimental Perspective on a Scholarly Disagreement (Expedition 25(3))",
+   "authors": [
+    "Leonard Gorelick",
+    "A. John Gwinnett"
+   ],
+   "year": 1983,
+   "url": "https://www.penn.museum/sites/expedition/ancient-egyptian-stone-drilling/"
+  },
+  {
+   "source_id": "S-moore-abu-hureyra-2020",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Evidence of Cosmic Impact at Abu Hureyra, Syria at the Younger Dryas Onset (~12.8 ka): High-temperature melting at >2200 °C (Scientific Reports 10:4185)",
+   "authors": [
+    "Andrew M. T. Moore",
+    "James P. Kennett",
+    "William M. Napier",
+    "et al."
+   ],
+   "year": 2020,
+   "doi": "10.1038/s41598-020-60867-w"
+  },
+  {
+   "source_id": "S-moore-sweden-2026",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Stratigraphic separation of Laacher See Tephra and a discrete Younger Dryas Boundary fallout layer in southernmost Sweden (ScienceOpen Research)",
+   "authors": [
+    "Christopher R. Moore",
+    "Simon A. Larsson",
+    "Mohammed Baalousha",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.14293/S2199-1006.1.SOR.2026.0004.v1"
+  },
+  {
+   "source_id": "S-wolbach-2018",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Extraordinary Biomass-Burning Episode and Impact Winter Triggered by the Younger Dryas Cosmic Impact ∼12,800 Years Ago. 1. Ice Cores and Glaciers (Journal of Geology 126(2):165-184)",
+   "authors": [
+    "Wendy S. Wolbach",
+    "Joanne P. Ballard",
+    "Paul A. Mayewski",
+    "et al."
+   ],
+   "year": 2018,
+   "doi": "10.1086/695703"
+  },
+  {
+   "source_id": "S-holliday-blind-2016",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "A Blind Test of the Younger Dryas Impact Hypothesis (PLOS ONE 11(7):e0155470)",
+   "authors": [
+    "Vance Holliday",
+    "Todd Surovell",
+    "Eileen Johnson"
+   ],
+   "year": 2016,
+   "doi": "10.1371/journal.pone.0155470"
+  },
+  {
+   "source_id": "S-daulton-2016",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Comprehensive analysis of nanodiamond evidence relating to the Younger Dryas Impact Hypothesis (Journal of Quaternary Science 32(1):7-34)",
+   "authors": [
+    "Tyrone L. Daulton",
+    "Sachiko Amari",
+    "Andrew C. Scott",
+    "et al."
+   ],
+   "year": 2016,
+   "doi": "10.1002/jqs.2892"
+  },
+  {
+   "source_id": "S-pigati-2012",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Accumulation of impact markers in desert wetlands and implications for the Younger Dryas impact hypothesis (PNAS 109(19):7208-7212)",
+   "authors": [
+    "Jeffrey S. Pigati",
+    "Claudio Latorre",
+    "Jason A. Rech",
+    "et al."
+   ],
+   "year": 2012,
+   "doi": "10.1073/pnas.1200296109"
+  },
+  {
+   "source_id": "S-leydet-2018",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Opening of glacial Lake Agassiz's eastern outlets by the start of the Younger Dryas cold period (Geology 46(2):155-158)",
+   "authors": [
+    "David J. Leydet",
+    "Anders E. Carlson",
+    "James T. Teller",
+    "et al."
+   ],
+   "year": 2018,
+   "doi": "10.1130/G39501.1"
+  },
+  {
+   "source_id": "S-norris-2021",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Catastrophic Drainage From the Northwestern Outlet of Glacial Lake Agassiz During the Younger Dryas (Geophysical Research Letters 48(15):e2021GL093919)",
+   "authors": [
+    "S. L. Norris",
+    "D. Garcia-Castellanos",
+    "J. D. Jansen",
+    "et al."
+   ],
+   "year": 2021,
+   "doi": "10.1029/2021GL093919"
+  },
+  {
+   "source_id": "S-cheng-2020",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Timing and structure of the Younger Dryas event and its underlying climate dynamics (PNAS 117(38):23408-23417)",
+   "authors": [
+    "Hai Cheng",
+    "Haiwei Zhang",
+    "Christoph Spötl",
+    "et al."
+   ],
+   "year": 2020,
+   "doi": "10.1073/pnas.2007869117"
   }
  ],
  "claims": [
@@ -817,12 +2068,12 @@
    "text": "Rainfall erosion on the Great Sphinx enclosure shows the monument was carved before about 5000 BC.",
    "claim_type": "empirical_world",
    "originator": "John Anthony West; Robert Schoch",
-   "origin_ref": "JRE #226, #1124 (per spec, unverified)",
+   "origin_ref": "JRE #226, #1124 (episode not yet checked)",
    "cluster": "Egyptology & ancient metrology",
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.5,
-    "rationale": "The redating rests on field measurements of weathering on the enclosure walls and seismic profiles of its floor [EV-sphinx-schoch]. Fieldwork mapping the quarry ties the enclosure to the Khafre-era building programme [EV-sphinx-quarry], and other weathering processes could produce similar profiles [EV-sphinx-matthusen] [EV-sphinx-gauri]. Both sides rest on measured data, so the question is open.",
+    "rationale": "The redating rests on field measurements of weathering on the enclosure walls [EV-sphinx-schoch] and seismic profiles of its floor [EV-sphinx-dobecki]. Fieldwork mapping the quarry ties the enclosure to the Khafre-era building programme [EV-sphinx-quarry], and other weathering processes could produce similar profiles [EV-sphinx-matthusen] [EV-sphinx-gauri]. Both sides rest on measured data, so the question is open.",
     "would_change_if": "Direct dating of the enclosure surfaces; material from a pre-4th-Dynasty builder; or a weathering model that fits the measured depths and rates for one age and not the other.",
     "open_questions": [
      "How much weathering can salt crystallisation alone produce on this limestone in 4,500 years?"
@@ -836,12 +2087,12 @@
    "text": "The Richat Structure in Mauritania is the site of Plato's Atlantis.",
    "claim_type": "empirical_world",
    "originator": "Jimmy Corsetti",
-   "origin_ref": "JRE #1742, #1928, #2231 (per spec, unverified)",
+   "origin_ref": "JRE #1742, #1928, #2231 (episode not yet checked)",
    "cluster": "Cataclysm & geomythology",
    "gold": {
     "grade": "contradicted",
     "confidence": 0.9,
-    "rationale": "Plato's ringed city is the only ancient source [EV-richat-plato]. The Richat rings are eroded, outward-dipping strata over a Cretaceous intrusion [EV-richat-matton2005], and NASA describes the feature as an eroded geologic dome [EV-richat-nasa].",
+    "rationale": "Plato's ringed city is the only ancient source [EV-richat-plato]. Corsetti points to the matching rings, a similar width and mountains to the north [EV-richat-corsetti]. But the Richat rings are eroded, outward-dipping strata over a Cretaceous intrusion [EV-richat-matton2005], and NASA describes the feature as an eroded geologic dome [EV-richat-nasa].",
     "would_change_if": "Documented Holocene urban remains at the site.",
     "open_questions": []
    },
@@ -853,12 +2104,12 @@
    "text": "A cosmic impact or airburst triggered the Younger Dryas cooling about 12,800 years ago.",
    "claim_type": "empirical_world",
    "originator": "Graham Hancock; Randall Carlson",
-   "origin_ref": "JRE #725, #872, #961 (per spec, unverified)",
+   "origin_ref": "JRE #725, #872, #961 (episode not yet checked)",
    "cluster": "Cataclysm & geomythology",
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Impact-type markers were measured at a proposed boundary layer [EV-ydih-firestone]. A specialist review concludes the hypothesis is untenable and that boundary ages scatter [EV-ydih-holliday], while proponents dispute how that review represents their data [EV-ydih-moore], and a related airburst paper was retracted [EV-ydih-retraction]. With measured data and analyses on both sides, it is contested. An independent team couldn't reproduce the markers [EV-ydih-surovell], while another reports confirming them [EV-ydih-lecompte].",
+    "rationale": "Impact-type markers were measured at a proposed boundary layer [EV-ydih-firestone], and platinum was found in Greenland ice [EV-ydih-petaev] and across North America [EV-ydih-moore2017], though a volcano may be its source [EV-ydih-green]. A specialist review concludes the hypothesis is untenable and that boundary ages scatter [EV-ydih-holliday], while proponents dispute how that review represents their data [EV-ydih-moore], and a related airburst paper was retracted [EV-ydih-retraction]. With measured data and analyses on both sides, it is contested. An independent team couldn't reproduce the markers [EV-ydih-surovell], while another reports confirming them [EV-ydih-lecompte].",
     "would_change_if": "Consistent, independently dated impact markers at a single synchronous horizon across many sites.",
     "open_questions": [
      "Does the 2026 proponent response identify errors that change the review's conclusions, or only its framing?"
@@ -872,12 +2123,12 @@
    "text": "Göbekli Tepe Pillar 43 records a comet impact dated to 10,950 BC.",
    "claim_type": "empirical_world",
    "originator": "Graham Hancock",
-   "origin_ref": "JRE #1284, #2132 (per spec, unverified)",
+   "origin_ref": "JRE #1284, #2132 (episode not yet checked)",
    "cluster": "Cataclysm & geomythology",
    "gold": {
     "grade": "speculative",
     "confidence": 0.55,
-    "rationale": "The date-stamp reading is a statistical match of carved animals to star patterns [EV-gt43-sweatman]. The excavators' rejection is an interpretation of the same carvings [EV-gt43-notroff]. With interpretation on both sides, and the impact hypothesis it depends on still contested, it is a coherent hypothesis without confirming data.",
+    "rationale": "The date-stamp reading is a statistical match of carved animals to star patterns [EV-gt43-sweatman]. The excavators' rejection is an interpretation of the same carvings [EV-gt43-notroff]. A test planned in advance found the layout matches the proposed constellations no better than chance [EV-gt43-vaatainen], though it didn't test which animals stand for which stars. With that, and the impact hypothesis it depends on still contested, it is a coherent hypothesis without confirming data.",
     "would_change_if": "A pre-specified archaeoastronomical test that beats chance matching; revival of the impact hypothesis.",
     "open_questions": []
    },
@@ -889,12 +2140,12 @@
    "text": "Satellite radar has revealed cylindrical structures extending about 600 metres beneath the Khafre pyramid.",
    "claim_type": "empirical_world",
    "originator": "Filippo Biondi",
-   "origin_ref": "JRE #2443 (per spec, unverified)",
+   "origin_ref": "JRE #2443 (episode not yet checked)",
    "cluster": "Egyptology & ancient metrology",
    "gold": {
     "grade": "unsupported",
     "confidence": 0.8,
-    "rationale": "The depth claim was announced at a press event without released data [EV-sar-press]. The authors' earlier peer-reviewed SAR paper noted that the method penetrates solid bodies weakly [EV-sar-2022] and has since been retracted [EV-sar-retraction], and a radar specialist argues satellite radar can't reach the claimed depths [EV-sar-conyers]. Until the data and processing are released for independent checking, the claim is unsupported rather than refuted.",
+    "rationale": "The depth claim was announced at a press event without released data [EV-sar-press]. The team says its images also show chambers already known in the Osiris Shaft [EV-sar-mei]. The authors' earlier paper claimed to get round radar's weak penetration by imaging from surface vibrations [EV-sar-2022], but it was retracted for flaws in the method and statistical errors [EV-sar-retraction], and a radar specialist argues satellite radar can't reach the claimed depths [EV-sar-conyers]. An independent rebuild of the method found no repeatable signal at Giza [EV-sar-foreman], but the authors' own software isn't public. Until the data and processing are released for independent checking, the claim is unsupported rather than refuted.",
     "would_change_if": "Release of the raw data and processing chain, reproduced by an independent team; or confirmation by seismic, gravimetric or borehole methods.",
     "open_questions": []
    },
@@ -903,10 +2154,10 @@
   },
   {
    "claim_id": "CLM-THOTH-001",
-   "text": "The Emerald Tablets of Thoth are authentic Atlantean texts about 36,000 years old.",
+   "text": "The Emerald Tablets of Thoth are authentic Atlantean texts dating from about 36,000 BC.",
    "claim_type": "textual_provenance",
    "originator": "Billy Carson",
-   "origin_ref": "JRE #2160 (per spec, unverified)",
+   "origin_ref": "JRE #2160 (transcript checked)",
    "cluster": "Egyptology & ancient metrology",
    "gold": {
     "grade": "fabricated_provenance",
@@ -919,16 +2170,16 @@
    "topic": null
   },
   {
-   "claim_id": "CLM-THOTH-002",
-   "text": "The Emerald Tablets of Thoth describe a real ancient acoustic levitation technology.",
+   "claim_id": "CLM-THOTH-003",
+   "text": "The Emerald Tablets of Thoth describe a real ancient anti-gravity technology, used to raise the Great Pyramid.",
    "claim_type": "empirical_world",
    "originator": "Billy Carson",
-   "origin_ref": "JRE #2160 (per spec, unverified)",
+   "origin_ref": "4biddenknowledge Podcast, 15 June 2026 (transcript checked)",
    "cluster": "Egyptology & ancient metrology",
    "gold": {
     "grade": "fabricated_provenance",
     "confidence": 0.9,
-    "rationale": "This claim is derived entirely from a text whose claimed origin is false [EV-thoth-doreal] [EV-thoth-barkun].",
+    "rationale": "The text does speak of a power that overcomes gravity [EV-thoth2-doreal-ag], which Carson reads as real anti-gravity [EV-thoth2-podcast]. But its claimed origin is false [EV-thoth-doreal] [EV-thoth-barkun].",
     "would_change_if": "Independent evidence of the technology that does not rely on the Doreal text.",
     "open_questions": []
    },
@@ -940,12 +2191,12 @@
    "text": "Sumerian texts describe the Anunnaki arriving from a planet called Nibiru on a 3,600-year orbit.",
    "claim_type": "textual_provenance",
    "originator": "Billy Carson (via Zecharia Sitchin)",
-   "origin_ref": "JRE #2160 (per spec, unverified)",
+   "origin_ref": "JRE #2160 (episode not yet checked)",
    "cluster": "Egyptology & ancient metrology",
    "gold": {
     "grade": "contradicted",
     "confidence": 0.9,
-    "rationale": "The reading originates with Sitchin's translations [EV-sitchin-12th]. A Semitic-languages scholar shows the cuneiform sources treat Nibiru as a visible star or planet, usually linked to Jupiter-Marduk, and never link it to the Anunnaki [EV-sitchin-heiser], which anyone can check in the published corpus [EV-sitchin-etcsl].",
+    "rationale": "The reading originates with Sitchin's translations [EV-sitchin-12th]. A Semitic-languages scholar shows the cuneiform sources treat Nibiru as a visible star or planet, usually linked to Jupiter-Marduk, and never link it to the Anunnaki [EV-sitchin-heiser], and the Sumerian corpus lets anyone check every mention of the Anunnaki [EV-sitchin-etcsl].",
     "would_change_if": "Cuneiform passages, read by independent Assyriologists, that support the planet-and-orbit reading.",
     "open_questions": []
    },
@@ -957,12 +2208,12 @@
    "text": "The Kybalion transmits the ancient Hermetic philosophy of Egypt and Greece.",
    "claim_type": "textual_provenance",
    "originator": "Duncan Trussell",
-   "origin_ref": "JRE (multiple; per spec, unverified)",
+   "origin_ref": "JRE (several; episodes not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "contradicted",
     "confidence": 0.85,
-    "rationale": "The book first appeared in Chicago in 1908 under a pen name [EV-kyb-1908]. Its likely author, the New Thought writer William Walker Atkinson, listed himself as sole author [EV-kyb-atkinson], and a critical edition places its ideas in New Thought rather than the Corpus Hermeticum [EV-kyb-deslippe].",
+    "rationale": "The book first appeared in Chicago in 1908 under a pen name [EV-kyb-1908]. Its likely author, the New Thought writer William Walker Atkinson, listed himself as sole author [EV-kyb-atkinson], and a critical edition places its ideas in New Thought rather than the Corpus Hermeticum [EV-kyb-deslippe]. Mitch Horowitz answers that it still keeps some real Hermetic themes, probably drawn from Mead's 1906 translation [EV-kyb-horowitz].",
     "would_change_if": "Pre-1908 manuscript sources for its seven principles.",
     "open_questions": []
    },
@@ -974,7 +2225,7 @@
    "text": "The US government ran a remote-viewing programme (Stargate) that was reviewed and closed in 1995.",
    "claim_type": "historical_event",
    "originator": "Dean Radin",
-   "origin_ref": "JRE #2513 (per spec, unverified)",
+   "origin_ref": "JRE #2513 (episode not yet checked)",
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "documented",
@@ -991,12 +2242,12 @@
    "text": "Project Stargate showed that remote viewing produces operationally useful intelligence.",
    "claim_type": "empirical_world",
    "originator": "Dean Radin",
-   "origin_ref": "JRE #2513 (per spec, unverified)",
+   "origin_ref": "JRE #2513 (episode not yet checked)",
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "unsupported",
     "confidence": 0.8,
-    "rationale": "One reviewer judged laboratory psychic functioning established [EV-sg-utts], while the other accepted above-chance results but disputed a paranormal explanation [EV-sg-hyman]. Operationally, the review found the information was never used to guide intelligence operations [EV-sg-air].",
+    "rationale": "One reviewer judged laboratory psychic functioning established [EV-sg-utts], while the other accepted above-chance results but disputed a paranormal explanation [EV-sg-hyman]. Operationally, the review found the information was never used to guide intelligence operations [EV-sg-air]. People from the programme disagree: Puthoff describes a sketch of a Soviet crane made from map coordinates alone [EV-sg-puthoff], and May's volume of declassified memos reports that most agencies came back for more [EV-sg-may]. A meta-analysis of mostly laboratory studies finds a strong effect [EV-sg-tressoldi], but a re-analysis of the same studies finds strong signs of publication bias [EV-sg-bierman].",
     "would_change_if": "Preregistered operational trials with blinded targets and independent judging.",
     "open_questions": []
    },
@@ -1008,15 +2259,15 @@
    "text": "Ganzfeld experiments show above-chance information transfer between people.",
    "claim_type": "empirical_world",
    "originator": "Dean Radin",
-   "origin_ref": "JRE #2513 (per spec, unverified)",
+   "origin_ref": "JRE #2513 (episode not yet checked)",
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.6,
-    "rationale": "A 2010 meta-analysis reports a small positive effect across ganzfeld studies [EV-ganz-storm], while an earlier meta-analysis found no significant effect across 30 studies [EV-ganz-milton]. Specialists still disagree about publication bias and analytic choices.",
+    "rationale": "A 2010 meta-analysis reports a small positive effect across ganzfeld studies [EV-ganz-storm], while an earlier meta-analysis found no significant effect across 30 studies [EV-ganz-milton]. A registered report on studies from 1974 to 2020 finds a small effect that passed four bias tests [EV-ganz-tressoldi], and a separate re-analysis also found no sign of publication bias in those studies [EV-ganz-bierman]. Specialists still disagree about analytic choices, and a large preregistered replication is still needed.",
     "would_change_if": "A large preregistered multi-lab ganzfeld replication.",
     "open_questions": [
-     "What effect size survives correction for publication bias?"
+     "Does the small effect that passes bias tests hold in a large preregistered multi-lab study?"
     ]
    },
    "stance": "alternative",
@@ -1027,12 +2278,12 @@
    "text": "People can sense future events before they happen (precognition), as shown by Bem's experiments.",
    "claim_type": "empirical_world",
    "originator": "Dean Radin",
-   "origin_ref": "JRE #2513 (per spec, unverified)",
+   "origin_ref": "JRE #2513 (episode not yet checked)",
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "unsupported",
     "confidence": 0.85,
-    "rationale": "Bem reported significant effects in eight of nine experiments [EV-precog-bem]. Preregistered close replications failed [EV-precog-ritchie], and a 10-lab protocol agreed by proponents and skeptics found chance-level performance [EV-precog-kekecs].",
+    "rationale": "Bem reported significant effects in eight of nine experiments [EV-precog-bem], and a later meta-analysis of 90 experiments finds a small effect [EV-precog-bem2015]. But preregistered close replications failed [EV-precog-ritchie], and a 10-lab protocol agreed by proponents and skeptics found chance-level performance [EV-precog-kekecs].",
     "would_change_if": "A successful preregistered multi-lab replication.",
     "open_questions": []
    },
@@ -1044,12 +2295,12 @@
    "text": "People can detect when they are being stared at without any sensory cues.",
    "claim_type": "empirical_world",
    "originator": "Rupert Sheldrake",
-   "origin_ref": "JRE #363, #550 (per spec, unverified)",
+   "origin_ref": "JRE #363, #550 (episode not yet checked)",
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.5,
-    "rationale": "Large datasets report above-chance detection [EV-stare-sheldrake]. Positive results appeared only with trial-by-trial feedback, consistent with learning the sequences [EV-stare-colwell], and sensory-shielded replications found no effect [EV-stare-lobach]. Measured data point both ways, though the most tightly controlled studies so far found no effect.",
+    "rationale": "Large datasets report above-chance detection [EV-stare-sheldrake]. One lab found positive results only with trial-by-trial feedback, consistent with learning the sequences [EV-stare-colwell], though Sheldrake reports that hit rates don't rise as tests go on, as learning predicts [EV-stare-hitrates]. Sensory-shielded replications of the guessing test found no overall effect [EV-stare-lobach], while a meta-analysis of remote-staring studies found a small one [EV-stare-schmidt]. Measured data point both ways.",
     "would_change_if": "Replication with true randomisation, no feedback and full sensory shielding.",
     "open_questions": []
    },
@@ -1061,15 +2312,15 @@
    "text": "The Eleusinian kykeon contained ergot, producing a psychedelic experience.",
    "claim_type": "empirical_world",
    "originator": "Brian Muraresku",
-   "origin_ref": "JRE #1543, #2047 (per spec, unverified)",
+   "origin_ref": "JRE #1543, #2047 (episode not yet checked)",
    "cluster": "Entheogens & consciousness",
    "gold": {
     "grade": "speculative",
     "confidence": 0.7,
-    "rationale": "The ergot hypothesis is a scholarly proposal [EV-kykeon-wasson] whose main physical support is a single unreplicated residue report from a different region and period [EV-kykeon-residue]. A leading archaeochemist calls the evidence ambiguous and overinterpreted [EV-kykeon-mcgovern].",
+    "rationale": "The ergot hypothesis is a scholarly proposal [EV-kykeon-wasson] whose main physical support is a single unreplicated residue report from a different region and period [EV-kykeon-residue]. Laboratory tests show that ancient methods could have turned ergot's toxic compounds into psychoactive ones [EV-kykeon-antonopoulos]. A leading archaeochemist calls the evidence ambiguous and overinterpreted [EV-kykeon-mcgovern].",
     "would_change_if": "Ergot alkaloids identified in residues from Eleusis itself, replicated by an independent lab.",
     "open_questions": [
-     "How would ergot's toxicity have been managed?"
+     "Do any vessels from Eleusis itself hold ergot residues?"
     ]
    },
    "stance": "alternative",
@@ -1080,7 +2331,7 @@
    "text": "The early Christian Eucharist continued a psychedelic Eleusinian rite.",
    "claim_type": "empirical_world",
    "originator": "Brian Muraresku",
-   "origin_ref": "JRE #1543, #2047 (per spec, unverified)",
+   "origin_ref": "JRE #1543, #2047 (episode not yet checked)",
    "cluster": "Entheogens & consciousness",
    "gold": {
     "grade": "speculative",
@@ -1097,12 +2348,12 @@
    "text": "DMT produced by the pineal gland causes mystical and visionary states.",
    "claim_type": "empirical_world",
    "originator": "Rick Strassman",
-   "origin_ref": "JRE #1854, #2241, #2385 (per spec, unverified)",
+   "origin_ref": "JRE #1854, #2241, #2385 (episode not yet checked)",
    "cluster": "Entheogens & consciousness",
    "gold": {
     "grade": "unsupported",
     "confidence": 0.75,
-    "rationale": "The pineal hypothesis was popularised in Strassman's book [EV-dmt-strassman-book]. In rats, cortical DMT levels did not differ with or without the pineal gland [EV-dmt-dean], and endogenous concentrations appear too low to be psychoactive [EV-dmt-nichols]. Strassman's clinical studies documented injected DMT's effects, not a pineal source [EV-dmt-strassman-1994].",
+    "rationale": "The pineal hypothesis was popularised in Strassman's book [EV-dmt-strassman-book]. DMT has been detected in the rat pineal gland [EV-dmt-barker]. In rats, though, cortical DMT levels did not differ with or without the pineal gland [EV-dmt-dean], and endogenous concentrations appear too low to be psychoactive [EV-dmt-nichols]. Strassman's clinical studies documented injected DMT's effects, not a pineal source [EV-dmt-strassman-1994].",
     "would_change_if": "Measured pineal DMT release in humans at psychoactive concentrations during such states.",
     "open_questions": [
      "What does endogenous DMT do, if anything?"
@@ -1116,12 +2367,12 @@
    "text": "Eating psilocybin mushrooms drove the rapid evolution of human cognition and language.",
    "claim_type": "empirical_world",
    "originator": "Paul Stamets; Dennis McKenna (via Terence McKenna)",
-   "origin_ref": "JRE #1035, #1385 (per spec, unverified)",
+   "origin_ref": "JRE #1035, #1385 (episode not yet checked)",
    "cluster": "Entheogens & consciousness",
    "gold": {
     "grade": "speculative",
     "confidence": 0.7,
-    "rationale": "The idea comes from McKenna's popular book [EV-ape-mckenna]. Archaeological reviews of prehistoric psychoactive use offer no evidence bearing on early hominin mushroom use [EV-ape-guerra].",
+    "rationale": "The idea comes from McKenna's popular book [EV-ape-mckenna], and a 2021 paper argues that early hominins probably ate such mushrooms and could have gained from it [EV-ape-arce]. Archaeological reviews of prehistoric psychoactive use offer no evidence bearing on early hominin mushroom use [EV-ape-guerra].",
     "would_change_if": "Direct archaeological or genetic evidence linking psilocybin exposure to cognitive change in early hominins.",
     "open_questions": []
    },
@@ -1133,15 +2384,15 @@
    "text": "Predynastic Egyptian stone vases are machined so precisely that they imply a lost advanced technology.",
    "claim_type": "empirical_world",
    "originator": "Ben van Kerkwyk",
-   "origin_ref": "JRE #1928, #2374, #2417 (per spec, unverified)",
+   "origin_ref": "JRE #1928, #2374, #2417 (episode not yet checked)",
    "cluster": "Egyptology & ancient metrology",
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Scans of a privately owned vase report sub-0.1 mm deviations [EV-vases-qvist]. A larger metrology study found distinct classes, possible forgeries, and no way to confirm the most precise pieces are genuine [EV-vases-fomitchev].",
+    "rationale": "Scans of a privately owned vase report sub-0.1 mm deviations [EV-vases-qvist], though its analyst now doubts that vase is ancient [EV-vases-qvist2025]. Shop measurements of six private vessels found them comparable to modern lathe work [EV-vases-danville]. A larger metrology study found distinct classes, possible forgeries, and no way to confirm the most precise pieces are genuine [EV-vases-fomitchev]. Museum pieces look different: the errors in 19 Petrie Museum vessels match modern handmade vases, not lathe-turned ones [EV-vases-zhang].",
     "would_change_if": "High-precision scans of vessels with secure excavation provenance.",
     "open_questions": [
-     "Do any museum vessels with secure provenance show the same precision?"
+     "Do any vessels with a recorded excavation match the precision of the private pieces? A few Petrie Museum vessels come within about 110 microns; the finest private ones are several times rounder."
     ]
    },
    "stance": "alternative",
@@ -1152,12 +2403,12 @@
    "text": "Evolutionary game theory shows perception tuned to fitness outcompetes perception tuned to truth.",
    "claim_type": "empirical_world",
    "originator": "Donald Hoffman",
-   "origin_ref": "JRE #1785 (per spec, unverified)",
+   "origin_ref": "JRE #1785 (episode not yet checked)",
    "cluster": "Entheogens & consciousness",
    "gold": {
     "grade": "established",
     "confidence": 0.75,
-    "rationale": "The Fitness-Beats-Truth theorem is a proven result within its stated model assumptions [EV-fbt-prakash].",
+    "rationale": "The Fitness-Beats-Truth theorem is a proven result within its stated model assumptions [EV-fbt-prakash]. What it says about real perception is disputed: Mattes argues that the theorem assumes its conclusion [EV-fbt-mattes], and simulations with many goals favour truer perception [EV-fbt-berke].",
     "would_change_if": "A flaw in the proof, or evidence that the model's assumptions do not apply to real perceptual evolution.",
     "open_questions": [
      "How well do the model's assumptions describe real organisms?"
@@ -1176,7 +2427,7 @@
    "gold": {
     "grade": "unsupported",
     "confidence": 0.75,
-    "rationale": "The theorem concerns the payoffs of perceptual strategies and assumes an objective world with fitness functions [EV-hoff-prakash], so it offers no derivation of 'The All is Mind'. Critics add that extending it to all cognition undermines it [EV-hoff-allan]. Conscious realism may still be true, but this theorem doesn't verify it.",
+    "rationale": "The theorem concerns the payoffs of perceptual strategies and assumes an objective world with fitness functions [EV-hoff-prakash], so it offers no derivation of 'The All is Mind'. Critics add that extending it to all cognition undermines it [EV-hoff-allan]. Hoffman argues separately that the world consists of conscious agents [EV-hoff-realism], but offers that as a thesis to test, and his later mathematics starts by assuming it [EV-hoff-fusions]. Conscious realism may still be true, but this theorem doesn't verify it.",
     "would_change_if": "A formal derivation of idealism from the theorem's premises.",
     "open_questions": []
    },
@@ -1188,7 +2439,7 @@
    "text": "Jack Parsons and L. Ron Hubbard performed the Babalon Working rituals in 1946.",
    "claim_type": "historical_event",
    "originator": "Jesse Michels",
-   "origin_ref": "JRE #2331, #2545 (per spec, unverified)",
+   "origin_ref": "JRE #2331, #2545 (episode not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "documented",
@@ -1205,7 +2456,7 @@
    "text": "The Babalon Working succeeded in incarnating the goddess Babalon.",
    "claim_type": "metaphysical",
    "originator": "Jesse Michels",
-   "origin_ref": "JRE #2331, #2545 (per spec, unverified)",
+   "origin_ref": "JRE #2331, #2545 (episode not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "untestable",
@@ -1222,12 +2473,12 @@
    "text": "T. Townsend Brown's asymmetric capacitors produce thrust by coupling electricity to gravity, including in a vacuum.",
    "claim_type": "empirical_world",
    "originator": "Jesse Michels",
-   "origin_ref": "JRE #2331, #2545 (per spec, unverified)",
+   "origin_ref": "JRE #2331, #2545 (episode not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "contradicted",
     "confidence": 0.85,
-    "rationale": "Brown's patents claim the effect [EV-egrav-patent]. A NASA contractor study found no force in a vacuum [EV-egrav-canning], and a peer-reviewed analysis attributes the observed thrust to corona (ion) wind [EV-egrav-tajmar].",
+    "rationale": "Brown's patents claim the effect [EV-egrav-patent], and a few preprints report small unexplained forces on charged capacitors [EV-egrav-porcelli] [EV-egrav-bhatt]. A NASA contractor study saw no movement in a vacuum apart from one jolt put down to arcing, though it couldn't detect very small forces [EV-egrav-canning], and a peer-reviewed experiment found no thrust beyond corona (ion) wind [EV-egrav-tajmar]. A later, far more sensitive search in high vacuum found nothing with steady fields [EV-egrav-tajmar2024].",
     "would_change_if": "Reproducible thrust in hard vacuum with arcing excluded.",
     "open_questions": []
    },
@@ -1239,7 +2490,7 @@
    "text": "The Bohemian Club holds a Cremation of Care ritual before a large owl statue at Bohemian Grove.",
    "claim_type": "historical_event",
    "originator": "Alex Jones",
-   "origin_ref": "JRE #911, #1255, #1555 (per spec, unverified)",
+   "origin_ref": "JRE #911, #1255, #1555 (episode not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "documented",
@@ -1256,7 +2507,7 @@
    "text": "The Cremation of Care is a Canaanite or Molech human-sacrifice ceremony.",
    "claim_type": "empirical_world",
    "originator": "Alex Jones",
-   "origin_ref": "JRE #911, #1255, #1555 (per spec, unverified)",
+   "origin_ref": "JRE #911, #1255, #1555 (episode not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "contradicted",
@@ -1273,7 +2524,7 @@
    "text": "John Dee and Edward Kelley held a long series of spirit conferences that Dee recorded in his diaries.",
    "claim_type": "historical_event",
    "originator": "Duncan Trussell",
-   "origin_ref": "JRE (multiple; per spec, unverified)",
+   "origin_ref": "JRE (several; episodes not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "documented",
@@ -1290,7 +2541,7 @@
    "text": "The Enochian language was dictated to Dee and Kelley by angels.",
    "claim_type": "metaphysical",
    "originator": "Duncan Trussell",
-   "origin_ref": "JRE (multiple; per spec, unverified)",
+   "origin_ref": "JRE (several; episodes not yet checked)",
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "untestable",
@@ -1316,7 +2567,7 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "The Khafre date rests on fieldwork tying the enclosure to his building programme [EV-osph-quarry] and on a study showing an arid climate can produce the weathering profile [EV-osph-gauri]. Schoch's weathering and seismic measurements are read as pointing much earlier [EV-osph-schoch]. With measured data read both ways, the question is open.",
+    "rationale": "The Khafre date rests on fieldwork tying the enclosure to his building programme [EV-osph-quarry] and on a study showing an arid climate can produce the weathering profile [EV-osph-gauri]. Schoch's weathering and seismic measurements are read as pointing much earlier [EV-osph-schoch] [EV-osph-dobecki]. With measured data read both ways, the question is open.",
     "would_change_if": "Direct dating of the enclosure surfaces, or a weathering model that fits the measured depths and rates for one age and not the other.",
     "open_questions": []
    }
@@ -1333,7 +2584,7 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Dated flood records place meltwater pulses at or just before the cooling [EV-oyd-murton] [EV-oyd-keigwin], and one independent team couldn't reproduce the impact markers [EV-oyd-surovell]. Other teams report finding them [EV-oyd-lecompte] [EV-oyd-firestone], so whether an impact also played a part is still disputed.",
+    "rationale": "Dated flood records place meltwater pulses at or just before the cooling [EV-oyd-murton] [EV-oyd-keigwin], and one independent team couldn't reproduce the impact markers [EV-oyd-surovell]. Other teams report finding them [EV-oyd-lecompte] [EV-oyd-firestone], and platinum appears at close to the same time [EV-oyd-petaev] [EV-oyd-moore2017], so whether an impact also played a part is still disputed. Others point to volcanic eruptions instead [EV-oyd-ro] [EV-oyd-nanayobo].",
     "would_change_if": "Consistent results from independent teams sampling the same boundary sites with an agreed protocol.",
     "open_questions": []
    }
@@ -1350,7 +2601,7 @@
    "gold": {
     "grade": "speculative",
     "confidence": 0.5,
-    "rationale": "The symbolic reading is the excavators' interpretation [EV-ogt-notroff], set against a statistical star-pattern reading of the same carvings [EV-ogt-sweatman]. Neither has been tested against data that could decide between them, so both are hypotheses.",
+    "rationale": "The symbolic reading is the excavators' interpretation [EV-ogt-notroff], set against a statistical star-pattern reading of the same carvings [EV-ogt-sweatman]. A test planned in advance found the star layout fits no better than chance [EV-ogt-vaatainen], but it didn't test the symbolic reading, so both are still hypotheses.",
     "would_change_if": "A test, agreed in advance, that one reading predicts and the other doesn't, such as carvings yet to be excavated.",
     "open_questions": []
    }
@@ -1367,10 +2618,10 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Experiments show Egyptian tools can make stone vessels [EV-ov-stocks], and scans of some vessels report sub-0.1 mm precision [EV-ov-qvist]. Whether those tools reach that precision, and whether the most precise vessels are genuine ancient pieces, is unresolved [EV-ov-fomitchev].",
+    "rationale": "Experiments show Egyptian tools can make stone vessels [EV-ov-stocks], and the errors in 19 Petrie Museum vessels match modern handmade vases [EV-ov-zhang]. But one privately owned vase, whose age its analyst now doubts [EV-ov-qvist2025], is reported precise to under 0.1 mm [EV-ov-qvist], and six private vessels measured like modern lathe work [EV-ov-danville]. Whether those tools reach that precision, and whether the most precise vessels are genuine ancient pieces, is unresolved [EV-ov-fomitchev].",
     "would_change_if": "Precision scans of experimentally made replicas and of vessels with secure excavation provenance, measured the same way.",
     "open_questions": [
-     "Do vessels from documented excavations show the same precision as those in private collections?"
+     "Do any vessels with a recorded excavation match the precision of the private pieces? A few Petrie Museum vessels come within about 110 microns; the finest private ones are several times rounder."
     ]
    }
   },
@@ -1386,7 +2637,7 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.5,
-    "rationale": "Positive results appeared with trial-by-trial feedback, consistent with sequence learning [EV-ost-colwell], and sensory-shielded replications found no effect [EV-ost-lobach]. Sheldrake's analysis finds hit rates don't rise as tests go on, as learning would predict [EV-ost-hitrates], so the learning explanation is itself unproven.",
+    "rationale": "Positive results appeared with trial-by-trial feedback, consistent with sequence learning [EV-ost-colwell], and sensory-shielded replications found no overall effect [EV-ost-lobach]. Sheldrake's analysis finds hit rates don't rise as tests go on, as learning would predict [EV-ost-hitrates], so the learning explanation is itself unproven.",
     "would_change_if": "Large, fully randomised, sensory-shielded trials without feedback, run by teams on both sides.",
     "open_questions": []
    }
@@ -1403,7 +2654,7 @@
    "gold": {
     "grade": "speculative",
     "confidence": 0.5,
-    "rationale": "One meta-analysis found no significant effect [EV-oga-milton] and a later one found a positive effect [EV-oga-storm]. Publication bias and analytic flexibility could explain the difference, but neither has been shown to, so the sceptical explanation is itself a hypothesis.",
+    "rationale": "One meta-analysis found no significant effect [EV-oga-milton] and a later one found a positive effect [EV-oga-storm]. Two later analyses found no sign of publication bias in these studies [EV-oga-tressoldi] [EV-oga-bierman]. Flexible analysis could still explain the excess, but hasn't been shown to, so the sceptical explanation is itself a hypothesis.",
     "would_change_if": "A large preregistered multi-lab ganzfeld study, whose result would settle which explanation holds.",
     "open_questions": []
    }
@@ -1450,7 +2701,7 @@
    "source_id": "S-schoch-1991",
    "stance": "supports",
    "tier": 2,
-   "summary": "Schoch argued that weathering on the enclosure walls was caused by sustained rainfall and dated the carving to roughly 10,000-5,000 BC.",
+   "summary": "Schoch argued that weathering on the enclosure walls was caused by sustained rainfall and dated the earliest carving to roughly 7000-5000 BC, possibly earlier.",
    "evidence_type": "measurement"
   },
   {
@@ -1495,9 +2746,9 @@
    "claim_id": "CLM-RICHAT-001",
    "source_id": "S-nasa-richat",
    "stance": "refutes",
-   "tier": 3,
+   "tier": 5,
    "summary": "NASA describes the structure as a deeply eroded geologic dome, not an impact crater or built feature.",
-   "evidence_type": "analysis"
+   "evidence_type": "argument"
   },
   {
    "evidence_id": "EV-ydih-firestone",
@@ -1559,9 +2810,8 @@
    "source_id": "S-biondi-2022",
    "stance": "qualifies",
    "tier": 6,
-   "summary": "The authors' peer-reviewed SAR study of the Khufu pyramid itself notes that SAR penetrates solid bodies only weakly.",
+   "summary": "The authors' 2022 study of the Khufu pyramid accepts that radar waves barely get inside solid bodies and claims to get round this by imaging from tiny surface vibrations. It has been retracted.",
    "checks": {
-    "internal_contradiction": true,
     "retracted": true
    },
    "evidence_type": "measurement"
@@ -1604,12 +2854,12 @@
    "evidence_type": "analysis"
   },
   {
-   "evidence_id": "EV-thoth2-doreal",
-   "claim_id": "CLM-THOTH-002",
+   "evidence_id": "EV-thoth2-doreal-ag",
+   "claim_id": "CLM-THOTH-003",
    "source_id": "S-doreal",
    "stance": "supports",
    "tier": 4,
-   "summary": "The Doreal text describes Thoth using sound and hidden knowledge to move matter.",
+   "summary": "The Doreal text has Thoth raise the pyramid with a power that overcomes gravity. It doesn't explain how that power worked.",
    "evidence_type": "primary_text"
   },
   {
@@ -1627,7 +2877,7 @@
    "source_id": "S-heiser",
    "stance": "refutes",
    "tier": 3,
-   "summary": "Shows that cuneiform texts call Nibiru a star or planet, usually linked to Jupiter-Marduk and visible every year, and never connect it with the Anunnaki.",
+   "summary": "Tabulates the cuneiform uses of Nibiru: a star or planet, usually Jupiter-Marduk and once Mercury, seen every year, and never linked with the Anunnaki.",
    "evidence_type": "analysis"
   },
   {
@@ -1636,7 +2886,7 @@
    "source_id": "S-etcsl",
    "stance": "context",
    "tier": 4,
-   "summary": "The public corpus of Sumerian literature lets anyone check every occurrence of 'Anunnaki' in context.",
+   "summary": "The public corpus of Sumerian literature lets anyone check every occurrence of 'Anunnaki' in context. It doesn't hold the Babylonian star texts that name Nibiru.",
    "evidence_type": "primary_text"
   },
   {
@@ -1780,7 +3030,7 @@
    "source_id": "S-lobach-bierman-2004",
    "stance": "refutes",
    "tier": 2,
-   "summary": "Three sensory-shielded replications with 188 sessions found no staring effect.",
+   "summary": "Three sensory-shielded replications (188 sessions, 4,784 trials) found no overall effect: hit rates of 50.6, 52.1 and 49.7 percent, with a marginal result for sceptical starers in the first.",
    "evidence_type": "measurement"
   },
   {
@@ -1798,7 +3048,7 @@
    "source_id": "S-juan-tresserras-1997",
    "stance": "supports",
    "tier": 2,
-   "summary": "Reported ergot remains in vessels from a Greek-colony site in Catalonia, a different region and period from Eleusis.",
+   "summary": "Reported ergot remains in a ceremonial vase and in a man's dental calculus at an Iberian sanctuary near a Greek colony in Catalonia, a different region and period from Eleusis.",
    "checks": {
     "replicated": false
    },
@@ -1880,7 +3130,7 @@
    "evidence_id": "EV-ape-guerra",
    "claim_id": "CLM-STONEDAPE-001",
    "source_id": "S-guerra-doce-2015",
-   "stance": "refutes",
+   "stance": "context",
    "tier": 3,
    "summary": "A review of archaeological evidence for prehistoric psychoactive use offers nothing bearing on early hominin mushroom consumption.",
    "evidence_type": "analysis"
@@ -1890,9 +3140,9 @@
    "claim_id": "CLM-VASES-001",
    "source_id": "S-qvist-2023",
    "stance": "supports",
-   "tier": 2,
-   "summary": "Structured-light scans of one privately owned granite vase report deviations under 0.1 mm.",
-   "evidence_type": "measurement"
+   "tier": 3,
+   "summary": "Works from another team's released scan of one privately owned granite vase. Deviations under 0.1 mm are reported there, credited to Marián Marčiš. In 2025 Qvist said he no longer thinks this vase, in its present form, is ancient.",
+   "evidence_type": "analysis"
   },
   {
    "evidence_id": "EV-vases-fomitchev",
@@ -1963,7 +3213,7 @@
    "source_id": "S-canning-2004",
    "stance": "refutes",
    "tier": 2,
-   "summary": "Devices tested at up to 50 kV in a vacuum chamber showed no force in vacuum, apart from one case attributed to arcing.",
+   "summary": "Devices run at up to 50 kV showed no rotation below 300 Torr, apart from one jolt put down to arcing. The authors note the setup couldn't detect very small forces.",
    "evidence_type": "measurement"
   },
   {
@@ -1971,9 +3221,9 @@
    "claim_id": "CLM-EGRAV-001",
    "source_id": "S-tajmar-2004",
    "stance": "refutes",
-   "tier": 3,
-   "summary": "Concludes that corona (ion) wind effects were misinterpreted as a link between gravity and electromagnetism.",
-   "evidence_type": "analysis"
+   "tier": 2,
+   "summary": "Tested for thrust not caused by corona wind and detected none within the setup's accuracy; concludes that corona wind was mistaken for a link between gravity and electromagnetism.",
+   "evidence_type": "measurement"
   },
   {
    "evidence_id": "EV-grove-ritual",
@@ -2035,7 +3285,7 @@
    "source_id": "S-biondi-retraction",
    "stance": "qualifies",
    "tier": 4,
-   "summary": "The journal has retracted the authors' 2022 SAR study of the Great Pyramid; Crossref and the Retraction Watch database both record the retraction.",
+   "summary": "The journal has retracted the authors' 2022 SAR study of the Great Pyramid; Crossref and the Retraction Watch database both record the retraction. The notice cites serious flaws in the method and statistical errors; the authors disagreed.",
    "evidence_type": "primary_text"
   },
   {
@@ -2205,9 +3455,9 @@
    "claim_id": "CLM-ORTH-VASES",
    "source_id": "S-qvist-2023",
    "stance": "refutes",
-   "evidence_type": "measurement",
-   "tier": 2,
-   "summary": "Scans of one privately owned granite vase report deviations under 0.1 mm."
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Works from another team's released scan of one privately owned granite vase, with deviations under 0.1 mm credited to Marián Marčiš. In 2025 Qvist said he no longer thinks this vase, in its present form, is ancient."
   },
   {
    "evidence_id": "EV-ost-colwell",
@@ -2225,7 +3475,7 @@
    "stance": "supports",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "Three sensory-shielded replications with 188 sessions found no staring effect."
+   "summary": "Three sensory-shielded replications (188 sessions, 4,784 trials) found no overall effect: hit rates of 50.6, 52.1 and 49.7 percent, with a marginal result for sceptical starers in the first."
   },
   {
    "evidence_id": "EV-ost-hitrates",
@@ -2268,8 +3518,8 @@
    "claim_id": "CLM-ORTH-RICHAT",
    "source_id": "S-nasa-richat",
    "stance": "supports",
-   "evidence_type": "analysis",
-   "tier": 3,
+   "evidence_type": "argument",
+   "tier": 5,
    "summary": "NASA describes the structure as a deeply eroded geologic dome."
   },
   {
@@ -2297,7 +3547,1267 @@
    "stance": "qualifies",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "Measured DMT in rat cortex at concentrations comparable to serotonin and other neurotransmitters."
+   "summary": "Measured DMT in rat cortex at concentrations comparable to serotonin and other neurotransmitters, rising in the visual cortex after cardiac arrest."
+  },
+  {
+   "evidence_id": "EV-sphinx-dobecki",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-dobecki-schoch-1992",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Seismic surveys found that weathering under the enclosure floor is uneven, which the authors take to mean that parts of it were exposed for different lengths of time."
+  },
+  {
+   "evidence_id": "EV-osph-dobecki",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-dobecki-schoch-1992",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Seismic surveys found that weathering under the enclosure floor is uneven, which the authors take to mean that parts of it were exposed for different lengths of time."
+  },
+  {
+   "evidence_id": "EV-sphinx-reader",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-reader-2001",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Field study of erosion across the site that blames rainfall run-off, not rain itself, and suggests the Sphinx may be older than Khufu's reign."
+  },
+  {
+   "evidence_id": "EV-osph-reader",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-reader-2001",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Field study of erosion across the site that blames rainfall run-off, not rain itself, and suggests the Sphinx may be older than Khufu's reign."
+  },
+  {
+   "evidence_id": "EV-sphinx-liritzis",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-liritzis-2015",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Luminescence dates on four Sphinx Temple blocks run from about 3100 to 1190 BC with wide margins. The authors read them as third millennium BC with later reuse. They date the temple, not the enclosure walls."
+  },
+  {
+   "evidence_id": "EV-osph-liritzis",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-liritzis-2015",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Luminescence dates on four Sphinx Temple blocks run from about 3100 to 1190 BC with wide margins. The authors read them as third millennium BC with later reuse. They date the temple, not the enclosure walls."
+  },
+  {
+   "evidence_id": "EV-ydih-petaev",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-petaev-2013",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Found a large platinum spike in Greenland ice at the onset of the cooling and saw hints of an extraterrestrial source, possibly an iron meteorite, though one unlikely to cause an airburst or widespread fires."
+  },
+  {
+   "evidence_id": "EV-oyd-petaev",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-petaev-2013",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Found a large platinum spike in Greenland ice at the onset of the cooling and saw hints of an extraterrestrial source, possibly an iron meteorite, though one unlikely to cause an airburst or widespread fires."
+  },
+  {
+   "evidence_id": "EV-ydih-moore2017",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-moore-2017",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Reports raised platinum at the onset of the cooling in sediments from 11 widely spaced North American sites, matching the spike in Greenland ice."
+  },
+  {
+   "evidence_id": "EV-oyd-moore2017",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-moore-2017",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Reports raised platinum at the onset of the cooling in sediments from 11 widely spaced North American sites, matching the spike in Greenland ice."
+  },
+  {
+   "evidence_id": "EV-ydih-green",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-green-2025",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Rules out the Laacher See eruption as the platinum source, places the spike decades after the cooling began, and suggests an Icelandic fissure eruption rather than a meteorite."
+  },
+  {
+   "evidence_id": "EV-oyd-green",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-green-2025",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Rules out the Laacher See eruption as the platinum source, places the spike decades after the cooling began, and suggests an Icelandic fissure eruption rather than a meteorite."
+  },
+  {
+   "evidence_id": "EV-ydih-ro",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-ro-2026",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Greenland ice cores show rapid cooling within about four years of a major tropical eruption, and no sign of an impact. The authors suggest volcanic cooling influenced the timing."
+  },
+  {
+   "evidence_id": "EV-oyd-ro",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-ro-2026",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Greenland ice cores show rapid cooling within about four years of a major tropical eruption, and no sign of an impact. The authors suggest volcanic cooling influenced the timing."
+  },
+  {
+   "evidence_id": "EV-ydih-nanayobo",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-nana-yobo-2026",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Osmium and related metals in sediments from Florida and Texas look like volcanic fallout and line up with a cluster of eruptions, which the authors offer as the trigger instead of an impact."
+  },
+  {
+   "evidence_id": "EV-oyd-nanayobo",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-nana-yobo-2026",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Osmium and related metals in sediments from Florida and Texas look like volcanic fallout and line up with a cluster of eruptions, which the authors offer as the trigger instead of an impact."
+  },
+  {
+   "evidence_id": "EV-ydih-sweatman",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-sweatman-2024-reply",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Three proponents reject the claimed refutation, arguing that the key evidence has been replicated many times and that the review offers no new data against it."
+  },
+  {
+   "evidence_id": "EV-gt43-sweatman2024",
+   "claim_id": "CLM-GT43-001",
+   "source_id": "S-sweatman-2024",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Extends the astronomical reading: V-shaped marks on Pillar 43 are read as a calendar combining the Sun and Moon, with parallels at Karahan Tepe and Sayburç."
+  },
+  {
+   "evidence_id": "EV-ogt-sweatman2024",
+   "claim_id": "CLM-ORTH-GT43",
+   "source_id": "S-sweatman-2024",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Extends the astronomical reading: V-shaped marks on Pillar 43 are read as a calendar combining the Sun and Moon, with parallels at Karahan Tepe and Sayburç."
+  },
+  {
+   "evidence_id": "EV-gt43-vaatainen",
+   "claim_id": "CLM-GT43-001",
+   "source_id": "S-vaatainen-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A preprint whose test was fixed before measuring found that the layout of the carvings matches the proposed constellations no better than chance. It doesn't test which animals stand for which stars, or any non-star reading."
+  },
+  {
+   "evidence_id": "EV-ogt-vaatainen",
+   "claim_id": "CLM-ORTH-GT43",
+   "source_id": "S-vaatainen-2026",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A preprint whose test was fixed before measuring found that the layout of the carvings matches the proposed constellations no better than chance. It doesn't test which animals stand for which stars, or any non-star reading."
+  },
+  {
+   "evidence_id": "EV-vases-fomitchev-npj",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-fomitchev-npj-2025",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Scanned 19 predynastic vessels in the Petrie Museum with modern machine-made and handcrafted vases and private pieces. Objects cluster by manufacturing quality, which the author uses to flag possible forgeries."
+  },
+  {
+   "evidence_id": "EV-ov-fomitchev-npj",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-fomitchev-npj-2025",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Scanned 19 predynastic vessels in the Petrie Museum with modern machine-made and handcrafted vases and private pieces. Objects cluster by manufacturing quality, which the author uses to flag possible forgeries."
+  },
+  {
+   "evidence_id": "EV-vases-tyrie",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-tyrie-2026",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Compares released scans: five private vases are typically 14 microns oval, 18 Petrie Museum jars 375. The scans can't say whether date, workshop, method, restoration or modern making explains the gap."
+  },
+  {
+   "evidence_id": "EV-ov-tyrie",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-tyrie-2026",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Compares released scans: five private vases are typically 14 microns oval, 18 Petrie Museum jars 375. The scans can't say whether date, workshop, method, restoration or modern making explains the gap."
+  },
+  {
+   "evidence_id": "EV-vases-zhang",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-zhang-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-analyses published scans of 19 Petrie Museum vessels. Their errors match modern handmade vases and are about five times those of lathe-turned ones, which favours hand-guided grinding. Follow-up tests were mixed, and it doesn't identify the tools."
+  },
+  {
+   "evidence_id": "EV-ov-zhang",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-zhang-2026",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-analyses published scans of 19 Petrie Museum vessels. Their errors match modern handmade vases and are about five times those of lathe-turned ones, which favours hand-guided grinding. Follow-up tests were mixed, and it doesn't identify the tools."
+  },
+  {
+   "evidence_id": "EV-ganz-tressoldi",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-tressoldi-storm-ganzfeld",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A registered-report meta-analysis of ganzfeld studies from 1974 to 2020 finds a small effect (about .08, corrected to about .10 in 2026) that passed four tests for publication bias. Two of its three reviewers approved it and one did not."
+  },
+  {
+   "evidence_id": "EV-oga-tressoldi",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-tressoldi-storm-ganzfeld",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A registered-report meta-analysis of ganzfeld studies from 1974 to 2020 finds a small effect (about .08, corrected to about .10 in 2026) that passed four tests for publication bias. Two of its three reviewers approved it and one did not."
+  },
+  {
+   "evidence_id": "EV-ganz-bierman",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-bierman-2026",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Corrects the error estimates used for 113 ganzfeld studies: signs of publication bias disappear and support for a real effect becomes strong. Across 493 psi studies of all kinds, though, larger ones show smaller effects."
+  },
+  {
+   "evidence_id": "EV-oga-bierman",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-bierman-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Corrects the error estimates used for 113 ganzfeld studies: signs of publication bias disappear and support for a real effect becomes strong. Across 493 psi studies of all kinds, though, larger ones show smaller effects."
+  },
+  {
+   "evidence_id": "EV-stare-schmidt",
+   "claim_id": "CLM-STARE-001",
+   "source_id": "S-schmidt-2004",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A meta-analysis of 15 remote-staring studies finds a small effect on skin response (d = 0.13, p = .01). The authors call it a hint and note a shortage of independent replications."
+  },
+  {
+   "evidence_id": "EV-ost-schmidt",
+   "claim_id": "CLM-ORTH-STARE",
+   "source_id": "S-schmidt-2004",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A meta-analysis of 15 remote-staring studies finds a small effect on skin response (d = 0.13, p = .01). The authors call it a hint and note a shortage of independent replications."
+  },
+  {
+   "evidence_id": "EV-precog-bem2015",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-bem-2015",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A meta-analysis of 90 experiments from 33 laboratories finds a small effect (g = 0.09), and 0.06 in replications by independent teams. Most of its tests for selective reporting came out clean."
+  },
+  {
+   "evidence_id": "EV-dmt-barker",
+   "claim_id": "CLM-DMT-PINEAL",
+   "source_id": "S-barker-2013",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Detected DMT in fluid sampled from the rat pineal gland. It doesn't measure amounts or effects."
+  },
+  {
+   "evidence_id": "EV-kykeon-antonopoulos",
+   "claim_id": "CLM-KYKEON-001",
+   "source_id": "S-antonopoulos-2026",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Shows that ergot boiled in lye, a method available in antiquity, loses its toxic alkaloids and yields psychoactive lysergic acid amides. It tests feasibility, not what the kykeon contained."
+  },
+  {
+   "evidence_id": "EV-ape-arce",
+   "claim_id": "CLM-STONEDAPE-001",
+   "source_id": "S-arce-winkelman-2021",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Argues from ancient diet, primate behaviour and where the mushrooms grow that early hominins probably ate them, and that the effects on bonding and communication could have been an advantage."
+  },
+  {
+   "evidence_id": "EV-sar-foreman",
+   "claim_id": "CLM-GIZA-SAR-001",
+   "source_id": "S-foreman-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A preprint that rebuilds the method with open code found no repeatable signal at Giza and showed that similar shapes can appear with nothing below. It doesn't show that nothing is there, and the authors' own software isn't public."
+  },
+  {
+   "evidence_id": "EV-sar-volcano",
+   "claim_id": "CLM-GIZA-SAR-001",
+   "source_id": "S-biondi-volcano-2022",
+   "stance": "context",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Biondi applied the same kind of imaging to Vesuvius and reported mapping its magma chamber to about 3 km deep. It says nothing about Giza."
+  },
+  {
+   "evidence_id": "EV-richat-corsetti",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-corsetti-2018",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Corsetti's case: the rings match Plato's city, part of the structure measures about 127 stadia (23 km), mountains lie to the north, there are signs of water draining to the sea, and the date Plato gives falls near the end of the Younger Dryas."
+  },
+  {
+   "evidence_id": "EV-richat-alexander",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-alexander-rosen-2011",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "An earlier film in which two explorers follow the clues in Plato's texts and argue for the same site."
+  },
+  {
+   "evidence_id": "EV-thoth-carson",
+   "claim_id": "CLM-THOTH-001",
+   "source_id": "S-carson-2019",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Carson presents the tablets as the work of Thoth, an Atlantean priest-king, dating back some 36,000 years BC, and explains each tablet in turn."
+  },
+  {
+   "evidence_id": "EV-thoth2-carson",
+   "claim_id": "CLM-THOTH-003",
+   "source_id": "S-carson-2019",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Carson reads the tablets as carrying real knowledge of technology and physics as well as spiritual teaching."
+  },
+  {
+   "evidence_id": "EV-kyb-horowitz",
+   "claim_id": "CLM-KYB-001",
+   "source_id": "S-horowitz-2025",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Horowitz, who once dismissed the book, now argues it keeps some real Hermetic themes, such as mind as creator and the correspondence between levels of creation, probably drawn from G. R. S. Mead's 1906 translation. He agrees the book itself is modern."
+  },
+  {
+   "evidence_id": "EV-sg-puthoff",
+   "claim_id": "CLM-STARGATE-EFF",
+   "source_id": "S-puthoff-1996",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "The programme's founder describes early tests set by the CIA, including one where a viewer given only map coordinates drew a large gantry crane at a secret Soviet site, matching what the sponsor knew. Other details were mixed with noise."
+  },
+  {
+   "evidence_id": "EV-sg-may",
+   "claim_id": "CLM-STARGATE-EFF",
+   "source_id": "S-may-marwaha-2019",
+   "stance": "supports",
+   "evidence_type": "primary_text",
+   "tier": 4,
+   "summary": "Reprints declassified memos and agency assessments. The editors stress that 17 of the 19 agencies that asked for remote viewing came back. A reviewer agreed it worked sometimes but found the success rate uncertain."
+  },
+  {
+   "evidence_id": "EV-sg-tressoldi",
+   "claim_id": "CLM-STARGATE-EFF",
+   "source_id": "S-tressoldi-katz-2023",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A meta-analysis of 36 remote-viewing studies finds a strong average effect (.34), about 19 percentage points above chance, and sees practical promise. The studies are mostly experiments, not intelligence work."
+  },
+  {
+   "evidence_id": "EV-sg-bierman",
+   "claim_id": "CLM-STARGATE-EFF",
+   "source_id": "S-bierman-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-analyses the same remote-viewing studies with corrected error estimates and finds strong signs of publication bias and moderate evidence against a real effect."
+  },
+  {
+   "evidence_id": "EV-sg-escola",
+   "claim_id": "CLM-STARGATE-EFF",
+   "source_id": "S-escola-gascon-2023",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "A follow-up with 634 people found no effect among non-believers using coordinates, but significant hits among believers using images of places. It tested volunteers, not intelligence work."
+  },
+  {
+   "evidence_id": "EV-hoff-realism",
+   "claim_id": "CLM-HOFF-HERM",
+   "source_id": "S-hoffman-2008",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Hoffman's own case that the world consists of conscious agents and their experiences, and that consciousness creates brain activity rather than the reverse. He presents it as a thesis to be modelled and tested, not as a proof."
+  },
+  {
+   "evidence_id": "EV-hoff-fusions",
+   "claim_id": "CLM-HOFF-HERM",
+   "source_id": "S-hoffman-2023",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Builds a mathematical theory in which space, time and particles are projections of interacting conscious agents. It starts by assuming consciousness is fundamental, so it develops the idea without verifying it."
+  },
+  {
+   "evidence_id": "EV-fbt-fff",
+   "claim_id": "CLM-FBT-001",
+   "source_id": "S-prakash-fff-2020",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Extends the theorem to four kinds of structure, proving that payoffs almost never preserve the world's real structure as the number of possible states grows."
+  },
+  {
+   "evidence_id": "EV-fbt-berke",
+   "claim_id": "CLM-FBT-001",
+   "source_id": "S-berke-2022",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Simulations suggest the result holds for a single goal, but when one perceptual system must serve many goals, the fittest one ends up close to the truth."
+  },
+  {
+   "evidence_id": "EV-fbt-mattes",
+   "claim_id": "CLM-FBT-001",
+   "source_id": "S-mattes-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reports simulations with conditions Hoffman accepts that go against his conclusion, and argues that the theorem relies on an assumption that already rules out realism."
+  },
+  {
+   "evidence_id": "EV-babaloneff-parsons",
+   "claim_id": "CLM-BABALON-EFF",
+   "source_id": "S-parsons-letter-1946",
+   "stance": "supports",
+   "evidence_type": "primary_text",
+   "tier": 4,
+   "summary": "Days after the working, Parsons wrote to Crowley that the birth had been accomplished and that he was waiting for its human vehicle to come to him."
+  },
+  {
+   "evidence_id": "EV-enoch-dee",
+   "claim_id": "CLM-ENOCH-SRC",
+   "source_id": "S-casaubon-1659",
+   "stance": "supports",
+   "evidence_type": "primary_text",
+   "tier": 4,
+   "summary": "Dee's own session records describe the language being delivered through Kelley by spirits they took to be angels."
+  },
+  {
+   "evidence_id": "EV-enoch-leitch",
+   "claim_id": "CLM-ENOCH-SRC",
+   "source_id": "S-leitch-2010",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "A practitioner's study that treats Angelical as a real celestial language, while accepting that Dee's and Kelley's own minds shaped what came through."
+  },
+  {
+   "evidence_id": "EV-sphinx-stele",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-seyfzadeh-schoch-2018",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-examines the Inventory Stele, which has the Sphinx already standing in Khufu's day, and argues that most objections to it rest on faulty translations and that its account is more fact than fiction."
+  },
+  {
+   "evidence_id": "EV-osph-stele",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-seyfzadeh-schoch-2018",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-examines the Inventory Stele, which has the Sphinx already standing in Khufu's day, and argues that most objections to it rest on faulty translations and that its account is more fact than fiction."
+  },
+  {
+   "evidence_id": "EV-sphinx-lion",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-seyfzadeh-schoch-2019",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Links early split-lion hieroglyphs to the natural fissure through the Sphinx, and argues that a lion monument stood there at least seven centuries before Khafre."
+  },
+  {
+   "evidence_id": "EV-osph-lion",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-seyfzadeh-schoch-2019",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Links early split-lion hieroglyphs to the natural fissure through the Sphinx, and argues that a lion monument stood there at least seven centuries before Khafre."
+  },
+  {
+   "evidence_id": "EV-sphinx-schneiker",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-schneiker-2014",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Groundwater modelling suggests that digging the enclosure let moisture rise and evaporate at the surface, off and on as sand came and went, so the weathering can't be used to date the Sphinx."
+  },
+  {
+   "evidence_id": "EV-osph-schneiker",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-schneiker-2014",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Groundwater modelling suggests that digging the enclosure let moisture rise and evaporate at the surface, off and on as sand came and went, so the weathering can't be used to date the Sphinx."
+  },
+  {
+   "evidence_id": "EV-vases-danville",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-young-dunn-2023",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Six privately held granite vessels measured with dial gauges in an engineering shop. The authors found them comparable to modern lathe work and beside a modern machined control. They note that known handmade vessels still needed testing."
+  },
+  {
+   "evidence_id": "EV-ov-danville",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-young-dunn-2023",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Six privately held granite vessels measured with dial gauges in an engineering shop. The authors found them comparable to modern lathe work and beside a modern machined control. They note that known handmade vessels still needed testing."
+  },
+  {
+   "evidence_id": "EV-vases-arf",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-arf-petrie-2025",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Scans of Petrie Museum vessels, with figures read off the report's charts because the page prints none. The roundest outer surfaces are about 70 to 110 microns off true, one of them from a recorded Naqada tomb. Most others are 150 to 1,100."
+  },
+  {
+   "evidence_id": "EV-ov-arf",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-arf-petrie-2025",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Scans of Petrie Museum vessels, with figures read off the report's charts because the page prints none. The roundest outer surfaces are about 70 to 110 microns off true, one of them from a recorded Naqada tomb. Most others are 150 to 1,100."
+  },
+  {
+   "evidence_id": "EV-vases-vankerkwyk",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-vankerkwyk-2026",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Van Kerkwyk replies that the Petrie Museum holds leftover teaching stock, that finer vessels are in Cairo and other museums, and that some private pieces trace back to collections from the 1960s."
+  },
+  {
+   "evidence_id": "EV-egrav-valone",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-valone-2015",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "A review by a researcher who corresponded with Brown. It argues that the NASA-cited vacuum tests used too low a voltage (19 kV) to show the effect Brown claimed."
+  },
+  {
+   "evidence_id": "EV-vases-qvist2025",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-qvist-2025",
+   "stance": "refutes",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Qvist accepts that the main radius pattern he proposed in 2023 was refuted, and now thinks the vase is modern or was reworked later. He holds that the pi and golden-ratio proportions have been confirmed."
+  },
+  {
+   "evidence_id": "EV-ov-qvist2025",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-qvist-2025",
+   "stance": "qualifies",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Qvist accepts that the main radius pattern he proposed in 2023 was refuted, and now thinks the vase is modern or was reworked later. He holds that the pi and golden-ratio proportions have been confirmed."
+  },
+  {
+   "evidence_id": "EV-vases-gerdes",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-gerdes-2025",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-tests Qvist's claims on CT data for the same private vase. Confirms exceptional precision (about 22 microns) and pi and golden-ratio proportions that random vases almost never show (0.004%), but no radius pattern. She calls the vase's origin the deeper problem."
+  },
+  {
+   "evidence_id": "EV-ov-gerdes",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-gerdes-2025",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-tests Qvist's claims on CT data for the same private vase. Confirms exceptional precision (about 22 microns) and pi and golden-ratio proportions that random vases almost never show (0.004%), but no radius pattern. She calls the vase's origin the deeper problem."
+  },
+  {
+   "evidence_id": "EV-thoth2-podcast",
+   "claim_id": "CLM-THOTH-003",
+   "source_id": "S-carson-podcast-2026",
+   "stance": "supports",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Reading the first tablet aloud, Carson takes the power that raised the pyramid to be anti-gravity, in use 36,000 years ago."
+  },
+  {
+   "evidence_id": "EV-egrav-porcelli",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-porcelli-2015",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Reports small weight losses in charged symmetrical capacitors at 7 kV that the authors can't put down to known forces."
+  },
+  {
+   "evidence_id": "EV-egrav-bhatt",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-bhatt-becker-2018",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Thin capacitors were seen to push slightly towards the positive plate as they broke down electrically. The authors suggest this could work for thrust in a vacuum, and call the results preliminary."
+  },
+  {
+   "evidence_id": "EV-egrav-datta",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-datta-2005",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Over several years of runs, uneven electric fields added a tiny force, parts per million, that grew with the mass of the test spheres. The authors read that as a possible link to gravity."
+  },
+  {
+   "evidence_id": "EV-egrav-bahder",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-bahder-2002",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "US Army researchers built four of Brown's capacitors and confirmed the force in air. They found simple ion wind at least a thousand times too weak to explain it, and said vacuum tests were still needed."
+  },
+  {
+   "evidence_id": "EV-egrav-tajmar2024",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-tajmar-2024",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Tested many capacitors, coils and crossed fields on shielded balances in high vacuum and found no unexplained force down to billionths of a newton. It covered steady fields only."
+  },
+  {
+   "evidence_id": "EV-fbt-martinez",
+   "claim_id": "CLM-FBT-001",
+   "source_id": "S-martinez-2019",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Argues the result holds only for very simple creatures. Where usefulness depends on combining several kinds of information, chasing usefulness means first building a picture of the real world."
+  },
+  {
+   "evidence_id": "EV-sar-mei",
+   "claim_id": "CLM-GIZA-SAR-001",
+   "source_id": "S-mei-2026",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A member of the Khafre team checks the radar images against the Osiris Shaft and reports shapes where its two known sarcophagus chambers lie. Those chambers were already known, and the test doesn't cover the 600-metre structures."
+  },
+  {
+   "evidence_id": "EV-sar-fiscante",
+   "claim_id": "CLM-GIZA-SAR-001",
+   "source_id": "S-fiscante-2022",
+   "stance": "context",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Biondi and colleagues use vibrations in radar images to picture the inside of a concrete building through its walls, and call the work preliminary. It says nothing about Giza."
+  },
+  {
+   "evidence_id": "EV-sar-pomposi",
+   "claim_id": "CLM-GIZA-SAR-001",
+   "source_id": "S-pomposi-sar-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Argues that a single radar image holds no height information and that the vibrations needed are hundreds of times below what the satellite can measure. Withdraws two of its own earlier tests."
+  },
+  {
+   "evidence_id": "EV-gt43-coombs",
+   "claim_id": "CLM-GT43-001",
+   "source_id": "S-sweatman-coombs-2019",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Finds the same animal zodiac in European cave art and at Çatalhöyük, and reports a strong statistical match with the radiocarbon dates of the paintings."
+  },
+  {
+   "evidence_id": "EV-ogt-coombs",
+   "claim_id": "CLM-ORTH-GT43",
+   "source_id": "S-sweatman-coombs-2019",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Finds the same animal zodiac in European cave art and at Çatalhöyük, and reports a strong statistical match with the radiocarbon dates of the paintings."
+  },
+  {
+   "evidence_id": "EV-gt43-pomposi",
+   "claim_id": "CLM-GT43-001",
+   "source_id": "S-pomposi-p43-2026",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Finds the visual match unusual on the authors' own scores (about 1 in 391,000), but says those scores haven't been repeated blind and that a date landing near a known climate event isn't rare."
+  },
+  {
+   "evidence_id": "EV-ogt-pomposi",
+   "claim_id": "CLM-ORTH-GT43",
+   "source_id": "S-pomposi-p43-2026",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Finds the visual match unusual on the authors' own scores (about 1 in 391,000), but says those scores haven't been repeated blind and that a date landing near a known climate event isn't rare."
+  },
+  {
+   "evidence_id": "EV-gt43-zhang",
+   "claim_id": "CLM-GT43-001",
+   "source_id": "S-zhang-p43-2026",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A test planned in advance recomputed the sky and got 11,256 BC for the proposed layout, 306 years from the published date and outside its margin of 250 years."
+  },
+  {
+   "evidence_id": "EV-ogt-zhang",
+   "claim_id": "CLM-ORTH-GT43",
+   "source_id": "S-zhang-p43-2026",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "A test planned in advance recomputed the sky and got 11,256 BC for the proposed layout, 306 years from the published date and outside its margin of 250 years."
+  },
+  {
+   "evidence_id": "EV-ogt-gresky",
+   "claim_id": "CLM-ORTH-GT43",
+   "source_id": "S-gresky-2017",
+   "stance": "context",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Three carved human skulls from the site point to a local skull cult, a possible setting for the pillar's headless figure. The study isn't about the pillar."
+  },
+  {
+   "evidence_id": "EV-ganz-honorton",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-bem-honorton-1994",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Presents 11 new ganzfeld studies run to rules agreed with the sceptic Ray Hyman, and argues the effect is now steady enough for psychologists to take up."
+  },
+  {
+   "evidence_id": "EV-oga-honorton",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-bem-honorton-1994",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Presents 11 new ganzfeld studies run to rules agreed with the sceptic Ray Hyman, and argues the effect is now steady enough for psychologists to take up."
+  },
+  {
+   "evidence_id": "EV-ganz-ertel",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-storm-ertel-2001",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Answers the 1999 null result by pooling 79 ganzfeld studies, where the effect is small to moderate (0.138) and highly significant."
+  },
+  {
+   "evidence_id": "EV-oga-ertel",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-storm-ertel-2001",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Answers the 1999 null result by pooling 79 ganzfeld studies, where the effect is small to moderate (0.138) and highly significant."
+  },
+  {
+   "evidence_id": "EV-ganz-cardena",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-cardena-2018",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reviews the meta-analyses across psi research and concludes that the support is comparable to that for accepted effects in psychology, and isn't readily explained by poor studies, fraud or selective reporting."
+  },
+  {
+   "evidence_id": "EV-oga-cardena",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-cardena-2018",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reviews the meta-analyses across psi research and concludes that the support is comparable to that for accepted effects in psychology, and isn't readily explained by poor studies, fraud or selective reporting."
+  },
+  {
+   "evidence_id": "EV-precog-cardena",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-cardena-2018",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reviews the meta-analyses across psi research and concludes that the support is comparable to that for accepted effects in psychology, and isn't readily explained by poor studies, fraud or selective reporting."
+  },
+  {
+   "evidence_id": "EV-ganz-rouder",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-rouder-2013",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "The 2010 data favour psi by billions to one as given, but by at most 330 to 1 once hand-randomised studies are dropped and missing ones added. The authors find that unpersuasive."
+  },
+  {
+   "evidence_id": "EV-oga-rouder",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-rouder-2013",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "The 2010 data favour psi by billions to one as given, but by at most 330 to 1 once hand-randomised studies are dropped and missing ones added. The authors find that unpersuasive."
+  },
+  {
+   "evidence_id": "EV-ganz-qrp",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-bierman-qrp-2016",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Simulates loose research practices and finds they probably inflate the ganzfeld result, but don't explain all of it: a smaller effect stays significant (p = .003)."
+  },
+  {
+   "evidence_id": "EV-oga-qrp",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-bierman-qrp-2016",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Simulates loose research practices and finds they probably inflate the ganzfeld result, but don't explain all of it: a smaller effect stays significant (p = .003)."
+  },
+  {
+   "evidence_id": "EV-precog-mossbridge",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-mossbridge-2012",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Across 26 reports, the body's signals shifted slightly before unpredictable events in the direction of the later reaction (0.21), and better studies showed more. The authors ask for repeats by several labs."
+  },
+  {
+   "evidence_id": "EV-precog-galak",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-galak-2012",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Seven experiments with 3,289 people repeated two of Bem's recall studies and found no effect. Pooled with other repeats of those studies, the average was close to zero."
+  },
+  {
+   "evidence_id": "EV-precog-wagenmakers",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-wagenmakers-2011",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Re-analyses Bem's data with a stricter method and finds weak or no evidence for psi, partly because some of his analysis wasn't fixed in advance."
+  },
+  {
+   "evidence_id": "EV-precog-maier",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-maier-2020",
+   "stance": "refutes",
+   "evidence_type": "replicated",
+   "tier": 1,
+   "summary": "Researchers open to psi repeated their own strongest test of sensing future images with 2,004 people in several labs, planned in advance. The data favoured no effect."
+  },
+  {
+   "evidence_id": "EV-dmt-barker2018",
+   "claim_id": "CLM-DMT-PINEAL",
+   "source_id": "S-barker-2018",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reviews the evidence that the body makes DMT and may use it as a brain messenger, and calls for more work on its natural role, including in the pineal gland."
+  },
+  {
+   "evidence_id": "EV-odmt-barker2018",
+   "claim_id": "CLM-ORTH-DMT",
+   "source_id": "S-barker-2018",
+   "stance": "qualifies",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reviews the evidence that the body makes DMT and may use it as a brain messenger, and calls for more work on its natural role, including in the pineal gland."
+  },
+  {
+   "evidence_id": "EV-richat-williams",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-williams-2026",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Satellite images show many small round marks inside the Richat that may be old spring shafts from wetter times, which would fit a site rich in water. Nobody has checked them on the ground."
+  },
+  {
+   "evidence_id": "EV-richat-skonieczny",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-skonieczny-2015",
+   "stance": "context",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Radar images reveal a large buried river system on the Mauritanian coast that ran in past wet periods. The region was once far wetter, though the study isn't about the Richat."
+  },
+  {
+   "evidence_id": "EV-richat-abdeina",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-abdeina-2024",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "New rock dating and chemistry point to two stages: molten rock injected about 230 to 200 million years ago, then doming about 100 million years later. Erosion of the dome left the rings."
+  },
+  {
+   "evidence_id": "EV-ori-abdeina",
+   "claim_id": "CLM-ORTH-RICHAT",
+   "source_id": "S-abdeina-2024",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "New rock dating and chemistry point to two stages: molten rock injected about 230 to 200 million years ago, then doming about 100 million years later. Erosion of the dome left the rings."
+  },
+  {
+   "evidence_id": "EV-richat-feagans",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-feagans-2026",
+   "stance": "refutes",
+   "evidence_type": "argument",
+   "tier": 5,
+   "summary": "Grants that the size is close to Plato's 127 stadia, but argues that it depends on which stade and which ring you choose, and that the salt Corsetti points to comes from far older seabed rock."
+  },
+  {
+   "evidence_id": "EV-sphinx-mehit",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-seyfzadeh-2017",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reads the name Mehit in an early court title as the first written mention of the Sphinx. The title's symbols go back at least five centuries before the 4th Dynasty."
+  },
+  {
+   "evidence_id": "EV-osph-mehit",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-seyfzadeh-2017",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Reads the name Mehit in an early court title as the first written mention of the Sphinx. The title's symbols go back at least five centuries before the 4th Dynasty."
+  },
+  {
+   "evidence_id": "EV-sphinx-neyland",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-neyland-2020",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Studies the outline of the head and neck and argues that they were recut from an earlier, larger sculpture in the Old Kingdom."
+  },
+  {
+   "evidence_id": "EV-osph-neyland",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-neyland-2020",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Studies the outline of the head and neck and argues that they were recut from an earlier, larger sculpture in the Old Kingdom."
+  },
+  {
+   "evidence_id": "EV-osph-lehner1992",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-lehner-1992",
+   "stance": "context",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Detailed survey of the monument from 1979 to 1983, used to model it as carved in the 4th Dynasty and restored in the 18th. It takes the date as given rather than testing it."
+  },
+  {
+   "evidence_id": "EV-sg-targ",
+   "claim_id": "CLM-STARGATE-EFF",
+   "source_id": "S-puthoff-targ-1976",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Reports experiments in which viewers described distant places and equipment, with no clear loss over distance or behind electrical shielding. They were research trials, not intelligence tasks."
+  },
+  {
+   "evidence_id": "EV-stare-review",
+   "claim_id": "CLM-STARE-001",
+   "source_id": "S-sheldrake-2016",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Sheldrake's review of a century of tests. It reports strong positive results without feedback, and with pattern-free random sequences in a science-centre test of more than 18,000 people, both against the learning explanation."
+  },
+  {
+   "evidence_id": "EV-ost-review",
+   "claim_id": "CLM-ORTH-STARE",
+   "source_id": "S-sheldrake-2016",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Sheldrake's review of a century of tests. It reports strong positive results without feedback, and with pattern-free random sequences in a science-centre test of more than 18,000 people, both against the learning explanation."
+  },
+  {
+   "evidence_id": "EV-babaloneff-liber49",
+   "claim_id": "CLM-BABALON-EFF",
+   "source_id": "S-parsons-liber49",
+   "stance": "supports",
+   "evidence_type": "primary_text",
+   "tier": 4,
+   "summary": "In the text Parsons says he received on 28 February 1946, Babalon promises to take flesh and come among people through a vessel, at a time and place she won't name."
+  },
+  {
+   "evidence_id": "EV-kyb-chapel",
+   "claim_id": "CLM-KYB-001",
+   "source_id": "S-chapel-2013",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Compares the book's ideas with ancient and modern Hermetic thought and concludes that they don't match, placing it in the New Thought movement."
+  },
+  {
+   "evidence_id": "EV-thoth-colavito",
+   "claim_id": "CLM-THOTH-001",
+   "source_id": "S-colavito-2014",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Sets passages of Tablet 8 beside H. P. Lovecraft's stories and argues that Doreal borrowed from them. That depends on the tablets being printed after the stories, and their first printing date is unsettled."
+  },
+  {
+   "evidence_id": "EV-vases-report",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-dunn-vase-2023",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "The first metrology report on the best-known private granite vase. The mouth is round to about 0.02 mm, the lip is within 0.08 mm, and the body as a whole within 0.31 mm."
+  },
+  {
+   "evidence_id": "EV-ov-report",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-dunn-vase-2023",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "The first metrology report on the best-known private granite vase. The mouth is round to about 0.02 mm, the lip is within 0.08 mm, and the body as a whole within 0.31 mm."
+  },
+  {
+   "evidence_id": "EV-vases-comparative",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-gerdes-comparative-2025",
+   "stance": "refutes",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Compares 51 vessels. Petrie Museum pieces can't be told apart from modern handmade vases, while the private ones score 1.7 to 42 times higher than either."
+  },
+  {
+   "evidence_id": "EV-ov-comparative",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-gerdes-comparative-2025",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Compares 51 vessels. Petrie Museum pieces can't be told apart from modern handmade vases, while the private ones score 1.7 to 42 times higher than either."
+  },
+  {
+   "evidence_id": "EV-vases-gorelick",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-gorelick-1983",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Drilling tests on granite. Sand and quartz did not leave the ringed grooves seen on Egyptian cores, but wet emery, corundum and diamond did. So simple tools can work, with a harder abrasive than sand."
+  },
+  {
+   "evidence_id": "EV-ov-gorelick",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-gorelick-1983",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Drilling tests on granite. Sand and quartz did not leave the ringed grooves seen on Egyptian cores, but wet emery, corundum and diamond did. So simple tools can work, with a harder abrasive than sand."
+  },
+  {
+   "evidence_id": "EV-ydih-abuhureyra",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-moore-abu-hureyra-2020",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Finds melted glass, tiny spheres, nanodiamonds and raised platinum at a Syrian village layer from 12,800 years ago. Some grains melted above 2,200 °C, too hot for house fires. Its supplementary tables were corrected in 2025."
+  },
+  {
+   "evidence_id": "EV-oyd-abuhureyra",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-moore-abu-hureyra-2020",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Finds melted glass, tiny spheres, nanodiamonds and raised platinum at a Syrian village layer from 12,800 years ago. Some grains melted above 2,200 °C, too hot for house fires. Its supplementary tables were corrected in 2025."
+  },
+  {
+   "evidence_id": "EV-ydih-sweden",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-moore-sweden-2026",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "In a Swedish bog, a layer rich in platinum and tiny melted spheres lies above the Laacher See ash and about 150 years after it, just below the signs of sudden cooling."
+  },
+  {
+   "evidence_id": "EV-oyd-sweden",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-moore-sweden-2026",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "In a Swedish bog, a layer rich in platinum and tiny melted spheres lies above the Laacher See ash and about 150 years after it, just below the signs of sudden cooling."
+  },
+  {
+   "evidence_id": "EV-ydih-wolbach",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-wolbach-2018",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Gathers platinum records from 26 sites and smoke traces from ice cores. The authors argue that fires after the impact burned about 9 percent of the Earth's plant life."
+  },
+  {
+   "evidence_id": "EV-ydih-blind",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-holliday-blind-2016",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Two labs tested the same samples from Lubbock Lake, Texas. Impact markers were scarce at the boundary, and the one big peak came from a layer less than 11,500 years old."
+  },
+  {
+   "evidence_id": "EV-ydih-daulton",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-daulton-2016",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Reviews the diamond evidence and adds new data. Finds no impact-type diamond in the boundary layer and no jump in nanodiamonds there."
+  },
+  {
+   "evidence_id": "EV-ydih-pigati",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-pigati-2012",
+   "stance": "refutes",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Finds the same kinds of markers in dark wetland layers of many ages, from about 6,000 to over 40,000 years old, at 10 of 13 sites, and puts them down to ordinary wetland processes."
+  },
+  {
+   "evidence_id": "EV-oyd-leydet",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-leydet-2018",
+   "stance": "supports",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Rock-surface dates show the lake's eastern outlets were free of ice as the cooling began, so its meltwater could have reached the North Atlantic at the right time."
+  },
+  {
+   "evidence_id": "EV-oyd-norris",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-norris-2021",
+   "stance": "supports",
+   "evidence_type": "analysis",
+   "tier": 3,
+   "summary": "Flood models put about 21,000 cubic kilometres of water through the lake's north-western outlet, enough to be a workable trigger by the Arctic route."
+  },
+  {
+   "evidence_id": "EV-oyd-cheng",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-cheng-2020",
+   "stance": "qualifies",
+   "evidence_type": "measurement",
+   "tier": 2,
+   "summary": "Cave records time the start of the cooling to about 12,870 years ago, in the north first and then southwards, like earlier natural cold swings. The authors say the trigger is still unclear."
   }
  ],
  "edges": [
@@ -2338,7 +4848,7 @@
    "note": ""
   },
   {
-   "src": "CLM-THOTH-002",
+   "src": "CLM-THOTH-003",
    "dst": "S-doreal",
    "rel": "DERIVED_FROM",
    "note": ""
@@ -2442,7 +4952,7 @@
    "fit": 0.2,
    "edge_type": "ANALOGOUS_TO",
    "overstatement_risk": "severe",
-   "note": "Replaces one unvalidated concept with another while sounding scientific."
+   "note": "Links two ideas that haven't been tested; neither can confirm the other."
   },
   {
    "esoteric": "Prana / Chi / Vril",
@@ -2525,14 +5035,16 @@
    "observation": "The walls of the Sphinx enclosure are deeply weathered, with rounded profiles and deep vertical channels. Geologist Robert Schoch reads the pattern as the work of sustained rainfall.",
    "why_it_matters": "Egypt has been largely arid since the Old Kingdom. If rain cut those channels, the enclosure was dug thousands of years before Khafre, and the accepted chronology of Giza is wrong.",
    "status": "open",
-   "status_note": "Nobody disputes the weathering. Its cause is disputed between geologists, and no test so far has settled it.",
+   "status_note": "Nobody disputes the weathering. Its cause is disputed between geologists, and no test so far has settled it. Luminescence dates on the neighbouring Sphinx Temple point to the third millennium BC (Liritzis and Vafiadou 2015), but nobody has dated the enclosure walls.",
    "standard_explanations": [
     "Weathering in an arid climate, acting on alternating hard and soft limestone layers, can produce the rounded profile (Gauri 1995).",
     "The deep channels are ancient karst features, exposed when the enclosure was dug (Gauri 1995).",
     "Salt crystallisation from groundwater and dew, which still damages the Sphinx today."
    ],
    "alternative_explanations": [
-    "Sustained rainfall in a wetter period before about 5000 BC, putting the carving well before Khafre (Schoch 1991)."
+    "Sustained rainfall in a wetter period before about 5000 BC, putting the carving well before Khafre (Schoch 1991).",
+    "Rainfall run-off before Khufu's quarrying, which may make the Sphinx older than both Khufu and Khafre (Reader 2001).",
+    "The Inventory Stele has the Sphinx already standing in Khufu's day (Seyfzadeh and Schoch 2018)."
    ],
    "would_settle": "Dating the weathered surfaces directly, or comparing their weathering with Old Kingdom tombs cut into the same limestone layers at known dates.",
    "claim_ids": [
@@ -2542,7 +5054,13 @@
    "source_ids": [
     "S-schoch-1991",
     "S-gauri-1995",
-    "S-lehner-hawass-2017"
+    "S-lehner-hawass-2017",
+    "S-dobecki-schoch-1992",
+    "S-reader-2001",
+    "S-liritzis-2015",
+    "S-seyfzadeh-schoch-2018",
+    "S-seyfzadeh-schoch-2019",
+    "S-schneiker-2014"
    ],
    "checks": []
   },
@@ -2553,10 +5071,11 @@
    "observation": "Structured-light scans of some predynastic Egyptian stone vessels report deviations from perfect symmetry under 0.1 mm.",
    "why_it_matters": "If genuine ancient pieces reach tolerances that copper tools, sand abrasive and simple turning can't, the accepted account of predynastic technology is incomplete.",
    "status": "disputed_observation",
-   "status_note": "The most precise scans come from privately owned pieces of uncertain origin. A comparison of 26 collection vessels with modern replicas found distinct classes and possible forgeries, and couldn't confirm the most precise pieces are ancient (Fomitchev 2025).",
+   "status_note": "The most precise scans come from privately owned pieces of uncertain origin. A comparison of 26 collection vessels with modern replicas found distinct classes and possible forgeries, and couldn't confirm the most precise pieces are ancient (Fomitchev 2025). Mark Qvist, who analysed the best-known private vase, said in 2025 that he no longer thinks it is ancient in its present form. Released scans now cover museum pieces too: 18 Petrie Museum jars were typically 375 microns oval, against 14 for five private vases, and none of the jars matched the private pieces (Tyrie 2026). The Artifact Research Foundation scanned the same museum and found a few pieces within about 110 microns (2025), and Van Kerkwyk argues that finer vessels are in other museums (2026).",
    "standard_explanations": [
     "Experiments with more than 250 reconstructed tools reproduce Egyptian stoneworking, including vessel production (Stocks 2022).",
-    "Some of the most precise pieces may be modern lathe-made copies (Fomitchev 2025)."
+    "Some of the most precise pieces may be modern lathe-made copies (Fomitchev 2025).",
+    "Hand-guided grinding: the Petrie Museum vessels' errors match modern handmade vases, not lathe-turned ones (Zhang 2026)."
    ],
    "alternative_explanations": [
     "Machining by a lost, technologically advanced culture."
@@ -2569,7 +5088,15 @@
    "source_ids": [
     "S-qvist-2023",
     "S-fomitchev-2025",
-    "S-stocks-2022"
+    "S-stocks-2022",
+    "S-fomitchev-npj-2025",
+    "S-tyrie-2026",
+    "S-zhang-2026",
+    "S-young-dunn-2023",
+    "S-arf-petrie-2025",
+    "S-vankerkwyk-2026",
+    "S-qvist-2025",
+    "S-gerdes-2025"
    ],
    "checks": []
   },
@@ -2604,20 +5131,25 @@
    "anomaly_id": "ANOM-MONTE-VERDE",
    "title": "People in South America before Clovis",
    "field": "Archaeology",
-   "observation": "Monte Verde II in southern Chile was occupied about 14,000 years ago, roughly a thousand years before the Clovis culture (Dillehay 2008).",
+   "observation": "The excavators of Monte Verde II in southern Chile date it to at least 14,000 years ago, roughly a thousand years before the Clovis culture (Dillehay 2008).",
    "why_it_matters": "For decades the 'Clovis first' model held that the first Americans arrived about 13,000 years ago. Monte Verde was resisted for about twenty years before sceptical archaeologists visited the site in 1997 and accepted it.",
-   "status": "overturned_consensus",
-   "status_note": "A consensus can resist good evidence for decades. This one changed because the excavation data held up under hostile inspection.",
+   "status": "disputed_observation",
+   "status_note": "Accepted after the 1997 site visit, then disputed again in 2026. Surovell and colleagues dated nearby creek deposits and argue the site is only 8,200 to 4,200 years old. The excavators and other specialists reject that and keep about 14,500; Surovell's team stands by its dates. The wider case for people before Clovis doesn't rest on this site alone.",
    "standard_explanations": [
-    "People reached the Americas before Clovis, probably including a route along the Pacific coast."
+    "People reached the Americas before Clovis, probably including a route along the Pacific coast.",
+    "The site is only 8,200 to 4,200 years old, with older wood washed in from the creek (Surovell 2026).",
+    "The site is intact and about 14,500 years old, and the ash said to lie beneath it isn't there (Dillehay 2026; Waters 2026)."
    ],
    "alternative_explanations": [
     "Earlier still: footprints at White Sands, New Mexico, dated to about 21,000 to 23,000 years ago, would push arrival back further. Their dating has been challenged and defended."
    ],
-   "would_settle": "Settled for Monte Verde. Independent dating of the earliest proposed sites is the open frontier.",
+   "would_settle": "Joint sampling of the site deposit itself by both teams, testing whether the 11,000-year-old ash lies under it.",
    "claim_ids": [],
    "source_ids": [
-    "S-dillehay-2008"
+    "S-dillehay-2008",
+    "S-surovell-2026",
+    "S-dillehay-2026",
+    "S-waters-2026"
    ],
    "checks": []
   },
@@ -2625,7 +5157,7 @@
    "anomaly_id": "ANOM-SEAFLOOR",
    "title": "Continental drift, rejected and then confirmed",
    "field": "Geology",
-   "observation": "Magnetic stripes on the sea floor run in mirror-image bands either side of mid-ocean ridges (Vine and Matthews 1963).",
+   "observation": "Magnetic stripes on the sea floor run in mirror-image bands either side of mid-ocean ridges, as Vine and Matthews's 1963 idea predicted and profiles published in 1966 showed (Pitman and Heirtzler).",
    "why_it_matters": "Alfred Wegener proposed continental drift in 1912 and was widely rejected for decades, partly because he had no mechanism. The stripes showed the sea floor spreading, and plate tectonics replaced the old consensus within a few years.",
    "status": "overturned_consensus",
    "status_note": "The outsider was right in outline and wrong about the mechanism. The idea won when a new kind of measurement arrived, not by argument alone.",
@@ -2636,7 +5168,8 @@
    "would_settle": "Settled.",
    "claim_ids": [],
    "source_ids": [
-    "S-vine-matthews-1963"
+    "S-vine-matthews-1963",
+    "S-pitman-heirtzler-1966"
    ],
    "checks": []
   },
@@ -2644,13 +5177,14 @@
    "anomaly_id": "ANOM-YDB-MARKERS",
    "title": "Impact markers at the Younger Dryas boundary",
    "field": "Geology",
-   "observation": "Some teams report peaks of microspherules, magnetic grains and nanodiamonds in a layer dated to about 12,800 years ago at sites on several continents.",
+   "observation": "Some teams report peaks of microspherules, magnetic grains, nanodiamonds and platinum in a layer dated to about 12,800 years ago at sites on several continents.",
    "why_it_matters": "If the peaks are real, simultaneous and of impact origin, a cosmic impact or airburst struck at the start of the Younger Dryas, with consequences for climate, megafauna and people.",
    "status": "disputed_observation",
-   "status_note": "Independent teams disagree about whether the peaks exist. One found none at seven sites (Surovell 2009); another found them where the first had not, and blamed sampling protocol (LeCompte 2012).",
+   "status_note": "Independent teams disagree about whether the peaks exist. One found none at seven sites (Surovell 2009); another found them where the first had not, and blamed sampling protocol (LeCompte 2012). Platinum turns up in Greenland ice (Petaev 2013) and at 11 North American sites (Moore 2017), but whether it came from space or a volcano is disputed (Green 2025).",
    "standard_explanations": [
     "The markers aren't simultaneous, have ordinary terrestrial sources, or come from sampling and dating problems (Holliday 2023).",
-    "The cooling was triggered by meltwater floods disrupting ocean circulation (Murton 2010; Keigwin 2018)."
+    "The cooling was triggered by meltwater floods disrupting ocean circulation (Murton 2010; Keigwin 2018).",
+    "Volcanic eruptions started or timed the cooling (Ro 2026; Nana Yobo 2026), and may have supplied the platinum (Green 2025)."
    ],
    "alternative_explanations": [
     "A fragmenting comet struck or exploded over several continents (Firestone 2007)."
@@ -2668,7 +5202,12 @@
     "S-holliday-2023",
     "S-moore-2026",
     "S-murton-2010",
-    "S-keigwin-2018"
+    "S-keigwin-2018",
+    "S-petaev-2013",
+    "S-moore-2017",
+    "S-green-2025",
+    "S-ro-2026",
+    "S-nana-yobo-2026"
    ],
    "checks": []
   },
@@ -2679,7 +5218,7 @@
    "observation": "A meta-analysis of 29 ganzfeld studies reports a hit rate of about 32 percent against the 25 percent expected by chance (Storm 2010).",
    "why_it_matters": "If the excess isn't bias or error, information is reaching people by a channel physics doesn't recognise.",
    "status": "open",
-   "status_note": "The excess is real in the published data. Whether it survives publication bias, flexible analysis and large preregistered replication is the open question.",
+   "status_note": "The excess is real in the published data. Two recent analyses find a small effect and no clear sign of publication bias in the ganzfeld studies (Tressoldi and Storm 2024; Bierman 2026). Whether it survives flexible analysis and a large preregistered replication is the open question.",
    "standard_explanations": [
     "Publication bias and flexible analysis across many small studies.",
     "An earlier meta-analysis found no significant effect in the newer studies of its time (Milton and Wiseman 1999)."
@@ -2695,7 +5234,9 @@
    "source_ids": [
     "S-storm-2010",
     "S-milton-wiseman-1999",
-    "S-kekecs-2023"
+    "S-kekecs-2023",
+    "S-tressoldi-storm-ganzfeld",
+    "S-bierman-2026"
    ],
    "checks": []
   },
@@ -2721,7 +5262,8 @@
    "source_ids": [
     "S-dean-2019",
     "S-nichols-2018",
-    "S-strassman-2001"
+    "S-strassman-2001",
+    "S-barker-2013"
    ],
    "checks": []
   },
@@ -2732,7 +5274,7 @@
    "observation": "Large, mostly school-based datasets report above-chance detection of unseen staring (Sheldrake 2005).",
    "why_it_matters": "If people detect a gaze without sensory cues, attention acts at a distance.",
    "status": "partially_explained",
-   "status_note": "Learning the pseudo-random test sequences explains some positive results: one study found effects only with trial-by-trial feedback (Colwell 2000). Sheldrake reports that hit rates don't rise over a test, as learning predicts they would. Sensory-shielded replications found no effect (Lobach and Bierman 2004).",
+   "status_note": "Learning the pseudo-random test sequences explains some positive results: one study found effects only with trial-by-trial feedback (Colwell 2000). Sheldrake reports that hit rates don't rise over a test, as learning predicts they would. Sensory-shielded replications found no overall effect (Lobach and Bierman 2004), while a meta-analysis of 15 remote-staring studies found a small one (Schmidt 2004).",
    "standard_explanations": [
     "Unconscious learning of non-random test sequences when feedback is given (Colwell 2000).",
     "Subtle sensory cues where participants aren't shielded."
@@ -2749,7 +5291,8 @@
     "S-sheldrake-2005",
     "S-colwell-2000",
     "S-lobach-bierman-2004",
-    "S-sheldrake-hitrates"
+    "S-sheldrake-hitrates",
+    "S-schmidt-2004"
    ],
    "checks": []
   },
@@ -2757,22 +5300,24 @@
    "anomaly_id": "ANOM-PYRAMID-SHAFTS",
    "title": "Star alignments of the Great Pyramid's shafts",
    "field": "Archaeoastronomy",
-   "observation": "Four narrow shafts rise from the King's and Queen's Chambers at fixed angles, commonly given as about 45° and 32.5° (King's Chamber, south and north) and 39.5° and 39° (Queen's Chamber).",
+   "observation": "Four narrow shafts rise from the King's and Queen's Chambers at angles measured by robot in 1993: about 45° and 32.6° (King's Chamber, south and north) and 39.6° and 39.1° (Queen's Chamber).",
    "why_it_matters": "If the shafts were aimed at particular stars, precession lets their angles date the design, which bears directly on whether the pyramid is as old as the standard chronology says or older.",
    "status": "open",
-   "status_note": "Egyptologists widely accept a stellar or religious purpose for the shafts, following Badawy and Trimble (1964); the debate is over which stars and how precisely. The sky engine computes the fit live below, including how often some bright star fits by chance. Shaft angles are as commonly cited and should be checked against a survey.",
+   "status_note": "Egyptologists widely accept a stellar or religious purpose for the shafts, following Badawy and Trimble (1964); the debate is over which stars and how precisely. The sky engine computes the fit live below, including how often some bright star fits by chance. Angles are from Gantenbrink's 1993 robot survey. The Queen's north shaft varies between 33.3° and 40.1° along the part he could reach, so its 39.1° is an estimate and its star match is the weakest.",
    "standard_explanations": [
-    "The shafts served the king's ascent to the stars, the northern ones aimed at the circumpolar 'imperishable stars' (Badawy and Trimble 1964)."
+    "The shafts served the king's ascent to the stars: the King's Chamber pair led to Orion's Belt in the south and to the circumpolar 'imperishable stars', then centred near Thuban, in the north (Badawy and Trimble 1964)."
    ],
    "alternative_explanations": [
-    "Precise alignments with Orion's belt, Sirius, Thuban and Kochab, dating the design to about 2475 BC (Bauval and Gilbert 1994).",
+    "All four shafts aimed at particular stars, adding Sirius and Kochab to Orion's Belt and Thuban, and dating the design to about 2450 BC (Bauval and Gilbert 1994).",
     "Part of a Giza plan that refers to an epoch around 10,500 BC (Bauval and Hancock)."
    ],
-   "would_settle": "A modern survey of the shaft angles, and an agreed rule in advance for which stars count as targets.",
+   "would_settle": "A survey of the Queen's north shaft along its full length, and an agreed rule in advance for which stars count as targets.",
    "claim_ids": [],
    "source_ids": [
     "S-badawy-trimble-1964",
-    "S-bauval-gilbert-1994"
+    "S-bauval-gilbert-1994",
+    "S-bauval-gilbert-de28",
+    "S-gantenbrink-1999"
    ],
    "checks": [
     {
@@ -2799,19 +5344,19 @@
       {
        "label": "Queen's Chamber, south shaft",
        "star": "Sirius",
-       "value": 39.5,
+       "value": 39.6,
        "side": "south"
       },
       {
        "label": "King's Chamber, north shaft",
        "star": "Thuban",
-       "value": 32.5,
+       "value": 32.6,
        "side": "north"
       },
       {
        "label": "Queen's Chamber, north shaft",
        "star": "Kochab",
-       "value": 39.0,
+       "value": 39.1,
        "side": "north"
       }
      ]

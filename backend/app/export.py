@@ -2,7 +2,8 @@
 from datetime import date
 
 from app.models import Claim, Edge, EvidenceItem, Source, Verdict
-from app.rivals import rivals
+from app.pipeline.trace import latest_graded
+from app.rivals import rivals, shown_grade
 
 GRADE_NAMES = {"documented": "Documented", "established": "Established", "plausible_contested": "Contested",
                "speculative": "Speculative", "unsupported": "Unsupported", "contradicted": "Contradicted",
@@ -51,10 +52,15 @@ def claim_dossier(session, claim_id: str, level: int = 1) -> str:
         meta.append(f"**Where:** {c.origin_ref}")
     out += ["  \n".join(meta), ""]
     if v:
-        conf = f", confidence {v.confidence:.2f}" if v.confidence is not None else ""
+        grade, confidence = shown_grade(v)
+        conf = f", confidence {confidence:.2f}" if confidence is not None else ""
         who = "hand-graded gold set" if v.judged_by.startswith("gold") else v.judged_by
         review = " Needs review." if v.needs_review else ""
-        out += [f"**Verdict:** {GRADE_NAMES.get(v.grade, v.grade)}{conf} (version {v.version}, {who}).{review}", ""]
+        out += [f"**Verdict:** {GRADE_NAMES.get(grade, grade)}{conf} (version {v.version}, {who}).{review}", ""]
+        good = latest_graded(session, claim_id) if v.status == "needs_review" else None
+        if good:
+            conf = f", confidence {good.confidence:.2f}" if good.confidence is not None else ""
+            out += [f"**Last verdict that counts:** {GRADE_NAMES.get(good.grade, good.grade)}{conf} (version {good.version}).", ""]
         if v.jury:
             out += [f"{h}# How the jury voted", ""] + [f"- {r['juror']}: {GRADE_NAMES.get(r.get('grade'), 'no usable verdict')}" for r in v.jury] + [""]
         if v.rationale:
@@ -84,7 +90,7 @@ def claim_dossier(session, claim_id: str, level: int = 1) -> str:
         out += [f"{h}# Depends on", ""]
         for e in deps:
             d = session.get(Claim, e.dst)
-            dv = session.query(Verdict).filter_by(claim_id=e.dst).order_by(Verdict.version.desc()).first()
+            dv = latest_graded(session, e.dst)  # the one that caps this claim
             out.append(f"- {d.text if d else e.dst} ({GRADE_NAMES.get(dv.grade if dv else None)})")
         out.append("")
     if ref_rows:

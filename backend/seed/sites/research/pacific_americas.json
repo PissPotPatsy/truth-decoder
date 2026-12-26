@@ -339,7 +339,7 @@
     "from": "15000 BC",
     "to": null,
     "proposed_by": "Arthur Posnansky",
-    "basis": "Archaeoastronomical dating of the initial Kalasasaya construction: he took its solstice alignment as recording an obliquity of the ecliptic of 23°8'48\", which he equated with c. 15,000 BC (Tihuanacu, the Cradle of American Man, 1945). Critics such as Jason Colavito read his figure as 15,000 years before present.",
+    "basis": "Archaeoastronomical dating of the initial Kalasasaya construction: he took its solstice alignment as recording an obliquity of the ecliptic of 23°8'48\", which he equated with c. 15,000 BC (Tihuanacu, the Cradle of American Man, 1945).",
     "source": {
      "title": "Martin Gray, Tiahuanaco (Tiwanaku) - World Pilgrimage Guide (summarizing Posnansky)",
      "url": "https://sacredsites.com/americas/bolivia/tiahuanaco.html"
@@ -359,7 +359,7 @@
     "from": "1580 BC",
     "to": null,
     "proposed_by": "Carlos Ponce Sanginés",
-    "basis": "First occupation placed at the site's oldest radiocarbon date (1970s); still repeated in some Bolivian publications but considered unreliable by researchers since the 1980s.",
+    "basis": "First occupation placed at the site's oldest radiocarbon date (1970s); still given in some Bolivian publications.",
     "source": {
      "title": "Tiwanaku - Wikipedia (citing Ponce Sanginés 1971, Tiwanaku: Espacio, Tiempo y Cultura)",
      "url": "https://en.wikipedia.org/wiki/Tiwanaku"
@@ -388,7 +388,7 @@
     }
    }
   ],
-  "notes": "Monumental core of the Tiwanaku polity near Lake Titicaca, including the Kalasasaya platform enclosure, the monolithic Gate of the Sun (probably moved from its original location) and the Akapana stepped platform. Its age has been disputed since Posnansky's astronomical dating; radiocarbon places the monuments in the first millennium AD.",
+  "notes": "Monumental core of the Tiwanaku polity near Lake Titicaca, including the Kalasasaya platform enclosure, the monolithic Gate of the Sun (probably moved from its original location) and the Akapana stepped platform. Its age has been disputed since Posnansky's astronomical dating; radiocarbon places the monuments in the first millennium AD. Jason Colavito reads Posnansky's figure as 15,000 years before present, not 15,000 BC. Researchers since the 1980s have considered the oldest radiocarbon date, used by Ponce Sanginés, unreliable.",
   "lat": -16.554722,
   "lon": -68.673333,
   "coordinates_from": "Wikidata Q61750 (P625)"
@@ -802,9 +802,9 @@
    }
   ],
   "notes": "Hilltop ring of granite blocks (reported as 127 blocks, some several metres tall) near the Rego Grande river in Amapá, associated with Aristé-style funerary urns. Its excavators propose a December-solstice marker; this is not yet supported by a published survey.",
-  "lat": 2.476667,
-  "lon": -51.010556,
-  "coordinates_from": "Wikidata Q1855906 (P625)"
+  "lat": 2.62028,
+  "lon": -51.01222,
+  "coordinates_from": "Wikipedia; Wondermondo gives 2.6202, -51.0094"
  },
  {
   "name": "El Castillo, Chichén Itzá",

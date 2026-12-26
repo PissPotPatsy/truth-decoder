@@ -26,10 +26,6 @@ WEAK = {"unsupported", "contradicted", "fabricated_provenance"}
 CLAIM_TYPES = ["historical_event", "textual_provenance", "empirical_world", "experiential", "metaphysical"]
 
 
-def is_valid(grade: str | None) -> bool:
-    return grade in GRADES
-
-
 def dependency_cap(dep_grade: str) -> str | None:
     """The strongest grade a claim may hold when it depends on a claim with dep_grade."""
     if dep_grade == "untestable" or dep_grade not in SUPPORT_RANK:

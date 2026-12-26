@@ -13,7 +13,7 @@
 - Markdown dossiers.
 - Security review fixes.
 
-**Release 3 (this release): alternative research at the front**
+**Release 3: alternative research at the front**
 - Evidence ranked by type (replicated data to testimony), never by venue or author; the gold set re-graded under that rule.
 - Both accounts on trial: eight orthodox counterpart claims, graded on the same scale, shown head to head.
 - The anomaly ledger, with ten gold anomalies including three overturned consensuses.
@@ -34,6 +34,13 @@
 
 **Release 3.1: deep time**
 - The sky engine reaches 1,000,000 BC: Laskar's solutions for Earth's wobble, 2,742 Hipparcos stars brighter than magnitude 5 at some point in that time, magnitudes at the date, a Monte Carlo error bar on every star, and the spread between Earth models on every result.
+
+**Release 3.4 (this release): the library, and a full check**
+- The library: 1,679 published works by 338 people on both sides, and 227 claims in their proponents' strongest form, with the best reply and the answer to it where one was found.
+- Every source in the gold set opened and checked, and the strongest papers added for each side: 169 sources and 234 pieces of evidence.
+- A verdict is reused only for a claim with the same words; with nothing on file for or against, a claim stays ungraded instead of being marked down.
+- Updates keep everything a person or skill added, and a backup command saves a dated copy.
+- The desktop app stops its backend when you quit, and says what is wrong when it can't start.
 
 ## Release 4: deeper investigation
 

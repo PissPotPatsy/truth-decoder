@@ -5,11 +5,8 @@ Set OPENALEX_API_KEY in backend/.env first; the free keyless allowance runs out 
 """
 import argparse
 
-from dotenv import load_dotenv
-
-from app.config import Settings
 from app.db import init_db, make_engine, make_session_factory
-from app.main import BACKEND_DIR
+from app.main import read_settings
 from app.scholarly import Scholarly
 from app.verify import verify_sources
 
@@ -18,8 +15,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--flagged-only", action="store_true", help="only sources marked 'Detail to verify'")
     args = ap.parse_args()
-    load_dotenv(BACKEND_DIR / ".env")
-    settings = Settings.from_env()
+    settings = read_settings()
     engine = make_engine(settings.database_url)
     init_db(engine)
     with make_session_factory(engine)() as s:

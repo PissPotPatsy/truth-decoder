@@ -4,7 +4,7 @@ Wikipedia (the best article and its summary), Wikidata (key facts, read from QLe
 refuses), OpenAlex (papers, preprints, books and datasets), Open Library (books), the Internet Archive (older printed texts)
 and Zenodo (independent researchers' deposits). Every fetcher takes an httpx client so tests can inject a MockTransport one,
 returns plain JSON-ready dicts and lists, and raises site_sources.FetchError naming the service when it can't answer.
-No email address is sent anywhere except the optional `email`, which goes to OpenAlex as `mailto` only when given.
+No email address is sent anywhere: OpenAlex, which used to ask for one, now goes by OPENALEX_API_KEY and ignores it.
 """
 from __future__ import annotations
 
@@ -342,11 +342,11 @@ def _work(w: dict, recent: bool) -> dict:
 
 def openalex_works(query: str, client=None, email: str = "", per_page: int = 15) -> list[dict]:
     """Papers, preprints, books and datasets about the subject: the most relevant, plus the newest whose titles name it
-    (marked recent). Uses OPENALEX_API_KEY from the environment when set; sends `email` as mailto only when given."""
+    (marked recent). Uses OPENALEX_API_KEY from the environment when set; `email` is accepted but not sent."""
     query = (query or "").strip()
     if not query:
         return []
-    base = {"select": OA_SELECT, **({"mailto": email} if email else {})}
+    base = {"select": OA_SELECT}
     key = os.environ.get("OPENALEX_API_KEY")
     headers = {"Authorization": f"Bearer {key}"} if key else {}
     hint = "" if key else "A free OPENALEX_API_KEY in backend/.env gives this app a budget of its own."

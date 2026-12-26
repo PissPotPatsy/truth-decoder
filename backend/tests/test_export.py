@@ -21,7 +21,8 @@ def test_single_dossier(tmp_path):
         assert "**Verdict:** Contested" in md and "## Evidence against" in md
         assert "https://doi.org/10.1016/j.earscirev.2023.104502" in md
         assert "[2]" in md and "## References" in md
-        assert "Detail to verify" in md  # Firestone DOI is flagged
+        # Every source on this claim is now checked; the Sphinx claim still cites one that isn't.
+        assert "Detail to verify" in c.get("/api/claims/CLM-SPHINX-001/dossier.md").text
 
 
 def test_archive_dossier(tmp_path):

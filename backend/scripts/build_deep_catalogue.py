@@ -30,6 +30,7 @@ QUERY = ('SELECT HIP, Comp, RAJ2000, DEJ2000, Plx, e_Plx, pmRA, e_pmRA, pmDE, e_
          'WHERE "V/137D/XHIP"."Vmag" IS NOT NULL AND Plx IS NOT NULL')
 WINDOW_YEARS = 1_000_000
 MAG_LIMIT = 5.0
+NO_ERROR = 999.0  # XHIP's placeholder in e_RV for a radial velocity it can't vouch for
 KMS_TO_PC_PER_YR = 1.0227121650537077e-06
 LUM_CLASS = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII"}
 
@@ -86,6 +87,8 @@ def build(rows) -> dict:
             tmin = best[1]
         if not keep:
             continue
+        if e_rv is not None and e_rv >= NO_ERROR:  # used above to choose stars, but not a measurement to compute from
+            rv = e_rv = None
         name, desig = name_parts(r.get("Name"), hip)
         lc = _f(r.get("Lc"))
         stars.append([hip, name, desig, (r.get("Cst") or "").strip(), round(ra, 7), round(dec, 7), plx, e_plx, pmra,

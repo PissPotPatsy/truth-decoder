@@ -37,7 +37,7 @@ Truth-Decoder is the user's claim archive and grading app. When it is running, w
 
 **Filing back.** `POST /api/analyses` with `{"skill": "<this skill's name>", "claim_id": "...", "text": "<your full output, including the JSON block>", "produced_by": "<model or agent>"}`. Use `anomaly_id` instead of `claim_id` for a ledger entry. The response lists any `issues` the app found in your JSON; fix and re-file if needed. An analysis is kept beside the claim as context. It doesn't change the claim's verdict.
 
-**When you find a source the archive lacks.** File it as evidence, which is what moves a verdict: `POST /api/claims/{id}/evidence` with `{"source": {"title", "authors", "year", "doi" or "url", "kind", "layer": "advocate" | "counter" | "primary" | "neutral"}, "stance": "supports" | "refutes" | "qualifies" | "context", "evidence_type": "replicated" | "measurement" | "analysis" | "primary_text" | "argument" | "testimony", "summary": "<your own words>", "origin": "skill"}`. The evidence type describes what the source offers, not who wrote it or where it appeared.
+**When you find a source the archive lacks.** File it as evidence, which is what moves a verdict: `POST /api/claims/{id}/evidence` with `{"source": {"title", "authors": ["<name>", ...], "year", "doi" or "url", "kind", "layer": "advocate" | "counter" | "primary" | "neutral"}, "stance": "supports" | "refutes" | "qualifies" | "context", "evidence_type": "replicated" | "measurement" | "analysis" | "primary_text" | "argument" | "testimony", "summary": "<your own words>", "origin": "skill"}`. The evidence type describes what the source offers, not who wrote it or where it appeared.
 
 ### For this skill
 

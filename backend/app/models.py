@@ -142,6 +142,14 @@ class Anomaly(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
 
 
+class GoldSnapshot(Base):
+    """The gold set as last shipped to this database, so a sync can tell a shipped value from the owner's edit."""
+    __tablename__ = "gold_snapshot"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    data: Mapped[dict] = mapped_column(JSON, default=dict)
+    taken_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
 class Analysis(Base):
     """Output filed by an agent skill (or pasted from one) about a claim or anomaly. Context, never a verdict."""
     __tablename__ = "analysis"

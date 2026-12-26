@@ -9,17 +9,19 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import time
 import xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 
 import httpx
 
 UA = "TruthDecoder/1.0 (site gazetteer; https://github.com/)"
 SPARQL_ENDPOINTS = ["https://qlever.dev/api/wikidata", "https://query.wikidata.org/sparql"]
-OVERPASS_ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-                      "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
+OVERPASS_ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+                      "https://overpass.private.coffee/api/interpreter"]
 PREFIXES = """PREFIX wd: <http://www.wikidata.org/entity/>
 PREFIX wdt: <http://www.wikidata.org/prop/direct/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
@@ -68,25 +70,68 @@ OSM_KINDS = {
 class FetchError(RuntimeError):
     """A public database couldn't be reached or refused the request; the message says which and what to try."""
 
+    def __init__(self, message: str, retry_after: float = 0, too_slow: bool = False):
+        super().__init__(message)
+        self.retry_after = retry_after  # seconds a server that is limiting requests wants to be left alone
+        self.too_slow = too_slow        # the query itself ran too long, so a smaller one may work
 
-# ---------------------------------------------------------------- Wikidata
-def _sparql(query: str, endpoints=None, timeout: float = 300.0, client=None) -> list[dict]:
-    errors = []
-    for ep in endpoints or SPARQL_ENDPOINTS:
-        for attempt in range(3):
+
+PATIENCE = 60  # seconds: a longer wait than this is left to the next refresh
+
+
+def _retry_after(r: httpx.Response) -> int:
+    """Seconds asked for by a Retry-After header, given as a number or a date; 0 without one."""
+    v = r.headers.get("Retry-After", "").strip()
+    if v.isdigit():
+        return min(int(v), 30 * 86400)
+    try:
+        when = parsedate_to_datetime(v)
+        return min(max(0, int((when - datetime.now(timezone.utc)).total_seconds())), 30 * 86400)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _ask(service: str, endpoints, data: dict, read, tries: int, client, timeout: float, headers: dict, busy: dict | None):
+    """The answer of the first server that gives one. A server that limits requests isn't asked again: a short wait it names is
+    kept once, and after that it is left alone for the rest of the run (`busy` holds until when). Other server errors are
+    tried `tries` times."""
+    busy = {} if busy is None else busy
+    errors, wait, too_slow = [], 0, False
+    for ep in endpoints:
+        left, attempt, waited = busy.get(ep, 0) - time.monotonic(), 0, False
+        if left > 0:
+            errors.append(f"{ep}: limiting requests")
+            wait = max(wait, left)
+            continue
+        while attempt < tries:
             try:
                 c = client or httpx.Client(timeout=timeout, headers={"User-Agent": UA})
-                r = c.post(ep, data={"query": PREFIXES + query}, headers={"Accept": "application/sparql-results+json", "User-Agent": UA})
-                if r.status_code in (429, 502, 503, 504):
+                r = c.post(ep, data=data, headers={"User-Agent": UA, **headers})
+                if r.status_code in (429, 500, 502, 503, 504):
                     errors.append(f"{ep}: HTTP {r.status_code}")
-                    time.sleep(min(60, 10 * (attempt + 1)))
+                    too_slow = too_slow or r.status_code == 504
+                    after = _retry_after(r)
+                    if after > PATIENCE or (r.status_code == 429 and (waited or not after)):
+                        busy[ep] = time.monotonic() + (after or PATIENCE)
+                        wait = max(wait, after or PATIENCE)
+                        break
+                    attempt, waited = attempt + (r.status_code != 429), True
+                    time.sleep(after or min(PATIENCE, 10 * attempt))
                     continue
                 r.raise_for_status()
-                return [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]]
+                return read(r)
             except (httpx.HTTPError, ValueError, KeyError) as e:
                 errors.append(f"{ep}: {e}")
+                too_slow = too_slow or isinstance(e, httpx.TimeoutException)
                 break
-    raise FetchError("Wikidata couldn't be reached: " + "; ".join(errors[-4:]))
+    raise FetchError(f"{service} couldn't be reached: " + "; ".join(errors[-4:]), retry_after=wait, too_slow=too_slow)
+
+
+# ---------------------------------------------------------------- Wikidata
+def _sparql(query: str, endpoints=None, timeout: float = 300.0, client=None, busy: dict | None = None) -> list[dict]:
+    return _ask("Wikidata", endpoints or SPARQL_ENDPOINTS, {"query": PREFIXES + query},
+                lambda r: [{k: v["value"] for k, v in b.items()} for b in r.json()["results"]["bindings"]],
+                3, client, timeout, {"Accept": "application/sparql-results+json"}, busy)
 
 
 def _qid(uri: str) -> str:
@@ -111,7 +156,8 @@ def wikidata_records(scope: str = "megalithic", country_qid: str | None = None, 
         raise FetchError("A country is given by its Wikidata id, such as Q142 for France.")
     where = (f"VALUES ?root {{ {roots} }} ?cls wdt:P279* ?root . ?item wdt:P31 ?cls . ?item wdt:P625 ?coord ."
              + (f" ?item wdt:P17 wd:{country_qid} ." if country_qid else ""))
-    run = lambda q: _sparql(q, endpoints, client=client)  # noqa: E731
+    busy: dict = {}
+    run = lambda q: _sparql(q, endpoints, client=client, busy=busy)  # noqa: E731
     base = run(f'SELECT DISTINCT ?item ?coord ?label WHERE {{ {where} OPTIONAL {{ ?item rdfs:label ?label FILTER(LANG(?label)="en") }} }}')
     time.sleep(pause)
     cls = run(f'SELECT DISTINCT ?item ?cl WHERE {{ {where} ?cls rdfs:label ?cl FILTER(LANG(?cl)="en") }}')
@@ -186,6 +232,52 @@ def assemble_wikidata(base, cls, country, wp, other, osm, period, heritage, scop
                     "heritage": sorted(it["heritage"]), "keys": [f"wd:{q}"] + [f"osm:{o}" for o in it["osm"]],
                     "external_ids": {"wikidata": q, "osm": it["osm"], "enwiki": enwiki},
                     "source": {"origin": "wikidata", "record": q, "url": f"https://www.wikidata.org/wiki/{q}", "license": "CC0-1.0"}})
+    return put_right(out)
+
+
+# Historical and formal names -> the country the atlas files a record under.
+COUNTRY_NAMES = {"Kingdom of England": "United Kingdom", "England": "United Kingdom", "Ancient Egypt": "Egypt", "Egyptian Empire": "Egypt",
+                 "Susa": "Iran", "Klazomenai": "Turkey", "People's Republic of China": "China"}
+# Items whose country is wrong or missing on Wikidata, by where their coordinates lie.
+COUNTRY_FIXES = {
+    "Q134442866": "Portugal", "Q134442487": "Portugal", "Q134445049": "Portugal", "Q2721637": "Norway", "Q1235968": "Norway",
+    "Q51076008": "United Kingdom", "Q108047203": "United Kingdom", "Q110651552": "United Kingdom", "Q821544": "Ukraine",
+    "Q109312766": "France", "Q109312773": "France", "Q109314972": "France", "Q109315005": "France", "Q109315994": "France",
+    "Q125636797": "France", "Q51076295": "France", "Q126113312": "Ireland", "Q109358839": "Fiji", "Q12397339": "Spain",
+}
+# What those items said before, where they said anything: databases from the first release still hold it.
+COUNTRY_WAS = {"Q134442866": "Spain", "Q134442487": "Spain", "Q134445049": "Spain", "Q2721637": "Sweden", "Q1235968": "Sweden",
+               "Q51076008": "Ireland", "Q108047203": "Ireland", "Q110651552": "Ireland", "Q821544": "Germany"}
+# Objects whose own position is better than their find place, which is a whole region or another place of the same name.
+KEEP_POSITION = {"Q1138017", "Q115205013", "Q59541976", "Q737992", "Q7534032", "Q5274083", "Q885609"}
+
+
+# Objects pinned at a museum whose find place on Wikidata is a whole region: where their own accounts put the find.
+FIND_SPOTS = {
+    "Q590286": (72.96528, -56.2125),  # Kingittorsuaq Island (Wikipedia; OpenStreetMap agrees)
+    "Q3514747": (20.4845, 106.0708),  # Ngọc Lũ, now in Bình An commune (Vietnamese Wikipedia); the museum names a commune in the next district
+    "Q5483226": (37.96, 23.69),       # "between Athens and the port of Piraeus" (Wikipedia): halfway
+    "Q151952": (36.738, 24.421),      # by the theatre of ancient Melos (ToposText); the exact spot is disputed
+}
+
+
+def put_right(records: list[dict]) -> list[dict]:
+    """Known slips in Wikidata: pages about categories, wrong countries, and objects pinned at the museum that holds them
+    (over 50 km from where they were found) instead of their find spot."""
+    from app.sites import distance_m
+
+    out = []
+    for r in records:
+        if (r.get("name") or "").startswith("Category:"):
+            continue
+        q, found = r["source"]["record"], r.get("found_at") or {}
+        r["country"] = COUNTRY_FIXES.get(q) or COUNTRY_NAMES.get(r.get("country"), r.get("country"))
+        if q in FIND_SPOTS:
+            r["lat"], r["lon"] = FIND_SPOTS[q]
+        elif (q not in KEEP_POSITION and None not in (r.get("lat"), found.get("lat"), found.get("lon"))
+                and distance_m(r["lat"], r["lon"], found["lat"], found["lon"]) > 50_000):
+            r["lat"], r["lon"] = found["lat"], found["lon"]
+        out.append(r)
     return out
 
 
@@ -250,7 +342,8 @@ def _object_kind(classes: set[str], name: str) -> list[str]:
 
 def wikidata_object_records(endpoints=None, client=None, pause: float = 3.0, chunk: int = 350) -> list[dict]:
     """Every archaeological artefact on Wikidata with an English Wikipedia article, with where it was found and where it is."""
-    run = lambda q: _sparql(q, endpoints, client=client)  # noqa: E731
+    busy: dict = {}
+    run = lambda q: _sparql(q, endpoints, client=client, busy=busy)  # noqa: E731
     base = run(f'SELECT DISTINCT ?item ?label ?cl WHERE {{ ?item wdt:P31 ?cls . ?cls wdt:P279* wd:{OBJECT_ROOT} . '
                '?a schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . '
                '?item rdfs:label ?label FILTER(LANG(?label)="en") ?cls rdfs:label ?cl FILTER(LANG(?cl)="en") }')
@@ -357,7 +450,7 @@ def assemble_wikidata_objects(base, wp=(), desc=(), alt=(), coord=(), found=(), 
         if kinds == ["rock_art"] and lat is not None:  # a carved rock stays where it is: it belongs with the sites
             rec["category"], rec["megalithic"] = "site", False
         out.append(rec)
-    return out
+    return put_right(out)
 
 
 # ---------------------------------------------------------------- OpenStreetMap
@@ -367,23 +460,9 @@ WORLD_TILES = [(s, w, n, e) for s, n in [(-90, -30), (-30, 0), (0, 30), (30, 45)
                for w, e in [(-180, -60), (-60, -15), (-15, 0), (0, 10), (10, 30), (30, 60), (60, 100), (100, 140), (140, 180)]]
 
 
-def _overpass(q: str, endpoints=None, client=None, timeout: float = 240.0) -> list[dict]:
-    errors = []
-    for ep in endpoints or OVERPASS_ENDPOINTS:
-        for attempt in range(2):
-            try:
-                c = client or httpx.Client(timeout=timeout, headers={"User-Agent": UA})
-                r = c.post(ep, data={"data": q}, headers={"User-Agent": UA})
-                if r.status_code in (429, 500, 502, 503, 504):
-                    errors.append(f"{ep}: HTTP {r.status_code}")
-                    time.sleep(10 * (attempt + 1))
-                    continue
-                r.raise_for_status()
-                return r.json()["elements"]
-            except (httpx.HTTPError, ValueError, KeyError) as e:
-                errors.append(f"{ep}: {e}")
-                break
-    raise FetchError("OpenStreetMap (Overpass) couldn't be reached: " + "; ".join(errors[-4:]))
+def _overpass(q: str, endpoints=None, client=None, timeout: float = 240.0, busy: dict | None = None) -> list[dict]:
+    return _ask("OpenStreetMap (Overpass)", endpoints or OVERPASS_ENDPOINTS, {"data": q}, lambda r: r.json()["elements"],
+                2, client, timeout, {}, busy)
 
 
 def osm_records(scope: str = "megalithic", bbox: tuple | None = None, endpoints=None, client=None, pause: float = 2.0,
@@ -393,15 +472,15 @@ def osm_records(scope: str = "megalithic", bbox: tuple | None = None, endpoints=
         raise FetchError("Importing every archaeological site from OpenStreetMap needs a bounding box (south, west, north, east).")
     filters = MEGALITH_FILTERS if scope == "megalithic" else ARCH_FILTERS
     tiles = [tuple(bbox)] if bbox else WORLD_TILES
-    found = {}
+    found, busy = {}, {}
     def fetch(t, depth=0):
         bb = "({},{},{},{})".format(*t)
         q = "[out:json][timeout:180];(" + "".join(f.format(bb=bb) + ";" for f in filters) + ");out center tags;"
         try:
-            for el in _overpass(q, endpoints, client):
+            for el in _overpass(q, endpoints, client, busy=busy):
                 found[f'{el["type"][0]}{el["id"]}'] = el
-        except FetchError:
-            if depth >= 2:
+        except FetchError as e:
+            if depth >= 2 or not e.too_slow or e.retry_after:  # smaller areas help a query that ran too long, nothing else
                 raise
             s, w, n, e = t
             ms, mw = (s + n) / 2, (w + e) / 2
@@ -470,42 +549,84 @@ def _pick(row: dict, field: str):
 
 
 def _kind_from(text) -> list[str]:
-    t = str(text or "").strip().lower().replace(" ", "_").replace("-", "_")
+    from app.sites import KINDS, fold
+
+    t = fold(text)
     if not t:
         return []
-    from app.sites import KINDS
-
-    if t in KINDS:
-        return [t]
-    for raw, k in {**{c.replace(" ", "_"): k for c, k in CLASS_KINDS.items()}, **OSM_KINDS}.items():
-        if raw == t or raw in t:
+    if t.replace(" ", "_") in KINDS:
+        return [t.replace(" ", "_")]
+    words = {fold(raw): k for raw, k in {**CLASS_KINDS, **OSM_KINDS}.items()}
+    for raw, k in words.items():  # whole words: a cistern is not a cist
+        if re.search(rf"\b{raw}(?:e?s|e?n)?\b", t):
+            return [k]
+    for raw, k in words.items():  # then long words inside compounds, such as Megalithgrab
+        if len(raw) >= 6 and raw in t:
             return [k]
     return ["other"]
 
 
+MEGALITHIC_KINDS = ({*CLASS_KINDS.values(), *OSM_KINDS.values()} | {"megalithic_temple", "megalithic_masonry", "stone_jar"}) - NOT_MEGALITHIC
+
+
+def _num(v) -> float | None:
+    """A number, also with a decimal comma or a degree sign; None when it isn't one."""
+    s = str(v if v is not None else "").strip().rstrip("°").strip()
+    if re.fullmatch(r"[+-]?\d+,\d+", s):
+        s = s.replace(",", ".")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
 def _file_record(row: dict, fname: str, n: int, origin: str = "file") -> dict:
+    from app.sites import year_value
+
     name = str(_pick(row, "name") or "").strip()
     lat, lon = _pick(row, "lat"), _pick(row, "lon")
     wd = str(_pick(row, "wikidata") or "").strip()
     wd = wd.rsplit("/", 1)[-1] if wd else ""
-    try:
-        latf, lonf = round(float(lat), 6), round(float(lon), 6)
-    except (TypeError, ValueError):
-        latf = lonf = None
+    latf, lonf = _num(lat), _num(lon)
+    latf, lonf = (None, None) if latf is None or lonf is None else (round(latf, 6), round(lonf, 6))
     rid = hashlib.sha1(f"{fname}|{name}|{latf}|{lonf}".encode()).hexdigest()[:12]
     keys = [f"file:{rid}"] + ([f"wd:{wd}"] if re.match(r"^Q\d+$", wd) else [])
-    url = _pick(row, "url")
-    rec = {"name": name, "lat": latf, "lon": lonf, "country": _pick(row, "country"), "kinds": _kind_from(_pick(row, "kind")),
-           "megalithic": True, "keys": keys, "external_ids": {"wikidata": wd} if re.match(r"^Q\d+$", wd) else {},
+    url, kinds = _pick(row, "url"), _kind_from(_pick(row, "kind"))
+    rec = {"name": name, "lat": latf, "lon": lonf, "country": _pick(row, "country"), "kinds": kinds,
+           "megalithic": not kinds or any(k in MEGALITHIC_KINDS for k in kinds), "keys": keys, "external_ids": {"wikidata": wd} if re.match(r"^Q\d+$", wd) else {},
            "source": {"origin": origin, "record": rid, "url": url if url and str(url).startswith("http") else "", "name": fname[:160],
                       "license": "as given by the file's publisher"}}
-    if _pick(row, "notes"):
-        rec["notes"] = str(_pick(row, "notes"))[:2000]
+    notes = [str(_pick(row, "notes") or "").strip()]
+    given = {"title": fname[:160], "url": rec["source"]["url"]}
+    dates = {k: _pick(row, f"date_{k}") for k in ("from", "to")}
+    # A date from 1800 on is when someone surveyed or listed the place, not when it was built.
+    ok = {k: v for k, v in dates.items() if v is not None and (year_value(v) or 0) < 1800 and year_value(v) is not None}
+    if ok:
+        rec["mainstream_date"] = {"from": ok.get("from"), "to": ok.get("to"), "basis": f"As given in {fname[:160]}.", "source": given}
+    notes += [f"Date given in the file: {str(v)[:200]}." for k, v in dates.items() if v is not None and k not in ok]
+    az = _pick(row, "azimuth")
+    if az is not None and _num(az) is not None and 0 <= _num(az) < 360:
+        rec["orientations"] = [{"feature": "axis", "azimuth_deg": _num(az), "source": given}]
+    elif az is not None:
+        notes.append(f"Orientation given in the file: {str(az)[:200]}.")
+    if any(notes):
+        rec["notes"] = "\n".join(x for x in notes if x)[:2000]
     return rec
 
 
 def parse_file(fname: str, text: str) -> list[dict]:
     """Read sites from CSV, GeoJSON, KML or JSON. Columns are matched by common names (name, lat, lon, type, ...)."""
+    try:
+        return _parse_file(fname, text.removeprefix("\ufeff"))
+    except csv.Error as e:
+        raise FetchError(f"a row can't be read as a table ({e}).") from None
+    except RecursionError:
+        raise FetchError("it is nested too deeply to be a list of sites.") from None
+    except (AttributeError, TypeError, LookupError) as e:
+        raise FetchError(f"it isn't laid out as a list of sites ({type(e).__name__}).") from None
+
+
+def _parse_file(fname: str, text: str) -> list[dict]:
     low = fname.lower()
     stripped = text.lstrip()
     if low.endswith((".geojson",)) or (low.endswith(".json") and '"FeatureCollection"' in text[:2000]):
@@ -532,7 +653,7 @@ def parse_file(fname: str, text: str) -> list[dict]:
 def _centroid(coords) -> tuple:
     pts = []
     def walk(c):
-        if isinstance(c, (list, tuple)) and c and isinstance(c[0], (int, float)):
+        if isinstance(c, (list, tuple)) and len(c) > 1 and all(isinstance(x, (int, float)) for x in c[:2]):
             pts.append(c)
         elif isinstance(c, (list, tuple)):
             for x in c:
@@ -540,18 +661,24 @@ def _centroid(coords) -> tuple:
     walk(coords)
     if not pts:
         return None, None
-    return sum(p[1] for p in pts) / len(pts), sum(p[0] for p in pts) / len(pts)
+    # Longitudes counted from the first point, so a shape across the date line stays in one piece.
+    lon = pts[0][0] + sum((p[0] - pts[0][0] + 180) % 360 - 180 for p in pts) / len(pts)
+    return sum(p[1] for p in pts) / len(pts), lon if -180 <= lon <= 180 else (lon + 180) % 360 - 180
 
 
 def _geojson(fname: str, data: dict) -> list[dict]:
+    if not isinstance(data, dict):
+        raise FetchError("a GeoJSON file should be a FeatureCollection or a Feature.")
     feats = data.get("features") if data.get("type") == "FeatureCollection" else [data]
     out = []
     for i, f in enumerate(feats or []):
-        geom = (f or {}).get("geometry") or {}
+        if not isinstance(f, dict):
+            continue
+        geom, props = (x if isinstance(x, dict) else {} for x in (f.get("geometry"), f.get("properties")))
         lat, lon = _centroid(geom.get("coordinates"))
-        props = dict((f or {}).get("properties") or {})
-        props.setdefault("lat", lat)
-        props.setdefault("lon", lon)
+        props = dict(props)
+        if props.get("lat") in (None, "") or props.get("lon") in (None, ""):
+            props.update(lat=lat, lon=lon)
         out.append(_file_record(props, fname, i))
     return out
 
@@ -566,14 +693,16 @@ def _kml(fname: str, text: str) -> list[dict]:
             if tag == "name" and name is None:
                 name = (el.text or "").strip()
             elif tag == "description" and desc is None:
-                desc = re.sub(r"<[^>]+>", " ", el.text or "").strip()
+                desc = re.sub(r"<[^<>]+>", " ", el.text or "").strip()
             elif tag == "coordinates" and coords is None:
                 coords = el.text or ""
-        pts = [p.split(",") for p in (coords or "").split() if "," in p]
-        if not pts:
+        if "," not in (coords or ""):
             continue
-        lon = sum(float(p[0]) for p in pts) / len(pts)
-        lat = sum(float(p[1]) for p in pts) / len(pts)
+        try:
+            pts = [[float(x) for x in p.split(",")[:2]] for p in coords.split() if "," in p]
+        except ValueError:  # written with spaces after the commas, or not numbers at all
+            pts = [[float(x) for x in p] for p in re.findall(r"(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)(?:\s*,\s*-?\d+(?:\.\d+)?)?", coords)]
+        lat, lon = _centroid(pts)
         out.append(_file_record({"name": name, "lat": lat, "lon": lon, "notes": desc}, fname, i))
     return out
 
@@ -585,24 +714,27 @@ LEAD_SEARCHES = ["megalith|megalithic", "dolmen|menhir|cromlech|nuraghe", "stone
 
 def leads(email: str = "", days: int = 365, per_page: int = 25, client=None) -> list[dict]:
     """Recent works whose titles mention megalithic monuments (OpenAlex: papers, preprints, datasets and independent
-    researchers' deposits alike), to read and add as sites when they give a place."""
+    researchers' deposits alike), to read and add as sites when they give a place. `email` is accepted but not sent: OpenAlex
+    goes by OPENALEX_API_KEY instead."""
     from app.scholarly import _plain, rebuild_abstract
 
     today = date.today()
     since = (today - timedelta(days=days)).isoformat()
+    key = os.environ.get("OPENALEX_API_KEY")
+    headers = {"Authorization": f"Bearer {key}"} if key else {}
     c = client or httpx.Client(timeout=30, headers={"User-Agent": UA})
     out = []
     for term in LEAD_SEARCHES:
         params = {"filter": f"title.search:{term},from_publication_date:{since},to_publication_date:{today.isoformat()}",
                   "sort": "publication_date:desc", "per-page": per_page,
                   "select": "id,doi,display_name,publication_date,primary_location,authorships,abstract_inverted_index,type"}
-        if email:
-            params["mailto"] = email
         try:
-            r = c.get("https://api.openalex.org/works", params=params)
-            r.raise_for_status()
+            r = c.get("https://api.openalex.org/works", params=params, headers=headers)
         except httpx.HTTPError as e:
-            raise FetchError(f"OpenAlex couldn't be reached: {e}") from None
+            raise FetchError(f"OpenAlex couldn't be reached ({type(e).__name__}).") from None
+        if r.status_code >= 400:
+            raise FetchError(f"OpenAlex refused the request (HTTP {r.status_code})." + (
+                "" if key else " A free OPENALEX_API_KEY in backend/.env gives this app a budget of its own."))
         for w in r.json().get("results", []):
             loc = w.get("primary_location") or {}
             out.append({"id": w.get("id"), "title": _plain(w.get("display_name") or ""), "date": w.get("publication_date"),

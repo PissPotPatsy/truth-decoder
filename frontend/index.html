@@ -7,7 +7,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cg fill='none' stroke='%23D9B45A' stroke-width='9' stroke-linecap='round'%3E%3Ccircle cx='50' cy='58' r='20'/%3E%3Cline x1='50' y1='78' x2='50' y2='130'/%3E%3Cline x1='28' y1='104' x2='72' y2='104'/%3E%3Cpath d='M26 14 A24 24 0 0 0 74 14'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <!-- A print sheet until it has loaded (app.js then turns it on), so a slow font server never holds back the page. -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" media="print" id="fonts">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -47,24 +48,29 @@
       <a href="#/anomalies" data-nav="anomalies">Anomalies</a>
       <a href="#/sky" data-nav="sky">Sky</a>
       <a href="#/sites" data-nav="sites">Atlas</a>
+      <a href="#/library" data-nav="library">Library</a>
       <a href="#/constellation" data-nav="constellation">Constellation</a>
       <a href="#/coincidence" data-nav="coincidence">Coincidences</a>
       <a href="#/lexicon" data-nav="lexicon">Lexicon</a>
       <a href="#/skills" data-nav="skills">Skills</a>
       <a href="#/models" data-nav="models">Models</a>
     </nav>
-    <form class="find" id="find" role="search" action="#/search">
+    <form class="find" id="find" role="search" aria-label="Site search" action="#/search">
       <label class="visually-hidden" for="find-q">Search everything</label>
       <input id="find-q" type="search" placeholder="Search everything" autocomplete="off">
       <button class="find-go" type="submit" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><line x1="15.5" y1="15.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </form>
+    <button class="motion-btn" id="motion" type="button" aria-pressed="false">Pause motion</button>
     <p class="mode" id="mode" role="status"></p>
   </header>
-  <div id="view" tabindex="-1"></div>
+  <p class="visually-hidden" id="route-status" role="status"></p>
+  <main id="view" tabindex="-1"></main>
   <div class="tip" id="tip" role="tooltip" hidden></div>
   <script src="world.js"></script>
+  <script src="helpers.js"></script>
   <script src="coincidence.js"></script>
   <script src="constellation.js"></script>
+  <script src="library.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

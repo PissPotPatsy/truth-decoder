@@ -43,7 +43,7 @@ def rebuild_abstract(inverted: dict | None) -> str:
 def _strip_tags(text: str) -> str:
     import re
 
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text or "")).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^<>]+>", " ", text or "")).strip()
 
 
 def _clean_abstract(raw: str) -> str:
@@ -59,13 +59,13 @@ def _plain(text):
 
 def crossref_to_candidate(item: dict) -> dict:
     doi = item.get("DOI")
-    parts = ((item.get("issued") or {}).get("date-parts") or [[None]])[0]
-    authors = [" ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("name", "") for a in (item.get("author") or [])[:6]]
-    return {"candidate_id": "cr:" + (doi or "")[:150], "title": _plain((item.get("title") or ["(untitled)"])[0]), "year": parts[0] if parts else None,
+    parts = ((item.get("issued") or {}).get("date-parts") or [None])[0]
+    authors = [" ".join(x for x in (a.get("given"), a.get("family")) if x) or a.get("name") for a in (item.get("author") or [])[:6] if a]
+    return {"candidate_id": "cr:" + (doi or "")[:150], "title": _plain((item.get("title") or [None])[0]) or "(untitled)", "year": parts[0] if parts else None,
             "doi": doi, "url": f"https://doi.org/{doi}" if doi else item.get("URL"), "venue": _plain((item.get("container-title") or [None])[0]),
             "kind": CR_KIND.get(item.get("type"), "peer_review"), "authors": [a for a in authors if a],
             "cited_by_count": item.get("is-referenced-by-count"), "is_retracted": False, "retraction_checked": False,
-            "abstract": _clean_abstract(item.get("abstract", ""))[:1800], "context": "", "origin": "crossref", "external_ids": {}}
+            "abstract": _clean_abstract(item.get("abstract") or "")[:1800], "context": "", "origin": "crossref", "external_ids": {}}
 
 
 def _strip_doi(doi: str | None) -> str | None:
@@ -98,7 +98,7 @@ def work_to_candidate(w: dict) -> dict:
     return {"candidate_id": "oa:" + str(w.get("id", "")).rsplit("/", 1)[-1], "title": _plain(w.get("display_name")) or "(untitled)",
             "year": w.get("publication_year"), "doi": doi, "url": loc.get("landing_page_url") or (f"https://doi.org/{doi}" if doi else None),
             "venue": _plain((loc.get("source") or {}).get("display_name")), "kind": _openalex_kind(w),
-            "authors": [a["author"]["display_name"] for a in (w.get("authorships") or [])[:6] if a.get("author")],
+            "authors": [n for n in (((a or {}).get("author") or {}).get("display_name") for a in (w.get("authorships") or [])[:6]) if n],
             "cited_by_count": w.get("cited_by_count"), "is_retracted": bool(w.get("is_retracted")),
             "abstract": rebuild_abstract(w.get("abstract_inverted_index"))[:1800], "context": "", "origin": "openalex",
             "external_ids": {"openalex": w.get("id")}}
@@ -116,7 +116,7 @@ def book_to_candidate(d: dict) -> dict:
     first = first[0] if isinstance(first, list) and first else first if isinstance(first, str) else ""
     return {"candidate_id": "ol:" + str(d.get("key", title))[:120], "title": title[:400], "year": d.get("first_publish_year"),
             "doi": None, "url": f"https://openlibrary.org{d['key']}" if d.get("key") else None,
-            "venue": (d.get("publisher") or [None])[0], "kind": "book", "authors": (d.get("author_name") or [])[:6],
+            "venue": (d.get("publisher") or [None])[0], "kind": "book", "authors": [a for a in (d.get("author_name") or [])[:6] if a],
             "cited_by_count": None, "is_retracted": False, "abstract": str(first)[:600], "context": "", "origin": "openlibrary",
             "external_ids": {"openlibrary": d.get("key"), "isbn": (d.get("isbn") or [None])[0]}}
 
@@ -139,18 +139,23 @@ class Scholarly:
             raise ScholarlyError(f"{service} refused the request ({r.status_code}). Check its API key in backend/.env.")
         if r.status_code >= 400:
             raise ScholarlyError(f"{service} returned an error ({r.status_code}). Try again shortly.")
-        return r.json()
+        try:
+            data = r.json()
+        except ValueError:
+            data = None
+        if not isinstance(data, dict):
+            raise ScholarlyError(f"{service} sent back a page instead of data. Try again shortly.")
+        return data
 
     # ---- OpenAlex ----
     def _oa(self):
-        params = {"mailto": self.settings.contact_email} if self.settings.contact_email else {}
         key = os.environ.get("OPENALEX_API_KEY")
-        return params, ({"Authorization": f"Bearer {key}"} if key else {})
+        return {}, ({"Authorization": f"Bearer {key}"} if key else {})
 
     def openalex_search(self, query: str, per_page: int = 6) -> list[dict]:
         params, headers = self._oa()
         data = self._get("OpenAlex", f"{OPENALEX}/works", params | {"search": query, "per_page": per_page, "select": OA_FIELDS}, headers)
-        return [work_to_candidate(w) for w in data.get("results", [])]
+        return [work_to_candidate(w) for w in data.get("results") or [] if w]
 
     def openalex_by_doi(self, doi: str) -> dict | None:
         params, headers = self._oa()
@@ -163,14 +168,14 @@ class Scholarly:
 
     def crossref_search(self, query: str, per_page: int = 6) -> list[dict]:
         data = self._get("Crossref", CROSSREF, self._cr_params() | {"query.bibliographic": query, "rows": per_page, "select": CR_FIELDS})
-        return [crossref_to_candidate(i) for i in (data.get("message") or {}).get("items", [])]
+        return [crossref_to_candidate(i) for i in (data.get("message") or {}).get("items") or [] if i]
 
     def crossref_retracted(self, doi: str) -> bool:
-        """True if Crossref holds a retraction notice that updates this DOI."""
+        """True if Crossref holds a notice that this DOI was retracted, withdrawn or removed."""
         data = self._get("Crossref", CROSSREF, self._cr_params() | {"filter": f"updates:{doi}", "rows": 20}) or {}
-        for item in (data.get("message") or {}).get("items", []):
+        for item in (data.get("message") or {}).get("items") or []:
             for u in item.get("update-to") or []:
-                if u.get("type") == "retraction" and str(u.get("DOI", "")).lower() == doi.lower():
+                if u.get("type") in ("retraction", "withdrawal", "removal") and str(u.get("DOI", "")).lower() == doi.lower():
                     return True
         return False
 
@@ -187,7 +192,7 @@ class Scholarly:
     # ---- Open Library (books, including independent and self-published research) ----
     def books(self, query: str, limit: int = 5) -> list[dict]:
         data = self._get("Open Library", OPENLIBRARY, {"q": query, "limit": limit, "fields": OL_FIELDS}) or {}
-        return [book_to_candidate(d) for d in data.get("docs", [])]
+        return [book_to_candidate(d) for d in data.get("docs") or [] if d]
 
     # ---- Semantic Scholar ----
     def citing_contexts(self, doi: str, limit: int = 40) -> list[dict]:
@@ -196,15 +201,18 @@ class Scholarly:
                          {"fields": "title,year,venue,citationCount,externalIds,url,contexts,intents,isInfluential", "limit": limit},
                          {"x-api-key": key} if key else {}, allow_404=True) or {}
         out = []
-        for row in data.get("data", []):
+        for row in data.get("data") or []:
+            if not row:
+                continue
             contexts = [c for c in row.get("contexts") or [] if c]
             if not contexts:
                 continue
             p = row.get("citingPaper") or {}
             cdoi = (p.get("externalIds") or {}).get("DOI")
-            out.append({"candidate_id": "s2:" + (cdoi or p.get("title", ""))[:120], "title": p.get("title") or "(untitled)",
+            out.append({"candidate_id": "s2:" + (cdoi or p.get("title") or "")[:120], "title": p.get("title") or "(untitled)",
                         "year": p.get("year"), "doi": cdoi, "url": p.get("url"), "venue": p.get("venue"), "kind": "peer_review",
-                        "authors": [], "cited_by_count": p.get("citationCount"), "is_retracted": False, "abstract": "",
+                        "authors": [], "cited_by_count": p.get("citationCount"),
+                        "is_retracted": False, "retraction_checked": False, "abstract": "",
                         "context": " ... ".join(contexts[:2])[:900], "intents": row.get("intents") or [],
                         "influential": bool(row.get("isInfluential")), "origin": "citation", "external_ids": {"cites_doi": doi}})
         out.sort(key=lambda c: (not c["influential"], -(c["cited_by_count"] or 0)))
@@ -217,12 +225,12 @@ class Scholarly:
             raise ScholarlyError("Searching published fact-checks needs a free Google API key. Add GOOGLE_FACTCHECK_API_KEY to backend/.env.")
         data = self._get("Google Fact Check Tools", FACTCHECK, {"query": query[:300], "languageCode": "en", "pageSize": limit, "key": key}) or {}
         out = []
-        for claim in data.get("claims", []):
+        for claim in data.get("claims") or []:
             for rev in claim.get("claimReview") or []:
                 pub = (rev.get("publisher") or {}).get("name") or (rev.get("publisher") or {}).get("site") or "Fact-checker"
                 out.append({"candidate_id": "fc:" + (rev.get("url") or "")[:200], "title": rev.get("title") or f"{pub} review",
-                            "year": int(rev["reviewDate"][:4]) if rev.get("reviewDate") else None, "doi": None, "url": rev.get("url"),
+                            "year": int(rev["reviewDate"][:4]) if str(rev.get("reviewDate") or "")[:4].isdigit() else None, "doi": None, "url": rev.get("url"),
                             "venue": pub, "kind": "fact_check", "authors": [pub], "cited_by_count": None, "is_retracted": False,
-                            "abstract": "", "context": f"Rated {rev.get('textualRating') or 'unrated'}. Claim checked: {claim.get('text', '')}"[:900],
+                            "abstract": "", "context": f"Rated {rev.get('textualRating') or 'unrated'}. Claim checked: {claim.get('text') or ''}"[:900],
                             "origin": "factcheck", "external_ids": {"factcheck_url": rev.get("url")}})
         return out

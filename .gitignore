@@ -1,10 +1,26 @@
-backend/.venv/
-backend/.env
-backend/*.db
+# Your archive and its copies
+*.db
+*.db-*
+*.db.*
+*.sqlite*
+/backend/model_config.json
+
+# Keys and settings
+.env*
+!.env.example
+
+# Exports and reports the README's commands write
+/backend/*.csv
+/backend/*.geojson
+/backend/*.json
+/backend/*.md
+
+# Built or installed
+.venv/
+venv/
 __pycache__/
-.pytest_cache/
-electron/node_modules/
-*.log
-backend/model_config.json
 *.pyc
+.pytest_cache/
+node_modules/
+*.log
 .DS_Store

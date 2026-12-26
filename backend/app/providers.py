@@ -8,11 +8,12 @@ import copy
 import json
 import os
 import re
+import time
 from pathlib import Path
 
 import httpx
 
-from app.llm import LLMResponseError, LLMUnavailable, parse_json
+from app.llm import LLMStopped, LLMUnavailable, parse_json
 
 ROLES = ("extract", "advocate", "critic", "judge")
 ROLE_ALIASES = {"scout": "extract", "assess": "judge"}  # helper tasks reuse a configured role
@@ -30,7 +31,7 @@ PRESETS = {
         "label": "Claude, GPT and Gemini together",
         "description": "Advocate on GPT, critic on Gemini, judge on Claude. With three vendors, "
                        "their blind spots are least likely to line up. Needs all three keys.",
-        "roles": {"extract": ("anthropic", "claude-haiku-4-5-20251001"), "advocate": ("openai", "gpt-6-sol"),
+        "roles": {"extract": ("anthropic", "claude-haiku-5-5"), "advocate": ("openai", "gpt-6-sol"),
                   "critic": ("gemini", "gemini-3.8-flash"), "judge": ("anthropic", "claude-opus-5-5")},
         "embed": ("openai", "text-embedding-3-small"),
     },
@@ -38,7 +39,7 @@ PRESETS = {
         "label": "Claude only",
         "description": "Haiku splits claims, Sonnet argues both sides, Opus judges. "
                        "Embeddings stay on your current provider, since Anthropic has no embedding API.",
-        "roles": {"extract": ("anthropic", "claude-haiku-4-5-20251001"), "advocate": ("anthropic", "claude-sonnet-5-5"),
+        "roles": {"extract": ("anthropic", "claude-haiku-5-5"), "advocate": ("anthropic", "claude-sonnet-5-5"),
                   "critic": ("anthropic", "claude-sonnet-5-5"), "judge": ("anthropic", "claude-opus-5-5")},
         "embed": None,
     },
@@ -175,7 +176,7 @@ def load_config(path: Path, settings) -> dict:
             merged = merge_config(cfg, saved)
             if not validate_config(merged):
                 cfg = merged
-        except (json.JSONDecodeError, OSError, AttributeError):
+        except (ValueError, OSError, AttributeError, TypeError):  # damaged, or not text
             pass
     return cfg
 
@@ -186,12 +187,17 @@ def save_config(path: Path, cfg: dict) -> None:
 
 # ---------- HTTP clients ----------
 
+RETRY_STATUS = {408, 409, 429, 500, 502, 503, 504, 529}  # passing faults, by each vendor's own advice
+MAX_RETRIES, MAX_WAIT = 2, 20.0
+
+
 class _Client:
     provider = ""
 
     def __init__(self, settings, http: httpx.Client | None = None):
         self.settings = settings
         self.http = http or httpx.Client(timeout=settings.llm_timeout)
+        self.sleep = time.sleep
 
     @property
     def label(self):
@@ -204,14 +210,35 @@ class _Client:
                                  "then open Models to pick it up.")
         return key
 
-    def _post(self, url, model, **kwargs) -> dict:
+    @staticmethod
+    def _wait(r, attempt) -> float | None:
+        """Seconds to wait before asking again; None if the service wants longer than is worth waiting."""
         try:
-            r = self.http.post(url, **kwargs)
+            asked = float(r.headers.get("retry-after", ""))
+        except ValueError:
+            asked = 0.0
+        if asked > MAX_WAIT:
+            return None
+        return asked if asked > 0 else float(2 ** attempt)
+
+    def _send(self, url, model, **kwargs):
+        try:
+            return self.http.post(url, **kwargs)
         except httpx.ConnectError as exc:
             raise LLMUnavailable(self._unreachable()) from exc
         except httpx.TimeoutException as exc:
             raise LLMUnavailable(f"{self.label} ({model}) took longer than {self.settings.llm_timeout:.0f}s. "
                                  "Raise TD_LLM_TIMEOUT or pick a faster model.") from exc
+        except httpx.HTTPError as exc:
+            raise LLMUnavailable(f"The connection to {self.label} dropped before it answered. Try again.") from exc
+
+    def _post(self, url, model, **kwargs) -> dict:
+        for attempt in range(MAX_RETRIES + 1):
+            r = self._send(url, model, **kwargs)
+            wait = self._wait(r, attempt) if r.status_code in RETRY_STATUS and attempt < MAX_RETRIES else None
+            if wait is None:
+                break
+            self.sleep(wait)
         if r.status_code in (401, 403):
             raise LLMUnavailable(f"{self.label} rejected the API key ({r.status_code}). Check {PROVIDERS[self.provider]['key_env']} in backend/.env.")
         if r.status_code == 404:
@@ -220,7 +247,20 @@ class _Client:
             raise LLMUnavailable(f"{self.label} is rate-limiting requests or the account is out of credit. Wait a minute and try again.")
         if r.status_code >= 400:
             raise LLMUnavailable(f"{self.label} returned an error ({r.status_code}): {r.text[:300]}")
-        return r.json()
+        try:
+            data = r.json()
+        except ValueError:
+            data = None
+        if not isinstance(data, dict):
+            raise LLMUnavailable(f"{self.label} sent back a page instead of an answer. Try again shortly.")
+        return data
+
+    def _out_of_room(self, model):
+        return LLMStopped(f"{self.label} ({model}) ran out of room before it finished its answer. "
+                          "Raise TD_MAX_OUTPUT_TOKENS in backend/.env, or pick another model in Models.")
+
+    def _declined(self, model, why=""):
+        return LLMStopped(f"{self.label} ({model}) declined to answer{f' ({why})' if why else ''}. Try another model in Models.")
 
     def _unreachable(self):
         return f"Can't reach {self.label}. Check your internet connection."
@@ -232,11 +272,26 @@ class OllamaClient(_Client):
     def _unreachable(self):
         return f"Ollama isn't reachable at {self.settings.ollama_url}. Start Ollama, or switch to a cloud line-up in Models."
 
+    def _out_of_room(self, model):
+        return LLMStopped(f"{self.label} ({model}) ran out of room before it finished its answer. "
+                          "Raise TD_OLLAMA_NUM_CTX in backend/.env, or pick another model in Models.")
+
+    def _context(self, system, user) -> int:
+        """Ollama gives 4,096 tokens on most computers unless asked for more. Room for the prompt (about 3 characters a
+        token) and the answer, in steps, so the model isn't reloaded for every small difference."""
+        need, size = (len(system) + len(user)) // 3 + 4096, max(self.settings.ollama_num_ctx, 1024)
+        while size < need:
+            size *= 2
+        return size
+
     def chat_json(self, model, system, user):
         data = self._post(f"{self.settings.ollama_url.rstrip('/')}/api/chat", model, json={
-            "model": model, "stream": False, "format": "json", "options": {"temperature": 0.2},
+            "model": model, "stream": False, "format": "json",
+            "options": {"temperature": 0.2, "num_ctx": self._context(system, user)},
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
-        return parse_json(data["message"]["content"])
+        if data.get("done_reason") == "length":
+            raise self._out_of_room(model)
+        return parse_json((data.get("message") or {}).get("content") or "")
 
 
 class AnthropicClient(_Client):
@@ -248,7 +303,11 @@ class AnthropicClient(_Client):
             "model": model, "max_tokens": self.settings.max_output_tokens,
             "system": system + "\n\nRespond with a single JSON object and nothing else.",
             "messages": [{"role": "user", "content": user}]})
-        text = "".join(b.get("text", "") for b in data.get("content", []) if b.get("type") == "text")
+        if data.get("stop_reason") in ("max_tokens", "model_context_window_exceeded"):
+            raise self._out_of_room(model)
+        if data.get("stop_reason") == "refusal":
+            raise self._declined(model)
+        text = "".join(b.get("text", "") for b in data.get("content") or [] if b.get("type") == "text")
         return parse_json(text)
 
 
@@ -260,9 +319,13 @@ class OpenAIClient(_Client):
         data = self._post(self.URL, model, headers={"Authorization": f"Bearer {self._key()}"}, json={
             "model": model, "instructions": system, "input": user,
             "text": {"format": {"type": "json_object"}}, "max_output_tokens": self.settings.max_output_tokens})
-        text = data.get("output_text") or "".join(
-            c.get("text", "") for item in data.get("output", []) if item.get("type") == "message"
-            for c in item.get("content", []) if c.get("type") == "output_text")
+        parts = [c for item in data.get("output") or [] if item.get("type") == "message" for c in item.get("content") or []]
+        if data.get("status") == "incomplete":
+            why = (data.get("incomplete_details") or {}).get("reason") or "no reason given"
+            raise self._out_of_room(model) if why == "max_output_tokens" else self._declined(model, why)
+        if any(c.get("type") == "refusal" for c in parts):
+            raise self._declined(model)
+        text = data.get("output_text") or "".join(c.get("text", "") for c in parts if c.get("type") == "output_text")
         return parse_json(text)
 
 
@@ -278,7 +341,12 @@ class GeminiClient(_Client):
         candidates = data.get("candidates") or []
         if not candidates:
             reason = (data.get("promptFeedback") or {}).get("blockReason", "no reason given")
-            raise LLMResponseError(f"Gemini returned no answer ({reason}).")
+            raise LLMStopped(f"Gemini returned no answer ({reason}).")
+        why = candidates[0].get("finishReason")
+        if why == "MAX_TOKENS":
+            raise self._out_of_room(model)
+        if why in ("SAFETY", "RECITATION", "BLOCKLIST", "PROHIBITED_CONTENT", "SPII"):
+            raise self._declined(model, why)
         parts = (candidates[0].get("content") or {}).get("parts") or []
         return parse_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
 

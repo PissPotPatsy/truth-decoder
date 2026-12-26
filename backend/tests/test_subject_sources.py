@@ -368,7 +368,7 @@ def everything_sent(req: httpx.Request) -> str:
     return " ".join([str(req.url), req.content.decode(errors="replace"), *(f"{k}: {v}" for k, v in req.headers.items())])
 
 
-def test_no_email_is_sent_unless_given_and_then_only_to_openalex():
+def test_no_email_is_sent_even_when_one_is_given():
     log = []
     ss.gather("Antikythera mechanism", client=mock(world(log, wikidata_status=429)))
     hosts = {r.url.host for r in log}
@@ -378,6 +378,5 @@ def test_no_email_is_sent_unless_given_and_then_only_to_openalex():
 
     log.clear()
     ss.gather("Antikythera mechanism", email="me@example.org", client=mock(world(log, wikidata_status=429)))
-    with_email = [r for r in log if "me@example.org" in everything_sent(r) or "me%40example.org" in everything_sent(r)]
-    assert with_email and all(r.url.host == "api.openalex.org" and r.url.params["mailto"] == "me@example.org" for r in with_email)
-    assert len(with_email) == len([r for r in log if r.url.host == "api.openalex.org"])
+    assert any(r.url.host == "api.openalex.org" for r in log)  # OpenAlex ignores mailto now; it goes by an API key
+    assert not any("me@example.org" in everything_sent(r) or "me%40example.org" in everything_sent(r) for r in log)

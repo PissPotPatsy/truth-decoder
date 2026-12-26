@@ -24,20 +24,23 @@ class Settings:
     model_judge: str = "qwen2.5:14b"
     model_embed: str = "nomic-embed-text"
     llm_timeout: float = 300.0
-    max_output_tokens: int = 8000
+    max_output_tokens: int = 25000  # for cloud models; reasoning counts towards it, and OpenAI advises at least 25,000
+    ollama_num_ctx: int = 8192  # context window asked of local models; grows by itself for a longer prompt
     model_config_path: str = ""
     match_threshold: float = 0.82
     k_per_layer: int = 3
-    retrieval_min_score: float = 0.35
+    retrieval_min_score: float = 0.35  # a minimum for every embedder; pipeline/retrieve.py asks more where 0.35 says nothing
     review_threshold: float = 0.6
     autoseed: bool = True
-    contact_email: str = ""  # sent to OpenAlex's polite pool when set
+    contact_email: str = ""  # sent only to Crossref when set
     sites_seed: str = "full"  # site gazetteer on first start: "full" (researched list + Wikidata + OSM), "curated", or "none"
     sites_refresh_days: int = 7  # re-import Wikidata and OpenStreetMap this often, in the background; 0 turns it off
     sites_sources: str = "wikidata,osm,wikidata_objects"
     subjects_check_days: int = 7  # re-check watched subjects for new papers, books and records this often; 0 turns it off
     # Origins allowed to make read-only (GET) requests, such as a Tauri app rendering /api/graph.json.
     cors_origins: str = "tauri://localhost,http://tauri.localhost,https://tauri.localhost,http://localhost:1420"
+    # Extra names or addresses the app answers to, comma-separated (such as a Tailscale name). This computer always works.
+    allowed_hosts: str = ""
 
     @classmethod
     def from_env(cls, overrides: dict | None = None) -> "Settings":
@@ -48,10 +51,14 @@ class Settings:
                 continue
             if f.type in ("bool", bool):
                 values[f.name] = _bool(raw)
-            elif f.type in ("int", int):
-                values[f.name] = int(raw)
-            elif f.type in ("float", float):
-                values[f.name] = float(raw)
+            elif f.type in ("int", int, "float", float):
+                whole = f.type in ("int", int)
+                if not raw.strip():
+                    continue  # left blank: use the default
+                try:
+                    values[f.name] = int(raw) if whole else float(raw)
+                except ValueError:
+                    raise ValueError(f"TD_{f.name.upper()} should be a {'whole ' if whole else ''}number, not '{raw}'.") from None
             else:
                 values[f.name] = raw
         if values.get("llm_mode") == "ollama":  # older .env files

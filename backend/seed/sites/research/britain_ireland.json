@@ -26,7 +26,7 @@
     "from": "1900 BC",
     "to": "1500 BC",
     "proposed_by": "Norman Lockyer (with F. C. Penrose)",
-    "basis": "Astronomical dating: 1680 BC +/- c. 200 years, from the Avenue azimuth (49deg 34' 18\") taken as the midsummer sunrise and the change in obliquity of the ecliptic; superseded by radiocarbon dating",
+    "basis": "Astronomical dating: 1680 BC +/- c. 200 years, from the Avenue azimuth (49deg 34' 18\") taken as the midsummer sunrise and the change in obliquity of the ecliptic",
     "source": {
      "title": "Norman Lockyer, Stonehenge and Other British Stone Monuments Astronomically Considered (1906), ch. VII 'Astronomical Observations at Stonehenge in 1901'",
      "url": "https://sacred-texts.com/neu/eng/sac/sac10.htm"
@@ -36,7 +36,7 @@
     "from": "AD 730",
     "to": null,
     "proposed_by": "W. M. Flinders Petrie",
-    "basis": "Astronomical dating from the axis orientation, AD 730 +/- 200 years (as reported by Whitmell 1901); not accepted today",
+    "basis": "Astronomical dating from the axis orientation, AD 730 +/- 200 years (as reported by Whitmell 1901)",
     "source": {
      "title": "C. T. Whitmell, 'The Date of Stonehenge', Nature 65, 128-129 (1901)",
      "url": "https://www.nature.com/articles/065128d0"
@@ -65,7 +65,7 @@
     }
    }
   ],
-  "notes": "Neolithic and Bronze Age henge and stone circle whose sarsen settings and Avenue share a solstitial axis (midsummer sunrise / midwinter sunset). Early astronomical datings from the axis (Lockyer, Petrie) have been superseded by radiocarbon dating; which solstice was primary is still discussed.",
+  "notes": "Neolithic and Bronze Age henge and stone circle whose sarsen settings and Avenue share a solstitial axis (midsummer sunrise / midwinter sunset). Early astronomical datings from the axis (Lockyer, Petrie) have been superseded by radiocarbon dating; which solstice was primary is still discussed. Radiocarbon dating has since replaced Lockyer's and Petrie's astronomical dates.",
   "lat": 51.178889,
   "lon": -1.826111,
   "coordinates_from": "Wikidata Q39671 (P625)"
@@ -294,9 +294,9 @@
   "alternative_dates": [],
   "orientations": [],
   "notes": "Cemetery of passage tombs on the Loughcrew hills; Martin Brennan reported in 1980 that equinox sunrise light enters Cairn T's passage and lights the decorated backstone. No published survey azimuth was found.",
-  "lat": 53.769444,
-  "lon": -7.103056,
-  "coordinates_from": "Wikidata Q202563 (P625)"
+  "lat": 53.74469,
+  "lon": -7.11248,
+  "coordinates_from": "GPS reading at Cairn T, The Standing Stone (thestandingstone.ie), N 58549 77597"
  },
  {
   "name": "Carrowmore",
@@ -645,12 +645,12 @@
   "megalithic": true,
   "status": "established",
   "mainstream_date": {
-   "from": null,
-   "to": null,
-   "basis": "Not directly dated; the circle is likely late Neolithic or Early Bronze Age (Ibbotson 2021) and later than an adjacent ditched enclosure assigned to the Early Neolithic (c. 3800-3200 BC)",
+   "from": "3340 BC",
+   "to": "3100 BC",
+   "basis": "Hazel charcoal from a stone socket (3340–3100 cal BC) and a posthole (3360–3100 cal BC) at the circle's north-west portal, reported in 2016 and 2020. An adjacent ditched enclosure is older (c. 3950–3720 BC). Before these dates the circle was usually placed in the late Neolithic or Early Bronze Age.",
    "source": {
-    "title": "Wikipedia: Long Meg and Her Daughters",
-    "url": "https://en.wikipedia.org/wiki/Long_Meg_and_Her_Daughters"
+    "title": "East of Eden: monumental rock art in Cumbria, England",
+    "url": "https://www.academia.edu/87682635/East_of_Eden_monumental_rock_art_in_Cumbria_England"
    }
   },
   "alternative_dates": [],
@@ -1145,9 +1145,9 @@
   "alternative_dates": [],
   "orientations": [],
   "notes": "Row of three standing stones in line with a cist in Kintyre. Thom argued they marked midsummer sunset on Corra Bheinn (Jura) and, along the row, midwinter sunset over Cara Island; critics note a cairn shown over the cist in an early drawing would have blocked the Cara sightline. No published azimuth was found online.",
-  "lat": 55.7098,
-  "lon": -5.61978,
-  "coordinates_from": "Wikidata Q4851831 (P625)"
+  "lat": 55.71195,
+  "lon": -5.61396,
+  "coordinates_from": "Wikipedia; Stones of Wonder agrees (grid reference NR 730 525)"
  },
  {
   "name": "Kintraw",

@@ -67,7 +67,7 @@ def main(argv=None):
                 out = sky.when(args.star, _lat(args), quantity, value, args.side, args.from_year, args.to_year, horizon_alt=args.horizon,
                                catalogue=args.catalogue)
             else:
-                window = {"from_year": max(sky.MIN_YEAR, args.year - 26000), "to_year": min(2000, args.year + 26000)} if sky.is_deep(args.year) else {}
+                window = sky.baseline_window(args.year)
                 out = {"matches": sky.matches(_lat(args), args.year, quantity, value, args.tolerance, args.side, args.horizon, catalogue=args.catalogue),
                        "baseline": sky.baseline(_lat(args), quantity, value, args.tolerance, args.side, horizon_alt=args.horizon,
                                                 catalogue=args.catalogue, **window)}
@@ -80,7 +80,7 @@ def main(argv=None):
     if args.cmd == "sky":
         print(f"{out['year_label']}, latitude {out['lat']}. Obliquity {out['obliquity']}°. March equinox Sun in {out['equinox_constellation']}.")
         for k, v in out["sun"].items():
-            print(f"  Sun, {k.replace('_', ' ')}: rises at {v['rising_azimuth']}°, noon altitude {v['noon_altitude']}°")
+            print(f"  Sun, {k.replace('_', ' ')}: rises at {v['rising_azimuth']}°, {'noon altitude ' + str(v['noon_altitude']) + '°' if v['noon_altitude'] is not None else 'below the horizon at noon'}")
         if out["deep_time"]:
             print(f"  Earth model: {out['earth_model']['note']}")
         for st in out["stars"][:60]:
@@ -107,7 +107,11 @@ def main(argv=None):
             for a in r["at_years"]:
                 print(f"   {a['year_label']}: {a['value']}° (off by {a['off_by']}°); other stars within tolerance: {', '.join(a['other_stars_within_tolerance']) or 'none'}")
         j = out["joint_baseline"]
-        print(f"Some bright star fits every direction at once in {j['share_of_centuries'] * 100:.1f}% of {j['centuries_sampled']} centuries: {', '.join(j['matching_centuries']) or 'none'}.")
+        print(f"Some bright star fits every direction at once in {j['share_of_centuries'] * 100:.1f}% of {j['centuries_sampled']} centuries "
+              f"({j['stars_checked']} stars checked): {', '.join(j['matching_centuries']) or 'none'}.")
+        f = out["joint_baseline_full"]
+        if f:
+            print(f"With every star to magnitude {f['brighter_than']:g} ({f['stars_checked']}), it is {f['share_of_centuries'] * 100:.1f}%.")
 
 
 if __name__ == "__main__":

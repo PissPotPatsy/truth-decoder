@@ -33,7 +33,7 @@ class ScriptedJudgeLLM(FakeLLM):
 
 def test_kill_switch_skips_models(session, embedder, settings):
     llm = CountingLLM()
-    v = adjudicate(session, "CLM-THOTH-002", llm, embedder, settings)
+    v = adjudicate(session, "CLM-THOTH-003", llm, embedder, settings)
     assert v["grade"] == "fabricated_provenance"
     assert llm.calls == []
     assert set(v["cited_evidence"]) == {"EV-thoth-doreal", "EV-thoth-barkun"}

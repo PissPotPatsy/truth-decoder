@@ -8,7 +8,7 @@ the standard in paleoclimate work:
 Together they fix the equinox and the pole of each date relative to the stars. The rotation from the J2000 frame
 to each date is built from the two solutions, sampled every 1,000 years and interpolated with cubic splines.
 
-Between 15,000 and 25,000 years ago the two models are blended, so results don't jump. The spread between published
+Between 15,000 BC and 25,000 BC the two models are blended, so results don't jump. The spread between published
 models (Vondrák 2011 where it applies, La2004, and La93 with and without tidal dissipation) is reported as the
 Earth-model uncertainty for each date.
 """
@@ -156,7 +156,7 @@ def earth_model_spread(years) -> dict:
         flattening[both] = _angle(_vondrak(y[both]), laskar_matrix(y[both]))
     if past.any():
         tides[past] = _angle(laskar_matrix(y[past], "la93_01"), laskar_matrix(y[past], "la93_11"))
-    trend = FLATTENING_TREND * ((2000.0 - y) / 1000.0) ** 2
+    trend = np.minimum(FLATTENING_TREND * ((2000.0 - y) / 1000.0) ** 2, 180.0)  # half a circle: the sky could face any way
     return {"degrees": flattening + tides, "flattening": flattening, "tides": tides,
             "flattening_measured": y >= VONDRAK_LIMIT, "flattening_if_trend_continued": np.where(y < VONDRAK_LIMIT, trend, flattening)}
 

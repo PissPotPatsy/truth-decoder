@@ -2,10 +2,11 @@
 
 An anomaly stays on file after it is explained, so the ledger also shows where explanations held up,
 and where the anomaly won and the consensus changed."""
+import threading
 from datetime import datetime, timezone
 
 from app.models import Anomaly, Claim, Source
-from app.rivals import latest_verdict
+from app.rivals import latest_verdict, shown_grade
 
 STATUSES = {
     "open": "Open: the observation stands and no explanation is accepted",
@@ -17,6 +18,9 @@ STATUSES = {
 STATUS_ORDER = list(STATUSES)
 EDITABLE = ("title", "field", "observation", "why_it_matters", "status", "status_note", "standard_explanations",
             "alternative_explanations", "would_settle", "claim_ids", "source_ids")
+
+
+_write_lock = threading.Lock()  # so two anomalies logged at once can't be given the same id, nor one update undo another
 
 
 class AnomalyError(ValueError):
@@ -46,9 +50,9 @@ def to_dict(session, a: Anomaly, *, full: bool = True) -> dict:
         for cid in a.claim_ids or []:
             c = session.get(Claim, cid)
             if c:
-                v = latest_verdict(session, cid)
+                grade, confidence = shown_grade(latest_verdict(session, cid))
                 claims.append({"claim_id": cid, "text": c.text, "stance": c.stance,
-                               "grade": v.grade if v else None, "confidence": v.confidence if v else None})
+                               "grade": grade, "confidence": confidence})
         sources = []
         for sid in a.source_ids or []:
             s = session.get(Source, sid)
@@ -90,15 +94,21 @@ def create(session, data: dict, created_by: str = "user") -> dict:
     if data.get("status", "open") not in STATUSES:
         raise AnomalyError(f"Unknown status '{data.get('status')}'.")
     check_links(session, data.get("claim_ids"), data.get("source_ids"))
-    a = Anomaly(anomaly_id=data.get("anomaly_id") or next_id(session, data["title"]), created_by=created_by, updated_at=_now(),
-                **{k: data[k] for k in EDITABLE if data.get(k) is not None})
-    a.history = [{"at": _now().isoformat(), "status": a.status or "open", "note": "Logged."}]
-    session.add(a)
-    session.commit()
+    with _write_lock:
+        a = Anomaly(anomaly_id=data.get("anomaly_id") or next_id(session, data["title"]), created_by=created_by, updated_at=_now(),
+                    **{k: data[k] for k in EDITABLE if data.get(k) is not None})
+        a.history = [{"at": _now().isoformat(), "status": a.status or "open", "note": "Logged."}]
+        session.add(a)
+        session.commit()
     return to_dict(session, a)
 
 
 def update(session, anomaly_id: str, changes: dict, note: str | None = None) -> dict:
+    with _write_lock:  # read inside the lock too, or the later of two updates would undo the earlier
+        return _update(session, anomaly_id, changes, note)
+
+
+def _update(session, anomaly_id: str, changes: dict, note: str | None) -> dict:
     a = session.get(Anomaly, anomaly_id)
     if a is None:
         raise KeyError(anomaly_id)

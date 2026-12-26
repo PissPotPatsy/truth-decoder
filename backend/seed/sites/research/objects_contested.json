@@ -940,7 +940,7 @@
     "from": "AD 1200",
     "to": "AD 1300",
     "proposed_by": "Wilfrid Voynich; William Romaine Newbold (1921)",
-    "basis": "Attribution to the 13th-century friar Roger Bacon, following Marci's 1665/66 letter; superseded by the radiocarbon date.",
+    "basis": "Attribution to the 13th-century friar Roger Bacon, following Marci's 1665/66 letter.",
     "source": {
      "title": "Voynich manuscript (Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/Voynich_manuscript"
@@ -991,7 +991,7 @@
     }
    }
   ],
-  "notes": "Statistical studies disagree: Montemurro (2013) reports semantic-network structure, while Timm and Schinner (2019) and Gaskell and Bowern (2022) show hoax-like processes can reproduce key statistics; no proposed decipherment has been accepted by specialists."
+  "notes": "Statistical studies disagree: Montemurro (2013) reports semantic-network structure, while Timm and Schinner (2019) and Gaskell and Bowern (2022) show hoax-like processes can reproduce key statistics; no proposed decipherment has been accepted by specialists. The radiocarbon date of the vellum is later than Roger Bacon's lifetime."
  },
  {
   "name": "Kensington Runestone",

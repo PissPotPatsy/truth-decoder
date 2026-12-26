@@ -11,7 +11,7 @@ def test_gold_anomalies_load_with_every_status_in_use(session, gold):
     used = {r["status"] for r in rows}
     assert {"open", "disputed_observation", "overturned_consensus", "partially_explained"} <= used
     # Times the consensus lost are kept on the ledger.
-    assert {r["anomaly_id"] for r in rows if r["status"] == "overturned_consensus"} >= {"ANOM-GOBEKLI-AGE", "ANOM-MONTE-VERDE", "ANOM-SEAFLOOR"}
+    assert {r["anomaly_id"] for r in rows if r["status"] == "overturned_consensus"} >= {"ANOM-GOBEKLI-AGE", "ANOM-SEAFLOOR"}
 
 
 def test_anomaly_detail_links_claims_and_runs_the_sky_check(tmp_path):

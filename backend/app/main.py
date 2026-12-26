@@ -1,19 +1,27 @@
 """FastAPI service. Run with: uvicorn app.main:create_app --factory --port 8765"""
 import asyncio
+import csv
+import io
+import ipaddress
+import itertools
+import json
+import logging
+import os
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from dotenv import dotenv_values
+from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Query, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from typing import Literal
+from typing import Annotated, Literal
 
 import re
 from xml.etree.ElementTree import ParseError as ET_ParseError
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s?#]+$")
 
@@ -26,27 +34,80 @@ def _check_url(v):
 
 def _check_doi(v):
     if v:
-        v = v.strip().removeprefix("https://doi.org/").removeprefix("doi:")
+        v = re.sub(r"^(https?://(dx\.)?doi\.org/|doi:\s*)", "", v.strip(), flags=re.I)
         if not DOI_RE.match(v):
             raise ValueError("A DOI looks like 10.1234/abc.5, with no spaces, ? or #")
     return v or None
 
+
+def _check_json(v):
+    """Free-form values must survive being stored and sent back: no broken characters, no NaN or Infinity."""
+    try:
+        json.dumps(v, ensure_ascii=False, allow_nan=False).encode()
+    except (ValueError, RecursionError):
+        raise ValueError("This holds characters or numbers that can't be stored") from None
+    return v
+
+
+# A length limit also makes pydantic refuse broken characters (lone surrogates), which could be saved but not read back.
+Line = Annotated[str, Field(max_length=4000)]
+MAX_ROW = 2**63 - 1
+YearFilter = Annotated[int | None, Query(ge=-20_000_000_000, le=20_000_000_000)]
+MAX_BODY = 60_000_000  # bytes; the largest file import, with room for escaping
+
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = BACKEND_DIR.parent / "frontend"
 GOLD_PATH = BACKEND_DIR / "seed" / "gold_set.json"
-load_dotenv(BACKEND_DIR / ".env")
+log = logging.getLogger("truth_decoder")
+_from_env_file: dict = {}  # what backend/.env supplied, so a key taken out of it can be dropped again
+
+
+def read_env(path: Path) -> dict:
+    """backend/.env as a dict. Windows tools may save it as UTF-16; that is read too."""
+    if not path.exists():
+        return {}
+    with path.open("rb") as f:
+        encoding = "utf-16" if f.read(2) in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig"
+    try:
+        return dict(dotenv_values(path, encoding=encoding))
+    except UnicodeDecodeError:
+        raise ValueError("backend/.env can't be read. Save it again as plain text (UTF-8).") from None
+
+
+def load_env(again: bool = False) -> None:
+    """Take settings from backend/.env. At the start the computer's own variables win. When read again, only API keys
+    count: the file's win, but a blank or removed line only clears one that came from the file."""
+    values = read_env(BACKEND_DIR / ".env")
+    if again:
+        values = {k: "" for k in _from_env_file} | values
+    for k, v in values.items():
+        if again and not k.endswith("_API_KEY"):
+            continue
+        if again and not v:
+            if k in _from_env_file and os.environ.get(k) == _from_env_file.pop(k):
+                os.environ[k] = ""
+        elif v is not None and (again or k not in os.environ):
+            os.environ[k] = v
+        if v and os.environ.get(k) == v:
+            _from_env_file[k] = v
+
+
+try:
+    load_env()
+except ValueError as e:
+    raise SystemExit(str(e)) from None
 
 from app.config import Settings  # noqa: E402
 from app.db import init_db, make_engine, make_session_factory  # noqa: E402
 from app.embed import HashEmbedder  # noqa: E402
 from app.llm import FakeLLM, LLMUnavailable  # noqa: E402
-from app.providers import (PRESETS, PROVIDERS, ModelRouter, RoutedEmbedder, apply_preset, key_status,  # noqa: E402
+from app.providers import (PRESETS, PROVIDERS, ROLES, ModelRouter, RoutedEmbedder, apply_preset, key_status,  # noqa: E402
                            load_config, merge_config, save_config, validate_config, warnings)
-from app.models import Chunk, Claim, Edge, EvidenceItem, LexiconEntry, Source, Verdict  # noqa: E402
+from app.models import Chunk, Claim, Edge, EvidenceItem, LexiconEntry, SiteImport, Source, Verdict  # noqa: E402
 from app.pipeline.adjudicate import adjudicate, verdict_to_dict  # noqa: E402
 from app.pipeline.extract import extract_claims  # noqa: E402
 from app.pipeline.retrieve import retrieve  # noqa: E402
-from app.pipeline.trace import trace_claim  # noqa: E402
+from app.pipeline.trace import latest_graded, trace_claim  # noqa: E402
 from app.seed import load_gold, seed  # noqa: E402
 from app.evidence import EvidenceError, add_evidence  # noqa: E402
 from app.llm import LLMResponseError  # noqa: E402
@@ -54,7 +115,7 @@ from app.pipeline.scout import assess, mark_on_file, scout  # noqa: E402
 from app.scholarly import Scholarly, ScholarlyError  # noqa: E402
 from app.verify import verify_sources  # noqa: E402
 from app.export import archive_dossier, claim_dossier  # noqa: E402
-from app.rivals import head_to_head, rivals  # noqa: E402
+from app.rivals import head_to_head, latest_verdicts, rivals, shown_grade, standing  # noqa: E402
 from app import anomalies as ledger  # noqa: E402
 from app import sky  # noqa: E402
 from app import deeptime, starcat  # noqa: E402
@@ -62,10 +123,11 @@ from app import skills as skillbook  # noqa: E402
 from app import sites as gazetteer  # noqa: E402
 from app import site_sources  # noqa: E402
 from app import search as finder  # noqa: E402
+from app import library  # noqa: E402
 from app import subject_sources  # noqa: E402
 
 AnomalyStatus = Literal["open", "disputed_observation", "partially_explained", "explained", "overturned_consensus"]
-Ids = list[str]
+Ids = list[Line]
 
 
 class AnalysisIn(BaseModel):
@@ -94,8 +156,8 @@ class AnomalyIn(BaseModel):
     why_it_matters: str = Field(default="", max_length=4000)
     status: AnomalyStatus = "open"
     status_note: str = Field(default="", max_length=4000)
-    standard_explanations: list[str] = Field(default_factory=list, max_length=20)
-    alternative_explanations: list[str] = Field(default_factory=list, max_length=20)
+    standard_explanations: list[Line] = Field(default_factory=list, max_length=20)
+    alternative_explanations: list[Line] = Field(default_factory=list, max_length=20)
     would_settle: str = Field(default="", max_length=2000)
     claim_ids: Ids = Field(default_factory=list, max_length=40)
     source_ids: Ids = Field(default_factory=list, max_length=60)
@@ -109,8 +171,8 @@ class AnomalyPatch(BaseModel):
     why_it_matters: str | None = Field(default=None, max_length=4000)
     status: AnomalyStatus | None = None
     status_note: str | None = Field(default=None, max_length=4000)
-    standard_explanations: list[str] | None = Field(default=None, max_length=20)
-    alternative_explanations: list[str] | None = Field(default=None, max_length=20)
+    standard_explanations: list[Line] | None = Field(default=None, max_length=20)
+    alternative_explanations: list[Line] | None = Field(default=None, max_length=20)
     would_settle: str | None = Field(default=None, max_length=2000)
     claim_ids: Ids | None = Field(default=None, max_length=40)
     source_ids: Ids | None = Field(default=None, max_length=60)
@@ -121,19 +183,23 @@ Year = Field(ge=sky.MIN_YEAR, le=sky.MAX_YEAR)
 Lat = Field(ge=-89, le=89)
 
 
-class SkyIn(BaseModel):
+class SkyBody(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
+
+
+class SkyIn(SkyBody):
     lat: float = Lat
     year: float = Year
     horizon_alt: float = Field(default=0.0, ge=-2, le=30)
     refraction: bool = True
-    stars: list[str] | None = Field(default=None, max_length=60)
+    stars: list[Line] | None = Field(default=None, max_length=60)
     catalogue: Literal["classic", "full"] | None = None
     mag_limit: float = Field(default=5.0, le=6.5)
     limit: int = Field(default=250, ge=1, le=2000)
 
 
-class SkyWhenIn(BaseModel):
-    star: str
+class SkyWhenIn(SkyBody):
+    star: Line
     lat: float = Lat
     quantity: Literal["rising_azimuth", "meridian_altitude", "declination"] = "meridian_altitude"
     target: float = Field(ge=-90, le=360)
@@ -145,7 +211,7 @@ class SkyWhenIn(BaseModel):
     catalogue: Literal["classic", "full"] | None = None
 
 
-class SkyMatchIn(BaseModel):
+class SkyMatchIn(SkyBody):
     lat: float = Lat
     year: float = Year
     quantity: Literal["rising_azimuth", "meridian_altitude"] = "rising_azimuth"
@@ -157,15 +223,15 @@ class SkyMatchIn(BaseModel):
     catalogue: Literal["classic", "full"] | None = None
 
 
-class AlignmentTarget(BaseModel):
+class AlignmentTarget(SkyBody):
     label: str | None = Field(default=None, max_length=120)
-    star: str
+    star: Line
     value: float = Field(ge=-90, le=360)
     quantity: Literal["rising_azimuth", "meridian_altitude"] = "meridian_altitude"
     side: Literal["auto", "north", "south"] = "auto"
 
 
-class AlignmentIn(BaseModel):
+class AlignmentIn(SkyBody):
     site: dict
     tolerance: float = Field(default=1.0, gt=0, le=10)
     years: list[float] = Field(default_factory=list, max_length=6)
@@ -180,7 +246,7 @@ class AlignmentIn(BaseModel):
         lat = v.get("lat") if isinstance(v, dict) else None
         if not isinstance(lat, (int, float)) or not -89 <= lat <= 89:
             raise ValueError("site needs a latitude between -89 and 89")
-        return {"name": str(v.get("name", ""))[:120], "lat": float(lat), "lon": v.get("lon")}
+        return {"name": str(v.get("name", ""))[:120], "lat": float(lat), "lon": _check_json(v.get("lon"))}
 
 
 SiteKind = Literal[tuple(gazetteer.KINDS)]  # type: ignore[valid-type]
@@ -195,8 +261,8 @@ class SiteRef(BaseModel):
 
 class SiteDateIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    from_: str | int | None = Field(default=None, alias="from")
-    to: str | int | None = None
+    from_: Line | int | None = Field(default=None, alias="from")
+    to: Line | int | None = None
     basis: str = Field(default="", max_length=600)
     proposed_by: str | None = Field(default=None, max_length=200)
     source: SiteRef | None = None
@@ -247,7 +313,7 @@ class SiteIn(BaseModel):
     category: Literal["site", "object"] = "site"
     lat: float | None = Field(default=None, ge=-90, le=90)
     lon: float | None = Field(default=None, ge=-180, le=180)
-    alt_names: list[str] = Field(default_factory=list, max_length=20)
+    alt_names: list[Line] = Field(default_factory=list, max_length=20)
     country: str | None = Field(default=None, max_length=80)
     kinds: list[SiteKind] | None = Field(default=None, max_length=8)
     megalithic: bool | None = None
@@ -338,18 +404,19 @@ class SiteFileIn(BaseModel):
 
 class SourceIn(BaseModel):
     title: str = Field(min_length=3, max_length=500)
-    authors: list[str] = []
+    authors: list[Line] = []
     year: int | None = Field(default=None, ge=-3000, le=2100)
     doi: str | None = Field(default=None, max_length=200)
     url: str | None = Field(default=None, max_length=1000)
-    kind: str = "peer_review"
-    layer: str = "neutral"
+    kind: Line = "peer_review"
+    layer: Line = "neutral"
     is_retracted: bool = False
-    cited_by_count: int | None = None
+    cited_by_count: int | None = Field(default=None, ge=0, le=10**12)
     external_ids: dict = {}
 
     _url = field_validator("url")(classmethod(lambda cls, v: _check_url(v)))
     _doi = field_validator("doi")(classmethod(lambda cls, v: _check_doi(v)))
+    _ids = field_validator("external_ids")(classmethod(lambda cls, v: _check_json(v)))
 
 
 class CandidateIn(BaseModel):
@@ -368,12 +435,12 @@ class CandidateIn(BaseModel):
 
 
 class EvidenceIn(BaseModel):
-    source_id: str | None = None
+    source_id: Line | None = None
     source: SourceIn | None = None
     stance: Literal["supports", "refutes", "qualifies", "context"]
     evidence_type: Literal["replicated", "measurement", "analysis", "primary_text", "argument", "testimony"] | None = None
     tier: int | None = Field(default=None, ge=1, le=6)
-    summary: str = Field(min_length=10, max_length=800)
+    summary: Annotated[str, StringConstraints(strip_whitespace=True, min_length=10, max_length=800)]
     locator: str | None = Field(default=None, max_length=200)
     origin: Literal["manual", "openalex", "crossref", "openlibrary", "citation", "factcheck", "skill"] = "manual"
 
@@ -384,17 +451,122 @@ class EvidenceIn(BaseModel):
         return self
 
 
+class ModelChoice(BaseModel):
+    provider: Line = ""
+    model: Line = ""
+
+
 class ModelsIn(BaseModel):
-    preset: str | None = None
-    roles: dict | None = None
-    embed: dict | None = None
+    preset: Line | None = None
+    roles: dict[Literal[tuple(ROLES)], ModelChoice] | None = None  # type: ignore[valid-type]
+    embed: ModelChoice | None = None
     jury: dict | None = None
+
+    _jury = field_validator("jury")(classmethod(lambda cls, v: _check_json(v)))
+
+
+class Gate:
+    """Outermost layer. The app has no login, so it answers only to this computer's own names (and TD_ALLOWED_HOSTS),
+    lets no other web page change anything, limits request size, and adds the browser's protective headers."""
+    PAGES = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+             "font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; connect-src 'self'; "
+             "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+    DOC_PAGES = ("/docs", "/docs/oauth2-redirect", "/redoc")
+    API_DOCS = "object-src 'none'; base-uri 'none'; frame-ancestors 'none'"  # /docs and /redoc load scripts from a CDN
+
+    def __init__(self, app, hosts: str = ""):
+        self.app = app
+        self.hosts = {"127.0.0.1", "localhost", "::1"}
+        for entry in filter(None, (h.strip() for h in hosts.split(","))):
+            name = self.allowed(entry)
+            if name:
+                self.hosts.add(name)
+            else:
+                log.warning("TD_ALLOWED_HOSTS: '%s' isn't a name or an address, so it is ignored. Write each one in full, "
+                            "such as my-pc.example.net or 192.168.1.20.", entry)
+
+    @staticmethod
+    def name(host: str) -> str | None:
+        """The name in a Host header, without its port; None when it isn't one."""
+        m = re.fullmatch(r"(?:\[([0-9a-f:.]+)\]|([^\s:/@\[\]]+))(?::\d+)?", host.strip().lower())
+        return (m.group(1) or m.group(2)) if m else None
+
+    @classmethod
+    def allowed(cls, entry: str) -> str | None:
+        """The name in a TD_ALLOWED_HOSTS entry, which may be written as a web address or a bare IPv6 address."""
+        text = re.sub(r"^[a-z]+://", "", entry.lower()).split("/")[0]
+        name = cls.name(text) or text
+        try:
+            return ipaddress.ip_address(name).compressed
+        except ValueError:
+            return name if re.fullmatch(r"[a-z0-9._-]+", name) else None
+
+    def refusal(self, scope, headers) -> tuple[int, str] | None:
+        names = [k for k, _ in scope["headers"]]
+        if names.count(b"host") > 1 or names.count(b"origin") > 1:  # no browser or tool sends two; which one counts is unclear
+            return 400, "That request names its host or origin twice."
+        host = headers.get("host", "")
+        if self.name(host) not in self.hosts:
+            return 400, ("This app only answers on 127.0.0.1 or localhost. "
+                         "To use another name, add it to TD_ALLOWED_HOSTS in backend/.env and restart.")
+        if scope["method"] not in ("GET", "HEAD", "OPTIONS"):
+            origin = headers.get("origin")  # browsers send it; curl, skills and scripts don't
+            if (origin and origin.partition("://")[2].lower() != host.lower()) or headers.get("sec-fetch-site") in ("cross-site", "same-site"):
+                return 403, "Changes can only be made from the app itself, not from another page."
+        size = headers.get("content-length", "")
+        if size.isdecimal() and int(size) > MAX_BODY:
+            return 413, "That request is too large."
+        return None
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            return await self.app(scope, receive, send)
+        docs = scope["path"] in self.DOC_PAGES
+        extra = {"content-security-policy": self.API_DOCS if docs else self.PAGES, "x-content-type-options": "nosniff",
+                 "x-frame-options": "DENY"}
+        got = 0
+
+        async def guarded_send(message):
+            if message["type"] == "http.response.start":
+                message["headers"] = [*message.get("headers", []), *((k.encode(), v.encode()) for k, v in extra.items())]
+            await send(message)
+
+        async def counted_receive():
+            nonlocal got
+            message = await receive()
+            got += len(message.get("body", b""))
+            if got > MAX_BODY:
+                raise HTTPException(413, "That request is too large.")
+            return message
+
+        refused = self.refusal(scope, {k.decode("latin-1"): v.decode("latin-1") for k, v in scope["headers"]})
+        if refused:
+            return await JSONResponse({"detail": refused[1]}, refused[0])(scope, receive, guarded_send)
+        await self.app(scope, counted_receive, guarded_send)
+
+
+def _csv_cell(v):
+    """Text a spreadsheet would run as a formula gets a leading apostrophe; numbers stay numbers."""
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        try:
+            float(v)
+        except ValueError:
+            return "'" + v
+    return v
 
 
 class TextIn(BaseModel):
     text: str = Field(min_length=8, max_length=20000)
-    originator: str | None = None
+    originator: Line | None = None
     rerun: bool = False
+
+
+def read_settings() -> Settings:
+    """The settings, or one plain line naming the wrong one instead of a traceback."""
+    try:
+        return Settings.from_env()
+    except ValueError as e:
+        raise SystemExit(str(e)) from None
 
 
 def config_path(settings) -> Path:
@@ -413,8 +585,32 @@ def build_embedder(settings, llm=None):
     return RoutedEmbedder(llm if isinstance(llm, ModelRouter) else build_llm(settings))
 
 
+def in_background(fn, *args) -> asyncio.Future:
+    """Run fn in a thread that never holds up closing the app, as asyncio.to_thread's threads do. An import cut off
+    this way keeps what it had saved, and runs again when it is next due."""
+    loop = asyncio.get_running_loop()
+    done = loop.create_future()
+
+    def settle(result, error):
+        if not done.done():
+            done.set_exception(error) if error else done.set_result(result)
+
+    def work():
+        result = error = None
+        try:
+            result = fn(*args)
+        except Exception as e:
+            error = e
+        try:
+            loop.call_soon_threadsafe(settle, result, error)
+        except RuntimeError:  # the app has closed meanwhile
+            pass
+    threading.Thread(target=work, daemon=True).start()
+    return done
+
+
 def create_app(settings: Settings | None = None, llm=None, embedder=None, scholarly=None) -> FastAPI:
-    settings = settings or Settings.from_env()
+    settings = settings or read_settings()
     llm = llm or build_llm(settings)
     embedder = embedder or build_embedder(settings, llm)
     scholarly = scholarly or Scholarly(settings)
@@ -429,9 +625,15 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
                 seed(s, load_gold(GOLD_PATH))  # embeddings are computed lazily on first retrieval
             with SessionLocal() as s:  # the researched list straight away; the public databases in the background
                 gazetteer.seed_sites(s, "curated" if settings.sites_seed != "none" else "none")
+                s.query(SiteImport).filter_by(status="running").update({"status": "interrupted"})  # cut off when the app last closed
+                s.commit()
+        else:
+            with SessionLocal() as s:
+                gazetteer.rebuild_search_text(s)  # seeding does this otherwise
         tasks = []
         if settings.autoseed and settings.sites_seed == "full":
-            tasks.append(asyncio.create_task(asyncio.to_thread(seed_public)))
+            refresh_state["seeding"] = True  # before the refresh loop looks
+            tasks.append(in_background(seed_public))
         if settings.sites_refresh_days > 0:
             tasks.append(asyncio.create_task(refresh_loop()))
         if settings.subjects_check_days > 0:
@@ -442,6 +644,8 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
 
     leads_cache: dict = {}
     refresh_lock = threading.Lock()
+    atlas_lock = threading.Lock()  # one writer at a time: identical additions would collide, and others be lost
+    subject_lock = threading.Lock()  # the same subject saved twice at once is one subject
     refresh_state = {"running": None, "last_error": None, "seeding": False}
 
     def run_refresh(source, scope="megalithic", country_qid=None, bbox=None):
@@ -449,19 +653,27 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
             return None
         refresh_state["running"] = {"source": source, "scope": scope, "country_qid": country_qid, "bbox": bbox}
         try:
-            return gazetteer.refresh(SessionLocal, source, scope, country_qid, bbox, settings.contact_email)
+            run = gazetteer.refresh(SessionLocal, source, scope, country_qid, bbox, settings.contact_email)
+            if (refresh_state["last_error"] or {}).get("source") == source:
+                refresh_state["last_error"] = None
+            return run
         except (site_sources.FetchError, gazetteer.SiteError) as e:
             refresh_state["last_error"] = {"source": source, "error": str(e)}
+            return None
+        except Exception:
+            log.exception("Refreshing %s failed", source)
+            refresh_state["last_error"] = {"source": source, "error": "Something unexpected went wrong. The app's log has the details."}
             return None
         finally:
             refresh_state["running"] = None
             refresh_lock.release()
 
     def seed_public():
-        refresh_state["seeding"] = True
         try:
             with SessionLocal() as s:
                 gazetteer.seed_sites(s, "full")
+        except Exception:
+            log.exception("Loading the shipped atlas files failed")
         finally:
             refresh_state["seeding"] = False
 
@@ -471,10 +683,13 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
             while refresh_state.get("seeding"):
                 await asyncio.sleep(5)
             for src in [x.strip() for x in settings.sites_sources.split(",") if x.strip()]:
-                with SessionLocal() as s:
-                    due = gazetteer.due_for_refresh(s, src, settings.sites_refresh_days)
-                if due:
-                    await asyncio.to_thread(run_refresh, src)
+                try:
+                    with SessionLocal() as s:
+                        due = gazetteer.due_for_refresh(s, src, settings.sites_refresh_days)
+                    if due:
+                        await in_background(run_refresh, src)
+                except Exception:
+                    log.exception("Checking whether %s needs a refresh failed", src)
             await asyncio.sleep(3600)
 
     outside_cache: dict = {}
@@ -488,12 +703,14 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         if hit and not fresh and _t.time() - hit[0] < 6 * 3600:
             return hit[1]
         out = subject_sources.gather(query, qid=qid, email=settings.contact_email)
+        if out.get("errors"):  # tried again next time; an earlier full answer stays
+            return out
         outside_cache[key] = (_t.time(), out)
         if len(outside_cache) > 200:
             outside_cache.pop(next(iter(outside_cache)))
         return out
 
-    def check_subject_now(subject_id: str):
+    def check_subject_now(subject_id: str, keep_unseen: bool = False):
         with SessionLocal() as s:
             sub = s.get(finder.Subject, subject_id)
             if sub is None:
@@ -502,18 +719,24 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         data = outside(query, qid, fresh=True)
         with SessionLocal() as s:
             sub = s.get(finder.Subject, subject_id)
-            return finder.check_subject(s, sub, data) if sub else None
+            return finder.check_subject(s, sub, data, keep_unseen=keep_unseen) if sub else None
 
     async def subject_loop():
         """Re-check watched subjects for new papers, books, deposits and atlas records; hourly look, per-subject interval."""
         while True:
-            with SessionLocal() as s:
-                due = [x.subject_id for x in finder.due_subjects(s, settings.subjects_check_days)]
+            due = []
+            try:
+                with SessionLocal() as s:
+                    due = [x.subject_id for x in finder.due_subjects(s, settings.subjects_check_days)]
+            except Exception:
+                log.exception("Looking up the watched subjects failed")
             for sid in due:
                 try:
-                    await asyncio.to_thread(check_subject_now, sid)
+                    await in_background(check_subject_now, sid, True)
                 except subject_sources.FetchError:
                     pass
+                except Exception:  # one subject's trouble must not end the checks; it stays due and is tried again
+                    log.exception("Checking the subject %s failed", sid)
                 await asyncio.sleep(5)
             await asyncio.sleep(3600)
 
@@ -524,6 +747,7 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
 
         # Read-only: other local apps may fetch data, but can't change the archive.
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["GET"], allow_headers=[])
+    app.add_middleware(Gate, hosts=settings.allowed_hosts)
 
     def db():
         s = SessionLocal()
@@ -531,6 +755,12 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
             yield s
         finally:
             s.close()
+
+    @app.exception_handler(RequestValidationError)
+    async def _invalid(_req: Request, exc: RequestValidationError):
+        """What was wrong and where, without repeating what was sent."""
+        detail = [{k: e[k] for k in ("type", "loc", "msg")} for e in exc.errors()]
+        return Response(json.dumps({"detail": detail}, default=str), 422, media_type="application/json")
 
     @app.exception_handler(ScholarlyError)
     async def _scholarly(_req: Request, exc: ScholarlyError):
@@ -560,6 +790,11 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         v = s.query(Verdict).filter_by(claim_id=claim_id).order_by(Verdict.version.desc()).first()
         return verdict_to_dict(v) if v else None
 
+    def last_graded(s, claim_id):
+        """The verdict that counts: the latest one, unless its answer was rejected or found no evidence."""
+        v = latest_graded(s, claim_id)
+        return verdict_to_dict(v) if v else None
+
     def get_claim(s, claim_id) -> Claim:
         claim = s.get(Claim, claim_id)
         if claim is None:
@@ -580,7 +815,9 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
     @app.get("/api/claims")
     def list_claims(s=Depends(db)):
         claims = s.query(Claim).order_by(Claim.cluster, Claim.claim_id).all()
-        return [claim_summary(c, latest(s, c.claim_id)) for c in claims]
+        verdicts = latest_verdicts(s)
+        return [claim_summary(c, verdict_to_dict(verdicts[c.claim_id]) if c.claim_id in verdicts else None)
+                | {"last_graded": standing(s, c.claim_id, verdicts.get(c.claim_id))} for c in claims]
 
     @app.get("/api/claims/{claim_id}")
     def claim_detail(claim_id: str, s=Depends(db)):
@@ -598,7 +835,7 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         deps = []
         for e in s.query(Edge).filter_by(src=claim_id, rel="DEPENDS_ON"):
             other = s.get(Claim, e.dst)
-            lv = latest(s, e.dst)
+            lv = last_graded(s, e.dst)  # the one that caps this claim
             deps.append({"claim_id": e.dst, "text": other.text if other else e.dst, "grade": lv["grade"] if lv else None, "note": e.note})
         dependents = [{"claim_id": e.src, "text": (s.get(Claim, e.src).text if s.get(Claim, e.src) else e.src)}
                       for e in s.query(Edge).filter_by(dst=claim_id, rel="DEPENDS_ON")]
@@ -623,8 +860,8 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
                             "authors": src.authors, "year": src.year, "url": src.url, "doi": src.doi,
                             "needs_verification": src.needs_verification})
         return {"claim": claim_summary(c, None) | {"origin_ref": c.origin_ref}, "evidence": evidence,
-                "latest": verdict_to_dict(history[-1]) if history else None, "gold": gold,
-                "history": [{"version": v.version, "grade": v.grade, "confidence": v.confidence, "status": v.status,
+                "latest": verdict_to_dict(history[-1]) if history else None, "last_graded": last_graded(s, claim_id), "gold": gold,
+                "history": [{"version": v.version, "grade": shown_grade(v)[0], "confidence": shown_grade(v)[1], "status": v.status,
                              "judged_by": v.judged_by, "judged_at": v.judged_at.isoformat() if v.judged_at else None} for v in history],
                 "related": related, "rivals": rivals(s, claim_id), "dependencies": deps, "dependents": dependents, "provenance": trace_claim(s, claim_id).primary_sources,
                 "disambiguation": notes, "analyses": skillbook.list_analyses(s, claim_id=claim_id),
@@ -710,11 +947,18 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         for item in extract_claims(s, body.text, llm, embedder, settings, body.originator):
             existing = latest(s, item["claim_id"])
             reuse = existing and existing["grade"] and not body.rerun
-            out.append(item | {"verdict": existing if reuse else adjudicate(s, item["claim_id"], llm, embedder, settings)})
+            try:
+                out.append(item | {"verdict": existing if reuse else adjudicate(s, item["claim_id"], llm, embedder, settings)})
+            except (LLMUnavailable, LLMResponseError) as exc:  # keep the claims already judged
+                s.rollback()
+                out.append(item | {"verdict": existing, "error": str(exc)})
         return {"claims": out}
 
     def models_state():
-        load_dotenv(BACKEND_DIR / ".env", override=True)  # pick up keys added since startup
+        try:
+            load_env(again=True)  # pick up keys added since startup
+        except ValueError as e:
+            log.warning("%s", e)
         presets = {k: {"label": v["label"], "description": v["description"], "roles": {r: list(pm) for r, pm in v["roles"].items()},
                        "providers": sorted({p for p, _ in v["roles"].values()} | ({v["embed"][0]} if v["embed"] else set()))}
                    for k, v in PRESETS.items()}
@@ -750,12 +994,13 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
 
     @app.get("/api/dashboard")
     def dashboard(s=Depends(db)):
-        rows = []
+        rows, verdicts = [], latest_verdicts(s)
         for c in s.query(Claim).order_by(Claim.cluster, Claim.claim_id):
-            v = latest(s, c.claim_id) or {}
+            v = verdict_to_dict(verdicts[c.claim_id]) if c.claim_id in verdicts else {}
             rows.append({"claim_id": c.claim_id, "text": c.text, "cluster": c.cluster, "claim_type": c.claim_type, "stance": c.stance, "topic": c.topic,
                          "created_by": c.created_by, "grade": v.get("grade"), "confidence": v.get("confidence"),
-                         "needs_review": bool(v.get("needs_review")), "status": v.get("status")})
+                         "needs_review": bool(v.get("needs_review")), "status": v.get("status"),
+                         "last_graded": v if v.get("grade") else last_graded(s, c.claim_id)})
         ids = {r["claim_id"] for r in rows}
         grade_counts: dict = {}
         for r in rows:
@@ -771,7 +1016,7 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         favour = ["ANOM-GOBEKLI-AGE", "ANOM-MONTE-VERDE", "ANOM-SPHINX-WEATHERING", "ANOM-PYRAMID-SHAFTS"]
         allx.sort(key=lambda a: favour.index(a["anomaly_id"]) if a["anomaly_id"] in favour else 99)
         picks = [a for a in allx if a["status"] == "overturned_consensus"][:2] + [a for a in allx if a["status"] in ("open", "disputed_observation")][:2]
-        return {"claims": rows, "head_to_head": head_to_head(s), "anomalies": ledger.summary(s),
+        return {"claims": rows, "head_to_head": head_to_head(s, verdicts), "anomalies": ledger.summary(s),
                 "anomaly_highlights": [{k: a[k] for k in ("anomaly_id", "title", "status", "observation")} for a in picks],
                 "grade_counts": grade_counts, "edges": edges, "tiers": tiers, "layers": layers,
                 "totals": {"claims": len(rows), "sources": s.query(Source).count(), "evidence": s.query(EvidenceItem).count(),
@@ -846,14 +1091,14 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         return skillbook.list_analyses(s, claim_id, anomaly_id, skill, limit, site_id=site_id)
 
     @app.get("/api/analyses/{analysis_id}")
-    def get_analysis(analysis_id: int, s=Depends(db)):
+    def get_analysis(analysis_id: Annotated[int, PathParam(le=MAX_ROW)], s=Depends(db)):
         a = s.get(skillbook.Analysis, analysis_id)
         if a is None:
             raise HTTPException(404, f"No analysis {analysis_id}.")
         return skillbook.to_dict(a)
 
     @app.delete("/api/analyses/{analysis_id}")
-    def delete_analysis(analysis_id: int, s=Depends(db)):
+    def delete_analysis(analysis_id: Annotated[int, PathParam(le=MAX_ROW)], s=Depends(db)):
         a = s.get(skillbook.Analysis, analysis_id)
         if a is None:
             raise HTTPException(404, f"No analysis {analysis_id}.")
@@ -906,8 +1151,32 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         want = [g for g in (groups or "").split(",") if g in finder.GROUPS] or None
         return finder.search_all(s, q, per_group=per_group, groups=want)
 
+    Asked = Annotated[str | None, Query(max_length=200)]
+    Offset = Annotated[int, Query(ge=0, le=100_000)]
+
+    @app.get("/api/library")
+    def library_works(q: Asked = None, person: Asked = None, side: Literal[library.SIDES] | None = None, claim: Asked = None, kind: Literal[library.KINDS] | None = None,
+                      status: Literal[library.STATUSES] | None = None, basis: Literal[library.BASES] | None = None,
+                      limit: int = Query(default=30, ge=1, le=200), offset: Offset = 0):
+        return library.works(q, person, side, claim, kind, status, basis, limit, offset)
+
+    @app.get("/api/library/people")
+    def library_people(q: Asked = None, limit: int = Query(default=50, ge=1, le=500), offset: Offset = 0):
+        return library.people(q, limit, offset)
+
+    @app.get("/api/library/people/{person_id}")
+    def library_person(person_id: str):
+        found = library.person(person_id)
+        if found is None:
+            raise HTTPException(404, "Nobody in the library has that address.")
+        return found
+
+    @app.get("/api/library/claims")
+    def library_claims(q: Asked = None, person: Asked = None, app_claim: Asked = None, limit: int = Query(default=30, ge=1, le=200), offset: Offset = 0):
+        return library.claims(q, person, app_claim, limit, offset)
+
     @app.get("/api/subject/outside")
-    async def subject_outside(q: str = Query(min_length=2, max_length=200), qid: str | None = Query(default=None, pattern=r"^Q\d+$"),
+    async def subject_outside(q: str = Query(min_length=2, max_length=200, pattern=r"\S"), qid: str | None = Query(default=None, pattern=r"^Q\d+$"),
                               fresh: bool = False):
         data = await asyncio.to_thread(outside, q, qid, fresh)
         return {**data, "sources": subject_sources.SOURCES}
@@ -924,8 +1193,8 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         return sub
 
     @app.get("/api/subjects/find")
-    def find_subject(q: str = Query(min_length=1, max_length=200), s=Depends(db)):
-        sub = s.get(finder.Subject, finder.subject_id(q))
+    def find_subject(q: str = Query(min_length=1, max_length=200), qid: str | None = Query(default=None, pattern=r"^Q\d+$"), s=Depends(db)):
+        sub = finder.find_subject(s, q, qid)
         return {"subject": finder.subject_dict(sub) if sub else None}
 
     @app.get("/api/subjects/{subject_id}")
@@ -933,9 +1202,9 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         return finder.subject_dict(get_subject(s, subject_id))
 
     @app.post("/api/subjects", status_code=201)
-    async def save_subject(body: SubjectIn):
-        data = await asyncio.to_thread(outside, body.query, body.qid)
-        with SessionLocal() as s:
+    def save_subject(body: SubjectIn):
+        data = outside(body.query, body.qid)
+        with subject_lock, SessionLocal() as s:
             return finder.save_subject(s, body.query, body.qid, data, body.title, body.notes, body.watch)
 
     @app.patch("/api/subjects/{subject_id}")
@@ -964,18 +1233,20 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
     @app.get("/api/sites")
     def list_sites(q: str | None = None, kind: str | None = None, country: str | None = None, status: str | None = None,
                    curated: bool | None = None, megalithic: bool | None = None, oriented: bool | None = None,
-                   new_days: int | None = Query(default=None, ge=1, le=3650), date_from: int | None = None, date_to: int | None = None,
-                   category: str | None = None, limit: int = 50, offset: int = 0, s=Depends(db)):
+                   new_days: int | None = Query(default=None, ge=1, le=3650), date_from: YearFilter = None, date_to: YearFilter = None,
+                   category: str | None = None, limit: int = 50,
+                   offset: int = Query(default=0, le=MAX_ROW), s=Depends(db)):
         f = site_filters(q, kind, country, status, curated, megalithic, oriented, new_days, date_from, date_to, category)
         return gazetteer.search(s, limit=max(1, min(limit, 500)), offset=max(0, offset), **f)
 
     @app.get("/api/sites/points")
     def site_points(q: str | None = None, kind: str | None = None, country: str | None = None, status: str | None = None,
                     curated: bool | None = None, megalithic: bool | None = None, oriented: bool | None = None,
-                    new_days: int | None = None, date_from: int | None = None, date_to: int | None = None, category: str | None = None,
+                    new_days: int | None = Query(default=None, ge=0, le=100_000), date_from: YearFilter = None, date_to: YearFilter = None, category: str | None = None,
                     s=Depends(db)):
-        return gazetteer.points(s, **site_filters(q, kind, country, status, curated, megalithic, oriented, new_days, date_from, date_to,
-                                                  category))
+        # Already plain JSON: returning it as a response skips FastAPI's walk over 125,000 values.
+        return JSONResponse(gazetteer.points(s, **site_filters(q, kind, country, status, curated, megalithic, oriented, new_days, date_from,
+                                                               date_to, category)))
 
     @app.get("/api/sites/facets")
     def site_facets(s=Depends(db)):
@@ -992,11 +1263,13 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
 
     @app.post("/api/sites/import", status_code=202)
     async def site_import(body: SiteImportIn):
+        if refresh_state["seeding"]:
+            raise HTTPException(409, "The atlas is still loading the records it ships with; try again in a minute.")
         if refresh_state["running"]:
             raise HTTPException(409, "An import is already running; try again when it finishes.")
         if body.source == "osm" and body.scope == "archaeological" and not body.bbox:
             raise HTTPException(422, "Every archaeological site in OpenStreetMap is too many for one import; give a bbox.")
-        asyncio.get_running_loop().run_in_executor(None, run_refresh, body.source, body.scope, body.country_qid, body.bbox)
+        in_background(run_refresh, body.source, body.scope, body.country_qid, body.bbox)
         return {"started": body.model_dump(), "check": "/api/sites/imports"}
 
     @app.post("/api/sites/import/file")
@@ -1005,11 +1278,14 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
             records = site_sources.parse_file(body.filename, body.content)
         except (ValueError, ET_ParseError, site_sources.FetchError) as e:
             raise HTTPException(422, f"Couldn't read {body.filename}: {e}") from None
+        except (AttributeError, TypeError, LookupError, RecursionError, csv.Error):
+            raise HTTPException(422, f"Couldn't read {body.filename}: it isn't laid out the way this kind of file should be.") from None
         if not records:
             raise HTTPException(422, "No sites found in the file.")
         if len(records) > 200_000:
             raise HTTPException(422, "That's more than 200,000 rows; split the file.")
-        return gazetteer.merge(s, records, source=f"file:{body.filename}", scope="file", params={"filename": body.filename}, origin="file")
+        with atlas_lock:
+            return gazetteer.merge(s, records, source=f"file:{body.filename}", scope="file", params={"filename": body.filename}, origin="file")
 
     @app.get("/api/sites/leads")
     def site_leads(days: int = 365):
@@ -1028,17 +1304,13 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
     def site_export_csv(q: str | None = None, kind: str | None = None, country: str | None = None, status: str | None = None,
                         curated: bool | None = None, megalithic: bool | None = None, oriented: bool | None = None,
                         category: str | None = None, s=Depends(db)):
-        import csv
-        import io
-
         buf = io.StringIO()
         rows = gazetteer.export_rows(s, **site_filters(q, kind, country, status, curated, megalithic, oriented, category=category))
         first = next(rows, None)
         if first:
             w = csv.DictWriter(buf, fieldnames=list(first))
             w.writeheader()
-            w.writerow(first)
-            w.writerows(rows)
+            w.writerows({k: _csv_cell(v) for k, v in row.items()} for row in itertools.chain([first], rows))
         return Response(buf.getvalue(), media_type="text/csv; charset=utf-8",
                         headers={"Content-Disposition": 'attachment; filename="truth-decoder-sites.csv"'})
 
@@ -1049,12 +1321,13 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [r.pop("lon"), r.pop("lat")]}, "properties": r}
                  for r in gazetteer.export_rows(s, **site_filters(q, kind, country, status, curated, megalithic, oriented, category=category))
                  if r["lat"] is not None]
-        return JSONResponse({"type": "FeatureCollection", "features": feats},
+        return JSONResponse({"type": "FeatureCollection", "attribution": gazetteer.EXPORT_ATTRIBUTION, "features": feats},
                             headers={"Content-Disposition": 'attachment; filename="truth-decoder-sites.geojson"'})
 
     @app.post("/api/sites", status_code=201)
     def create_site(body: SiteIn, s=Depends(db)):
-        site, matched = gazetteer.add_site(s, body.record(), body.origin)
+        with atlas_lock:
+            site, matched = gazetteer.add_site(s, body.record(), body.origin)
         return {**site, "matched_existing": matched}
 
     def base_of(request: Request) -> str:
@@ -1090,7 +1363,8 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
                    "mainstream_reading": body.mainstream_reading.plain() if body.mainstream_reading else None,
                    "alternative_readings": [r.plain() for r in body.alternative_readings],
                    "found_at": body.found_at.plain() if body.found_at else None, "material": body.material, "held_at": body.held_at}
-        return gazetteer.add_to_site(s, get_site(s, site_id), payload, body.origin)
+        with atlas_lock:  # read inside the lock too, or the later of two additions would undo the earlier
+            return gazetteer.add_to_site(s, get_site(s, site_id), payload, body.origin)
 
     @app.get("/api/sites/{site_id}/orientation")
     def site_orientation(site_id: str, tolerance: float = 1.0, year: list[float] | None = Query(default=None), s=Depends(db)):
@@ -1108,7 +1382,8 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
                 "catalogues": {c: starcat.info(c) for c in starcat.CATALOGUES}, "earth_model_sources": deeptime.SOURCES}
 
     @app.get("/api/sky/precession")
-    def sky_precession(from_year: float = -12999, to_year: float = 3000, at: float | None = None):
+    def sky_precession(from_year: float = Query(default=-12999, allow_inf_nan=False), to_year: float = Query(default=3000, allow_inf_nan=False),
+                       at: float | None = Query(default=None, allow_inf_nan=False)):
         if to_year - from_year > 60_000:
             raise HTTPException(422, "Ask for at most 60,000 years of the wheel at a time.")
         return sky.precession(from_year, to_year, at=at)
@@ -1125,9 +1400,7 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
     @app.post("/api/sky/matches")
     def sky_matches(body: SkyMatchIn):
         args = dict(tolerance=body.tolerance, side=body.side, horizon_alt=body.horizon_alt, max_vmag=body.max_vmag, catalogue=body.catalogue)
-        window = {}
-        if sky.is_deep(body.year):  # one precession cycle either side of the date
-            window = {"from_year": max(sky.MIN_YEAR, body.year - 26_000), "to_year": min(2000.0, body.year + 26_000)}
+        window = sky.baseline_window(body.year)
         cat = body.catalogue or ("full" if sky.is_deep(body.year) else "classic")
         args["catalogue"] = cat
         return {"matches": sky.matches(body.lat, body.year, body.quantity, body.value, **args),

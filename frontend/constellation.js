@@ -10,7 +10,7 @@
   };
   const GOLD = "#D9B45A", GOLD_BRIGHT = "#EBCB7C", INK = "#EEE6D2", THREAT = "#FF3B30";
   let THREE = null;
-  let live = null;
+  let live = null, seq = 0;
 
   const mulberry = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -118,7 +118,9 @@
   /* ---------- the scene ---------- */
   async function mount(el, graph, opts = {}) {
     destroy();
+    const mine = seq;
     await loadThree();
+    if (mine !== seq || !el.isConnected) return null;  // you left, or drew it again, while it loaded
     const probe = document.createElement("canvas");
     if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) throw new Error("This browser can't draw WebGL graphics.");
     const show = opts.show || { claim: true, anomaly: true, symbol: true };
@@ -245,11 +247,11 @@
     canvas.addEventListener("pointerdown", onDown);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerup", onUp);
-    canvas.addEventListener("pointercancel", onUp);
+    canvas.addEventListener("pointercancel", (ev) => { pointers.delete(ev.pointerId); if (pointers.size < 2) pinch = null; dragging = null; });
     canvas.addEventListener("pointerleave", onLeave);
     canvas.addEventListener("wheel", onWheel, { passive: false });
     canvas.style.cursor = "grab";
-    canvas.style.touchAction = "none";
+    canvas.style.touchAction = "pan-y";
 
     if (opts.focus && idx.has(opts.focus)) {
       const p = P[idx.get(opts.focus)];
@@ -301,13 +303,14 @@
     frame();
 
     live = {
+      turn(d) { yaw += d; auto = false; },
+      zoom(k) { dist = Math.min(radius * 6, Math.max(radius * 0.6, dist * k)); },
       setPaused(p) { state.paused = p; if (p) auto = false; },
       setSound(on) {
         if (on && !state.sound) state.sound = startSound(nodes.some((d) => (d.threat_level ?? 0) > 7));
         if (!on && state.sound) { state.sound.stop(); state.sound = null; }
         return !!state.sound;
       },
-      threatCount: nodes.filter((d) => (d.threat_level ?? 0) > 7).length,
       destroy() {
         cancelAnimationFrame(state.raf);
         state.sound?.stop();
@@ -322,6 +325,7 @@
   }
 
   function destroy() {
+    seq++;
     if (live) { try { live.destroy(); } catch (_) { /* already gone */ } live = null; }
   }
 

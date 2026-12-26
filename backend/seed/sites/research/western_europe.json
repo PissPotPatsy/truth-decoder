@@ -1094,9 +1094,9 @@
   "alternative_dates": [],
   "orientations": [],
   "notes": "The best-preserved of the Gammel Lejre stone ships is about 80–100 m long and 20 m wide, with 28 surviving granite stones, beside the Grydehøj mound and the royal halls of Lejre. VisitDenmark describes it as aligned south-east to north-west; no measured azimuth or astronomical claim was found.",
-  "lat": null,
-  "lon": null,
-  "coordinates_from": null
+  "lat": 55.61709,
+  "lon": 11.96969,
+  "coordinates_from": "VisitDenmark (55.617094, 11.969692)"
  },
  {
   "name": "Externsteine",
@@ -1124,7 +1124,7 @@
     "from": null,
     "to": "AD 772",
     "proposed_by": "Wilhelm Teudt (Germanische Heiligtümer, 1931)",
-    "basis": "Identified the site as a pre-Christian Germanic sanctuary and solar observatory, the Saxon Irminsul destroyed by Charlemagne (772); taken up by Nazi-era propaganda and the Ahnenerbe; no archaeological evidence confirms it",
+    "basis": "Identified the site as a pre-Christian Germanic sanctuary and solar observatory, the Saxon Irminsul destroyed by Charlemagne (772)",
     "source": {
      "title": "Externsteine (English Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/Externsteine"
@@ -1143,7 +1143,7 @@
     }
    }
   ],
-  "notes": "A natural sandstone outcrop in the Teutoburg Forest with medieval rock-cut chambers and a 12th-century relief. The rock is undisputedly natural; the debate is over a prehistoric Germanic or astronomical use, since Palaeolithic and Mesolithic finds show only visits and there is no secure Neolithic-to-Iron Age evidence.",
+  "notes": "A natural sandstone outcrop in the Teutoburg Forest with medieval rock-cut chambers and a 12th-century relief. The rock is undisputedly natural; the debate is over a prehistoric Germanic or astronomical use, since Palaeolithic and Mesolithic finds show only visits and there is no secure Neolithic-to-Iron Age evidence. No archaeological evidence has confirmed Teudt's sanctuary. The idea was later used in Nazi-era propaganda.",
   "lat": 51.868889,
   "lon": 8.9175,
   "coordinates_from": "Wikidata Q319172 (P625)"

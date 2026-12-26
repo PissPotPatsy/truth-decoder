@@ -48,7 +48,8 @@
     },
     "text": {
       "type": "string",
-      "maxLength": 120000
+      "maxLength": 120000,
+      "description": "The skill's full output. The report left once its JSON is taken out can be at most 60,000 characters."
     },
     "produced_by": {
       "type": "string",
@@ -58,5 +59,6 @@
       "type": "object",
       "description": "Per skill. Decoder: {report, graph: {nodes: [{id, label, group, weight 1-10, threat_level 0-10, description}], edges: [{source, target, label, weight, directionality}]}, threat_level}. Archaeoastronomy: {report, target: {name, lat, lon}, orthodox_date, alternative_date, tolerance, alignments: [{label, star, value, quantity: meridian_altitude|rising_azimuth, side: north|south|auto}], numbers}. Memetic: {report, original_isolate, transmission_vectors, modern_presentation, inoculation_strategy}. Engineering: {blocks: [{label, mass_t | volume_m3 + material, surface, incline_deg, mu, claimed_crew, claimed_force_kn, contact_area_m2, granite_removed_cm3, claimed_copper_loss_kg, claimed_charcoal_kg}]}. Weathering: {dissolution: {area_m2, depth_m, coverage_factor, density_kg_m3, purity_fraction, c_eff_kg_m3, q_total_m3}, diffusion: {z1_m, z2_m, d1, d2, t1_years}, vp_profiles: [{label, vp_m_s}]}. Archaeometry: {metrology: {runout_mm, instrument, calibrated}, composition: [{material, required_temp_c, method}], tool_wear: {removed_cm3, claimed_copper_loss_kg}, hypotheses: {A, B, C: {name, score 0-1}}}. Symbols: {symbol_id, global_occurrences: [{site, country, date, substrate, context, qid}], earliest_known_datum, dual_paradigm_analysis: {orthodox, alternative}, open_anomalies}. Orchestrator dossier: {site_or_artifact_id, geological_baseline, engineering_physics, metrology_and_tooling, archaeoastronomy (as the archaeoastronomy payload), symbolic_and_textual_links, dual_paradigm_scorecard: {orthodox_model, alternative_model: {hypothesis, feasibility_score 0-1, ...}}, key_anomalies}. The exact keys each check reads are in backend/app/skill_checks.py."
     }
-  }
+  },
+  "additionalProperties": false
 }

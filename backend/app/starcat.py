@@ -7,7 +7,9 @@
 Each star moves in a straight line through space (ERFA pmsafe). Over a million years the Galaxy's pull bends those
 paths by far less than the measurement errors do, so the errors are what limit the map. They are propagated by
 Monte Carlo: each star is re-run with its parallax, proper motion and radial velocity drawn from their measured
-uncertainties. Stars without a measured radial velocity are given 0 +/- 30 km/s and flagged.
+uncertainties. Stars without a measured radial velocity are given 0 +/- 30 km/s and flagged. Where the two catalogues
+publish different radial velocities for a star, its error is at least the spread between them (their difference over
+the square root of 2): Castor's differ by 17 km/s, far more than either catalogue's quoted error.
 """
 from __future__ import annotations
 
@@ -26,7 +28,7 @@ NO_RV_SIGMA = 30.0  # km/s assumed when a star has no measured radial velocity
 CATALOGUES = ("classic", "full")
 # Where XHIP's names differ from the IAU Working Group on Star Names (or use an unfamiliar transliteration).
 NAME_FIX = {71683: "Rigil Kentaurus", 71681: "Toliman", 72607: "Kochab", 46390: "Alphard", 68702: "Hadar",
-            33579: "Adhara", 25428: "Elnath", 15863: "Mirfak", 39953: "Gamma Velorum", 21421: "Aldebaran"}
+            33579: "Adhara", 25428: "Elnath", 15863: "Mirfak", 39953: "Gamma Velorum", 21421: "Aldebaran", 75458: "Edasich"}
 
 
 GREEK = {"alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta", "iota", "kappa", "lambda", "mu", "nu", "xi",
@@ -69,7 +71,7 @@ def full() -> list[dict]:
                     "parallax_mas": r["plx_mas"], "e_parallax_mas": r["e_plx_mas"], "pmra_mas_yr": r["pmra_mas_yr"],
                     "e_pmra_mas_yr": r["e_pmra_mas_yr"], "pmdec_mas_yr": r["pmdec_mas_yr"], "e_pmdec_mas_yr": r["e_pmdec_mas_yr"],
                     "rv_km_s": r["rv_km_s"], "e_rv_km_s": r["e_rv_km_s"], "vmag": r["vmag"], "sptype": r["sptype"],
-                    "lum_class": r["lum_class"], "aliases": []})
+                    "lum_class": r["lum_class"], "aliases": [r["name"]] if r["hip"] in NAME_FIX else []})
     # Two stars can share a traditional name (there are two Gienahs); add the designation to tell them apart.
     counts: dict = {}
     for s in out:
@@ -101,6 +103,14 @@ def classic() -> list[dict]:
                     "e_pmdec_mas_yr": m.get("e_pmdec_mas_yr"), "e_rv_km_s": m.get("e_rv_km_s"),
                     "sptype": m.get("sptype", ""), "lum_class": m.get("lum_class"), "aliases": []})
     return out
+
+
+@lru_cache(maxsize=1)
+def _rv_spread() -> dict:
+    """The standard deviation of the two published radial velocities (km/s), by HIP number, for the stars in both catalogues."""
+    here = {s["hip"]: s["rv_km_s"] for s in full()}
+    return {c["hip"]: abs(c["rv_km_s"] - here[c["hip"]]) / math.sqrt(2) for c in classic()
+            if c.get("rv_km_s") is not None and here.get(c["hip"]) is not None}
 
 
 def stars(catalogue: str = "classic") -> list[dict]:
@@ -152,6 +162,7 @@ def arrays(catalogue: str) -> dict:
     e_plx = np.array([s.get("e_parallax_mas") if s.get("e_parallax_mas") is not None else max(0.5, 0.05 * abs(p)) for s, p in zip(ss, plx)])
     rv = np.array([s.get("rv_km_s") if s.get("rv_km_s") is not None else np.nan for s in ss], dtype=float)
     e_rv = np.array([s.get("e_rv_km_s") if s.get("e_rv_km_s") is not None else np.nan for s in ss], dtype=float)
+    e_rv = np.maximum(e_rv, [_rv_spread().get(s["hip"], 0.0) for s in ss])  # a missing error stays missing
     epochs = np.array([s["epoch"] for s in ss])
     ep_a, ep_b = erfa.epj2jd(epochs)
     return {
@@ -180,14 +191,42 @@ def _pmsafe(a, idx, years, plx=None, pmra=None, pmdec=None, rv=None):
     return np.stack([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)], axis=-1), px2 * 1000.0, p
 
 
+@lru_cache(maxsize=2)
+def _motion(catalogue: str) -> tuple:
+    """Every star's position and velocity at its catalogue epoch: the costly half of ERFA's pmsafe, and the same for every
+    date, so it's worked out once. `positions` does the other half, step for step as pmsafe does, to the last bit."""
+    a = arrays(catalogue)
+    plx = np.maximum(a["plx"], 0.1)  # as in _pmsafe
+    pmr, pmd = a["pmra"] * MAS / np.cos(a["dec0"]), a["pmdec"] * MAS
+    sep = erfa.seps(a["ra0"], a["dec0"], a["ra0"] + pmr, a["dec0"] + pmd)
+    safe = np.maximum(np.maximum(plx / 1000.0, sep * 326.0), 5e-7)  # pmsafe's floors on the parallax
+    pv = erfa.starpv(a["ra0"], a["dec0"], pmr, pmd, safe, np.nan_to_num(a["rv"]))
+    p, v = pv["p"], pv["v"]
+    return p, v, np.sqrt(_dot(p, p)) / erfa.DC, _dot(v, v), plx
+
+
+def _dot(a, b):
+    return a[:, 0] * b[:, 0] + a[:, 1] * b[:, 1] + a[:, 2] * b[:, 2]
+
+
 def positions(catalogue: str, year, idx=None) -> dict:
     """Unit vectors in the J2000 frame, distance ratio (then/now) and magnitude then, for one year."""
     a = arrays(catalogue)
-    idx = np.arange(a["n"]) if idx is None else np.asarray(idx)
-    vec, plx_then, plx_now = _pmsafe(a, idx, np.full(len(idx), float(year)))
+    sel = slice(None) if idx is None else np.asarray(idx)
+    p, v, light, v2, plx_now = (x[sel] for x in _motion(catalogue))
+    d1, d2 = erfa.epj2jd(float(year))
+    dt = (d1 - a["ep_a"][sel]) + (d2 - a["ep_b"][sel])
+    q = p + (dt + light)[:, None] * v
+    rv, c2 = _dot(q, v), erfa.DC * erfa.DC - v2
+    light_then = (-rv + np.sqrt(rv * rv + c2 * _dot(q, q))) / c2
+    q = p + (dt + (light - light_then))[:, None] * v
+    ra, dec = erfa.c2s(q)
+    ra = erfa.anp(ra)
+    vec = np.stack([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)], axis=-1)
+    plx_then = erfa.DR2AS / np.sqrt(_dot(q, q)) * 1000.0
     ratio = plx_now / plx_then
-    mag = a["vmag"][idx] + 5 * np.log10(ratio)
-    return {"idx": idx, "vec": vec, "distance_ratio": ratio, "distance_pc": 1000.0 / plx_then, "vmag_then": mag}
+    mag = a["vmag"][sel] + 5 * np.log10(ratio)
+    return {"idx": np.arange(a["n"]) if idx is None else sel, "vec": vec, "distance_ratio": ratio, "distance_pc": 1000.0 / plx_then, "vmag_then": mag}
 
 
 @lru_cache(maxsize=4)

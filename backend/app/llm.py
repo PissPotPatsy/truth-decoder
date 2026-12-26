@@ -13,17 +13,21 @@ class LLMResponseError(ValueError):
     """The model answered, but not with parseable JSON."""
 
 
+class LLMStopped(LLMResponseError):
+    """The model ran out of room or declined. Asking again in the same way would only cost the same again."""
+
+
 def parse_json(text: str) -> dict:
     cleaned = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-    try:
-        return json.loads(cleaned)
-    except json.JSONDecodeError:
-        start, end = cleaned.find("{"), cleaned.rfind("}")
-        if start != -1 and end > start:
-            try:
-                return json.loads(cleaned[start : end + 1])
-            except json.JSONDecodeError:
-                pass
+    start, end = cleaned.find("{"), cleaned.rfind("}")
+    in_list = cleaned[: max(start, 0)].rstrip().endswith("[")  # one item of a list isn't the answer
+    for part in (cleaned, "" if start == -1 or in_list else cleaned[start : end + 1]):
+        try:
+            out = json.loads(part)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(out, dict):
+            return out
     raise LLMResponseError(f"Model output was not valid JSON: {text[:200]!r}")
 
 
@@ -66,13 +70,17 @@ class FakeLLM:
     def _side(evidence, stances):
         return sorted((e for e in evidence if e.get("stance") in stances), key=lambda e: e["tier"])
 
+    def _argue(self, p, stance, nothing):
+        evidence = p.get("evidence", [])
+        side = self._side(evidence, {stance, "qualifies"})[:3]
+        return {"argument": [{"sentence": e["summary"], "cites": [e["id"]]} for e in side]
+                or [{"sentence": nothing, "cites": [e["id"]]} for e in evidence[:1]]}
+
     def _advocate(self, p):
-        side = self._side(p.get("evidence", []), {"supports", "qualifies"})[:3]
-        return {"argument": [{"sentence": e["summary"], "cites": [e["id"]]} for e in side]}
+        return self._argue(p, "supports", "Nothing on file supports this claim directly.")
 
     def _critic(self, p):
-        side = self._side(p.get("evidence", []), {"refutes", "qualifies"})[:3]
-        return {"argument": [{"sentence": e["summary"], "cites": [e["id"]]} for e in side]}
+        return self._argue(p, "refutes", "Nothing on file speaks against this claim directly.")
 
     def _scout(self, p):
         words = p.get("claim", {}).get("text", "").split()
@@ -92,20 +100,21 @@ class FakeLLM:
         ref = self._side(evidence, {"refutes"})
         s = sup[0]["tier"] if sup else None
         r = ref[0]["tier"] if ref else None
-        if claim_type == "historical_event" and s and (r is None or s <= r):
+        history = claim_type == "historical_event"
+        if history and s and (r is None or s < r):
             grade = "documented"
+        elif s and r and (max(s, r) <= 3 or history and s == r == 4):  # history rests on primary texts (tier 4)
+            grade = "plausible_contested"
         elif r and (s is None or r < s):
             grade = "contradicted" if r <= 2 else "unsupported"
-        elif s and r and s == r:
-            grade = "plausible_contested" if s <= 3 else "unsupported"
-        elif s and r is None:
+        elif s and (r is None or s < r):
             grade = "established" if s <= 2 else "speculative"
-        elif s and r:
-            grade = "established" if s <= 2 and r >= 4 else "plausible_contested"
         else:
             grade = "speculative"
         rationale = [{"sentence": e["summary"], "cites": [e["id"]]} for e in (sup[:1] + ref[:1])]
         if not rationale and evidence:
             rationale = [{"sentence": evidence[0]["summary"], "cites": [evidence[0]["id"]]}]
         return {"grade": grade, "rationale": rationale, "would_change_if": "Stronger evidence on either side.",
-                "open_questions": [], "confidence_adjustment": 0, "adjustment_reason": "heuristic", "stances": {}}
+                "open_questions": [], "confidence_adjustment": 0, "adjustment_reason": "heuristic",
+                # A tier rule can't tell how a text filed for another claim bears on this one.
+                "stances": {e["id"]: "irrelevant" for e in evidence if e.get("stance") == "unassessed"}}

@@ -1,7 +1,7 @@
 """Search everything the app holds, and keep subjects: places or topics researched across the archive and outside sources.
 
-`search_all` looks through claims, the anomaly ledger, sites and objects, sources, evidence, the lexicon, skill analyses
-and saved subjects at once. Matching folds case and accents and needs every word, in any field of a record.
+`search_all` looks through claims, the anomaly ledger, sites and objects, sources, evidence, the lexicon, skill analyses,
+saved subjects and the library at once. Matching folds case and accents and needs every word, in any field of a record.
 
 A subject is a saved search with a snapshot of what outside sources (Wikipedia, Wikidata, OpenAlex, Open Library, the
 Internet Archive, Zenodo) held on it. Re-checking compares against everything seen before, so new papers, books, deposits
@@ -13,13 +13,15 @@ import hashlib
 import re
 from datetime import datetime, timezone
 
+from app import library
 from app.models import Analysis, Anomaly, Claim, EvidenceItem, LexiconEntry, Site, Source, Subject
-from app.rivals import latest_verdict
+from app.rivals import latest_verdict, shown_grade
 from app.sites import fold
 
 GROUPS = {
     "claims": "Claims", "anomalies": "Anomaly ledger", "sites": "Sites and monuments", "objects": "Objects, tools and devices",
     "sources": "Sources", "evidence": "Evidence", "lexicon": "Lexicon", "analyses": "Skill analyses", "subjects": "Saved subjects",
+    "library": "Library",
 }
 OUTSIDE = ("papers", "books", "old_texts", "independent")
 
@@ -140,6 +142,8 @@ def search_all(s, q: str, per_group: int = 8, groups: list[str] | None = None) -
                 out["subjects"].append(_item("subject", sub.subject_id, sub.title or sub.query, sub.notes, words,
                                              f"#/subject/{sub.query}" + (f"?qid={sub.qid}" if sub.qid else ""),
                                              {"new": len(sub.new_items or []), "watch": sub.watch}, _score(words, sub.title or sub.query, q)))
+    if "library" in want:
+        out["library"] = [_item("library", x["id"], x["title"], x["text"], words, x["route"], x["meta"], score) for score, x in library.search(q)]
 
     result = []
     for key, items in out.items():
@@ -149,8 +153,7 @@ def search_all(s, q: str, per_group: int = 8, groups: list[str] | None = None) -
             x.pop("_score", None)
         if key == "claims":
             for x in items[:per_group]:
-                v = latest_verdict(s, x["id"])
-                x["meta"]["grade"] = v.grade if v else None
+                x["meta"]["grade"] = shown_grade(latest_verdict(s, x["id"]))[0]
         if total:
             result.append({"type": key, "label": GROUPS[key], "total": total, "items": items[:per_group]})
     return {"q": q, "groups": result, "total": sum(g["total"] for g in result)}
@@ -163,6 +166,16 @@ def subject_id(query: str) -> str:
     key = fold(query)
     slug = re.sub(r"[^a-z0-9]+", "-", fold(query))[:40].strip("-") or "subject"
     return f"SUBJ-{slug}-{hashlib.sha1(key.encode()).hexdigest()[:6]}"
+
+
+def find_subject(s, query: str, qid: str | None = None) -> Subject | None:
+    """The saved subject for this wording, however its id was made. A Wikidata id picks between subjects that share a name
+    (the planet Mercury and the god), or takes one that has no id yet."""
+    key = fold(query)
+    same = [x for x in s.query(Subject.subject_id, Subject.query, Subject.qid).order_by(Subject.created_at) if key and fold(x.query) == key]
+    if qid:
+        same = [x for x in same if x.qid == qid] or [x for x in same if not x.qid]
+    return s.get(Subject, same[0].subject_id) if same else None
 
 
 def item_key(kind: str, item: dict) -> str | None:
@@ -182,13 +195,13 @@ def outside_keys(outside: dict) -> list[str]:
 
 
 def _local_sites(s, query: str, since=None) -> list[dict]:
-    words = _words(query)
-    q = s.query(Site)
-    for w in words[:6]:
+    """Every atlas record for the query, newest first."""
+    q = s.query(Site.site_id, Site.name, Site.category)
+    for w in _words(query)[:6]:
         q = q.filter(Site.search_text.like(f"%{w}%"))
     if since is not None:
         q = q.filter(Site.first_seen > since)
-    return [{"site_id": x.site_id, "name": x.name, "category": x.category} for x in q.order_by(Site.first_seen.desc()).limit(50)]
+    return [{"site_id": x.site_id, "name": x.name, "category": x.category} for x in q.order_by(Site.first_seen.desc())]
 
 
 def _now():
@@ -216,18 +229,21 @@ def save_subject(s, query: str, qid: str | None, outside: dict, title: str | Non
         raise SearchError("Give the subject a name.")
     if qid and not re.match(r"^Q\d+$", qid):
         raise SearchError("A Wikidata id looks like Q182324.")
-    sid = subject_id(query)
-    sub = s.get(Subject, sid)
+    sub = find_subject(s, query, qid)
     now = _now()
     if sub is None:
         wp = (outside or {}).get("wikipedia") or {}
+        sid = subject_id(query)
+        if s.get(Subject, sid) is not None:  # another subject with this name
+            sid = f"{sid}-{qid or 'other'}"
         sub = Subject(subject_id=sid, query=query, qid=qid or ((outside or {}).get("wikidata") or {}).get("qid"),
                       title=(title or wp.get("title") or query)[:200], new_items=[], watch=watch, notes=notes[:4000], created_at=now,
                       checked_at=now, snapshot={"outside": _slim(outside or {}), "seen": outside_keys(outside or {}),
-                                                "sites_seen": [x["site_id"] for x in _local_sites(s, query)]})
+                                                "sites_seen": [x["site_id"] for x in _local_sites(s, query)], "all_sites": True,
+                                                "unread": [k for k in OUTSIDE if k in ((outside or {}).get("errors") or {})]})
         s.add(sub)
     else:
-        sub.watch, sub.notes = watch, (notes or sub.notes or "")[:4000]
+        sub.watch, sub.notes, sub.qid = watch, (notes or sub.notes or "")[:4000], sub.qid or qid
         if title:
             sub.title = title[:200]
     s.commit()
@@ -239,25 +255,44 @@ def _slim(outside: dict) -> dict:
     return {k: v for k, v in (outside or {}).items() if k != "errors"}
 
 
-def check_subject(s, sub: Subject, outside: dict) -> dict:
-    """Compare a fresh look at the outside sources (and the atlas) with everything seen before; mark what is new."""
+RETRY_HOURS = 6  # after a check that reached nothing
+
+
+def check_subject(s, sub: Subject, outside: dict, keep_unseen: bool = False) -> dict:
+    """Compare a fresh look at the outside sources (and the atlas) with everything seen before; mark what is new.
+    A check nobody is watching passes keep_unseen, so what it finds adds to the marks already there instead of replacing them."""
     snap = dict(sub.snapshot or {})
+    errors = (outside or {}).get("errors") or {}
+    if all(k in errors for k in ("wikipedia", *OUTSIDE)):  # nothing was reached: this wasn't a check
+        sub.snapshot = {**snap, "last_errors": errors, "tried_at": _now().isoformat()}
+        s.commit()
+        return subject_dict(sub)
+    snap.pop("tried_at", None)
     seen = set(snap.get("seen") or [])
     fresh = outside_keys(outside)
-    failed = set((outside or {}).get("errors") or {})
-    new = [k for k in fresh if k not in seen]
+    failed = set(errors)
+    unread = snap.get("unread") or []  # sources never read so far: what they hold on first sight isn't new
+    new = [k for k in fresh if k not in seen and k.split(":")[0] not in unread]
     since = _aware(sub.checked_at)
     sites_seen = set(snap.get("sites_seen") or [])
-    new_sites = [x for x in _local_sites(s, sub.query) if x["site_id"] not in sites_seen]
+    # Older versions noted only 50 of a subject's records; for those, new means added since the subject was saved.
+    new_sites = [x for x in _local_sites(s, sub.query, None if snap.get("all_sites") else _aware(sub.created_at)) if x["site_id"] not in sites_seen]
+    new += [f"site:{x['site_id']}" for x in new_sites]
+    shown = new_sites
+    if keep_unseen:
+        shown = new_sites + (snap.get("new_sites") or [])
+        new = list(dict.fromkeys([*(sub.new_items or []), *new]))
     keep = _slim(outside)
     for k in failed:  # a source that failed this time keeps what it held last time
         if k in (snap.get("outside") or {}):
             keep[k] = snap["outside"][k]
+    if not snap.get("all_sites"):
+        sites_seen |= {x["site_id"] for x in _local_sites(s, sub.query)}
     snap.update({"outside": keep, "seen": sorted(seen | set(fresh)), "sites_seen": sorted(sites_seen | {x["site_id"] for x in new_sites}),
-                 "new_sites": new_sites, "last_errors": (outside or {}).get("errors") or {},
+                 "all_sites": True, "unread": [k for k in unread if k in failed], "new_sites": shown[:50], "last_errors": errors,
                  "previous_check": since.isoformat() if since else None})
     sub.snapshot = snap
-    sub.new_items = new + [f"site:{x['site_id']}" for x in new_sites]
+    sub.new_items = new
     sub.checked_at = _now()
     s.commit()
     return subject_dict(sub)
@@ -267,5 +302,9 @@ def due_subjects(s, days: int) -> list[Subject]:
     if days <= 0:
         return []
     now = _now()
+
+    def tried(x):  # a check that reached nothing is tried again after a few hours, not every hour
+        at = (x.snapshot or {}).get("tried_at")
+        return at and (now - datetime.fromisoformat(at)).total_seconds() < RETRY_HOURS * 3600
     return [x for x in s.query(Subject).filter(Subject.watch.is_(True))
-            if x.checked_at is None or (now - _aware(x.checked_at)).days >= days]
+            if (x.checked_at is None or (now - _aware(x.checked_at)).days >= days) and not tried(x)]

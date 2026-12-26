@@ -55,7 +55,8 @@ def _crossref_retracted(scholarly, doi: str) -> bool:
         return False  # a second opinion only; OpenAlex remains the primary check
 
 
-def _downgrade(session, source_id: str) -> int:
+def downgrade_evidence(session, source_id: str) -> int:
+    """Drop the evidence from a retracted source to tier 6."""
     n = 0
     for ev in session.query(EvidenceItem).filter_by(source_id=source_id):
         if ev.tier != 6 or not (ev.checks or {}).get("retracted"):
@@ -63,6 +64,12 @@ def _downgrade(session, source_id: str) -> int:
             ev.checks = {**(ev.checks or {}), "retracted": True}
             n += 1
     return n
+
+
+def _can_be_looked_up(session, src: Source) -> bool:
+    """A source a person filed without a DOI, but with a link or a page reference."""
+    return (src.source_id.startswith("S-usr-") and not src.doi and bool(
+        src.url or session.query(EvidenceItem).filter(EvidenceItem.source_id == src.source_id, EvidenceItem.locator.isnot(None)).first()))
 
 
 def verify_sources(session, scholarly, source_ids: list[str] | None = None, only_flagged: bool = False) -> dict:
@@ -93,7 +100,7 @@ def verify_sources(session, scholarly, source_ids: list[str] | None = None, only
                         result, note = "confirmed", "The retraction notice's DOI resolves in OpenAlex."
                     elif found["is_retracted"] or cr_retracted:
                         src.is_retracted = True
-                        n = _downgrade(session, src.source_id)
+                        n = downgrade_evidence(session, src.source_id)
                         who = " and ".join(x for x, hit in (("OpenAlex", found["is_retracted"]), ("Crossref", cr_retracted)) if hit)
                         verb = "record" if " and " in who else "records"
                         result, note = "retracted", f"{who} {verb} a retraction. {n} evidence item(s) dropped to tier 6."
@@ -122,10 +129,12 @@ def verify_sources(session, scholarly, source_ids: list[str] | None = None, only
                 report["stopped_early"] = str(exc)
                 break
             continue
+        if result in ("skipped", "not_found") and src.needs_verification and _can_be_looked_up(session, src):
+            src.needs_verification = False  # older versions flagged every source without a DOI, for good
         if result != "skipped":
             src.verified_at = now
             src.verify_note = note
         report[result] += 1
         report["items"].append({"source_id": src.source_id, "title": src.title, "result": result, "note": note})
-    session.commit()
+        session.commit()  # don't hold the write lock while the next lookup is under way
     return report

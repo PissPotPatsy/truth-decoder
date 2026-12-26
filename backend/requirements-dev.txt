@@ -1,0 +1,4 @@
+# Everything the tests need. The app itself needs only requirements.txt.
+-r requirements.txt
+pytest>=8.0
+jsonschema>=4.0

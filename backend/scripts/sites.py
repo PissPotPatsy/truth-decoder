@@ -9,7 +9,7 @@
   python -m scripts.sites export sites.csv [--curated]
   python -m scripts.sites search stonehenge
 
-Uses the same database as the app (TD_DATABASE_URL, default ./truth_decoder.db).
+Uses the same database as the app (TD_DATABASE_URL, from the environment or backend/.env, default ./truth_decoder.db).
 """
 import argparse
 import csv
@@ -17,11 +17,15 @@ import json
 import sys
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import site_sources as src  # noqa: E402
 from app import sites  # noqa: E402
 from app.config import Settings  # noqa: E402
 from app.db import init_db, make_engine, make_session_factory  # noqa: E402
+
+ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
 
 def main():
@@ -41,6 +45,8 @@ def main():
     q = sub.add_parser("search")
     q.add_argument("words", nargs="+")
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8")  # a Windows console or file may not hold every name otherwise
+    load_dotenv(ENV_FILE)
     settings = Settings.from_env()
     engine = make_engine(settings.database_url)
     init_db(engine)
@@ -49,6 +55,7 @@ def main():
         if not s.query(sites.Site).count():
             print("Loading the shipped site lists first.")
             sites.seed_sites(s, "full")
+        sites.rebuild_search_text(s)
     if a.cmd == "stats":
         with Session() as s:
             fac = sites.facets(s)

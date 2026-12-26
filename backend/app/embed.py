@@ -49,6 +49,5 @@ def embed_pending(session, embedder, batch: int = 32) -> int:
                 row.embedding = vec
                 row.embed_model = embedder.name
             count += len(part)
-    if count:
-        session.commit()
+            session.commit()  # don't hold the write lock while the next batch is embedded
     return count

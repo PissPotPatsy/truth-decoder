@@ -1,4 +1,6 @@
 """Rubric confidence: computed from evidence features, so the model can only nudge it."""
+import math
+
 from app.grades import WEAK
 
 BASE_BY_TIER = {1: 0.85, 2: 0.75, 3: 0.65, 4: 0.55, 5: 0.45, 6: 0.35}
@@ -19,6 +21,7 @@ def rubric_confidence(grade, items, killed=False, dep_weak=False, stances=None):
     def stance(i):
         return stances.get(i["id"], i.get("stance"))
 
+    items = [i for i in items if stance(i) != "irrelevant"]
     sup = [i for i in items if stance(i) == "supports"]
     ref = [i for i in items if stance(i) == "refutes"]
     if grade in WEAK:
@@ -52,5 +55,7 @@ def apply_adjustment(confidence, adjustment):
     try:
         adj = float(adjustment or 0)
     except (TypeError, ValueError):
+        adj = 0.0
+    if not math.isfinite(adj):
         adj = 0.0
     return round(_clamp(confidence + _clamp(adj, -MAX_ADJUST, MAX_ADJUST), FLOOR, CEILING), 2)

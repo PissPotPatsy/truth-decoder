@@ -371,9 +371,9 @@
   "alternative_dates": [],
   "orientations": [],
   "notes": "The best-known nuraghe complex: a central tower with a four-towered bastion and surrounding village. Nuraghe orientations have been studied statistically (Zedda, Belmonte, Magli), but no site-specific azimuth for Su Nuraxi was found.",
-  "lat": 39.702856,
-  "lon": 8.999884,
-  "coordinates_from": "Wikidata Q253241 (P625)"
+  "lat": 39.70583,
+  "lon": 8.99139,
+  "coordinates_from": "UNESCO World Heritage Centre, list 833 (N39 42 21, E8 59 29)"
  },
  {
   "name": "Monte d'Accoddi",
@@ -752,7 +752,7 @@
     "from": "10950 BC",
     "to": null,
     "proposed_by": "Martin Sweatman & Dimitrios Tsikritsis (2017)",
-    "basis": "Read Pillar 43 ('Vulture Stone', Enclosure D) as a star map recording a Younger Dryas cometary encounter at 10950 BC +/- 250; this dates the event they say is depicted, not the construction. The excavation team (DAI) rejects the reading",
+    "basis": "Read Pillar 43 ('Vulture Stone', Enclosure D) as a star map recording a Younger Dryas cometary encounter at 10950 BC +/- 250; this dates the event they say is depicted, not the construction.",
     "source": {
      "title": "Sweatman & Tsikritsis 2017, Decoding Göbekli Tepe with archaeoastronomy: What does the fox say? (Mediterranean Archaeology and Archaeometry)",
      "url": "https://core.ac.uk/works/9003344"
@@ -801,7 +801,7 @@
     }
    }
   ],
-  "notes": "Monumental Pre-Pottery Neolithic enclosures of carved T-shaped limestone pillars in south-east Turkey. Astronomical readings (Magli's Sirius, Collins's Deneb, Sweatman's Pillar 43 star map) are published but largely rejected by the excavation team; Magli's azimuths are preliminary compass values.",
+  "notes": "Monumental Pre-Pottery Neolithic enclosures of carved T-shaped limestone pillars in south-east Turkey. Astronomical readings (Magli's Sirius, Collins's Deneb, Sweatman's Pillar 43 star map) are published but largely rejected by the excavation team; Magli's azimuths are preliminary compass values. The excavation team (DAI) rejects the reading of Pillar 43 as a dated star map; Sweatman and Tsikritsis have replied.",
   "lat": 37.223056,
   "lon": 38.9225,
   "coordinates_from": "Wikidata Q214944 (P625)"
@@ -990,7 +990,7 @@
     "from": "5500 BC",
     "to": null,
     "proposed_by": "Paris Herouni",
-    "basis": "Called the site a 7,500-year-old astronomical observatory (i.e. c. 5500 BC) from the supposed sightlines of holed stones and precession; Ruggles calls sixth-millennium claims speculative and González-García (2015) finds them untenable",
+    "basis": "Called the site a 7,500-year-old astronomical observatory (i.e. c. 5500 BC) from the sightlines of holed stones and precession",
     "source": {
      "title": "Media.am: fact check on Carahunge's 7,500-year age claim (2019)",
      "url": "https://media.am/en/verified/2019/06/24/11928/"
@@ -1009,7 +1009,7 @@
     }
    }
   ],
-  "notes": "About 223 standing basalt stones, roughly 80 holed, around Bronze-Iron Age cists in Syunik. The observatory interpretation and early date are promoted locally (2004 government decree) but rejected in critical archaeoastronomy literature; some holes may not be prehistoric.",
+  "notes": "About 223 standing basalt stones, roughly 80 holed, around Bronze-Iron Age cists in Syunik. The observatory interpretation and early date are promoted locally (2004 government decree) but rejected in critical archaeoastronomy literature; some holes may not be prehistoric. On Herouni's date, Ruggles calls sixth-millennium claims speculative and González-García (2015) finds them untenable.",
   "lat": 39.5507,
   "lon": 46.0286,
   "coordinates_from": "Wikidata Q2479712 (P625)"
@@ -1073,7 +1073,7 @@
     "from": "10500 BC",
     "to": null,
     "proposed_by": "Robert Bauval and Graham Hancock (Orion correlation theory)",
-    "basis": "Claim that the Giza layout mirrors Orion's Belt as it appeared around 10,500 BC, so the site plan (not necessarily the masonry) encodes that epoch; disputed by Krupp and Fairall on the angles",
+    "basis": "The Giza layout mirrors Orion's Belt as it appeared around 10,500 BC, so the site plan (not necessarily the masonry) encodes that epoch",
     "source": {
      "title": "Wikipedia: Orion correlation theory",
      "url": "https://en.wikipedia.org/wiki/Orion_correlation_theory"
@@ -1152,7 +1152,7 @@
     }
    }
   ],
-  "notes": "The largest Giza pyramid, with sides within about 4 arc-minutes of the cardinal directions. Debate concerns the stellar method of alignment and its chronological implications (Spence), and the Orion correlation claim of an encoded 10,500 BC plan.",
+  "notes": "The largest Giza pyramid, with sides within about 4 arc-minutes of the cardinal directions. Debate concerns the stellar method of alignment and its chronological implications (Spence), and the Orion correlation claim of an encoded 10,500 BC plan. Krupp and Fairall dispute the angles used in the Orion correlation.",
   "lat": 29.97915,
   "lon": 31.13422,
   "coordinates_from": "Wikidata Q37200 (P625)"
@@ -1361,7 +1361,7 @@
     "from": null,
     "to": null,
     "proposed_by": "Unnamed proponents (noted by Wikipedia without attribution)",
-    "basis": "The building's depth, atypical megalithic style and unclear role led to suggestions that it is a much older structure incorporated into Seti I's temple; archaeologists generally reject this",
+    "basis": "The building's depth, atypical megalithic style and unclear role led to suggestions that it is a much older structure incorporated into Seti I's temple",
     "source": {
      "title": "Wikipedia: Osireion",
      "url": "https://en.wikipedia.org/wiki/Osireion"
@@ -1380,7 +1380,7 @@
     }
    }
   ],
-  "notes": "A sunken granite-and-sandstone cenotaph behind Seti I's temple at Abydos, often flooded by groundwater. Its plain megalithic style feeds claims of great antiquity, but construction marks tie it to Seti I.",
+  "notes": "A sunken granite-and-sandstone cenotaph behind Seti I's temple at Abydos, often flooded by groundwater. Its plain megalithic style feeds claims of great antiquity, but construction marks tie it to Seti I. Archaeologists generally reject the idea that the Osireion is much older than Seti I.",
   "lat": 26.184025,
   "lon": 31.918253,
   "coordinates_from": "Wikidata Q2033435 (P625)"

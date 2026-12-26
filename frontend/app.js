@@ -38,14 +38,25 @@ const EVIDENCE_TYPES = {
 const typeOptions = (sel) => Object.entries(EVIDENCE_TYPES).map(([k, [n, d]], i) =>
   `<option value="${k}" ${k === sel ? "selected" : ""}>Tier ${i + 1}. ${esc(n)}: ${esc(d)}</option>`).join("");
 
-const state = { claims: [], selected: null, view: null, health: null, rendered: false };
+const { readNumber, standingVerdict, withStanding, degText, earthErrText, parseRoute, pageTitle, errorText, linkHost, wikiFilePage, unreadLines } = TDHelpers;
+const state = { claims: [], selected: null, view: null, health: null };
 const isPreview = () => state.health?.mode === "preview";
 const $ = (id) => document.getElementById(id);
-const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduced = () => document.documentElement.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 const gradeVar = (g) => `var(--g-${g || "ungraded"})`;
+const textTint = (v) => `color-mix(in srgb, ${v} 60%, var(--ink))`;  // the same hue, dark or light enough to read as text
+const gradeText = (g) => (g && g !== "ungraded" ? textTint(gradeVar(g)) : "var(--ink-soft)");
 const rad = (deg) => (deg * Math.PI) / 180;
 const pt = (cx, cy, r, deg) => [cx + r * Math.cos(rad(deg)), cy + r * Math.sin(rad(deg))];
 const f = (n) => Math.round(n * 100) / 100;
+
+// Say what's wrong, tie the message to the field, and move there.
+function fieldError(field, status, message) {
+  const el = $(field), st = $(status);
+  st.innerHTML = `<span class="error">${esc(message)}</span>`;
+  el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", status); el.focus();
+  el.addEventListener("input", () => { el.removeAttribute("aria-invalid"); el.removeAttribute("aria-describedby"); st.textContent = ""; }, { once: true });
+}
 
 function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -62,14 +73,83 @@ function fmtModel(id) {
   const p = s.slice(0, i);
   return PROVIDER_NAMES[p] ? `${PROVIDER_NAMES[p]} (${s.slice(i + 1)})` : s;
 }
-async function api(path, options = {}) {
-  const res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options });
+/* ---------- Asking the server ----------
+   Every address change gets a number. A reply that arrives after you've moved on belongs to a page that's gone, so it's
+   dropped here: its promise never settles, and nothing that waited for it runs. Work that outlives a page (decoding a
+   passage while you browse claims) passes `alive`, its own test of whether anyone is still there to read the answer. */
+let navSeq = 0;
+const never = () => new Promise(() => {});
+const inFlight = new Map();
+async function api(path, options = {}, alive = null) {
+  const nav = navSeq;
+  const settled = await send(path, options).then((value) => ({ value }), (error) => ({ error }));
+  if (alive ? !alive() : nav !== navSeq) return never();
+  if (settled.error) throw settled.error;
+  return settled.value;
+}
+// A second click while the same change is still being saved joins the first request instead of filing it twice.
+function send(path, options) {
+  if (!options.method || options.method === "GET") return request(path, options);
+  const key = `${options.method} ${path} ${options.body || ""}`;
+  if (!inFlight.has(key)) inFlight.set(key, request(path, options).finally(() => { inFlight.delete(key); state.dash = null; }));
+  return inFlight.get(key);
+}
+async function request(path, options) {
+  let res;
+  try { res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options }); }
+  catch (_) { throw new Error("Truth-Decoder's backend isn't answering. Check that the app is still running, then try again."); }
+  if (state.healthLost && path !== "/api/health") loadHealth();  // it's back
   if (!res.ok) {
-    let detail = `${res.status} ${res.statusText}`;
-    try { detail = (await res.json()).detail || detail; } catch (_) { /* keep status */ }
-    throw new Error(typeof detail === "string" ? detail : JSON.stringify(detail));
+    let detail;
+    try { detail = (await res.json()).detail; } catch (_) { /* no message: the status will do */ }
+    throw new Error(errorText(detail, `${res.status} ${res.statusText}`));
   }
   return res.status === 204 ? null : res.json();
+}
+// Counts calls by name; the function it returns says whether that call is still the newest one.
+const newest = {};
+function latest(name) {
+  const mine = newest[name] = (newest[name] || 0) + 1;
+  return () => mine === newest[name];
+}
+
+/* ---------- Drawing a page ----------
+   render() starts a page: it numbers it, names it, and puts the old one out of use. paint() draws it. When the drawing
+   function has finished its first pass, land() sets the title and moves the focus and the scroll position, once per page. */
+const PAGE_NAMES = { dashboard: "The sky of claims", claims: "Claims", decode: "Decode a passage", lexicon: "Lexicon", coincidence: "Coincidence test",
+  anomalies: "Anomalies", sky: "The sky engine", sites: "The atlas", constellation: "The constellation", skills: "Skills", models: "Models", search: "Search", subject: "Subject", library: "The library" };
+const SLOW_MS = 250;
+const heading = () => document.querySelector("#view h1");
+function whenSlow(fn, ms = SLOW_MS) {
+  const nav = navSeq, t = setTimeout(() => { if (nav === navSeq) fn(); }, ms);
+  return () => clearTimeout(t);
+}
+function paint(html, focus = null) {
+  const v = $("view"), nav = navSeq, arriving = state.painted !== nav, first = state.painted === undefined;
+  $("tip").hidden = true;
+  v.innerHTML = html;
+  v.inert = false;
+  v.removeAttribute("aria-busy");
+  $("route-status").textContent = "";
+  state.painted = nav;
+  if (arriving && !first && !reduced()) v.animate([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  if (arriving) scrollTo(0, state.scrollBack || 0);
+  queueMicrotask(() => { if (nav === navSeq && (arriving || focus)) land(focus, first); });
+}
+function land(focus = null, first = false) {
+  setTitle();
+  const at = document.activeElement, target = focus && document.querySelector(focus);
+  // Someone who has clicked into the search box or the filter while the page loaded keeps their place.
+  if (at && at !== document.body && at !== state.cameFrom && at !== $("view")) return;
+  if (target) {
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: target.matches("input, textarea") ? "nearest" : "start" });
+  } else if (!first) (heading() || $("view")).focus({ preventScroll: true });
+}
+function setTitle() {
+  const route = parseRoute(location.hash);
+  document.title = pageTitle(route.view === "home" ? "" : route.view === "decode" ? PAGE_NAMES.decode
+    : (route.view === "anomalies" && route.id && document.querySelector("#view details[open] h2") || heading())?.textContent || PAGE_NAMES[route.view]);
 }
 
 /* ======================= The sky ======================= */
@@ -225,7 +305,7 @@ function orrery(data) {
       const orth = c.stance === "orthodox";
       stars += `<a href="#/claim/${encodeURIComponent(c.claim_id)}" class="star ${c.needs_review ? "review" : ""} ${orth ? "orthodox" : ""}" data-id="${esc(c.claim_id)}" aria-label="${esc(`${orth ? "Mainstream account. " : ""}${c.text} ${GRADE_NAMES[c.grade || "ungraded"]}.`)}">
         <circle class="halo" cx="${f(x)}" cy="${f(y)}" r="${f(size * 2.1)}" fill="${gradeVar(c.grade)}" style="animation-delay:${delay}s, ${tw}s"/>
-        <circle class="core" cx="${f(x)}" cy="${f(y)}" r="${f(size)}" fill="${orth ? "var(--ground)" : gradeVar(c.grade)}" style="animation-delay:${delay}s${orth ? `;stroke:${gradeVar(c.grade)}` : ""}"/></a>`;
+        <circle class="core" cx="${f(x)}" cy="${f(y)}" r="${f(size)}" fill="${orth ? "var(--ground)" : gradeVar(c.grade)}" style="animation-delay:${delay}s${orth ? `;stroke:${gradeVar(c.grade)}` : ""}"/>@hit:${c.claim_id}@</a>`;
       n++;
     });
     const [sx1, sy1] = pt(C, C, 56, a0 - 0.0001), [sx2, sy2] = pt(C, C, 368, a0);
@@ -240,6 +320,13 @@ function orrery(data) {
     const [p1x, p1y] = pt(C, C, rr, lower ? a1 - 2 : a0 + 2), [p2x, p2y] = pt(C, C, rr, lower ? a0 + 2 : a1 - 2);
     rim += `<path id="rim-${ci}" d="M${f(p1x)} ${f(p1y)} A${rr} ${rr} 0 0 ${lower ? 0 : 1} ${f(p2x)} ${f(p2y)}" fill="none"/>
       <text class="rim"><textPath href="#rim-${ci}" startOffset="50%" text-anchor="middle">${esc(name)}</textPath></text>`;
+  });
+  // A finger-sized target around each star, as large as its nearest neighbour allows.
+  const all = Object.values(pos);
+  stars = stars.replace(/@hit:([^@]+)@/g, (_, id) => {
+    const [x, y] = pos[id];
+    const gap = Math.min(...all.map(([a, b]) => Math.hypot(a - x, b - y) || Infinity));
+    return `<circle class="hit" cx="${f(x)}" cy="${f(y)}" r="${f(Math.min(32, gap / 2))}"/>`;
   });
   const rings = [["established", "Established"], ["plausible_contested", "Contested"], ["speculative", "Speculative"], ["unsupported", "Unsupported"],
     ["contradicted", "Contradicted"], ["fabricated_provenance", "Fabricated source"], ["untestable", "Untestable"]]
@@ -269,7 +356,7 @@ function bindTips(root) {
   const show = (el, x, y) => {
     const c = byId[el.dataset.id];
     if (!c) return;
-    tip.innerHTML = `${c.stance === "orthodox" ? `<span class="small muted">Mainstream account</span>` : ""}<strong>${esc(c.text)}</strong><span style="color:${gradeVar(c.grade)}">${esc(GRADE_NAMES[c.grade || "ungraded"])}</span>${c.confidence != null ? `, confidence ${c.confidence.toFixed(2)}` : ""}${c.needs_review ? ". Needs review." : ""}`;
+    tip.innerHTML = `${c.stance === "orthodox" ? `<span class="small muted">Mainstream account</span>` : ""}<strong>${esc(c.text)}</strong><span style="color:${gradeText(c.grade)}">${esc(GRADE_NAMES[c.grade || "ungraded"])}</span>${c.confidence != null ? `, confidence ${c.confidence.toFixed(2)}` : ""}${c.needs_review ? ". Needs review." : ""}`;
     tip.hidden = false;
     const r = tip.getBoundingClientRect();
     tip.style.left = `${Math.min(innerWidth - r.width - 12, Math.max(12, x + 14))}px`;
@@ -294,12 +381,13 @@ function rivalSide(c, side) {
   return `<a class="side ${side}" href="#/claim/${encodeURIComponent(c.claim_id)}">
     <span class="side-lbl">${side === "orthodox" ? "Mainstream account" : "Alternative account"}</span>
     ${dial(c.grade, c.confidence, { compact: true })}
-    <span class="side-grade" style="color:${gradeVar(c.grade)}">${esc(GRADE_NAMES[c.grade || "ungraded"])}${c.confidence != null ? `<span class="muted">, confidence ${c.confidence.toFixed(2)}</span>` : ""}</span>
+    <span class="side-grade" style="color:${gradeText(c.grade)}">${esc(GRADE_NAMES[c.grade || "ungraded"])}${c.confidence != null ? `<span class="muted">, confidence ${c.confidence.toFixed(2)}</span>` : ""}</span>
     <span class="side-text">${esc(c.text)}</span></a>`;
 }
 function duel(row) {
   const a = RANK[row.alternative.grade || "ungraded"], o = RANK[row.orthodox.grade || "ungraded"];
-  const lead = a > o ? "On the evidence so far, the alternative account grades higher."
+  const lead = !row.alternative.grade || !row.orthodox.grade ? "These two can't be compared until both are graded."
+    : a > o ? "On the evidence so far, the alternative account grades higher."
     : o > a ? "On the evidence so far, the mainstream account grades higher." : "On the evidence so far, the two accounts grade the same.";
   return `<li class="duel frame"><h3>${esc(row.topic)}</h3>
     <div class="sides">${rivalSide(row.alternative, "alternative")}<span class="vs" aria-hidden="true">against</span>${rivalSide(row.orthodox, "orthodox")}</div>
@@ -308,8 +396,11 @@ function duel(row) {
 const duels = (rows) => rows.length ? `<ul class="duels">${rows.map(duel).join("")}</ul>` : `<p class="empty">No rival accounts on file yet.</p>`;
 
 async function getDashboard(force = false) {
-  if (!state.dash || force) state.dash = await api("/api/dashboard");
-  return state.dash;
+  if (state.dash && !force) return state.dash;
+  const d = await api("/api/dashboard");
+  d.claims = (d.claims || []).map(withStanding);
+  for (const r of d.head_to_head || []) { r.alternative = withStanding(r.alternative); r.orthodox = withStanding(r.orthodox); }
+  return (state.dash = d);
 }
 
 /* ======================= Views ======================= */
@@ -319,7 +410,7 @@ async function viewHome() {
   const want = ["Age of the Sphinx", "Cause of the Younger Dryas", "Predynastic stone vessels", "Ganzfeld results"];
   const homeDuels = want.map((t) => h2h.find((r) => r.topic === t)).filter(Boolean);
   const shown = homeDuels.length === want.length ? homeDuels : h2h.slice(0, 4);
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <section class="hero">
       <div>
         <h1 class="display" tabindex="-1">Put the hidden history and the official story on the same scale.</h1>
@@ -359,7 +450,7 @@ async function viewHome() {
       ${pigmentBand(d.grade_counts, d.totals.claims)}
     </section>
   </div>
-  <footer class="foot">Verdicts are only as good as the evidence on file, and any of them can change when new evidence arrives. Sources marked "Detail to verify" still need checking against their originals.</footer>`;
+  <footer class="foot">Verdicts are only as good as the evidence on file, and any of them can change when new evidence arrives. Sources marked "Detail to verify" still need checking against their originals.</footer>`);
 }
 
 async function viewDashboard() {
@@ -377,7 +468,7 @@ async function viewDashboard() {
   const review = d.claims.filter((c) => c.needs_review);
   const legend = ["documented", "plausible_contested", "speculative", "unsupported", "contradicted", "fabricated_provenance", "untestable"]
     .map((g) => `<li><span class="swatch" style="background:${gradeVar(g)}"></span>${g === "documented" ? "Documented or established" : GRADE_NAMES[g]}</li>`).join("");
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">The sky of claims</h1>
     <p class="lede">Each star is a claim, grouped by topic around the circle. The nearer a star sits to the centre, the stronger its evidence. Hollow stars are mainstream accounts; dashed lines join them to the alternative claims they compete with. Gold lines join claims that depend on each other. Select a star to open it.</p>
     <div class="dash">
@@ -407,10 +498,9 @@ async function viewDashboard() {
       <h2 class="section-title" id="rivals-h" tabindex="-1">Head to head</h2>
       <p class="muted" style="max-width:68ch">Every contest between an alternative account and the mainstream one, graded by the same rules from the same evidence.</p>
       ${duels(d.head_to_head || [])}
-    </section></div>`;
+    </section></div>`, parseRoute(location.hash).id === "rivals" ? "#rivals-h" : null);
   bindTips($("view"));
   $("verify-btn")?.addEventListener("click", runVerify);
-  if (parseRoute().id === "rivals") setTimeout(() => { $("rivals")?.scrollIntoView({ block: "start" }); $("rivals-h")?.focus({ preventScroll: true }); }, 80);
 }
 
 async function runVerify() {
@@ -422,7 +512,6 @@ async function runVerify() {
     const flagged = r.items.filter((i) => ["mismatched", "retracted", "suggested", "error"].includes(i.result));
     out.innerHTML = `<p style="margin:10px 0 6px">${r.snapshot_note ? esc(r.snapshot_note) + " " : ""}Checked ${r.checked}: ${r.confirmed} confirmed, ${r.mismatched} pointing to the wrong work, ${r.retracted} retracted, ${r.suggested} with a suggested DOI, ${r.not_found} not found, ${r.skipped} not indexed.${r.stopped_early ? ` Stopped early: ${esc(r.stopped_early)}` : ""}</p>
       ${flagged.length ? `<ul class="review-list">${flagged.map((i) => `<li><strong>${esc(i.title || i.source_id)}</strong>: ${esc(i.note)}</li>`).join("")}</ul>` : ""}`;
-    state.dash = null;
   } catch (err) {
     out.innerHTML = `<span class="error">${esc(err.message)}</span>`;
   } finally {
@@ -445,10 +534,10 @@ function renderRail() {
   const clusters = Object.keys(groups).sort((a, b) => (a === "Your claims" ? -1 : b === "Your claims" ? 1 : a.localeCompare(b)));
   list.innerHTML = clusters.length ? clusters.map((name) => `<p class="cluster">${esc(name)}</p>
     ${groups[name].map((c) => {
-      const v = c.latest || {};
+      const v = { ...standingVerdict(c.latest, c.last_graded).verdict, needs_review: c.latest?.needs_review };
       return `<button class="claim-link" data-id="${esc(c.claim_id)}" aria-current="${c.claim_id === state.selected}">
-        <span class="pip ${c.stance === "orthodox" ? "hollow" : ""}" style="background:${c.stance === "orthodox" ? "transparent" : gradeVar(v.grade)};color:${gradeVar(v.grade)}" title="${esc(GRADE_NAMES[v.grade] || "Not graded")}"></span>
-        <span>${c.stance === "orthodox" ? `<span class="stance-tag">Mainstream account</span>` : ""}<span class="text">${esc(c.text)}</span>${v.needs_review ? `<span class="flagged">Needs review</span>` : ""}</span></button>`;
+        <span class="pip ${c.stance === "orthodox" ? "hollow" : ""}" style="background:${c.stance === "orthodox" ? "transparent" : gradeVar(v.grade)};color:${gradeVar(v.grade)}" aria-hidden="true"></span>
+        <span>${c.stance === "orthodox" ? `<span class="stance-tag">Mainstream account</span>` : ""}<span class="text">${esc(c.text)}</span><span class="rail-grade">${esc(GRADE_NAMES[v.grade] || "Not graded")}</span>${v.needs_review ? `<span class="flagged">Needs review</span>` : ""}</span></button>`;
     }).join("")}`).join("") : `<p class="empty" style="padding:0 16px">No claims match.</p>`;
 }
 
@@ -473,7 +562,7 @@ const sentences = (items, labels) => (items || []).map((r) =>
   `<p>${esc(r.sentence)}${(r.cites || []).map((c) => `<button class="cite" data-cite="${esc(c)}">${esc(labels[c] || c)}</button>`).join("")}</p>`).join("");
 
 function renderDetail(d) {
-  const v = d.latest || {};
+  const { verdict: v, passed } = standingVerdict(d.latest, d.last_graded);
   const c = d.claim;
   const labels = {};
   for (const e of [...d.evidence, ...(d.related || [])]) labels[e.evidence_id] = sourceLabel(e);
@@ -483,18 +572,21 @@ function renderDetail(d) {
   const goldNote = d.gold && !isGold && d.gold.grade
     ? ` Hand-graded verdict: ${esc(GRADE_NAMES[d.gold.grade])}${d.gold.grade !== v.grade ? ", which differs from the latest run" : ""}.` : "";
   const heuristic = (v.judged_by || "").startsWith("fake:") ? " Offline heuristic, not a model judgement." : "";
-  const judgedBy = isGold ? "Hand-graded in the gold set." : (v.judged_by || "").startsWith("jury:")
-    ? `Judged by a jury of ${v.jury?.length || 0}, version ${v.version}.`
+  const judgedBy = isGold ? "Graded by hand from the evidence on file." : (v.judged_by || "").startsWith("jury:")
+    ? `Judged by a jury of ${(v.jury || []).filter((r) => r.valid !== false).length}, version ${v.version}.`
     : `Judged by ${esc(fmtModel(v.judged_by) || "nobody yet")}, version ${v.version ?? "none"}.${heuristic}`;
   const provenance = (d.provenance || []).map((p) => ` Derived from ${esc(p.title)}${p.provenance_status === "fabricated" ? ", a source whose claimed origin is false" : ""}.`).join("");
   const disamb = (d.disambiguation || []).map((n) => ` ${esc(n.note)}`).join("");
   const preview = state.health?.mode === "preview";
-  const status = v.status === "needs_evidence" ? `<span class="flag">No evidence yet. Add sources before grading.</span>` : v.needs_review ? `<span class="flag">Needs review</span>` : "";
+  const failed = "The last answer failed its checks, so it was not used.";
+  const status = passed ? `<span class="flag">${passed.status === "needs_review" ? failed : "The last run had no evidence to weigh."} This is the verdict before it.</span>`
+    : v.status === "needs_review" && !v.grade ? `<span class="flag">${failed}</span>`
+    : v.status === "needs_evidence" ? `<span class="flag">Nothing on file supports or opposes it yet. That is not a verdict against it. Add sources, then grade it.</span>` : v.needs_review ? `<span class="flag">Needs review</span>` : "";
 
   $("detail").innerHTML = `
     <div class="claim-meta">${STANCE_NAMES[c.stance] ? `<span class="stance-tag ${esc(c.stance)}">${esc(STANCE_NAMES[c.stance])}</span>` : ""}<span>${esc(TYPE_NAMES[c.claim_type] || c.claim_type)}</span>${c.originator ? `<span>Raised by ${esc(c.originator)}</span>` : ""}${c.origin_ref ? `<span>${esc(c.origin_ref)}</span>` : ""}</div>
     <h1 class="statement" id="claim-heading" tabindex="-1">${esc(c.text)}</h1>
-    <div class="verdict" style="--grade-color:${gradeVar(v.grade)}">
+    <div class="verdict" style="--grade-color:${gradeText(v.grade)}">
       <div>${dial(v.grade, v.confidence)}</div>
       <div class="dial-readout"><span class="grade-name">${esc(v.grade ? GRADE_NAMES[v.grade] : "Not graded")}</span>
         ${v.confidence != null ? `<span class="confidence">Confidence ${v.confidence.toFixed(2)}, shown by the inner gold arc</span>` : ""}${status}</div>
@@ -504,34 +596,37 @@ function renderDetail(d) {
       <a class="btn ghost" href="/api/claims/${encodeURIComponent(c.claim_id)}/dossier.md" download>Export dossier</a><span id="rerun-status" role="status"></span></div>`}
     ${d.rivals?.length ? `<section class="block rival-block"><h2>${c.stance === "orthodox" ? "The alternative account" : "The rival account"}</h2>
       <p class="small muted" style="margin:0 0 10px">${c.stance === "orthodox" ? "The alternative answer to the same question, graded by the same rules." : "The mainstream answer to the same question, graded by the same rules. Being orthodox earns it no credit."}</p>
-      <ul class="rival-list">${d.rivals.map((r) => `<li><a href="#/claim/${encodeURIComponent(r.claim_id)}">${dial(r.grade, r.confidence, { compact: true })}
-        <span><span class="side-grade" style="color:${gradeVar(r.grade)}">${esc(GRADE_NAMES[r.grade || "ungraded"])}${r.confidence != null ? `<span class="muted">, confidence ${r.confidence.toFixed(2)}</span>` : ""}</span>
+      <ul class="rival-list">${d.rivals.map(withStanding).map((r) => `<li><a href="#/claim/${encodeURIComponent(r.claim_id)}">${dial(r.grade, r.confidence, { compact: true })}
+        <span><span class="side-grade" style="color:${gradeText(r.grade)}">${esc(GRADE_NAMES[r.grade || "ungraded"])}${r.confidence != null ? `<span class="muted">, confidence ${r.confidence.toFixed(2)}</span>` : ""}</span>
         <span class="side-text">${esc(r.text)}</span></span></a></li>`).join("")}</ul></section>` : ""}
     ${v.rationale?.length ? `<section class="block rationale"><h2>Why this verdict</h2>${sentences(v.rationale, labels)}</section>` : ""}
+    ${passed?.status === "needs_review" && passed.notes?.length ? `<section class="block notes"><h2>Why the last answer was not used</h2><ul>${passed.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>` : ""}
     ${v.notes?.length ? `<section class="block notes"><ul>${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>` : ""}
     ${v.jury?.length ? `<section class="block"><h2>How the jury voted</h2><ul class="jury">${v.jury.map((r) =>
-      `<li><span class="swatch" style="background:${gradeVar(r.grade)}"></span><span>${esc(fmtModel(r.juror))}</span><strong style="color:${gradeVar(r.grade)}">${esc(r.valid ? GRADE_NAMES[r.grade] || r.grade : "No usable verdict")}</strong></li>`).join("")}</ul></section>` : ""}
+      `<li><span class="swatch" style="background:${gradeVar(r.grade)}"></span><span>${esc(fmtModel(r.juror))}</span><strong style="color:${gradeText(r.grade)}">${esc(r.valid ? GRADE_NAMES[r.grade] || r.grade : "No vote")}</strong>${!r.valid && r.error ? `<span class="small muted jury-why">${esc(r.error)}</span>` : ""}</li>`).join("")}</ul></section>` : ""}
     ${c.claim_type === "metaphysical" ? "" : gatherPanel()}
     ${c.claim_type === "metaphysical" ? "" : `<div class="ledger">
       <section class="for"><h3>For</h3>${evidenceList(byStance("supports"), "No supporting evidence on file.")}</section>
       <section class="against"><h3>Against</h3>${evidenceList(byStance("refutes"), "No refuting evidence on file.")}</section></div>`}
     ${other.length ? `<section class="extra block"><h3>Qualifies or gives context</h3>${evidenceList(other, "")}</section>` : ""}
-    ${d.related?.length ? `<section class="extra block"><h3>Cited evidence filed under other claims</h3>${evidenceList(d.related, "")}</section>` : ""}
+    ${d.related?.length ? `<section class="extra block"><h3>Related evidence</h3>${evidenceList(d.related, "")}</section>` : ""}
     ${v.advocate?.length || v.critic?.length ? `<details class="arguments"><summary>Read the advocate and critic</summary><div class="arg-cols">
         <div><h3>Advocate</h3>${sentences(v.advocate, labels) || `<p class="empty">No case made.</p>`}</div>
         <div><h3>Critic</h3>${sentences(v.critic, labels) || `<p class="empty">No case made.</p>`}</div></div></details>` : ""}
     ${v.would_change_if ? `<section class="block"><h2>What would change this verdict</h2><p>${esc(v.would_change_if)}</p></section>` : ""}
     ${d.anomalies?.length ? `<section class="block"><h2>On the anomaly ledger</h2><ul class="a-claims">${d.anomalies.map((a) => `<li>${statusChip(a.status)} <a href="#/anomalies/${encodeURIComponent(a.anomaly_id)}">${esc(a.title)}</a></li>`).join("")}</ul></section>` : ""}
     ${d.analyses?.length ? `<section class="block" style="max-width:none"><h2>Analyses filed by skills</h2><p class="small muted" style="margin:0 0 8px">Context from agent skills. They don't change the verdict; only evidence does.</p>${d.analyses.map(analysisBlock).join("")}</section>` : ""}
+    <section class="block wide-block" id="in-library" hidden></section>
     ${v.open_questions?.length ? `<section class="block"><h2>Open questions</h2><ul>${v.open_questions.map((q) => `<li>${esc(q)}</li>`).join("")}</ul></section>` : ""}
     ${d.dependencies?.length ? `<section class="block"><h2>Depends on</h2><ul>${d.dependencies.map((x) =>
-      `<li><a href="#/claim/${encodeURIComponent(x.claim_id)}">${esc(x.text)}</a> <span class="small" style="color:${gradeVar(x.grade)}">${esc(GRADE_NAMES[x.grade] || "Not graded")}</span></li>`).join("")}</ul></section>` : ""}
+      `<li><a href="#/claim/${encodeURIComponent(x.claim_id)}">${esc(x.text)}</a> <span class="small" style="color:${gradeText(x.grade)}">${esc(GRADE_NAMES[x.grade] || "Not graded")}</span></li>`).join("")}</ul></section>` : ""}
     ${d.dependents?.length ? `<section class="block"><h2>Claims that rely on this one</h2><ul>${d.dependents.map((x) =>
       `<li><a href="#/claim/${encodeURIComponent(x.claim_id)}">${esc(x.text)}</a></li>`).join("")}</ul></section>` : ""}
     ${d.history?.length > 1 ? `<section class="history"><h2 class="section-title" style="font-size:1.2rem">Verdict history</h2><table><tbody>${d.history.map((h) =>
       `<tr><td>v${h.version}</td><td>${esc(GRADE_NAMES[h.grade] || "Not graded")}</td><td>${h.confidence == null ? "" : h.confidence.toFixed(2)}</td><td>${esc(fmtModel(h.judged_by))}</td></tr>`).join("")}</tbody></table></section>` : ""}`;
   $("rerun")?.addEventListener("click", rerun);
   bindGather();
+  moreInLibrary([c.claim_id, ...(d.rivals || []).map((r) => r.claim_id)]);
 }
 
 /* ---------- Gather evidence ---------- */
@@ -566,7 +661,6 @@ function gatherPanel() {
 async function addEvidence(payload, statusEl) {
   try {
     const r = await api(`/api/claims/${encodeURIComponent(state.selected)}/evidence`, { method: "POST", body: JSON.stringify(payload) });
-    state.dash = null;
     await selectClaim(state.selected);
     const st = $("gather-status") || statusEl;
     $("gather")?.setAttribute("open", "");
@@ -585,8 +679,9 @@ function bindGather() {
   if (isPreview()) { bindGatherButtons(); return; }
   $("ev-add").addEventListener("click", () => {
     const v = (id) => $(id).value.trim();
-    if (v("ev-title").length < 3) { $("ev-status").textContent = "Give the source a title."; return; }
-    if (v("ev-summary").length < 10) { $("ev-status").textContent = "Write a sentence on what the source shows."; return; }
+    if (v("ev-title").length < 3) { fieldError("ev-title", "ev-status", "Give the source a title."); return; }
+    if (v("ev-year") && !/^-?\d{1,4}$/.test(v("ev-year"))) { fieldError("ev-year", "ev-status", "Write the year as a number, like 1991."); return; }
+    if (v("ev-summary").length < 10) { fieldError("ev-summary", "ev-status", "Write a sentence on what the source shows."); return; }
     addEvidence({
       source: { title: v("ev-title"), authors: v("ev-authors") ? v("ev-authors").split(",").map((a) => a.trim()) : [],
         year: v("ev-year") ? Number(v("ev-year")) : null, doi: v("ev-doi") || null, url: v("ev-url") || null,
@@ -617,7 +712,7 @@ async function runFinder(path, method, message, heading = "") {
     const r = await api(path, { method });
     state.cands = r.candidates || [];
     const searched = r.queries ? `Searched for ${r.queries.map((q) => `"${esc(q.query)}" (${AIM_NAMES[q.aim] || "for"})`).join(", ")}. ` : "";
-    st.textContent = "";
+    st.textContent = `${state.cands.length} result${state.cands.length === 1 ? "" : "s"} below.`;
     const via = (r.service ? ` Found through ${esc(r.service)}.` : "") + (r.notes?.length ? ` ${r.notes.map(esc).join(" ")}` : "");
     const how = isPreview() ? ` ${esc(r.snapshot_note || "")}` : " Assess a result before adding it; nothing is filed until you choose.";
     $("candidates").innerHTML = `<p class="small muted" style="margin:12px 0 0">${heading ? `<strong>${esc(heading)}</strong> ` : ""}${searched}${state.cands.length} result${state.cands.length === 1 ? "" : "s"}.${via}${how}</p>
@@ -672,19 +767,31 @@ function addCandidate(i) {
 }
 
 async function selectClaim(id) {
+  const box = $("detail"), again = box.dataset.claim === id;
   state.selected = id;
   renderRail();
+  box.inert = !again;  // the claim on screen isn't the one chosen any more: nothing in it can be pressed
+  const arrived = again ? () => {} : whenSlow(() => { delete box.dataset.claim; box.innerHTML = `<p class="muted">Loading.</p>`; $("route-status").textContent = "Loading."; });
   try {
-    renderDetail(await api(`/api/claims/${encodeURIComponent(id)}`));
+    const d = await api(`/api/claims/${encodeURIComponent(id)}`);
+    const row = state.claims.find((c) => c.claim_id === id);
+    if (row && d.latest && row.latest?.version !== d.latest.version) { row.latest = d.latest; row.last_graded = d.last_graded; renderRail(); }
+    renderDetail(d);
+    box.dataset.claim = id;
   } catch (err) {
-    $("detail").innerHTML = `<p class="error">${esc(err.message)}</p>`;
+    state.selected = null;
+    delete box.dataset.claim;
+    box.innerHTML = `<h1 class="statement" id="claim-heading" tabindex="-1">Can't open this claim</h1><p class="error">${esc(err.message)}</p>`;
   }
+  arrived();
+  box.inert = false;
+  $("route-status").textContent = "";
 }
 
 async function viewClaims(id, { openDecoder = false } = {}) {
   state.claims = await api("/api/claims");
-  const target = id || state.selected || state.claims[0]?.claim_id;
-  $("view").innerHTML = `<div class="layout">
+  const target = id || state.selected || state.claims[0]?.claim_id, first = state.painted === undefined;
+  paint(`<div class="layout">
     <nav class="rail" aria-label="Claims">
       <label class="visually-hidden" for="filter">Filter claims</label>
       <input id="filter" type="search" placeholder="Filter claims" autocomplete="off">
@@ -698,13 +805,18 @@ async function viewClaims(id, { openDecoder = false } = {}) {
         <div class="decoder-actions"><button class="btn solid" id="decode-btn">Decode claims</button><span id="decode-status" role="status"></span></div>
         <ol id="decode-results" class="decode-results"></ol>
       </details>
-      <article id="detail" aria-live="polite"></article>
-    </div></div>`;
+      <article id="detail"></article>
+    </div></div>`, openDecoder ? "#decode-text" : null);
+  if (openDecoder && state.decodeText) { $("decode-text").value = state.decodeText; state.decodeText = null; }
   $("filter").addEventListener("input", renderRail);
   $("decode-btn").addEventListener("click", decode);
   $("decode-text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) decode(); });
-  if (target) await selectClaim(target);
-  if (openDecoder) setTimeout(() => $("decode-text")?.focus(), 50);
+  if (!target) return;
+  await selectClaim(target);
+  if (openDecoder) { setTitle(); return; }
+  land(null, first);
+  // On a phone the list and the decoder come first; someone who asked for one claim starts at that claim.
+  if (id && !state.scrollBack && matchMedia("(max-width: 820px)").matches) $("detail").scrollIntoView({ block: "start" });
 }
 
 async function rerun() {
@@ -714,7 +826,6 @@ async function rerun() {
   try {
     await api(`/api/adjudicate/${encodeURIComponent(state.selected)}`, { method: "POST" });
     state.claims = await api("/api/claims");
-    state.dash = null;
     await selectClaim(state.selected);
   } catch (err) {
     $("rerun-status").innerHTML = `<span class="error">${esc(err.message)}</span>`;
@@ -725,17 +836,18 @@ async function rerun() {
 async function decode() {
   const text = $("decode-text").value.trim();
   const btn = $("decode-btn");
-  if (text.length < 8) { $("decode-status").textContent = "Paste at least a sentence to decode."; return; }
+  const here = () => btn.isConnected;  // the decoder stays put while you move between claims
+  if (text.length < 8) { fieldError("decode-text", "decode-status", "Paste at least a sentence to decode."); return; }
   btn.disabled = true;
   $("decode-results").innerHTML = "";
   $("decode-status").textContent = state.health?.mode === "fake" ? "Splitting claims with the offline heuristic." : "Splitting claims and grading new ones. This can take a few minutes.";
   try {
-    const { claims } = await api("/api/decode", { method: "POST", body: JSON.stringify({ text }) });
+    const { claims } = await api("/api/decode", { method: "POST", body: JSON.stringify({ text }) }, here);
     $("decode-status").textContent = claims.length ? `Found ${claims.length} claim${claims.length === 1 ? "" : "s"}.` : "No checkable claims found in that text.";
     $("decode-results").innerHTML = claims.map((c) => `<li><a href="#/claim/${encodeURIComponent(c.claim_id)}">${esc(c.text)}</a>
-      <span class="small muted">${esc(GRADE_NAMES[c.verdict?.grade] || "Not graded")}${c.matched ? ", matched a claim already on file" : ", new claim"}</span></li>`).join("");
-    state.claims = await api("/api/claims");
-    state.dash = null;
+      <span class="small muted">${c.error ? `Not graded: ${esc(String(c.error).replace(/\.$/, ""))}.${c.verdict?.grade ? ` The verdict on file stays: ${esc(GRADE_NAMES[c.verdict.grade])}.` : ""}` : `${esc(GRADE_NAMES[c.verdict?.grade] || "Not graded")}${c.matched ? ", matched a claim already on file" : ", new claim"}`}</span>${c.similar_to ? `
+      <p class="small muted">Close to a claim on file: <a href="#/claim/${encodeURIComponent(c.similar_to.claim_id)}">${esc(c.similar_to.text.replace(/\.$/, ""))}</a>. It may say something different, so it has its own verdict.</p>` : ""}</li>`).join("");
+    state.claims = await api("/api/claims", {}, here);
     renderRail();
   } catch (err) {
     $("decode-status").innerHTML = `<span class="error">${esc(err.message)}</span>`;
@@ -754,7 +866,7 @@ function fitArc(fit) {
 }
 async function viewLexicon() {
   const rows = await api("/api/lexicon");
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">Esoteric terms and their modern counterparts</h1>
     <p class="lede">Each pairing is scored for fit, from 0 (no real correspondence) to 1 (the same idea). None is treated as identical, and the risk of overstating the link is shown beside it.</p>
     <ul class="lexicon">${rows.map((r) => `<li>${fitArc(r.fit)}
@@ -762,7 +874,7 @@ async function viewLexicon() {
       <span class="mod">compared with ${esc(r.modern)}</span>
       <span class="facts"><span>Real science: ${esc(r.is_real_science)}</span><span>${r.edge_type === "OPERATIONALIZED_AS" ? "Testable proxy" : "Analogy only"}</span>
         <span class="risk-${esc(r.overstatement_risk)}">Overstatement risk: ${esc(r.overstatement_risk)}</span></span>
-      <p class="note">${esc(r.note)}</p></li>`).join("")}</ul></div>`;
+      <p class="note">${esc(r.note)}</p></li>`).join("")}</ul></div>`);
 }
 
 /* ---------- Models ---------- */
@@ -788,29 +900,29 @@ function renderModels(s, message = "") {
   }).join("");
   const keyList = Object.entries(s.providers).filter(([, p]) => p.key_env).map(([k, p]) =>
     `<li><strong>${esc(p.label)}:</strong> ${s.keys[k] ? "key found." : `no key. Add <code>${esc(p.key_env)}</code> to backend/.env, then reopen this screen.`}</li>`).join("");
-  $("view").innerHTML = `<div class="page" style="max-width:980px">
+  paint(`<div class="page" style="max-width:980px">
     <h1 class="title" tabindex="-1" style="margin-top:26px">Choose which models grade claims</h1>
-    <p class="lede">Claim text and evidence summaries are sent to the providers you choose. Cloud providers bill per token: each new claim takes three model calls, and a full gold-set check takes about 80.</p>
+    <p class="lede">Claim text and evidence summaries are sent to the providers you choose. Cloud providers bill per token: each new claim takes three model calls, and re-checking the built-in set of hand-graded claims takes about 96.</p>
     ${s.note ? `<p class="flag" style="margin-top:16px">${esc(s.note)}</p>` : ""}
     ${!s.editable && !s.note ? `<p class="flag" style="margin-top:16px">Offline test mode is on. Set TD_LLM_MODE=live in backend/.env and restart to choose models.</p>` : ""}
     ${s.warnings?.length ? `<ul class="warnings">${s.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
     <section class="block" style="max-width:none;margin-top:26px"><h2>Line-ups</h2><div class="presets">${presets}</div>
-      ${s.editable ? `<button class="btn solid" id="use-preset">Use this line-up</button>` : ""}</section>
+      ${s.editable ? `<div class="decoder-actions"><button class="btn solid" id="use-preset">Use this line-up</button><span id="preset-status" role="status"></span></div>` : ""}</section>
     <section class="block" style="max-width:none"><h2>Each role</h2><table class="roles"><tbody>
       ${Object.entries(ROLE_INFO).map(([r, [label, purpose]]) => roleRow(r, label, purpose, s.roles[r])).join("")}
       ${roleRow("embed", "Embeddings", "Finds related evidence and matches claims already on file. Changing it re-indexes everything on the next run.", s.embed, true)}
       </tbody></table>
       ${s.editable ? `<div class="decoder-actions"><button class="btn ghost" id="save-models">Save models</button><span id="models-status" role="status">${esc(message)}</span></div>` : ""}</section>
     ${juryBlock(s)}
-    ${s.preview ? "" : `<section class="block"><h2>API keys</h2><ul>${keyList}</ul></section>`}</div>`;
+    ${s.preview ? "" : `<section class="block"><h2>API keys</h2><ul>${keyList}</ul></section>`}</div>`);
   $("save-jury")?.addEventListener("click", async () => {
     const jurors = [0, 1, 2].map((i) => ({ provider: $(`jp-${i}`).value, model: $(`jm-${i}`).value.trim() })).filter((x) => x.model);
-    await saveModels({ jury: { enabled: $("jury-on").checked, jurors } }, $("jury-on").checked ? "Jury switched on." : "Jury switched off.");
+    await saveModels({ jury: { enabled: $("jury-on").checked, jurors } }, $("jury-on").checked ? "Jury switched on." : "Jury switched off.", "jury-status", "save-jury");
   });
   $("use-preset")?.addEventListener("click", async () => {
     const choice = document.querySelector('input[name="preset"]:checked');
-    if (!choice) { $("models-status").textContent = "Pick a line-up first."; return; }
-    await saveModels({ preset: choice.value }, `Switched to ${s.presets[choice.value].label}.`);
+    if (!choice) { $("preset-status").textContent = "Pick a line-up first."; return; }
+    await saveModels({ preset: choice.value }, `Switched to ${s.presets[choice.value].label}.`, "preset-status", "use-preset");
   });
   $("save-models")?.addEventListener("click", async () => {
     const roles = {};
@@ -832,18 +944,19 @@ function juryBlock(s) {
     <p class="muted" style="max-width:68ch">Instead of one judge, each juror grades the claim independently. The final grade is the lower median of their votes, and a split jury sends the claim to review. Judges from different model families share fewer blind spots. Each juror adds one model call per claim.</p>
     <label class="check"><input type="checkbox" id="jury-on" ${jury.enabled ? "checked" : ""} ${s.editable ? "" : "disabled"}> Use a jury</label>
     <table class="roles"><tbody>${rows}</tbody></table>
-    ${s.editable ? `<div class="decoder-actions"><button class="btn ghost" id="save-jury">Save jury</button></div>` : ""}</section>`;
+    ${s.editable ? `<div class="decoder-actions"><button class="btn ghost" id="save-jury">Save jury</button><span id="jury-status" role="status"></span></div>` : ""}</section>`;
 }
 
-async function saveModels(body, okText) {
+async function saveModels(body, okText, statusId = "models-status", buttonId = "save-models") {
   try {
     const s = await api("/api/models", { method: "PUT", body: JSON.stringify(body) });
     state.health = await api("/api/health");
-    state.dash = null;
     setModeLine();
-    renderModels(s, okText);
+    renderModels(s);
+    $(buttonId)?.focus({ preventScroll: true });
+    setTimeout(() => { if ($(statusId)) $(statusId).textContent = okText; }, 50);
   } catch (err) {
-    const st = $("models-status");
+    const st = $(statusId);
     if (st) st.innerHTML = `<span class="error">${esc(err.message)}</span>`;
   }
 }
@@ -883,7 +996,7 @@ async function viewCoincidence() {
   state.coinTargets = ALL_TARGETS;
   const nDefault = TDCoincidence.DEFAULT_TARGETS.length;
   const consts = ALL_TARGETS.map((c, i) => `${i === nDefault ? `<p class="small muted" style="margin:8px 0 2px">Precessional numbers (allow moving the decimal point to catch 4,320 or 432,000)</p>` : ""}<label class="check small"><input type="checkbox" class="ct" data-i="${i}" ${i < nDefault ? "checked" : ""}> ${esc(c.name)}</label>`).join("");
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">Coincidence test</h1>
     <p class="lede">Claims that a monument or text "encodes" pi, the golden ratio or other constants rest on numerical matches. With enough numbers and enough ways to combine them, matches turn up by chance. This test counts the matches in your numbers, then repeats the search on thousands of random sets of numbers of similar size to see how often chance does as well.</p>
     <div class="coin">
@@ -904,12 +1017,12 @@ async function viewCoincidence() {
         <label class="check small"><input type="checkbox" id="coin-shift"> Allow moving the decimal point</label>
         <div class="decoder-actions"><button class="btn solid" id="coin-run">Run the test</button><span id="coin-status" role="status"></span></div>
       </section>
-      <section class="frame coin-out" id="coin-out" aria-live="polite"><p class="empty">Results appear here.</p></section>
+      <section class="frame coin-out" id="coin-out"><p class="empty">Results appear here.</p></section>
     </div>
     <section class="block" style="margin-top:34px"><h2>Reading the result</h2><ul>
       <li>Choose the constants, the tolerance and the rules before you look at the numbers. Picking them afterwards finds matches that aren't there.</li>
       <li>A result that's unlikely to be chance doesn't show hidden knowledge. A simple design rule can produce several matches at once; try the seked example to see one that explains the pyramid's pi.</li>
-      <li>The model assumes the alternative was "any numbers of similar size". If the real alternative is narrower, chance matches are more likely than shown.</li></ul></section></div>`;
+      <li>The model assumes the alternative was "any numbers of similar size". If the real alternative is narrower, chance matches are more likely than shown.</li></ul></section></div>`);
   document.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => {
     const e = COIN_EXAMPLES[b.dataset.example];
     $("coin-text").value = e.text;
@@ -918,31 +1031,53 @@ async function viewCoincidence() {
   $("coin-run").addEventListener("click", runCoincidence);
 }
 
-function runCoincidence() {
-  const out = $("coin-out");
+// The sums run in a worker so the page stays usable; leaving the page or starting again stops them.
+let coinWorker = null;
+function stopCoincidence() { coinWorker?.terminate(); coinWorker = null; }
+function analyzeCoincidence(opts) {
+  stopCoincidence();
+  return new Promise((resolve, reject) => {
+    let w;
+    try { w = coinWorker = new Worker("coincidence-worker.js"); } catch (_) { /* no workers here: do it on the page */ }
+    const here = () => { try { resolve(TDCoincidence.analyze(opts)); } catch (err) { reject(err); } };
+    if (!w) { setTimeout(here, 30); return; }
+    w.onmessage = (e) => { if (w === coinWorker) stopCoincidence(); if (e.data.error) reject(new Error(e.data.error)); else resolve(e.data.result); };
+    w.onerror = (e) => { e.preventDefault(); if (w === coinWorker) stopCoincidence(); here(); };
+    w.postMessage(opts);
+  });
+}
+async function runCoincidence() {
+  const out = $("coin-out"), st = $("coin-status"), current = latest("coincidence");
   const targets = [...document.querySelectorAll(".ct:checked")].map((c) => state.coinTargets[Number(c.dataset.i)])
     .concat(TDCoincidence.parseLines($("coin-extra").value));
+  const unread = [...unreadLines($("coin-text").value, TDCoincidence.parseLines), ...unreadLines($("coin-extra").value, TDCoincidence.parseLines)];
+  const skipped = unread.length ? `<p class="flag">Left out, because the app couldn't read ${unread.length === 1 ? "it" : "them"} as a number: ${unread.map(esc).join("; ")}.</p>` : "";
+  st.textContent = "Running.";
   try {
-    const r = TDCoincidence.analyze({ measurements: TDCoincidence.parseLines($("coin-text").value), targets,
+    const r = await analyzeCoincidence({ measurements: TDCoincidence.parseLines($("coin-text").value), targets,
       tolerance: Number($("coin-tol").value), spread: Number($("coin-spread").value), simulations: Number($("coin-sims").value),
       multipliers: $("coin-mult").checked, decimalShift: $("coin-shift").checked });
+    if (!current() || !out.isConnected) return;
     const [verdict, color] = coinVerdict(r.pValue);
     const pct = (x) => (x * 100 < 0.1 ? "under 0.1" : (x * 100).toFixed(x * 100 < 10 ? 1 : 0));
     const tight = r.observed.matches.length && r.observed.matches.every((m) => m.errorPct < (r.settings.tolerance * 100) / 4);
-    out.innerHTML = `<h2 class="section-title" style="color:${color}">${verdict}</h2>
+    out.innerHTML = `<h2 class="section-title" style="color:${textTint(color)}">${verdict}</h2>${skipped}
       <p>Your numbers match <strong>${r.observed.hits} of ${r.targets}</strong> constants. Random numbers of similar size match ${r.expected.toFixed(2)} on average, and do at least as well ${pct(r.pValue)}% of the time (p = ${r.pValue.toFixed(3)}, ${r.simulations} random sets, ${r.candidates} numbers built from each set).</p>
       ${histogramSvg(r)}
       ${r.observed.matches.length ? `<table class="matches"><thead><tr><th>Constant</th><th>Built from</th><th>Off by</th></tr></thead><tbody>${r.observed.matches.map((m) =>
         `<tr><td>${esc(m.target)}</td><td>${esc(m.expression)}</td><td>${m.errorPct.toFixed(3)}%</td></tr>`).join("")}</tbody></table>` : `<p class="empty">No matches within the tolerance.</p>`}
       ${tight ? `<p class="small muted">Every match is much closer than your tolerance. A tighter tolerance would make chance less likely, but only if you'd have chosen it before seeing these results.</p>` : ""}`;
+    st.textContent = `Done: ${verdict.replace(/^./, (c) => c.toLowerCase())}.`;
   } catch (err) {
-    out.innerHTML = `<p class="error">${esc(err.message)}</p>`;
+    if (!current() || !out.isConnected) return;
+    st.textContent = "";
+    out.innerHTML = `${skipped}<p class="error" role="alert">${esc(err.message)}</p>`;
   }
 }
 
 /* ---------- Anomaly ledger ---------- */
 const ANOMALY_STATUS = {
-  open: ["Open", "var(--gold-bright)"],
+  open: ["Open", "var(--gold)"],
   disputed_observation: ["Disputed observation", "var(--g-unsupported)"],
   partially_explained: ["Partly explained", "var(--g-plausible_contested)"],
   explained: ["Explained", "var(--g-untestable)"],
@@ -963,12 +1098,12 @@ async function viewAnomalies(id) {
   const chips = [["all", "All", data.summary.total], ...Object.keys(ANOMALY_STATUS).map((k) => [k, ANOMALY_STATUS[k][0], data.summary.by_status[k] || 0])]
     .filter(([k, , c]) => k === "all" || c)
     .map(([k, n, c]) => `<button class="chip" data-afilter="${k}" aria-pressed="${k === filter}">${esc(n)} <span>${c}</span></button>`).join("");
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">The anomaly ledger</h1>
     <p class="lede">Observations that don't fit the standard account. Each stays on file whatever happens to it, with every explanation on offer, so the ledger also records the times the anomaly won and the consensus changed.</p>
     <div class="chips" role="group" aria-label="Show anomalies by status">${chips}</div>
     <ul class="anomalies" id="anomaly-list"></ul>
-    ${isPreview() ? "" : logForm()}</div>`;
+    ${isPreview() ? "" : logForm()}</div>`, id ? `details[data-aid="${CSS.escape(id)}"] summary` : null);
   renderAnomalyList(id);
   document.querySelectorAll("[data-afilter]").forEach((b) => b.addEventListener("click", () => {
     state.anomalyFilter = b.dataset.afilter;
@@ -988,7 +1123,7 @@ function renderAnomalyList(openId) {
   document.querySelectorAll("details[data-aid]").forEach((d) => d.addEventListener("toggle", () => { if (d.open) openAnomaly(d.dataset.aid); }));
   if (openId) {
     const d = document.querySelector(`details[data-aid="${CSS.escape(openId)}"]`);
-    if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 60); }
+    if (d) d.open = true;
   }
 }
 
@@ -1000,7 +1135,7 @@ async function openAnomaly(id) {
     const a = await api(`/api/anomalies/${encodeURIComponent(id)}`);
     box.dataset.loaded = "1";
     const claims = a.claims.map((c) => `<li><span class="swatch ${c.stance === "orthodox" ? "hollow" : ""}" style="background:${c.stance === "orthodox" ? "transparent" : gradeVar(c.grade)};color:${gradeVar(c.grade)}"></span>
-      <a href="#/claim/${encodeURIComponent(c.claim_id)}">${esc(c.text)}</a> <span class="small" style="color:${gradeVar(c.grade)}">${esc(GRADE_NAMES[c.grade || "ungraded"])}</span>${c.stance === "orthodox" ? ` <span class="stance-tag">Mainstream account</span>` : ""}</li>`).join("");
+      <a href="#/claim/${encodeURIComponent(c.claim_id)}">${esc(c.text)}</a> <span class="small" style="color:${gradeText(c.grade)}">${esc(GRADE_NAMES[c.grade || "ungraded"])}</span>${c.stance === "orthodox" ? ` <span class="stance-tag">Mainstream account</span>` : ""}</li>`).join("");
     const sources = a.sources.map((x) => {
       const link = x.doi ? `https://doi.org/${encodeURI(x.doi)}` : safeUrl(x.url);
       const t = link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>` : esc(x.title);
@@ -1031,15 +1166,15 @@ async function openAnomaly(id) {
 function alignmentTable(r) {
   const years = r.rows[0]?.at_years.map((y) => y.year_label) || [];
   const fmt = (v, off) => v == null ? "Below the horizon" : `${v.toFixed(1)}° <span class="muted">(${off >= 0 ? "+" : ""}${off.toFixed(1)}°)</span>`;
-  const j = r.joint_baseline;
+  const j = r.joint_baseline, full = r.joint_baseline_full, others = r.rows[0]?.at_years[0]?.stars_considered;
   return `<section class="a-check"><h3>Computed by the sky engine</h3>
     <p class="small muted" style="margin:0 0 8px">Altitude at which each star crossed the meridian at ${esc(r.site.name || "the site")}, compared with the claimed angle. Tolerance ${r.tolerance}°.</p>
-    <div class="table-scroll"><table class="matches"><thead><tr><th>Direction</th><th>Star</th><th>Fits in</th>${years.map((y) => `<th>${esc(y)}</th>`).join("")}<th>Other stars that fit at ${esc(years[0] || "")}</th></tr></thead>
+    <div class="table-scroll" tabindex="0" role="group" aria-label="Table; scrolls sideways if it doesn't fit"><table class="matches"><thead><tr><th>Direction</th><th>Star</th><th>Fits in</th>${years.map((y) => `<th>${esc(y)}</th>`).join("")}<th>Other stars that fit at ${esc(years[0] || "")}${others ? `, of ${fmtCount(others)}` : ""}</th></tr></thead>
     <tbody>${r.rows.map((row) => `<tr><td>${esc(row.label)} (${row.value}°)</td><td>${esc(row.star)}</td>
       <td>${row.fits_in.length ? row.fits_in.map((c) => esc(c.year_label)).join(", ") : "Never in this period"}</td>
       ${row.at_years.map((y) => `<td>${fmt(y.value, y.off_by)}${y.star_uncertainty_deg != null ? `<br><span class="small muted">${esc(deepErrText(y.star_uncertainty_deg, y.earth_model))}</span>` : ""}</td>`).join("")}
       <td>${esc(row.at_years[0]?.other_stars_within_tolerance.join(", ") || "None")}</td></tr>`).join("")}</tbody></table></div>
-    <p class="small" style="margin:10px 0 0">Some bright star sits in every one of these directions at once in <strong>${(j.share_of_centuries * 100).toFixed(1)}%</strong> of the ${j.centuries_sampled} centuries checked${j.matching_centuries.length ? `: ${esc(j.matching_centuries.join(", "))}` : ""}. ${esc(r.notes?.[1] || "")}</p>
+    <p class="small" style="margin:10px 0 0">Some bright star${j.stars_checked ? ` out of ${fmtCount(j.stars_checked)}` : ""} sits in every one of these directions at once in <strong>${(j.share_of_centuries * 100).toFixed(1)}%</strong> of the ${j.centuries_sampled} centuries checked${j.matching_centuries.length ? `: ${esc(j.matching_centuries.join(", "))}` : ""}.${full ? ` With every star to magnitude ${full.brighter_than} (${fmtCount(full.stars_checked)} stars), it is <strong>${(full.share_of_centuries * 100).toFixed(1)}%</strong>.` : ""} ${esc(r.notes?.[1] || "")}</p>
     <div class="decoder-actions"><button class="btn ghost small" data-sky-open data-lat="${r.site.lat}" data-star="${esc(r.rows[0]?.star || "")}"
       data-q="${esc(r.rows[0]?.quantity || "meridian_altitude")}" data-side="${esc(r.rows[0]?.side || "auto")}" data-value="${r.rows[0]?.value ?? ""}">Open in the sky engine</button></div></section>`;
 }
@@ -1094,7 +1229,7 @@ function checkHtml(c) {
     return `<section class="a-check"><h3>Checked: measurements, materials and hypotheses</h3>
       ${m ? `<h4>Metrology</h4><p class="small">${m.runout_mm != null ? `Runout ${fmtN(m.runout_mm)} mm against the ${fmtN(m.freehand_threshold_mm)} mm freehand threshold: ${m.beyond_freehand_threshold ? "<strong>beyond what freehand grinding is said to reach</strong>" : "within freehand reach"}. ` : ""}
         ${m.instrument ? `Measured with ${esc(m.instrument)}${m.calibrated ? ", calibrated" : m.calibrated === false ? ", no calibration stated" : ""}${m.consumer_instrument ? " (a consumer scanner, not certified metrology)" : ""}.` : "No instrument named."}</p>${(m.flags || []).map((f) => `<p class="small flag">${esc(f)}</p>`).join("")}` : ""}
-      ${r.processes?.length ? `<h4>Materials and processes</h4><div class="table-scroll"><table class="matches"><thead><tr><th>Material or process</th><th>Documented range</th><th>Stated</th><th>Needs</th></tr></thead><tbody>
+      ${r.processes?.length ? `<h4>Materials and processes</h4><div class="table-scroll" tabindex="0" role="group" aria-label="Table; scrolls sideways if it doesn't fit"><table class="matches"><thead><tr><th>Material or process</th><th>Documented range</th><th>Stated</th><th>Needs</th></tr></thead><tbody>
         ${r.processes.map((p) => `<tr><td>${esc(p.name)}</td><td>${p.table_c ? fmtR(p.table_c, " °C", 4) : "—"}</td><td>${p.stated_c != null ? `${fmtN(p.stated_c, 4)} °C` : "—"}</td><td>${esc({ modern: "Modern processing", "blast furnace": "A blast furnace", documented: "Documented ancient furnace" }[p.capability] || "Not in the table")}${p.note ? `<br><span class="small muted">${esc(p.note)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
       ${w ? `<h4>Tool wear</h4><p class="small">Removing ${fmtN(w.removed_cm3)} cm³ of stone wears away ${fmtR(w.copper_loss_kg, " kg")} of copper, and recasting it takes ${fmtR(w.charcoal_kg, " kg")} of charcoal.</p>${claimedList(w.claimed)}` : ""}
       ${h ? `<h4>Hypotheses</h4><ul class="hyp-list">${["A", "B", "C"].map((k) => `<li><strong>${k}</strong> ${esc(h[k]?.label || "")}: ${h[k]?.present ? (h[k].score != null ? `<span class="sc-bar"><span style="width:${Math.round(h[k].score * 100)}%"></span></span> ${h[k].score.toFixed(2)}` : "no score") : '<span class="muted">not given</span>'}</li>`).join("")}</ul>` : ""}</section>`;
@@ -1103,7 +1238,7 @@ function checkHtml(c) {
     const occ = r.occurrences || [];
     return `<section class="a-check"><h3>Traced: ${esc(r.symbol_id || "symbol")}</h3>
       <p class="small">${r.earliest ? `Earliest dated: <strong>${esc(r.earliest.year_label)}</strong> at ${esc(r.earliest.site || "?")}. ` : ""}${r.latest && r.latest !== r.earliest ? `Latest: ${esc(r.latest.year_label)} at ${esc(r.latest.site || "?")}. ` : ""}${r.span_years ? `A span of ${fmtN(r.span_years, 4)} years across ` : "In "}${r.countries} countr${r.countries === 1 ? "y" : "ies"}. ${r.undated ? `${r.undated} occurrence${r.undated === 1 ? " has" : "s have"} no date the app could read.` : ""}</p>
-      ${occ.length ? `<div class="table-scroll"><table class="matches"><thead><tr><th>Where</th><th>Date</th><th>Substrate and context</th></tr></thead><tbody>${occ.slice(0, 40).map((o) => `<tr><td>${o.site_link ? `<a href="#/sites/${encodeURIComponent(o.site_link.site_id)}">${esc(o.site || o.site_link.name)}</a>` : esc(o.site || "?")}${o.country ? `<br><span class="small muted">${esc(o.country)}</span>` : ""}</td><td>${esc(o.year_label || o.date || "Undated")}</td><td class="small">${esc([o.substrate, o.context].filter(Boolean).join("; "))}</td></tr>`).join("")}</tbody></table></div>` : ""}
+      ${occ.length ? `<div class="table-scroll" tabindex="0" role="group" aria-label="Table; scrolls sideways if it doesn't fit"><table class="matches"><thead><tr><th>Where</th><th>Date</th><th>Substrate and context</th></tr></thead><tbody>${occ.slice(0, 40).map((o) => `<tr><td>${o.site_link ? `<a href="#/sites/${encodeURIComponent(o.site_link.site_id)}">${esc(o.site || o.site_link.name)}</a>` : esc(o.site || "?")}${o.country ? `<br><span class="small muted">${esc(o.country)}</span>` : ""}</td><td>${esc(o.year_label || o.date || "Undated")}</td><td class="small">${esc([o.substrate, o.context].filter(Boolean).join("; "))}</td></tr>`).join("")}</tbody></table></div>` : ""}
       ${r.sites_unmatched?.length ? `<p class="small muted">Not in the atlas yet: ${esc(r.sites_unmatched.join(", "))}.</p>` : ""}
       ${r.dual_paradigm ? `<p class="small">${r.dual_paradigm.orthodox ? "Has an orthodox reading" : '<span class="error">No orthodox reading</span>'}; ${r.dual_paradigm.alternative ? "has an alternative reading" : '<span class="error">no alternative reading</span>'}.</p>` : ""}</section>`;
   }
@@ -1131,14 +1266,13 @@ function logForm() {
 async function logAnomaly() {
   const v = (id) => $(id).value.trim();
   const st = $("log-status");
-  if (v("lg-title").length < 3) { st.textContent = "Give the anomaly a title."; return; }
-  if (v("lg-obs").length < 10) { st.textContent = "Describe what was observed."; return; }
+  if (v("lg-title").length < 3) { fieldError("lg-title", "log-status", "Give the anomaly a title."); return; }
+  if (v("lg-obs").length < 10) { fieldError("lg-obs", "log-status", "Describe what was observed."); return; }
   try {
     const a = await api("/api/anomalies", { method: "POST", body: JSON.stringify({
       title: v("lg-title"), field: v("lg-field") || null, status: v("lg-status"), observation: v("lg-obs"), why_it_matters: v("lg-why"),
       standard_explanations: lines(v("lg-std")), alternative_explanations: lines(v("lg-alt")), would_settle: v("lg-settle"),
       claim_ids: v("lg-claims") ? v("lg-claims").split(",").map((x) => x.trim()).filter(Boolean) : [] }) });
-    state.dash = null;
     await viewAnomalies(a.anomaly_id);
   } catch (err) {
     st.innerHTML = `<span class="error">${esc(err.message)}</span>`;
@@ -1150,7 +1284,6 @@ async function saveAnomalyStatus(id) {
   try {
     await api(`/api/anomalies/${encodeURIComponent(id)}`, { method: "PATCH",
       body: JSON.stringify({ status: $(`as-${id}`).value, note: $(`an-${id}`).value.trim() || null }) });
-    state.dash = null;
     await viewAnomalies(id);
   } catch (err) {
     out.innerHTML = `<span class="error">${esc(err.message)}</span>`;
@@ -1177,8 +1310,7 @@ const yearLabel = (y, group = false) => {
 };
 // Deep-time error bars in prose: the star's own ± and the spread between Earth models, to a sensible precision.
 const azText = (x) => String(Math.round(x * 100) / 100);
-const degText = (x) => (x < 0.1 ? x.toFixed(3) : x < 1 ? x.toFixed(2) : x < 10 ? x.toFixed(1) : x.toFixed(0));
-const deepErrText = (starUnc, em, sep = "; ") => `star ±${degText(starUnc)}°${sep}Earth models ${em.flattening_deg != null ? `±${degText(em.spread_deg)}°` : `±${degText(em.tides_deg)}° to ${degText(em.flattening_if_trend_continued_deg)}°`}`;
+const deepErrText = (starUnc, em, sep = "; ") => `star ±${degText(starUnc)}°${sep}Earth models ${earthErrText(em)}`;
 const FLAG_NAMES = { no_radial_velocity: "No radial velocity", distance_uncertain: "Distance uncertain", short_lived_phase: "Short-lived phase" };
 const CATALOGUE_NAMES = { "": "Automatic", classic: "The 35 bright stars alignment claims name", full: "Every star brighter than magnitude 5 at that date" };
 const QUANTITY_NAMES = { meridian_altitude: "Altitude on the meridian", rising_azimuth: "Rising azimuth", declination: "Declination" };
@@ -1268,7 +1400,7 @@ async function viewSky() {
   const qOpts = (sel, withDec) => Object.entries(QUANTITY_NAMES).filter(([k]) => withDec || k !== "declination").map(([k, n]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${n}</option>`).join("");
   const sideOpts = (sel) => [["south", "Looking south"], ["north", "Looking north"], ["auto", "Either side"]].map(([k, n]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${n}</option>`).join("");
   const y0 = parseYear(fm.year) ?? -2559;
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">The sky engine</h1>
     <p class="lede">Where the stars and the Sun stood at any site on any date between ${esc(yearLabel(info.min_year))} and ${esc(yearLabel(info.max_year))}. Use it to test alignment claims at the date the mainstream gives and at the date the alternative proposes. Before 20,000 BC every star carries an error bar, and every result says how far models of Earth's wobble disagree.</p>
     <section class="frame sky-form"><div class="form-grid sky-grid">
@@ -1278,17 +1410,17 @@ async function viewSky() {
       <label>Year<input id="sk-year" value="${esc(fm.year)}" placeholder="2560 BC or AD 1200"></label>
       <label>Horizon altitude, degrees<input id="sk-hz" inputmode="decimal" value="${esc(fm.horizon)}"></label>
       <label class="wide-2">Stars<select id="sk-cat">${Object.entries(CATALOGUE_NAMES).map(([k, n]) => `<option value="${k}" ${k === (fm.catalogue || "") ? "selected" : ""}>${esc(n)}${k === "" ? ", chosen by date" : ""}</option>`).join("")}</select>
-        <span class="small muted" style="font-weight:400">Automatic uses the 35 bright stars until 20,000 BC and every star brighter than magnitude 5 before that.</span></label>
+        <span class="small muted" style="font-weight:400">Automatic uses the 35 bright stars until 20,000 BC and every star brighter than magnitude 5 before that. A search that starts before 20,000 BC uses the larger list throughout.</span></label>
       <label class="check small"><input type="checkbox" id="sk-ref" ${fm.refraction ? "checked" : ""}> Include atmospheric refraction</label>
       <div class="decoder-actions" style="margin:0"><button class="btn solid" id="sk-go">Compute the sky</button><span id="sk-status" role="status" class="small"></span></div>
     </div>
-    <label class="small muted scrub">Scrub through the Great Year<input type="range" id="sk-scrub" min="${state.skyPre.ages[0].from}" max="${state.skyPre.ages[state.skyPre.ages.length - 1].to}" step="10" value="${y0}"></label></section>
-    <div id="sk-deep" aria-live="polite"></div>
+    <label class="small muted scrub">Slide through Earth's 26,000-year wobble (the Great Year)<input type="range" id="sk-scrub" min="${state.skyPre.ages[0].from}" max="${state.skyPre.ages[state.skyPre.ages.length - 1].to}" step="10" value="${y0}"></label></section>
+    <div id="sk-deep"></div>
     <div class="sky-top">
       <section class="wheel-wrap"><div id="sk-wheel">${wheelSvg(state.skyPre, y0)}</div>
         <h2 class="section-title" style="font-size:1.2rem;margin-top:8px">The constellation behind the equinox Sun</h2><div id="sk-ages">${agesStrip(state.skyPre, y0)}</div>
         <p class="small muted">${esc(state.skyPre.note)}</p></section>
-      <section id="sk-out" aria-live="polite"><p class="empty">Computing.</p></section>
+      <section id="sk-out"><p class="empty">Computing.</p></section>
     </div>
     <section class="block" style="max-width:none" id="sk-stars"></section>
     <div class="sky-tools">
@@ -1316,11 +1448,11 @@ async function viewSky() {
     </div>
     <section class="block" style="margin-top:30px"><h2>How it works</h2><ul>
       <li>Star positions start from ${esc(info.source.split(";")[0])} for the 35 bright stars, and from ${esc(info.catalogues.full.source.split(":")[0])} for the ${info.catalogues.full.stars.toLocaleString("en-US")} stars brighter than magnitude 5 at some point in the last million years. Each star moves in a straight line through space; over a million years the Galaxy bends those paths less than the measurement errors do.</li>
-      <li>Earth's wobble comes from the long-term model of Vondrák, Capitaine and Wallace (2011) for the last 15,000 years, and from Laskar's La2004 solution before 25,000 years ago, blended in between. Nutation and aberration are ignored; they are far smaller than any alignment claim's precision.</li>
+      <li>Earth's wobble comes from the long-term model of Vondrák, Capitaine and Wallace (2011) for dates after 15,000 BC, and from Laskar's La2004 solution before 25,000 BC, blended in between. Nutation and aberration are ignored; they are far smaller than any alignment claim's precision.</li>
       <li>Deep-time error bars: each star is re-run hundreds of times with its parallax, proper motion and radial velocity drawn from their measured errors; the ± is the radius that holds 90% of those runs. Earth's side is reported separately as the spread between published models.</li>
       <li>Constellations use the official IAU boundaries. Azimuths are degrees east of true north. Altitudes include refraction unless you switch it off.</li>
       <li>Stars are seldom visible right at the horizon; a dim star appears only a few degrees up. Set the horizon altitude for hills or for this effect.</li>
-      <li>The engine is also a command-line tool: <code>python -m scripts.sky --help</code>.</li></ul></section></div>`;
+      <li>The engine is also a command-line tool: <code>python -m scripts.sky --help</code>.</li></ul></section></div>`);
   const syncSite = () => { const k = $("sk-site").value; if (info.sites[k]) $("sk-lat").value = info.sites[k].lat; };
   $("sk-site").addEventListener("change", syncSite);
   let findT = 0, found = [];
@@ -1348,8 +1480,7 @@ async function viewSky() {
   $("sk-scrub").addEventListener("change", runSky);
   $("wh-go").addEventListener("click", runWhen);
   $("mt-go").addEventListener("click", runMatches);
-  await runSky();
-  if (state.skyWhenAuto !== false) runWhen();
+  runSky().then(() => { if (state.skyWhenAuto !== false) runWhen(); });
 }
 
 const siteOptionLabel = (x) => `${x.name}${x.country ? `, ${x.country}` : ""} (${x.kind_label})`;
@@ -1375,9 +1506,11 @@ async function ensurePrecession(year) {
   const [lo, hi] = skyWindow(year);
   const deep = year < -19999;
   const at = deep ? Math.round(year) : null;
-  const key = `${lo}|${hi}|${at}`;
+  const key = `${lo}|${hi}|${at}`, current = latest("precession");
   if (state.skyPreKey === key && state.skyPre) return false;
-  state.skyPre = await api(`/api/sky/precession?from_year=${lo}&to_year=${hi}${at != null ? `&at=${at}` : ""}`);
+  const pre = await api(`/api/sky/precession?from_year=${lo}&to_year=${hi}${at != null ? `&at=${at}` : ""}`);
+  if (!current()) return false;
+  state.skyPre = pre;
   state.skyPreKey = key;
   return true;
 }
@@ -1390,11 +1523,13 @@ function skyInputs() {
 }
 
 async function runSky() {
-  const st = $("sk-status");
+  const st = $("sk-status"), current = latest("sky");
   try {
     const q = skyInputs();
     state.skyForm = { site: $("sk-site").value, lat: q.lat, year: yearLabel(q.year), horizon: q.horizon, refraction: q.refraction, catalogue: $("sk-cat").value };
-    if (await ensurePrecession(q.year)) {
+    const moved = await ensurePrecession(q.year);
+    if (!current()) return;
+    if (moved) {
       $("sk-scrub").min = state.skyPre.ages[0].from;
       $("sk-scrub").max = state.skyPre.ages[state.skyPre.ages.length - 1].to;
     }
@@ -1404,15 +1539,16 @@ async function runSky() {
     st.textContent = q.year < -19999 ? "Computing the deep sky and its error bars." : "";
     const r = await api("/api/sky/compute", { method: "POST", body: JSON.stringify({ lat: q.lat, year: q.year, horizon_alt: q.horizon, refraction: q.refraction,
       catalogue: $("sk-cat").value || null, limit: 250 }) });
-    st.textContent = "";
+    if (!current()) return;
+    st.textContent = `Computed for ${r.year_label}.`;
     $("sk-deep").innerHTML = deepPanel(r);
     state.skyLast = r;
     const ev = { march_equinox: "March equinox", june_solstice: "June solstice", september_equinox: "September equinox", december_solstice: "December solstice" };
     const az = (v) => v == null ? "Doesn't rise" : `${v.toFixed(1)}°`;
     $("sk-out").innerHTML = `${r.preview_note ? `<p class="flag" style="margin:0 0 10px">${esc(r.preview_note)}</p>` : ""}<h2 class="section-title">${esc(r.year_label)}, latitude ${r.lat}°</h2>
       <p>The March equinox Sun stood in <strong>${esc(r.equinox_constellation)}</strong>. The Earth's axis was tilted ${r.obliquity.toFixed(2)}°, against 23.44° today.</p>
-      <div class="table-scroll"><table class="matches"><thead><tr><th>The Sun at</th><th>Rises at</th><th>Sets at</th><th>Noon altitude</th><th>In front of</th></tr></thead><tbody>
-      ${Object.entries(r.sun).map(([k, v]) => `<tr><td>${ev[k]}</td><td>${az(v.rising_azimuth)}</td><td>${az(v.setting_azimuth)}</td><td>${v.noon_altitude.toFixed(1)}°</td><td>${esc(v.constellation)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="table-scroll" tabindex="0" role="group" aria-label="Table; scrolls sideways if it doesn't fit"><table class="matches"><thead><tr><th>The Sun at</th><th>Rises at</th><th>Sets at</th><th>Noon altitude</th><th>In front of</th></tr></thead><tbody>
+      ${Object.entries(r.sun).map(([k, v]) => `<tr><td>${ev[k]}</td><td>${az(v.rising_azimuth)}</td><td>${az(v.setting_azimuth)}</td><td>${v.noon_altitude == null ? "Below the horizon" : `${v.noon_altitude.toFixed(1)}°`}</td><td>${esc(v.constellation)}</td></tr>`).join("")}</tbody></table></div>
       <p class="small muted">Rising azimuths are for the first gleam of the Sun's upper edge. The equinox Sun rises close to due east in every era, so an east-facing monument can't by itself date its builders.</p>`;
     const mag = (s) => s.vmag_then ?? s.vmag ?? 9;
     const stars = [...r.stars].sort((a, b) => mag(a) - mag(b));
@@ -1420,7 +1556,7 @@ async function runSky() {
     const then = r.stars.some((s) => s.vmag_then != null), unc = r.stars.some((s) => s.uncertainty_deg != null);
     $("sk-stars").innerHTML = `<h2>The stars in ${esc(r.year_label)}</h2>
       <p class="small muted" style="margin:0 0 8px">${esc(CATALOGUE_NAMES[r.catalogue])}${r.catalogue === "full" ? `, brightest first (${r.stars.length} shown)` : ""}.${unc ? " ± is the 90% error radius of the star's position at that date." : ""}</p>
-      <div class="table-scroll"><table class="matches sky-table"><thead><tr><th>Star</th><th>Magnitude${then ? " now" : ""}</th>${then ? "<th>Then</th>" : ""}${unc ? "<th>±</th>" : ""}<th>Declination</th><th>Rises at</th><th>Crosses the meridian</th><th>Below the pole</th><th>In</th>${unc ? "<th>Notes</th>" : ""}</tr></thead><tbody>
+      <div class="table-scroll" tabindex="0" role="group" aria-label="Table; scrolls sideways if it doesn't fit"><table class="matches sky-table"><thead><tr><th>Star</th><th>Magnitude${then ? " now" : ""}</th>${then ? "<th>Then</th>" : ""}${unc ? "<th>±</th>" : ""}<th>Declination</th><th>Rises at</th><th>Crosses the meridian</th><th>Below the pole</th><th>In</th>${unc ? "<th>Notes</th>" : ""}</tr></thead><tbody>
       ${shown.map((s) => `<tr><td>${esc(s.name)}</td><td>${s.vmag == null ? "" : s.vmag.toFixed(2)}</td>${then ? `<td>${s.vmag_then == null ? "" : s.vmag_then.toFixed(2)}</td>` : ""}
         ${unc ? `<td class="${s.uncertainty_deg > 2 ? "unc-hi" : ""}">${s.uncertainty_deg == null ? "" : `${s.uncertainty_deg.toFixed(s.uncertainty_deg < 10 ? 2 : 0)}°`}</td>` : ""}<td>${s.dec.toFixed(2)}°</td>
         <td>${s.rising_azimuth != null ? `${s.rising_azimuth.toFixed(1)}°` : s.never_sets ? "Never sets" : "Never rises"}</td>
@@ -1430,6 +1566,7 @@ async function runSky() {
       ${stars.length > shown.length ? `<button class="btn ghost small" id="sk-more" style="margin-top:10px">Show all ${stars.length} stars</button>` : ""}`;
     $("sk-more")?.addEventListener("click", () => { state.skyShowAll = true; runSky(); });
   } catch (err) {
+    if (!current()) return;
     st.innerHTML = `<span class="error">${esc(err.message)}</span>`;
   }
 }
@@ -1465,7 +1602,7 @@ function seriesChart(r) {
 }
 
 async function runWhen() {
-  const out = $("wh-out");
+  const out = $("wh-out"), current = latest("when");
   const from = parseYear($("wh-from").value), to = parseYear($("wh-to").value), target = Number($("wh-target").value);
   if (from == null || to == null) { out.innerHTML = `<p class="error">Write years like 13000 BC or AD 2000.</p>`; return; }
   if (!Number.isFinite(target)) { out.innerHTML = `<p class="error">Enter the claimed value in degrees.</p>`; return; }
@@ -1474,6 +1611,7 @@ async function runWhen() {
   try {
     const r = await api("/api/sky/when", { method: "POST", body: JSON.stringify({ star: state.skyWhen.star, lat: Number($("sk-lat").value), quantity: state.skyWhen.quantity,
       target, side: state.skyWhen.side, from_year: from, to_year: to, horizon_alt: Number($("sk-hz").value || 0), catalogue: $("sk-cat").value || null }) });
+    if (!current()) return;
     const yrs = r.crossings.map((c) => c.star_uncertainty_deg != null ? `${c.year_label} (${deepErrText(c.star_uncertainty_deg, c.earth_model, ", ")})` : c.year_label);
     out.innerHTML = `<p>${yrs.length ? `${esc(r.star)} stood at ${target}° in <strong>${esc(yrs.join(", "))}</strong>.` : `${esc(r.star)} never reached ${target}° in this period${r.closest ? `; it came closest in ${esc(r.closest.year_label)}, ${Math.abs(r.closest.off_by).toFixed(2)}° away` : ""}.`}</p>
       ${seriesChart(r)}<p class="small muted">The gold line is the star's ${esc(QUANTITY_NAMES[r.quantity].toLowerCase())} over time; the dashed line is the claimed value.${r.note ? ` ${esc(r.note)}` : ""}</p>`;
@@ -1483,7 +1621,7 @@ async function runWhen() {
 }
 
 async function runMatches() {
-  const out = $("mt-out");
+  const out = $("mt-out"), current = latest("matches");
   try {
     const q = skyInputs();
     const value = Number($("mt-v").value);
@@ -1491,6 +1629,7 @@ async function runMatches() {
     out.innerHTML = `<p class="small muted">Checking every star across the centuries.</p>`;
     const r = await api("/api/sky/matches", { method: "POST", body: JSON.stringify({ lat: q.lat, year: q.year, quantity: $("mt-q").value, value,
       tolerance: Number($("mt-tol").value), side: $("mt-side").value, horizon_alt: q.horizon, catalogue: $("sk-cat").value || null }) });
+    if (!current()) return;
     const b = r.baseline;
     out.innerHTML = `<p>${r.matches.length ? `In ${esc(yearLabel(q.year))}: ${r.matches.map((m) => `<strong>${esc(m.name)}</strong> (${m.off_by >= 0 ? "+" : ""}${m.off_by.toFixed(2)}°)`).join(", ")}.` : `No catalogue star fits in ${esc(yearLabel(q.year))}.`}</p>
       <p>Across ${b.years_sampled} dates from ${esc(yearLabel(b.from_year))} to ${esc(yearLabel(b.to_year))}, at least one of ${b.stars_checked} ${b.brighter_than != null ? `stars brighter than magnitude ${b.brighter_than} at the time` : "bright stars"} fits within ${b.tolerance}° <strong>${Math.round(b.share_with_a_match * 100)}%</strong> of the time.</p>
@@ -1508,13 +1647,13 @@ async function viewConstellation(focus) {
   const threat = graph.nodes.filter((n) => (n.threat_level ?? 0) > 7).length;
   const assessed = graph.nodes.filter((n) => n.threat_level != null).length;
   const show = state.constShow ||= { claim: true, anomaly: true, symbol: true };
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">The constellation</h1>
     <p class="lede">The whole archive in three dimensions: ${counts.claim || 0} claims, ${counts.anomaly || 0} anomalies${counts.symbol ? ` and ${counts.symbol} symbols decoded by the esoteric-truth-decoder skill` : ""}. Drag to turn it, scroll or pinch to zoom, and select a star to open it.</p>
     <div class="const-bar">
       <div class="chips" role="group" aria-label="Show">${[["claim", "Claims"], ["anomaly", "Anomalies"], ["symbol", "Decoded symbols"]].map(([k, n]) =>
         `<button class="chip" data-cshow="${k}" aria-pressed="${show[k] !== false}">${n} <span>${counts[k] || 0}</span></button>`).join("")}</div>
-      <div class="chips"><button class="chip" id="c-motion" aria-pressed="${!reduced()}">Motion</button>
+      <div class="chips"><button class="chip" data-turn="-0.4" aria-label="Turn left">←</button><button class="chip" data-turn="0.4" aria-label="Turn right">→</button><button class="chip" data-czoom="0.8" aria-label="Zoom in">+</button><button class="chip" data-czoom="1.25" aria-label="Zoom out">−</button><button class="chip" id="c-motion" aria-pressed="${!reduced()}">Motion</button>
         <button class="chip" id="c-sound" aria-pressed="false" title="A quiet 432 Hz drone that drives the glow${threat ? ", with a low binaural beat while any node has a threat level above 7" : ""}">Sound</button></div>
     </div>
     <div class="const-stage frame" id="c-stage"><p class="empty" id="c-msg" style="padding:20px">Drawing the constellation.</p></div>
@@ -1525,9 +1664,10 @@ async function viewConstellation(focus) {
       <li><span class="lg-star">&#10022;</span>Decoded symbol</li>
       <li><span class="dash-key" style="border-top-style:solid;border-color:var(--gold)"></span>Depends on (particles flow toward the premise)</li>
       <li><span class="dash-key"></span>Rival accounts</li>
-      <li><span class="swatch" style="background:#FF3B30;box-shadow:0 0 8px #FF3B30"></span>Threat level above 7</li>
+      ${threat ? `<li><span class="swatch" style="background:#FF3B30;box-shadow:0 0 8px #FF3B30"></span>Threat level above 7</li>` : ""}
     </ul>
-    <p class="small muted" style="max-width:76ch">Size is weight: for a claim, the evidence on file; for a decoded symbol, the weight the skill gave it. Threat levels come only from esoteric-truth-decoder analyses; ${assessed ? `${assessed} node${assessed === 1 ? " has" : "s have"} one${threat ? `, and ${threat} ${threat === 1 ? "is" : "are"} above 7` : ""}` : "none has been filed yet, so no node carries one"}. The same graph is available to other apps at <code>/api/graph.json</code>.</p></div>`;
+    <details class="const-list"><summary>List everything in this chart (${graph.nodes.filter((n) => n.url).length})</summary>${[["claim", "Claims"], ["anomaly", "Anomalies"], ["symbol", "Decoded symbols"]].map(([k, name]) => { const rows = graph.nodes.filter((n) => n.kind === k && n.url); return rows.length ? `<h2 class="sj-h3">${name}</h2><ul>${rows.map((n) => `<li><a href="${esc(n.url)}">${esc(n.label)}</a> <span class="small muted">${esc(k === "claim" ? GRADE_NAMES[n.grade || "ungraded"] : k === "anomaly" ? ANOMALY_STATUS[n.status]?.[0] || "" : n.group || "")}</span></li>`).join("")}</ul>` : ""; }).join("")}</details>
+    <p class="small muted" style="max-width:76ch">Size is weight: for a claim, the evidence on file; for a decoded symbol, the weight the skill gave it. Threat levels come only from esoteric-truth-decoder analyses; ${assessed ? `${assessed} node${assessed === 1 ? " has" : "s have"} one${threat ? `, and ${threat} ${threat === 1 ? "is" : "are"} above 7` : ""}` : "none has been filed yet, so no node carries one"}. The same graph is available to other apps at <code>/api/graph.json</code>.</p></div>`);
   const mount = async () => {
     const stage = $("c-stage");
     try {
@@ -1544,7 +1684,10 @@ async function viewConstellation(focus) {
         },
         onSelect: (n) => { $("tip").hidden = true; if (n.url) location.hash = n.url; },
       });
+      if (!live) return;
       $("c-msg")?.remove();
+      document.querySelectorAll("[data-turn]").forEach((b) => { b.onclick = () => live.turn(Number(b.dataset.turn)); });
+      document.querySelectorAll("[data-czoom]").forEach((b) => { b.onclick = () => live.zoom(Number(b.dataset.czoom)); });
       $("c-motion").onclick = (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", String(on)); live.setPaused(!on); };
       $("c-motion").setAttribute("aria-pressed", String(!reduced()));
       $("c-sound").onclick = (e) => { const on = live.setSound(e.currentTarget.getAttribute("aria-pressed") !== "true"); e.currentTarget.setAttribute("aria-pressed", String(on)); };
@@ -1587,7 +1730,7 @@ async function viewSkills() {
       <details><summary class="small">Example request to Claude or Gemini</summary><p class="small prompt">${esc(SKILL_PROMPTS[k])}</p></details></li>`).join("");
   const claimOpts = `<option value="">No claim</option>` + claims.map((c) => `<option value="${esc(c.claim_id)}">${esc(c.text.slice(0, 90))}</option>`).join("");
   const recent = info.recent.map(analysisRow).join("");
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">Skills that work alongside the archive</h1>
     <p class="lede">Nine agent skills, used from Claude or Gemini, read from the archive through its API and file what they find back beside a claim, an anomaly, or a site or object in the atlas. Six of them form the archaeological research pipeline; every site and object page shows its seven phases with a request ready to copy. An analysis is kept as context. It never changes a verdict; only evidence does.</p>
     <ul class="skills">${cards}</ul>
@@ -1610,7 +1753,7 @@ async function viewSkills() {
       <li><code>POST /api/analyses</code> with <code>{"skill", "claim_id" or "anomaly_id", "text", "produced_by"}</code>. The contract is in <code>docs/contracts/analysis.schema.json</code>.</li>
       <li><code>GET /api/graph.json</code>: claims, anomalies and decoded symbols as weighted nodes and edges (<code>docs/contracts/graph.schema.json</code>).</li>
       <li>The sky engine: <code>POST /api/sky/compute</code>, <code>/when</code>, <code>/matches</code> and <code>/alignment</code>, or <code>python -m scripts.sky</code>.</li>
-      <li>The coincidence test: <code>node tools/coincidence-cli.js --numbers "..." --targets both --json</code>.</li></ul></section></div>`;
+      <li>The coincidence test: <code>node tools/coincidence-cli.js --numbers "..." --targets both --json</code>.</li></ul></section></div>`);
   $("sk-file")?.addEventListener("click", async () => {
     const st = $("sk-status");
     const text = $("sk-text").value.trim();
@@ -1618,7 +1761,6 @@ async function viewSkills() {
     try {
       const a = await api("/api/analyses", { method: "POST", body: JSON.stringify({ skill: $("sk-skill").value, claim_id: $("sk-claim").value || null,
         anomaly_id: $("sk-anom").value.trim() || null, site_id: $("sk-site").value.trim() || null, text, produced_by: $("sk-by").value.trim() || null }) });
-      state.dash = null;
       st.innerHTML = `Filed${a.claim_id ? `. <a href="#/claim/${encodeURIComponent(a.claim_id)}">Open the claim</a>` : a.anomaly_id ? `. <a href="#/anomalies/${encodeURIComponent(a.anomaly_id)}">Open the anomaly</a>` : a.site_id ? `. <a href="#/sites/${encodeURIComponent(a.site_id)}">Open the record</a>` : ""}.${a.issues.length ? ` ${a.issues.map(esc).join(" ")}` : ""}`;
       $("sk-text").value = "";
     } catch (err) {
@@ -1650,7 +1792,7 @@ function analysisBlock(a) {
   const graph = p.graph ? `<p class="small">Graph: ${p.graph.nodes.length} symbols and ${p.graph.edges.length} links${p.threat_level != null ? `, threat level ${p.threat_level}` : ""}. <a href="#/constellation/${encodeURIComponent(a.claim_id || "")}">See it in the constellation</a></p>` : "";
   const checks = (a.engine_checks || []).map(checkHtml).join("");
   const where = a.site_id && !String(location.hash).includes(a.site_id) ? ` <a class="small" href="#/sites/${encodeURIComponent(a.site_id)}">${esc(a.site_id)}</a>` : "";
-  return `<details class="analysis"><summary><span class="a-status" style="--st:var(--gold-bright)">${esc(a.skill_title)}</span> <strong>${esc(a.title)}</strong>${where}
+  return `<details class="analysis"><summary><span class="a-status" style="--st:var(--gold)">${esc(a.skill_title)}</span> <strong>${esc(a.title)}</strong>${where}
       <span class="small muted">${a.produced_by ? `by ${esc(a.produced_by)}, ` : ""}${esc(String(a.created_at).slice(0, 10))}</span></summary>
     <div class="analysis-body">${graph}${checks}${memetic || reportHtml(a.report)}
       ${a.issues?.length ? `<p class="small muted">Filing notes: ${a.issues.map(esc).join(" ")}</p>` : ""}
@@ -1696,7 +1838,7 @@ async function viewSites(id) {
   const cats = fac.categories || {};
   const catBtn = (v, label) => `<button class="seg-btn" data-cat="${v}" aria-pressed="${(fl.category || "") === v}">${label}</button>`;
   const lastNew = fac.imports.find((r) => r.added && !String(r.source).startsWith("seed:"));
-  $("view").innerHTML = `<div class="page">
+  paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">The atlas: sites and objects</h1>
     <p class="lede">Every megalithic site the app knows, and the ancient objects, tools, devices and texts that go with them, from its own researched list, Wikidata and OpenStreetMap, and anything you or your skills add. It keeps itself current: new records in those databases, new files and new reports are merged in as they arrive, and nothing already on file is lost.</p>
     <div class="site-stats">
@@ -1723,11 +1865,12 @@ async function viewSites(id) {
     <section class="site-map-wrap">
       <div class="site-map-bar"><span id="st-count" class="small muted" role="status"></span>
         <span class="site-map-btns"><button class="btn ghost small" data-zoom="in" aria-label="Zoom in">+</button><button class="btn ghost small" data-zoom="out" aria-label="Zoom out">−</button>
+        <span class="map-pan" role="group" aria-label="Move the map">${[["left", "←", -1, 0], ["up", "↑", 0, 1], ["down", "↓", 0, -1], ["right", "→", 1, 0]].map(([n, a, x, y]) => `<button class="btn ghost small" data-pan="${x},${y}" aria-label="Move ${n}">${a}</button>`).join("")}</span>
         <button class="btn ghost small" data-zoom="europe">Europe</button><button class="btn ghost small" data-zoom="world">World</button></span></div>
-      <canvas id="site-map" class="site-map" role="img" aria-label="Map of the sites that match the filters. Select a site to open it."></canvas>
+      <canvas id="site-map" class="site-map" tabindex="0" role="application" aria-label="Map of the records that match the filters. Arrow keys move the map; plus and minus zoom. The same records are in the list below, as links."></canvas>
       <ul class="site-legend small">${SITE_GROUPS.map(([n, c]) => `<li><span class="swatch${n.startsWith("Objects") ? " diamond" : ""}" style="background:${c}"></span>${esc(n)}</li>`).join("")}
         <li><span class="swatch ring"></span>Researched</li></ul>
-      <p class="small muted" style="margin:4px 0 0">Objects are mapped where they were found, when that is known. Drag to move, scroll or pinch to zoom, select a point to open it. Land outline: Natural Earth. Site data: Wikidata (CC0), OpenStreetMap contributors (ODbL) and the app's own research.</p>
+      <p class="small muted" style="margin:4px 0 0">Objects are mapped where they were found, when that is known. Drag to move (on a phone, sideways; use the arrows for up and down), scroll or pinch to zoom, select a point to open it. Land outline: Natural Earth. Site data: Wikidata (CC0), <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> (ODbL) and the app's own research.</p>
     </section>
     <div class="sites-cols">
       <section><h2 class="section-title">${fl.category === "object" ? "Objects" : fl.category === "site" ? "Sites" : "Sites and objects"}</h2><ul class="site-list" id="st-list"></ul>
@@ -1756,10 +1899,9 @@ async function viewSites(id) {
           <p class="small" style="margin:0 0 8px">Recent papers on megalithic sites and new discoveries. When one gives a location, add the site.</p>
           <button class="btn ghost small" id="st-leads">Find recent papers</button><div id="st-leads-out" class="small"></div></section>
         ${isPreview() ? "" : addSiteForm()}
-      </aside></div></div>`;
+      </aside></div></div>`);
   wireSiteFilters();
   initSiteMap();
-  await refreshSites();
   document.querySelectorAll("[data-refresh]").forEach((b) => b.addEventListener("click", () => startRefresh(b.dataset.refresh)));
   $("st-file")?.addEventListener("change", importSiteFile);
   $("sx-go")?.addEventListener("click", () => {
@@ -1776,6 +1918,7 @@ async function viewSites(id) {
     document.querySelectorAll(".sa-obj").forEach((el) => { el.hidden = !obj; });
     $("sa-kind").value = obj ? "artefact" : "megalith";
   });
+  await refreshSites();
 }
 
 function importName(src) {
@@ -1812,42 +1955,58 @@ function wireSiteFilters() {
   const read = () => {
     state.siteFilters = { category: state.siteFilters?.category ?? "site", q: $("st-q").value.trim(), kind: $("st-kind").value, country: $("st-country").value, status: $("st-status").value,
       new_days: $("st-new").value, curated: $("st-cur").checked, oriented: $("st-ori").checked, megalithic: $("st-meg").checked };
-    state.siteOffset = 0;
     refreshSites();
   };
   let t = 0;
-  $("st-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(read, 300); });
+  $("st-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { if ($("st-q")) read(); }, 300); });
   ["st-kind", "st-country", "st-status", "st-new", "st-cur", "st-ori", "st-meg"].forEach((i) => $(i).addEventListener("change", read));
-  $("st-more").addEventListener("click", () => { state.siteOffset = (state.siteOffset || 0) + 25; loadSiteList(true); });
+  let more = false;
+  $("st-more").addEventListener("click", async () => {
+    if (more) return;
+    more = true;
+    try { await loadSiteList(true); } catch (err) { siteError(err); }
+    more = false;
+  });
   document.querySelectorAll("[data-cat]").forEach((b) => b.addEventListener("click", () => {
     state.siteFilters = { ...state.siteFilters, category: b.dataset.cat, kind: "" };
-    state.siteOffset = 0;
-    viewSites();
+    viewSites().then(() => document.querySelector(`[data-cat="${b.dataset.cat}"]`)?.focus({ preventScroll: true }));
   }));
 }
 
+const siteError = (err) => { $("st-count").innerHTML = `<span class="error">${esc(err.message)}</span>`; };
 async function refreshSites() {
-  const qs = siteQuery();
+  const qs = siteQuery(), current = latest("sites");
   $("st-csv").href = `/api/sites/export.csv?${qs}`;
   $("st-geo").href = `/api/sites/export.geojson?${qs}`;
   if (isPreview()) { $("st-csv").hidden = true; $("st-geo").hidden = true; }
-  const [pts] = await Promise.all([api(`/api/sites/points?${qs}`), loadSiteList(false)]);
-  state.sitePoints = pts;
-  drawSiteMap();
+  try {
+    const [pts] = await Promise.all([api(`/api/sites/points?${qs}`), loadSiteList(false)]);
+    if (!current()) return;
+    state.sitePoints = pts;
+    drawSiteMap();
+  } catch (err) {
+    if (!current()) return;
+    siteError(err);
+    $("st-more").hidden = true;  // the list on screen is for the filters before
+  }
 }
 
 async function loadSiteList(append) {
-  const r = await api(`/api/sites?${siteQuery({ limit: 25, offset: state.siteOffset || 0 })}`);
+  const asked = newest.sites, offset = append ? state.siteOffset + 25 : 0;
+  const arrived = whenSlow(() => { if (asked === newest.sites) $("st-count").textContent = "Loading."; });
+  const r = await api(`/api/sites?${siteQuery({ limit: 25, offset })}`).finally(arrived);
+  if (asked !== newest.sites) return;
+  state.siteOffset = offset;
   const rows = r.sites.map((x) => `<li class="frame"><a href="#/sites/${encodeURIComponent(x.site_id)}">
       <span class="sl-name">${esc(x.name)}${x.unnamed ? ` <span class="muted small">(unnamed)</span>` : ""}</span>
       <span class="sl-meta small"><span>${esc(x.kind_label)}</span>${x.category === "object" && x.material ? `<span>${esc(x.material)}</span>` : ""}${x.country ? `<span>${esc(x.country)}</span>` : ""}${x.date_from != null ? `<span>${esc(yearLabel(x.date_from))}${x.date_to != null && x.date_to !== x.date_from ? ` to ${esc(yearLabel(x.date_to))}` : ""}</span>` : ""}</span>
       <span class="sl-tags">${x.curated || x.status !== "recorded" ? siteStatusChip(x.status) : ""}${x.orientations ? `<span class="site-tag">Orientation</span>` : ""}${x.alternatives ? `<span class="site-tag">${x.alternatives} alternative date${x.alternatives > 1 ? "s" : ""}</span>` : ""}${x.readings ? `<span class="site-tag">${x.readings} alternative reading${x.readings > 1 ? "s" : ""}</span>` : ""}${x.category === "object" && state.siteFilters?.category !== "object" ? `<span class="site-tag">Object</span>` : ""}</span>
       ${x.category === "object" && x.held_at ? `<span class="small muted">Held at ${esc(x.held_at)}</span>` : ""}</a></li>`).join("");
-  $("st-list").innerHTML = (append ? $("st-list").innerHTML : "") + (rows || (append ? "" : `<li class="empty">Nothing matches. Clear a filter, or add it if it's missing.</li>`));
+  if (append) $("st-list").insertAdjacentHTML("beforeend", rows);
+  else $("st-list").innerHTML = rows || `<li class="empty">Nothing matches. Clear a filter, or add it if it's missing.</li>`;
   $("st-more").hidden = r.offset + r.sites.length >= r.total;
   const noun = state.siteFilters?.category === "object" ? ["object", "objects"] : state.siteFilters?.category === "site" ? ["site", "sites"] : ["record", "records"];
   $("st-count").textContent = `${fmtCount(r.total)} ${r.total === 1 ? noun[0] : noun[1]} match`;
-  return r;
 }
 
 /* The map: an equirectangular canvas with pan and zoom, drawn from parallel arrays so tens of thousands of points stay fast. */
@@ -1864,7 +2023,7 @@ function initSiteMap() {
     const [x2, y2] = siteProject(lon, lat);
     const s = siteScale();
     m.lon += (x2 - x) / s; m.lat -= (y2 - y) / s;
-    clampMap(); drawSiteMap();
+    clampMap(); queueMap();
   };
   cv.addEventListener("wheel", (e) => { e.preventDefault(); const [x, y] = pos(e); zoomAt(x, y, e.deltaY < 0 ? 1.25 : 0.8); }, { passive: false });
   cv.addEventListener("pointerdown", (e) => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, pos(e)); drag = { p: pos(e), lon: m.lon, lat: m.lat }; moved = false; });
@@ -1884,23 +2043,34 @@ function initSiteMap() {
       const s = siteScale();
       if (Math.hypot(p[0] - drag.p[0], p[1] - drag.p[1]) > 4) moved = true;
       m.lon = drag.lon - (p[0] - drag.p[0]) / s; m.lat = drag.lat + (p[1] - drag.p[1]) / s;
-      clampMap(); drawSiteMap();
+      clampMap(); queueMap();
     } else hoverSite(p);
   });
   const end = (e) => {
     ptrs.delete(e.pointerId);
     if (drag && !moved && ptrs.size === 0) { const hit = nearestSite(pos(e)); if (hit) location.hash = `#/sites/${encodeURIComponent(hit.id)}`; }
     if (ptrs.size === 0) drag = null;
+    else drag = { p: [...ptrs.values()][0], lon: m.lon, lat: m.lat };  // one finger left after a pinch: carry on from here
   };
   cv.addEventListener("pointerup", end);
-  cv.addEventListener("pointercancel", end);
+  cv.addEventListener("pointercancel", (e) => { ptrs.delete(e.pointerId); if (!ptrs.size) drag = null; });
+  const panBy = (x, y) => { const s = siteScale(); m.lon += (x * cv.clientWidth * 0.2) / s; m.lat += (y * cv.clientHeight * 0.2) / s; clampMap(); queueMap(); };
+  document.querySelectorAll("[data-pan]").forEach((b) => b.addEventListener("click", () => panBy(...b.dataset.pan.split(",").map(Number))));
+  cv.addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+    if (step) panBy(...step);
+    else if (e.key === "+" || e.key === "=") zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1.6);
+    else if (e.key === "-") zoomAt(cv.clientWidth / 2, cv.clientHeight / 2, 1 / 1.6);
+    else return;
+    e.preventDefault();
+  });
   cv.addEventListener("pointerleave", () => { $("tip").hidden = true; });
   cv.addEventListener("dblclick", (e) => { const [x, y] = pos(e); zoomAt(x, y, 2); });
   document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => {
     const z = b.dataset.zoom, r = cv.getBoundingClientRect();
     if (z === "in") zoomAt(r.width / 2, r.height / 2, 1.6);
     else if (z === "out") zoomAt(r.width / 2, r.height / 2, 1 / 1.6);
-    else { Object.assign(m, z === "europe" ? { lon: 6, lat: 50, k: 5.5 } : { lon: 12, lat: 22, k: fill() }); clampMap(); drawSiteMap(); }
+    else { Object.assign(m, z === "europe" ? { lon: 6, lat: 50, k: 5.5 } : { lon: 12, lat: 22, k: fill() }); clampMap(); queueMap(); }
   }));
   const ro = new ResizeObserver(() => drawSiteMap());
   ro.observe(cv);
@@ -1918,7 +2088,7 @@ function drawSiteMap() {
   const cv = $("site-map");
   if (!cv) return;
   const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
   const ctx = cv.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, w, h);
@@ -1928,46 +2098,52 @@ function drawSiteMap() {
   ctx.fillStyle = col("var(--rule-soft)");
   ctx.strokeStyle = col("var(--rule)");
   ctx.lineWidth = 0.8;
+  const ws = (w / 360) * state.siteMap.k / 10, wx = w / 2 - state.siteMap.lon * ws * 10, wy = h / 2 + state.siteMap.lat * ws * 10;
   for (const ring of window.TD_WORLD || []) {
     ctx.beginPath();
-    for (let i = 0; i < ring.length; i += 2) { const [x, y] = siteProject(ring[i] / 10, ring[i + 1] / 10); if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
+    for (let i = 0; i < ring.length; i += 2) { const x = wx + ring[i] * ws, y = wy - ring[i + 1] * ws; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); }
     ctx.closePath(); ctx.fill(); ctx.stroke();
   }
   const p = state.sitePoints;
   if (!p) return;
+  p.g ||= siteGroups(p);
   const groups = SITE_GROUPS.map((g) => col(g[1]));
-  const kgroup = p.kinds.map((k) => { const i = SITE_GROUPS.findIndex((g) => g[2].includes(k)); return i < 0 ? 3 : i; });
-  const r = Math.min(4, 1.1 + Math.log2(state.siteMap.k) * 0.55);
-  ctx.globalAlpha = 0.85;
-  for (let g = 0; g < SITE_GROUPS.length; g++) {
-    ctx.fillStyle = groups[g];
-    ctx.beginPath();
-    for (let i = 0; i < p.id.length; i++) {
-      const obj = p.f[i] & 32;
-      if (obj ? g !== 4 : kgroup[p.k[i]] !== g) continue;
-      const [x, y] = siteProject(p.lon[i], p.lat[i]);
-      if (x < -5 || y < -5 || x > w + 5 || y > h + 5) continue;
-      if (obj) { const d = r + 1.2; ctx.moveTo(x, y - d); ctx.lineTo(x + d, y); ctx.lineTo(x, y + d); ctx.lineTo(x - d, y); ctx.closePath(); }
-      else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, Math.PI * 2); }
-    }
-    ctx.fill();
+  const m = state.siteMap, s = (w / 360) * m.k, ox = w / 2 - m.lon * s, oy = h / 2 + m.lat * s;
+  const r = Math.min(4, 1.1 + Math.log2(m.k) * 0.55), d = r + 1.2, rings = new Path2D();
+  const cw = Math.ceil((w + 11) * dpr), cells = cw * Math.ceil((h + 11) * dpr), seen = new Uint8Array(cells * SITE_GROUPS.length);
+  const paths = SITE_GROUPS.map(() => new Path2D());
+  for (let i = 0; i < p.id.length; i++) {
+    const x = ox + p.lon[i] * s, y = oy - p.lat[i] * s;
+    if (x < -5 || y < -5 || x > w + 5 || y > h + 5) continue;
+    const g = p.g[i], path = paths[g], cell = g * cells + ((y + 5) * dpr | 0) * cw + ((x + 5) * dpr | 0);
+    if (seen[cell] && !(p.f[i] & 1)) continue;  // one path per kind is filled as a union, so a second dot on the same pixel adds nothing
+    seen[cell] = 1;
+    if (g === 4) { path.moveTo(x, y - d); path.lineTo(x + d, y); path.lineTo(x, y + d); path.lineTo(x - d, y); path.closePath(); }
+    else { path.moveTo(x + r, y); path.arc(x, y, r, 0, Math.PI * 2); }
+    if (p.f[i] & 1) { rings.moveTo(x + r + 2.6, y); rings.arc(x, y, r + 2.6, 0, Math.PI * 2); }
   }
+  ctx.globalAlpha = 0.85;
+  paths.forEach((path, g) => { ctx.fillStyle = groups[g]; ctx.fill(path); });
   ctx.globalAlpha = 1;
   ctx.lineWidth = 1.6;
   ctx.strokeStyle = col("var(--ink)");
-  for (let i = 0; i < p.id.length; i++) {
-    if (!(p.f[i] & 1)) continue;
-    const [x, y] = siteProject(p.lon[i], p.lat[i]);
-    ctx.beginPath(); ctx.arc(x, y, r + 2.6, 0, Math.PI * 2); ctx.stroke();
-  }
+  ctx.stroke(rings);
+}
+let mapRaf = 0;
+function queueMap() { mapRaf ||= requestAnimationFrame(() => { mapRaf = 0; drawSiteMap(); }); }
+function siteGroups(p) {
+  const kg = p.kinds.map((k) => { const i = SITE_GROUPS.findIndex((g) => g[2].includes(k)); return i < 0 ? 3 : i; });
+  return Uint8Array.from(p.k, (k, i) => (p.f[i] & 32 ? 4 : kg[k]));
 }
 function nearestSite([x, y]) {
-  const p = state.sitePoints;
+  const p = state.sitePoints, cv = $("site-map");
   if (!p) return null;
+  const m = state.siteMap, w = cv.clientWidth, h = cv.clientHeight, s = (w / 360) * m.k, ox = w / 2 - m.lon * s, oy = h / 2 + m.lat * s;
   let best = null, bd = 10;
   for (let i = 0; i < p.id.length; i++) {
-    const [px, py] = siteProject(p.lon[i], p.lat[i]);
-    const d = Math.hypot(px - x, py - y) - (p.f[i] & 1 ? 3 : 0);
+    const dx = ox + p.lon[i] * s - x, dy = oy - p.lat[i] * s - y;
+    if (dx > 13 || dx < -13 || dy > 13 || dy < -13) continue;
+    const d = Math.hypot(dx, dy) - (p.f[i] & 1 ? 3 : 0);
     if (d < bd) { bd = d; best = i; }
   }
   return best == null ? null : { id: p.id[best], name: p.name?.[best], kind: p.kinds[p.k[best]], f: p.f[best], i: best };
@@ -1981,7 +2157,7 @@ function hoverSite(pos) {
   tip.innerHTML = `<strong>${esc(hit.name || "Unnamed")}</strong><br><span class="small">${esc(state.siteFacets?.kind_labels?.[hit.kind] || hit.kind)}${hit.f & 32 ? ", object" : ""}${hit.f & 1 ? ", researched" : ""}${hit.f & 2 ? ", contested" : ""}</span>`;
   tip.hidden = false;
   tip.style.left = `${Math.min(innerWidth - 220, r.left + pos[0] + 14)}px`;
-  tip.style.top = `${r.top + pos[1] + 14 + scrollY}px`;
+  tip.style.top = `${Math.min(innerHeight - tip.offsetHeight - 12, r.top + pos[1] + 14)}px`;
 }
 
 async function startRefresh(source, body = null) {
@@ -2006,7 +2182,9 @@ async function importSiteFile(e) {
 async function addSite() {
   const st = $("sa-status");
   const url = $("sa-url").value.trim(), obj = $("sa-cat").value === "object";
-  const num = (i) => ($(i).value.trim() === "" ? null : Number($(i).value));
+  const num = (i) => ($(i).value.trim() === "" ? null : readNumber($(i).value));
+  const odd = ["sa-lat", "sa-lon"].find((i) => Number.isNaN(num(i)));
+  if (odd) { fieldError(odd, "sa-status", "Write it as a number of degrees, like 51.1789. South and west are minus."); return; }
   const body = { name: $("sa-name").value.trim(), category: obj ? "object" : "site", lat: num("sa-lat"), lon: num("sa-lon"), kinds: [$("sa-kind").value],
     country: $("sa-country").value.trim() || null, notes: $("sa-notes").value.trim(), source: url ? { url } : null };
   if (obj) { body.material = $("sa-mat").value.trim() || null; body.held_at = $("sa-held").value.trim() || null; }
@@ -2040,7 +2218,7 @@ async function viewSite(id) {
   const ref = (src) => {
     const link = safeUrl(src?.url);
     if (!src || !(src.title || link)) return "";
-    return ` <span class="small muted">Source: ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(src.title || new URL(link).hostname)}</a>` : esc(src.title)}.</span>`;
+    return ` <span class="small muted">Source: ${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(src.title || linkHost(link))}</a>` : esc(src.title)}.</span>`;
   };
   const md = d.mainstream_date;
   const alts = d.alternative_dates || [];
@@ -2049,15 +2227,16 @@ async function viewSite(id) {
   const coords = d.lat != null ? `${obj ? "Found at " : ""}${d.lat.toFixed(4)}°, ${d.lon.toFixed(4)}°` : obj ? "Find spot not known" : "Position not known yet";
   const reads = d.alternative_readings || [];
   const fa = d.found_at || {};
+  const readList = `<ul class="site-alts">${reads.map((a) => `<li><p>${esc(a.summary)}${a.proposed_by ? ` <span class="small muted">${esc(a.proposed_by)}</span>` : ""}</p><p class="small">${ref(a.source)}${a.added_by ? ` <span class="muted">Added by ${esc(a.added_by)}.</span>` : ""}</p></li>`).join("")}</ul>`;
   const objectBlock = obj ? `<section class="site-facts frame"><dl>
       <div><dt>Found</dt><dd>${esc(fa.place || "Not recorded")}${fa.year_found != null ? `, ${fa.year_found >= 1000 ? `in ${fa.year_found}` : esc(yearLabel(fa.year_found))}` : ""}${fa.how ? `<br><span class="small muted">${esc(fa.how)}</span>` : ""}${ref(fa.source)}</dd></div>
       <div><dt>Held at</dt><dd>${esc(d.held_at || "Not recorded")}</dd></div>
       <div><dt>Material</dt><dd>${esc(d.material || "Not recorded")}</dd></div></dl></section>
     <section class="site-accounts">
       <div class="frame"><h2>What it is: the mainstream reading</h2>${d.mainstream_reading ? `<p>${esc(d.mainstream_reading.summary)}</p><p class="small">${ref(d.mainstream_reading.source)}</p>` : `<p class="empty">No reading on file yet.</p>`}</div>
-      <div class="frame"><h2>Alternative readings</h2>${reads.length ? `<ul class="site-alts">${reads.map((a) => `<li><p>${esc(a.summary)}${a.proposed_by ? ` <span class="small muted">${esc(a.proposed_by)}</span>` : ""}</p><p class="small">${ref(a.source)}${a.added_by ? ` <span class="muted">Added by ${esc(a.added_by)}.</span>` : ""}</p></li>`).join("")}</ul>` : `<p class="empty">No alternative reading on file.</p>`}</div>
+      <div class="frame"><h2>Alternative readings</h2>${reads.length ? readList : `<p class="empty">No alternative reading on file.</p>`}</div>
     </section>` : "";
-  $("view").innerHTML = `<div class="page site-page">
+  paint(`<div class="page site-page">
     <p class="small" style="margin:26px 0 0"><a href="#/sites">${obj ? "All objects" : "All sites"}</a></p>
     <h1 class="title" tabindex="-1" style="margin-top:6px">${esc(d.name)}</h1>
     <p class="site-meta">${siteStatusChip(d.status)}<span>${esc((d.kind_labels || d.kinds).join(", "))}</span>${d.country ? `<span>${esc(d.country)}</span>` : ""}<span>${esc(coords)}</span>${d.megalithic || obj ? "" : `<span>Not megalithic</span>`}</p>
@@ -2073,6 +2252,7 @@ async function viewSite(id) {
       <div class="frame"><h2>Mainstream date</h2>${md && (md.label || md.basis) ? `<p class="site-date">${esc(md.label || "Not dated")}</p><p class="small">${esc(md.basis || "")}${ref(md.source)}</p>` : `<p class="empty">No date on file yet.${d.periods?.length ? ` Period: ${esc(d.periods.join(", "))}.` : ""}</p>`}</div>
       <div class="frame"><h2>Alternative dates</h2>${alts.length ? `<ul class="site-alts">${alts.map((a) => `<li><p class="site-date">${esc(a.label || "No date given")}${a.proposed_by ? ` <span class="small muted">proposed by ${esc(a.proposed_by)}</span>` : ""}</p><p class="small">${esc(a.basis || "")}${ref(a.source)}</p></li>`).join("")}</ul>` : `<p class="empty">No alternative dating on file.</p>`}</div>
     </section>
+    ${!obj && reads.length ? `<section class="block"><h2>Alternative readings</h2>${readList}</section>` : ""}
     ${obj && !oris.length ? "" : `<section class="block" style="max-width:none"><h2>Orientation</h2>
       ${oris.length ? `<ul class="site-oris">${oris.map((o) => `<li class="frame"><p class="so-az">${o.azimuth_deg != null ? `${azText(o.azimuth_deg)}°` : o.azimuth_range_deg ? `${azText(o.azimuth_range_deg[0])}° to ${azText(o.azimuth_range_deg[1])}°` : "Not measured"}
           ${o.horizon_altitude_deg != null ? `<span class="small muted">horizon ${o.horizon_altitude_deg}° high</span>` : ""}</p>
@@ -2089,7 +2269,7 @@ async function viewSite(id) {
       return `<li><strong>${esc(importName(x.origin === "curated" ? "seed:curated.json" : x.origin === "wikidata" ? "Wikidata" : x.origin === "osm" ? "OpenStreetMap" : x.origin === "file" ? `file:${x.name || "a file"}` : x.origin))}</strong>${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(x.record || "record")}</a>` : x.record ? ` ${esc(x.record)}` : ""}
         <span class="muted">${esc(x.license || "")}${x.first_seen ? `; first seen ${esc(x.first_seen.slice(0, 10))}` : ""}${x.last_seen && x.last_seen !== x.first_seen ? `, last seen ${esc(x.last_seen.slice(0, 10))}` : ""}</span></li>`;
     }).join("")}</ul>${d.coords_from ? `<p class="small muted">Name and position from ${esc({ curated: "the researched list (Wikidata coordinates)", wikidata: "Wikidata", osm: "OpenStreetMap", file: "an imported file", user: "a person's report", skill: "a skill's report" }[d.coords_from] || d.coords_from)}.</p>` : ""}</section>
-    ${isPreview() ? "" : addDetailsForm(d)}</div>`;
+    ${isPreview() ? "" : addDetailsForm(d)}</div>`);
   $("site-sky")?.addEventListener("click", () => openSiteInSky(d));
   if (d.orientations) {
     const run = () => loadOrientation(d, Number($("so-tol").value));
@@ -2146,6 +2326,7 @@ function wirePipeline(d) {
       await viewSite(d.site_id);
       document.getElementById(`an-${a.id}`)?.querySelector("details")?.setAttribute("open", "");
       document.getElementById(`an-${a.id}`)?.scrollIntoView({ block: "start" });
+      document.querySelector(`#an-${a.id} summary`)?.focus({ preventScroll: true });
     } catch (err) { st.innerHTML = `<span class="error">${esc(err.message)}</span>`; }
   });
 }
@@ -2161,29 +2342,31 @@ function openSiteInSky(d) {
 }
 
 async function loadOrientation(d, tol) {
-  const box = $("site-orient");
+  const box = $("site-orient"), current = latest("orientation");
   box.innerHTML = `<p class="small muted">Computing.</p>`;
   try {
     const r = await api(`/api/sites/${encodeURIComponent(d.site_id)}/orientation?tolerance=${tol}`);
+    if (!current()) return;
     const evName = (e) => `${e.body === "Moon" ? "Moon, " : "Sun, "}${e.event}`;
     const cell = (x) => {
       if (x.meridian) {
-        const ps = x.pole_star ? `Nearest the pole: <strong>${esc(x.pole_star.name)}</strong>, ${x.pole_star.from_pole_deg.toFixed(2)}° away` : "";
+        const ps = x.pole_star ? `Nearest the pole${x.pole_star.stars_considered ? `, of ${fmtCount(x.pole_star.stars_considered)} stars to magnitude 4` : ""}: <strong>${esc(x.pole_star.name)}</strong>, ${x.pole_star.from_pole_deg.toFixed(2)}° away` : "";
         return `<td><span class="muted">Points along the ${esc(x.meridian)} meridian, where nothing rises or sets.</span></td><td>${ps || `<span class="muted">Stars cross the meridian here; use the sky engine's meridian tools.</span>`}</td>`;
       }
       const sm = x.sun_moon.length ? x.sun_moon.map((e) => `<strong>${esc(evName(e))}</strong> <span class="muted">${e.off_by >= 0 ? "+" : ""}${e.off_by.toFixed(1)}°</span>`).join("<br>")
         : `<span class="muted">None within ±${tol}°${x.nearest ? `; nearest: ${esc(evName(x.nearest))}, ${x.nearest.off_by >= 0 ? "+" : ""}${x.nearest.off_by.toFixed(1)}°` : ""}</span>`;
-      const st = x.stars.length ? x.stars.map((s) => `${esc(s.name)} ${esc(s.event)} <span class="muted">${s.off_by >= 0 ? "+" : ""}${s.off_by.toFixed(2)}°</span>`).join("<br>") : `<span class="muted">No star brighter than magnitude 2</span>`;
+      const st = x.stars.length ? x.stars.map((s) => `${esc(s.name)} ${esc(s.event)} <span class="muted">${s.off_by >= 0 ? "+" : ""}${s.off_by.toFixed(2)}°</span>`).join("<br>") : `<span class="muted">${x.stars_considered ? `None of the ${fmtCount(x.stars_considered)} stars to magnitude 2` : "No star brighter than magnitude 2"}</span>`;
       return `<td>${sm}</td><td>${st}</td>`;
     };
-    const table = (a) => `<div class="table-scroll"><table class="matches orient-table"><thead><tr><th>Date</th><th>Sun and Moon</th><th>Bright stars rising or setting there</th></tr></thead><tbody>
-      ${a.dates.map((x) => `<tr><td>${esc(x.year_label)}<br><span class="small muted">${esc(x.label)}${x.who ? `, ${esc(x.who)}` : ""}</span>${x.earth_model ? `<br><span class="small muted">Earth models ${esc(degText(x.earth_model.spread_deg))}°</span>` : ""}</td>${cell(x)}</tr>`).join("")}</tbody></table></div>`;
+    const table = (a) => `<div class="table-scroll" tabindex="0" role="group" aria-label="Table; scrolls sideways if it doesn't fit"><table class="matches orient-table"><thead><tr><th>Date</th><th>Sun and Moon</th><th>Bright stars rising or setting there</th></tr></thead><tbody>
+      ${a.dates.map((x) => `<tr><td>${esc(x.year_label)}<br><span class="small muted">${esc(x.label)}${x.who ? `, ${esc(x.who)}` : ""}</span>${x.earth_model ? `<br><span class="small muted">Earth models ${esc(earthErrText(x.earth_model))}</span>` : ""}</td>${cell(x)}</tr>`).join("")}</tbody></table></div>`;
     const pairs = [];
     for (let i = 0; i < r.axes.length; i += 2) pairs.push([r.axes[i], r.axes[i + 1]]);
-    box.innerHTML = pairs.map(([a, b]) => `<div class="orient-axis"><h4>${esc(a.feature || "Axis")}: ${azText(a.azimuth)}°</h4>
+    box.innerHTML = pairs.map(([a, b]) => `<div class="orient-axis"><h4>${esc(a.feature || "Axis")}: ${azText(a.azimuth)}°${a.horizon_deg ? ` <span class="small muted">with hills ${azText(a.horizon_deg)}° high</span>` : ""}</h4>
       ${a.claimed_target ? `<p class="small" style="margin:0 0 6px">Claimed: ${esc(a.claimed_target)}</p>` : ""}${table(a)}
+      ${a.horizon_deg && a.chance_sun_moon != null ? `<p class="small">With that horizon, a random axis meets one of these Sun or Moon directions <strong>${Math.round(a.chance_sun_moon * 100)}%</strong> of the time.</p>` : ""}
       ${b ? `<details class="orient-other"><summary class="small">Read the other way, ${azText(b.azimuth)}°${b.dates.some((x) => x.sun_moon.length || x.stars.length) ? " (something lines up)" : ""}</summary>${table(b)}</details>` : ""}</div>`).join("")
-      + `<p class="small">${r.chance_sun_moon != null ? `At this latitude a randomly oriented axis, read both ways, comes within ±${tol}° of one of these Sun or Moon directions <strong>${Math.round(r.chance_sun_moon * 100)}%</strong> of the time. ${r.chance_sun_moon > 0.25 ? "So a solar or lunar match on its own says little; the case rests on the monument's design and context." : "So a match is uncommon by chance, provided the axis and the target were chosen before looking."}` : ""}</p>
+      + `<p class="small">${r.chance_sun_moon != null ? `At this latitude${r.axes.some((a) => a.horizon_deg) ? ", with a flat horizon," : ""} a randomly oriented axis, read both ways, comes within ±${tol}° of one of these Sun or Moon directions <strong>${Math.round(r.chance_sun_moon * 100)}%</strong> of the time. ${r.chance_sun_moon > 0.25 ? "So a solar or lunar match on its own says little; the case rests on the monument's design and context." : "So a match is uncommon by chance, provided the axis and the target were chosen before looking."}` : ""}${r.chance_stars != null ? ` It comes within ±${tol}° of a bright star <strong>${Math.round(r.chance_stars * 100)}%</strong> of the time${r.chance_stars > 0.25 ? ", so a star on an axis says little on its own" : ""}.` : ""}</p>
       <ul class="small muted">${r.notes.slice(0, 3).map((n) => `<li>${esc(n)}</li>`).join("")}</ul>`;
   } catch (err) { box.innerHTML = `<p class="error">${esc(err.message)}</p>`; }
 }
@@ -2209,30 +2392,38 @@ async function saveSiteDetails(id) {
   const st = $("sd-status"), v = (i) => ($(i) ? $(i).value.trim() : "");
   const url = v("sd-url"), source = url ? { url } : null;
   const body = { orientations: [], alternative_dates: [], notes: v("sd-note"), source };
-  if (v("sd-az")) body.orientations.push({ feature: v("sd-feature"), azimuth_deg: Number(v("sd-az")), horizon_altitude_deg: v("sd-hz") ? Number(v("sd-hz")) : null, claimed_target: v("sd-target"), source });
+  const odd = ["sd-az", "sd-hz"].find((i) => v(i) && Number.isNaN(readNumber(v(i))));
+  if (odd) { fieldError(odd, "sd-status", "Write it as a number of degrees, like 49.9."); return; }
+  if (!v("sd-az") && (v("sd-feature") || v("sd-hz") || v("sd-target"))) { fieldError("sd-az", "sd-status", "Add the azimuth these belong to."); return; }
+  if (v("sd-to") && !v("sd-from")) { fieldError("sd-from", "sd-status", "Add the date it starts from."); return; }
+  if (v("sd-az")) body.orientations.push({ feature: v("sd-feature"), azimuth_deg: readNumber(v("sd-az")), horizon_altitude_deg: v("sd-hz") ? readNumber(v("sd-hz")) : null, claimed_target: v("sd-target"), source });
   if (v("sd-from")) body.alternative_dates.push({ from: v("sd-from"), to: v("sd-to") || null, proposed_by: v("sd-who") || null, basis: v("sd-basis"), source });
   if (v("sd-reading")) body.alternative_readings = [{ summary: v("sd-reading"), proposed_by: v("sd-who") || null, source }];
   if (!body.orientations.length && !body.alternative_dates.length && !body.alternative_readings && !body.notes) { st.innerHTML = `<span class="error">Fill in an azimuth, a date, a reading or a note.</span>`; return; }
   try {
     await api(`/api/sites/${encodeURIComponent(id)}/additions`, { method: "POST", body: JSON.stringify(body) });
     await viewSite(id);
+    $("sd-go")?.focus({ preventScroll: true });
+    $("sd-status").textContent = "Saved to this record.";
   } catch (err) { st.innerHTML = `<span class="error">${esc(err.message)}</span>`; }
 }
 
 
 /* ======================= Search and subjects ======================= */
-const GROUP_ORDER = ["sites", "objects", "claims", "anomalies", "sources", "evidence", "analyses", "lexicon", "subjects"];
+const GROUP_ORDER = ["sites", "objects", "claims", "anomalies", "library", "sources", "evidence", "analyses", "lexicon", "subjects"];
 const OUTSIDE_LABEL = { papers: "Papers (OpenAlex)", independent: "Independent research (Zenodo)", books: "Books (Open Library)", old_texts: "Old texts (Internet Archive)" };
 const subjectHash = (q, qid) => `#/subject/${encodeURIComponent(q)}${qid ? `?qid=${encodeURIComponent(qid)}` : ""}`;
 
 function resultMeta(g, it) {
   const m = it.meta || {}, bits = [];
-  if (g === "claims") { if (m.stance && m.stance !== "unclassified") bits.push(m.stance === "alternative" ? "Alternative claim" : m.stance === "orthodox" ? "Mainstream claim" : m.stance); if (m.grade) bits.push(`Graded ${m.grade}`); }
-  if (g === "anomalies") bits.push(m.status === "open" ? "Open" : m.status || "", m.field || "");
+  if (g === "claims") { if (m.stance && m.stance !== "unclassified") bits.push(m.stance === "alternative" ? "Alternative claim" : m.stance === "orthodox" ? "Mainstream claim" : m.stance); if (m.grade) bits.push(GRADE_NAMES[m.grade] || m.grade); }
+  if (g === "anomalies") bits.push(ANOMALY_STATUS[m.status]?.[0] || m.status || "", m.field || "");
   if (g === "sites" || g === "objects") { bits.push(state.siteFacets?.kind_labels?.[m.kind] || (m.kind || "").replace(/_/g, " ")); if (m.country) bits.push(m.country); if (m.held_at) bits.push(`Held at ${m.held_at}`); }
   if (g === "sources") { if (m.year) bits.push(m.year); if (m.layer) bits.push({ advocate: "Advocate source", counter: "Critical source", primary: "Primary source", neutral: "Neutral source" }[m.layer] || m.layer); }
   if (g === "evidence") bits.push({ supports: "Supports", refutes: "Refutes", qualifies: "Qualifies", context: "Context" }[m.stance] || m.stance, m.claim_id);
   if (g === "analyses") bits.push(m.skill);
+  if (g === "library") bits.push({ person: "Person", claim: "Claim made by" }[m.what] || LIB_KINDS[m.kind][0], m.who, m.year, LIB_SIDES[m.side]?.[0], LIB_STATUS[m.status]?.[0], m.basis === "record" ? "Not read yet" : "",
+    m.confirmed === false ? "Details not confirmed" : "");
   if (g === "subjects") { bits.push(m.watch ? "Watched" : "Not watched"); if (m.new) bits.push(`${m.new} new`); }
   return bits.filter(Boolean).map((b) => `<span>${esc(String(b))}</span>`).join("");
 }
@@ -2241,7 +2432,7 @@ function resultItem(g, it) {
   const href = it.route?.startsWith("#") ? it.route : safeUrl(it.route);
   const ext = href && !href.startsWith("#") ? ` target="_blank" rel="noopener noreferrer"` : "";
   return `<li class="frame"><a href="${esc(href || "#")}"${ext}><span class="sl-name">${esc(it.title)}</span>
-    <span class="sl-meta small">${status}${resultMeta(g, it)}</span>${it.snippet && it.snippet !== it.title ? `<span class="small sr-snip">${esc(it.snippet)}</span>` : ""}</a></li>`;
+    <span class="sl-meta small">${status}${resultMeta(g, it)}</span>${it.snippet && it.snippet !== it.title ? `<span class="small sr-snip">${g === "library" ? { work: "What it says: ", person: "Their view: " }[it.meta.what] || "" : ""}${esc(it.snippet)}</span>` : ""}</a></li>`;
 }
 function atlasLink(g, total, q) {
   const cat = g === "objects" ? "object" : "site";
@@ -2251,25 +2442,25 @@ function atlasLink(g, total, q) {
 async function viewSearch(q) {
   q = (q || "").trim();
   if (!state.siteFacets) { try { state.siteFacets = await api("/api/sites/facets"); } catch (_) { /* labels only */ } }
-  $("view").innerHTML = `<div class="page search-page">
+  paint(`<div class="page search-page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">${q ? `Search: ${esc(q)}` : "Search everything"}</h1>
-    <p class="lede">One search across claims, the anomaly ledger, every site and object in the atlas, sources, evidence, skill analyses, the lexicon and your saved subjects. To pull in Wikipedia, Wikidata, papers, books, old texts and independent research too, research it as a subject.</p>
-    <form class="find-big" id="sr-form" role="search"><label class="visually-hidden" for="sr-q">Search everything</label>
+    <p class="lede">One search across claims, the anomaly ledger, every site and object in the atlas, sources, evidence, skill analyses, the lexicon, your saved subjects and the library of published work. To pull in Wikipedia, Wikidata, papers, books, old texts and independent research too, research it as a subject.</p>
+    <form class="find-big" id="sr-form" role="search" aria-label="Search the archive and atlas"><label class="visually-hidden" for="sr-q">Search everything</label>
       <input id="sr-q" type="search" value="${esc(q)}" placeholder="Göbekli Tepe, Antikythera, Younger Dryas, Orion, vitrified forts ..." autocomplete="off">
       <button class="btn solid" type="submit">Search</button></form>
     ${q ? `<p class="decoder-actions"><a class="btn ghost" href="${subjectHash(q)}">Research “${esc(q)}” as a subject, with outside sources</a></p>` : ""}
     <div id="sr-out">${q ? `<p class="muted">Searching.</p>` : ""}</div>
-    <section class="block" id="sr-subjects"></section></div>`;
-  $("sr-form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("sr-q").value.trim(); if (v) location.hash = `#/search/${encodeURIComponent(v)}`; });
+    <section class="block" id="sr-subjects"></section></div>`, q ? null : "#sr-q");
+  $("sr-form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("sr-q").value.trim(); if (v) goTo(`#/search/${encodeURIComponent(v)}`); });
   loadSubjectList(q ? "" : "Your subjects");
-  if (!q) { $("sr-q").focus(); return; }
+  if (!q) return;
   try {
     const r = await api(`/api/search?q=${encodeURIComponent(q)}&per_group=8`);
     const groups = GROUP_ORDER.map((t) => r.groups.find((g) => g.type === t)).filter(Boolean);
     $("sr-out").innerHTML = groups.length ? `<p class="small muted" role="status">${fmtCount(r.total)} matching record${r.total === 1 ? "" : "s"}.</p>
       <div class="search-groups">${groups.map((g) => `<section class="search-group"><h2 class="section-title">${esc(g.label)} <span class="muted small">${fmtCount(g.total)}</span></h2>
         <ul class="site-list">${g.items.map((it) => resultItem(g.type, it)).join("")}</ul>
-        ${(g.type === "sites" || g.type === "objects") && g.total > g.items.length ? atlasLink(g.type, g.total, q) : g.total > g.items.length ? `<p class="small muted">Showing the best ${g.items.length}.</p>` : ""}</section>`).join("")}</div>`
+        ${(g.type === "sites" || g.type === "objects") && g.total > g.items.length ? atlasLink(g.type, g.total, q) : g.type === "library" && g.total > g.items.length ? `<a class="small" href="#/library/find/${encodeURIComponent(q)}">Search the library for this</a>` : g.total > g.items.length ? `<p class="small muted">Showing the best ${g.items.length}.</p>` : ""}</section>`).join("")}</div>`
       : `<p class="empty" role="status">Nothing in the archive or the atlas matches “${esc(q)}”. Every word has to match; try fewer words, or research it as a subject to see what outside sources hold.</p>`;
   } catch (err) { $("sr-out").innerHTML = `<p class="error">${esc(err.message)}</p>`; }
 }
@@ -2291,7 +2482,7 @@ async function viewSubject(arg) {
   const q = (rawQ || "").trim(), qidIn = /^Q\d+$/.test(rawQid || "") ? rawQid : null;
   if (!q) return viewSearch("");
   if (!state.siteFacets) { try { state.siteFacets = await api("/api/sites/facets"); } catch (_) { /* labels only */ } }
-  $("view").innerHTML = `<div class="page subject-page">
+  paint(`<div class="page subject-page">
     <p class="small" style="margin:26px 0 0"><a href="#/search/${encodeURIComponent(q)}">Search results for “${esc(q)}”</a></p>
     <h1 class="title" tabindex="-1" style="margin-top:6px" id="sj-title">${esc(q)}</h1>
     <p class="small muted" id="sj-desc"></p>
@@ -2301,27 +2492,27 @@ async function viewSubject(arg) {
     <div class="subject-cols">
       <section><h2 class="section-title">In the archive</h2><div id="sj-local"><p class="muted small">Looking.</p></div></section>
       <section><h2 class="section-title">Outside sources</h2><div id="sj-outside"><p class="muted small">Asking Wikipedia, Wikidata, OpenAlex, Open Library, the Internet Archive and Zenodo. This takes a few seconds.</p></div></section>
-    </div></div>`;
+    </div></div>`);
   const ctx = { q, qid: qidIn, subject: null, outside: null };
   const local = api(`/api/search?q=${encodeURIComponent(q)}&per_group=6`).catch((e) => ({ error: e.message, groups: [] }));
-  const saved = api(`/api/subjects/find?q=${encodeURIComponent(q)}`).catch(() => ({ subject: null }));
+  const saved = api(`/api/subjects/find?q=${encodeURIComponent(q)}${qidIn ? `&qid=${qidIn}` : ""}`).catch(() => ({ subject: null }));
   const [lr, sv] = await Promise.all([local, saved]);
   ctx.subject = sv.subject;
   ctx.qid = ctx.qid || ctx.subject?.qid || null;
   drawSubjectActions(ctx);
   const atlas = ["sites", "objects"].map((t) => lr.groups.find((g) => g.type === t)).filter(Boolean);
-  $("sj-atlas").innerHTML = atlas.length ? atlas.map((g) => `<h3 class="sj-h3">${esc(g.label)} <span class="muted small">${fmtCount(g.total)}</span></h3>
+  $("sj-atlas").innerHTML = lr.error ? `<p class="error">${esc(lr.error)}</p>` : atlas.length ? atlas.map((g) => `<h3 class="sj-h3">${esc(g.label)} <span class="muted small">${fmtCount(g.total)}</span></h3>
       <ul class="site-list sj-atlas-list">${g.items.map((it) => resultItem(g.type, it)).join("")}</ul>${g.total > g.items.length ? atlasLink(g.type, g.total, q) : ""}`).join("")
     : `<p class="empty">No site or object in the atlas matches. If this is a place or find that should be there, add it on the Atlas page.</p>`;
   const rest = GROUP_ORDER.filter((t) => !["sites", "objects", "subjects"].includes(t)).map((t) => lr.groups.find((g) => g.type === t)).filter(Boolean);
   $("sj-local").innerHTML = lr.error ? `<p class="error">${esc(lr.error)}</p>` : rest.length ? rest.map((g) => `<h3 class="sj-h3">${esc(g.label)} <span class="muted small">${fmtCount(g.total)}</span></h3>
       <ul class="site-list">${g.items.map((it) => resultItem(g.type, it)).join("")}</ul>`).join("")
     : `<p class="empty">Nothing in the archive yet. Decode a text or add a claim about it to start.</p>`;
-  await loadOutside(ctx, false);
+  loadOutside(ctx, false).then(() => { setTitle(); });
 }
 
 function drawSubjectActions(ctx) {
-  const box = $("sj-actions"), sub = ctx.subject;
+  const box = $("sj-actions"), sub = ctx.subject, draft = $("sj-notes")?.value;
   if (!box) return;
   if (isPreview()) { box.innerHTML = sub ? `<span class="site-tag">Saved subject</span>` : ""; drawNewBanner(ctx); return; }
   box.innerHTML = sub
@@ -2329,13 +2520,13 @@ function drawSubjectActions(ctx) {
        <button class="btn ghost small" id="sj-check">Check for new material now</button>
        <button class="btn ghost small" id="sj-del">Remove from saved subjects</button>
        <span class="small muted" id="sj-status" role="status">${sub.checked_at ? `Last checked ${esc(sub.checked_at.slice(0, 10))}.` : ""}</span>
-       <label class="wide sj-notes">Your notes<textarea id="sj-notes" rows="3" placeholder="Leads, questions, what to look at next">${esc(sub.notes || "")}</textarea></label>
+       <label class="wide sj-notes">Your notes<textarea id="sj-notes" rows="3" placeholder="Leads, questions, what to look at next">${esc(draft ?? sub.notes ?? "")}</textarea></label>
        <button class="btn ghost small" id="sj-save-notes">Save notes</button>`
     : `<button class="btn solid" id="sj-save">Save this subject and watch it</button><span class="small muted" id="sj-status" role="status">Saved subjects are re-checked for new papers, books, deposits and atlas records.</span>`;
   const st = (t, err) => { const el = $("sj-status"); if (el) el.innerHTML = err ? `<span class="error">${esc(t)}</span>` : esc(t); };
   $("sj-save")?.addEventListener("click", async () => {
     st("Saving.");
-    try { ctx.subject = await api("/api/subjects", { method: "POST", body: JSON.stringify({ query: ctx.q, qid: ctx.qid, title: ctx.outside?.wikipedia?.title || null }) }); drawSubjectActions(ctx); drawOutside(ctx); }
+    try { ctx.subject = await api("/api/subjects", { method: "POST", body: JSON.stringify({ query: ctx.q, qid: ctx.qid, title: ctx.outside?.wikipedia?.title || null }) }); drawSubjectActions(ctx); drawOutside(ctx); $("sj-watch")?.focus(); st("Saved. It will be watched for new material."); }
     catch (err) { st(err.message, true); }
   });
   $("sj-watch")?.addEventListener("change", async (e) => {
@@ -2352,7 +2543,8 @@ function drawSubjectActions(ctx) {
     catch (err) { st(err.message, true); }
   });
   $("sj-del")?.addEventListener("click", async () => {
-    try { await api(`/api/subjects/${encodeURIComponent(sub.subject_id)}`, { method: "DELETE" }); ctx.subject = null; drawSubjectActions(ctx); drawOutside(ctx); }
+    if (!confirm(`Remove “${ctx.q}” from your saved subjects?${sub.notes || $("sj-notes").value.trim() ? " Your notes on it will be deleted too." : ""}`)) return;
+    try { await api(`/api/subjects/${encodeURIComponent(sub.subject_id)}`, { method: "DELETE" }); ctx.subject = null; drawSubjectActions(ctx); drawOutside(ctx); $("sj-save")?.focus(); st("Removed from your saved subjects."); }
     catch (err) { st(err.message, true); }
   });
   drawNewBanner(ctx);
@@ -2367,11 +2559,13 @@ function drawNewBanner(ctx) {
 }
 
 async function loadOutside(ctx, fresh) {
-  const box = $("sj-outside");
+  const box = $("sj-outside"), current = latest("outside");
   try {
-    ctx.outside = await api(`/api/subject/outside?q=${encodeURIComponent(ctx.q)}${ctx.qid ? `&qid=${encodeURIComponent(ctx.qid)}` : ""}${fresh ? "&fresh=true" : ""}`);
+    const found = await api(`/api/subject/outside?q=${encodeURIComponent(ctx.q)}${ctx.qid ? `&qid=${encodeURIComponent(ctx.qid)}` : ""}${fresh ? "&fresh=true" : ""}`);
+    if (!current()) return;
+    ctx.outside = found;
     drawOutside(ctx);
-  } catch (err) { box.innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+  } catch (err) { if (current()) box.innerHTML = `<p class="error">${esc(err.message)}</p>`; }
 }
 
 function drawOutside(ctx) {
@@ -2399,7 +2593,7 @@ function drawOutside(ctx) {
     return `<section class="sj-outside-group"><h3 class="sj-h3">${esc(OUTSIDE_LABEL[k])}</h3>${items.length ? `<ul class="sj-items">${items.slice(0, 10).map(row).join("")}</ul>` : o.errors?.[k] ? "" : `<p class="empty small">Nothing found.</p>`}${err(k)}</section>`;
   }).join("");
   const facts = (wd?.facts || []).slice(0, 14);
-  box.innerHTML = `${wp ? `<div class="frame sj-wiki">${wp.thumbnail && safeUrl(wp.thumbnail) ? `<img src="${esc(safeUrl(wp.thumbnail))}" alt="" loading="lazy">` : ""}<p>${esc(wp.extract || "")}</p><p class="small">${link(wp.url, "Read on Wikipedia")}${wp.others?.length ? ` <span class="muted">Other articles: ${wp.others.map((t) => esc(t)).join("; ")}</span>` : ""}</p></div>` : err("wikipedia")}
+  box.innerHTML = `${wp ? `<div class="frame sj-wiki">${wp.thumbnail && safeUrl(wp.thumbnail) ? `<img src="${esc(safeUrl(wp.thumbnail))}" alt="" loading="lazy">` : ""}<p>${esc(wp.extract || "")}</p><p class="small">${link(wp.url, "Read on Wikipedia")}. <span class="muted">Text: Wikipedia contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.${wp.thumbnail && wikiFilePage(wp.thumbnail) ? ` Photo: ${link(wikiFilePage(wp.thumbnail), "author and licence")}.` : ""}</span>${wp.others?.length ? ` <span class="muted">Other articles: ${wp.others.map((t) => esc(t)).join("; ")}</span>` : ""}</p></div>` : err("wikipedia")}
     ${facts.length ? `<div class="frame sj-facts"><h3 class="sj-h3">Wikidata ${wd.qid ? link(`https://www.wikidata.org/wiki/${wd.qid}`, wd.qid) : ""}</h3><dl>${facts.map((f) => `<div><dt>${esc(f.property)}</dt><dd>${esc((f.values || []).slice(0, 4).join("; "))}</dd></div>`).join("")}</dl></div>` : err("wikidata")}
     ${lists}
     <p class="small muted">${o.taken ? `Captured ${esc(o.taken)}. ` : ""}Outside results are fetched live and kept for six hours.${isPreview() ? "" : ` <button class="btn ghost small" id="sj-fresh">Fetch again now</button>`}</p>`;
@@ -2410,24 +2604,15 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-atlas-q]");
   if (!a) return;
   state.siteFilters = { category: a.dataset.atlasCat, q: a.dataset.atlasQ, kind: "", country: "", status: "", curated: false, oriented: false, megalithic: false, new_days: "" };
-  state.siteOffset = 0;
 });
 
 /* ======================= Router ======================= */
-function parseRoute() {
-  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
-  if (!h) return { view: "home" };
-  if (h.startsWith("CLM-")) return { view: "claims", id: h };
-  const [view, ...rest] = h.split("/");
-  const id = rest.join("/") || null;
-  if (view === "claim") return { view: "claims", id };
-  if (["dashboard", "claims", "lexicon", "models", "decode", "coincidence", "anomalies", "sky", "sites", "constellation", "skills", "search", "subject"].includes(view)) return { view, id };
-  return { view: "home" };
-}
 function setNav(view) {
   document.querySelectorAll(".nav a").forEach((a) => {
     if (a.dataset.nav === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
+  const nav = document.querySelector(".nav"), cur = nav.querySelector("[aria-current]");
+  if (cur) { const n = nav.getBoundingClientRect(), c = cur.getBoundingClientRect(); nav.scrollLeft += c.left + c.width / 2 - (n.left + n.width / 2); }
 }
 async function show(route) {
   window.TDConstellation?.destroy();
@@ -2445,33 +2630,55 @@ async function show(route) {
     else if (route.view === "models") await viewModels();
     else if (route.view === "search") await viewSearch(route.id);
     else if (route.view === "subject") await viewSubject(route.id);
+    else if (route.view === "library") await viewLibrary(route.id);
   } catch (err) {
-    $("view").innerHTML = `<div class="page"><h1 class="title" tabindex="-1" style="margin-top:26px">Can't load this page</h1><p class="error">${esc(err.message)}</p>
-      <p class="muted">If the backend isn't running, start it from backend/ with: uvicorn app.main:create_app --factory --port 8765</p></div>`;
+    paint(`<div class="page"><h1 class="title" tabindex="-1" style="margin-top:26px">Can't load this page</h1><p class="error">${esc(err.message)}</p>
+      <p class="muted">If the backend isn't running, start it from backend/ with: uvicorn app.main:create_app --factory --port 8765</p></div>`);
   }
 }
+// Each history entry gets a number, so going back can return to where that page was scrolled.
+const places = new Map();
+let entry = 0;
+history.scrollRestoration = "manual";
+function visit() {
+  places.set(entry, scrollY);
+  const known = history.state?.td;
+  entry = known ?? performance.now();
+  if (known == null) try { history.replaceState({ ...history.state, td: entry }, ""); } catch (_) { /* a sandboxed page may not keep it */ }
+  state.scrollBack = places.get(entry) || 0;
+}
+// Asking for the page you're on loads it again, so a search that failed can be retried.
+function goTo(hash) { if (location.hash === hash) render(); else location.hash = hash; }
 async function render() {
-  const route = parseRoute();
+  navSeq++;
+  visit();
+  const nav = navSeq, route = parseRoute(location.hash);
   const navView = route.view === "decode" ? "claims" : route.view === "subject" ? "search" : route.view;
   setNav(navView);
   $("tip").hidden = true;
-  if (route.view === "claims" && state.view === "claims" && route.id && $("detail")) {
+  stopCoincidence();
+  state.cameFrom = document.activeElement;
+  if (route.view === "claims" && state.view === "claims" && route.id && state.painted !== undefined && $("detail")) {
+    state.painted = nav;
     await selectClaim(route.id);
-    $("claim-heading")?.focus({ preventScroll: true });
-    $("view").scrollIntoView({ block: "start" });
+    land("#claim-heading");
+    const top = matchMedia("(max-width: 820px)").matches ? $("detail") : $("view");
+    if (state.scrollBack) scrollTo(0, state.scrollBack); else top.scrollIntoView({ block: "start" });
     return;
   }
-  const first = !state.rendered;
   state.view = navView;
-  state.rendered = true;
-  const focus = () => { if (!first) (document.querySelector("#view h1") || $("view")).focus({ preventScroll: true }); scrollTo(0, 0); };
-  if (!first && document.startViewTransition && !reduced()) {
-    const t = document.startViewTransition(() => show(route));
-    t.finished.finally(focus);
-  } else {
-    await show(route);
-    focus();
-  }
+  document.title = pageTitle(PAGE_NAMES[route.view]);
+  const v = $("view");
+  v.inert = true;
+  v.setAttribute("aria-busy", "true");
+  whenSlow(() => {
+    if (state.painted === nav) return;
+    v.innerHTML = `<div class="page"><h1 class="title" style="margin-top:26px">${esc(PAGE_NAMES[route.view] || "Truth-Decoder")}</h1><p class="muted">Loading.</p></div>`;
+    $("route-status").textContent = "Loading.";
+  });
+  await show(route);
+  // Lists that arrived after the first drawing make the page tall enough to go back to where it was.
+  if (nav === navSeq && state.scrollBack && scrollY < state.scrollBack) scrollTo(0, state.scrollBack);
 }
 
 function setModeLine() {
@@ -2501,6 +2708,7 @@ document.addEventListener("click", async (e) => {
     try {
       await api(`/api/analyses/${del.dataset.delAnalysis}`, { method: "DELETE" });
       if (parseRoute().view === "sites" && state.site) await viewSite(state.site.site_id); else await selectClaim(state.selected);
+      (heading() || $("view")).focus({ preventScroll: true });
     } catch (err) { alert(err.message); }
     return;
   }
@@ -2515,7 +2723,7 @@ document.addEventListener("click", async (e) => {
     $("gather")?.setAttribute("open", "");
     $("gather")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
     runFinder(`/api/sources/${encodeURIComponent(citingBtn.dataset.citing)}/citing?claim_id=${encodeURIComponent(state.selected)}`, "GET",
-      "Finding papers that cite this source, with the sentences they cite it in.", `Papers citing ${citingBtn.dataset.citingLabel || "this source"}, with the sentences that cite it.`);
+      "Finding papers that cite this source, with the sentences they cite it in.", "Papers citing this source, with the sentences that cite it.");
     return;
   }
   const cite = e.target.closest("[data-cite]");
@@ -2529,20 +2737,41 @@ document.addEventListener("click", async (e) => {
   }
 });
 addEventListener("hashchange", render);
+addEventListener("keydown", (e) => { if (e.key === "Escape") $("tip").hidden = true; });
+document.querySelector(".skip").addEventListener("click", (e) => { e.preventDefault(); $("view").focus(); $("view").scrollIntoView(); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if ($("site-map")) drawSiteMap(); });
+function setMotion(off) {
+  if (off) document.documentElement.dataset.motion = "off"; else delete document.documentElement.dataset.motion;
+  $("motion").setAttribute("aria-pressed", String(off));
+  try { localStorage.setItem("td-motion", off ? "off" : "on"); } catch (_) { /* private mode */ }
+  document.dispatchEvent(new Event("visibilitychange"));
+}
+$("motion").addEventListener("click", () => setMotion(document.documentElement.dataset.motion !== "off"));
+try { if (localStorage.getItem("td-motion") === "off") setMotion(true); } catch (_) { /* private mode */ }
 $("find")?.addEventListener("submit", (e) => {
   e.preventDefault();
   const v = $("find-q").value.trim();
-  location.hash = v ? `#/search/${encodeURIComponent(v)}` : "#/search";
+  goTo(v ? `#/search/${encodeURIComponent(v)}` : "#/search");
   $("find-q").value = "";
 });
 
-(async function init() {
-  startSky();
+async function loadHealth() {
   try {
-    state.health = await api("/api/health");
+    state.health = await api("/api/health", {}, () => true);
+    state.healthLost = false;
     setModeLine();
-  } catch (err) {
+  } catch (_) {
+    state.healthLost = true;
     $("mode").textContent = "The backend isn't responding.";
   }
+}
+
+// The web fonts wait their turn: index.html loads them as a print sheet, and they're switched on once they've arrived.
+const fonts = $("fonts"), useFonts = () => { fonts.media = "all"; };
+if (fonts?.sheet) useFonts(); else fonts?.addEventListener("load", useFonts);
+
+(async function init() {
+  startSky();
+  await loadHealth();
   await render();
 })();

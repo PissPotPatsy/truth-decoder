@@ -6,11 +6,14 @@ Analyses are kept as context beside a claim. They never change a verdict; only e
 from __future__ import annotations
 
 import json
+import math
 import re
 from datetime import datetime, timezone
 
+from app import skill_checks
 from app.grades import EVIDENCE_TYPES
 from app.models import Analysis, Anomaly, Claim, Edge, EvidenceItem, Site, Source, Verdict
+from app.rivals import shown_grade
 
 SKILLS = {
     "esoteric-truth-decoder": {
@@ -88,6 +91,8 @@ SITE_SKILLS = ["archaeological-intelligence-orchestrator", "geological-weatherin
                "anomalous-archaeometry-analyzer", "archaeoastronomy-verifier", "universal-symbol-tracer"]
 DIRECTIONS = {"forward", "backward", "both", "none"}
 MAX_NODES, MAX_EDGES = 300, 800
+MAX_ALIGNMENTS = 8
+MAX_NESTING = 60
 
 
 class SkillError(ValueError):
@@ -98,59 +103,183 @@ def _now():
     return datetime.now(timezone.utc)
 
 
+# ---------------------------------------------------------------- values the database and JSON can hold
+def clean_json(v, found: set | None = None, depth: int = 0, numbers: bool = True):
+    """A copy that can be stored and sent: NaN and infinity become null, broken characters (lone surrogates) become \ufffd,
+    and nesting stops at MAX_NESTING. What was changed is added to found."""
+    found = set() if found is None else found
+    if isinstance(v, float) and numbers and not math.isfinite(v):
+        found.add("number")
+        return None
+    if isinstance(v, str):
+        try:
+            v.encode("utf-8")
+            return v
+        except UnicodeEncodeError:
+            found.add("text")
+            return re.sub("[\ud800-\udfff]", "\ufffd", v)
+    if isinstance(v, (dict, list, tuple)):
+        if depth >= MAX_NESTING:
+            found.add("nesting")
+            return None
+        if isinstance(v, dict):
+            return {clean_json(str(k), found): clean_json(x, found, depth + 1, numbers) for k, x in v.items()}
+        return [clean_json(x, found, depth + 1, numbers) for x in v]
+    return v
+
+
+CLEANED = {"number": "Some figures were NaN or infinity, so they were left blank.",
+           "text": "Some characters couldn't be stored, so they were cleaned.",
+           "nesting": "Some of the JSON was nested too deeply to keep, so its inner part was left blank."}
+
+
 # ---------------------------------------------------------------- parsing pasted output
-FENCE_RE = re.compile(r"```(?:json|JSON)?\s*\n(.*?)```", re.S)
+FENCE_RE = re.compile(r"(?:^[ \t>]*```[ \t]*[\w+.-]*|```[ \t]*json\w*)[^\n`]*\n(.*?)```", re.S | re.M | re.I)
+_LANG_RE = re.compile(r"```[ \t]*([\w+.-]*)")
+_JSON_START = re.compile(r'\{\s*["“„]|\[\s*\{')
+_CURLY = str.maketrans("“”„‟", '""""')
+_TOKENS = re.compile(r'"(?:[^"\\]|\\.)*"|[{}\[\]]', re.S)
+_TRAILING_COMMA = re.compile(r'("(?:[^"\\]|\\.)*")|,(\s*[}\]])', re.S)
+_FILING_KEYS = {"skill", "claim_id", "anomaly_id", "site_id", "title", "text", "produced_by", "payload"}
+MAX_BAD_JSON = 40
 
 
-def split_report(text: str) -> tuple[str, dict | None]:
-    """Separate a skill's prose report from the last JSON object in it (fenced or bare)."""
-    text = (text or "").strip()
-    for m in reversed(list(FENCE_RE.finditer(text))):
+def _loads(raw: str):
+    """(value, repaired); the value is None when the JSON can't be read even with plain quotes and no trailing commas."""
+    for text, repaired in ((raw, False), (raw, True), (raw.translate(_CURLY), True)):
+        if repaired:
+            text = _TRAILING_COMMA.sub(lambda m: m.group(1) or m.group(2), text)
         try:
-            obj = json.loads(m.group(1))
-        except json.JSONDecodeError:
+            return json.loads(text), repaired
+        except (ValueError, RecursionError):
             continue
-        if isinstance(obj, dict):
-            return (text[:m.start()] + text[m.end():]).strip(), obj
-    # A bare JSON object at the end of the text.
-    end = text.rfind("}")
-    while end != -1:
-        depth, start = 0, -1
-        for i in range(end, -1, -1):
-            ch = text[i]
-            if ch == "}":
-                depth += 1
-            elif ch == "{":
-                depth -= 1
-                if depth == 0:
-                    start = i
-                    break
-        if start == -1:
-            break
+    return None, False
+
+
+def _balanced(text: str, start: int) -> int | None:
+    depth = 0
+    for m in _TOKENS.finditer(text, start):
+        if m.group(0) in ("{", "["):
+            depth += 1
+        elif m.group(0) in ("}", "]"):
+            depth -= 1
+            if depth == 0:
+                return m.end()
+    return None
+
+
+def _fenced_json(text: str) -> list[tuple]:
+    """(start, end, value or None, repaired) for each fenced block that holds JSON."""
+    out = []
+    for m in FENCE_RE.finditer(text):
+        lang, body = _LANG_RE.search(m.group(0)).group(1).lower(), m.group(1).lstrip()
+        if (lang and not lang.startswith("json")) or not _JSON_START.match(body):
+            continue
+        value, repaired = _loads(m.group(1))
+        span = m.span()
+        if value is None:
+            try:  # a string in the JSON may itself hold a fence
+                value, stop = json.JSONDecoder().raw_decode(text, text.index(body[0], m.start(1)))
+                span = (m.start(), stop)
+            except (ValueError, RecursionError):
+                if re.match(r'\{\s*"skill"', body):
+                    continue  # a sketch of the filing request, not a result
+        out.append((*span, value, repaired))
+    return out
+
+
+def _bare_json(text: str) -> list[tuple]:
+    """The same for JSON written straight into the text. Only whole objects count, never a piece of a broken one."""
+    out, i, bad, decoder, plain = [], 0, 0, json.JSONDecoder(), text.translate(_CURLY)
+    while (m := _JSON_START.search(text, i)) and bad < MAX_BAD_JSON:
+        i = m.start()
         try:
-            obj = json.loads(text[start:end + 1])
-            if isinstance(obj, dict):
-                return (text[:start] + text[end + 1:]).strip(), obj
-        except json.JSONDecodeError:
-            pass
-        end = text.rfind("}", 0, start)
-    return text, None
+            value, stop = decoder.raw_decode(text, i)
+            out.append((i, stop, value, False))
+        except (ValueError, RecursionError):
+            bad += 1
+            stop = _balanced(plain, i)
+            value, repaired = _loads(text[i:stop]) if stop else (None, False)
+            out.append((i, stop or len(text), value, repaired))
+            if stop is None:  # cut off: carry on only where a new object starts a line
+                stop = text.find("\n{", i) + 1
+                if not stop:
+                    break
+        i = stop
+    return out
+
+
+def _as_result(value, skill: str | None):
+    """The skill's JSON object in a parsed value: a filing request gives its payload, a list goes under the key it belongs to."""
+    if isinstance(value, dict):
+        if "skill" in value and set(value) <= _FILING_KEYS:
+            return value["payload"] if isinstance(value.get("payload"), dict) and value["payload"] else None
+        return value or None
+    if isinstance(value, list):
+        for key, fields in skill_checks.LIST_FIELDS.get(skill, ()):
+            if any(isinstance(x, dict) and fields & set(skill_checks._keys(x)) for x in value):
+                return {key: value}
+    return None
+
+
+def split_report(text: str, issues: list | None = None, skill: str | None = None) -> tuple[str, dict | None]:
+    """Separate a skill's prose report from its JSON (fenced or bare). The last object wins; earlier blocks that hold other
+    sections of the same skill's output are joined to it. Anything left out or repaired is noted in issues."""
+    text, issues = (text or "").strip(), [] if issues is None else issues
+    for find in (_fenced_json, _bare_json):
+        blocks = find(text)
+        usable = [(a, b, obj, rep) for a, b, value, rep in blocks if (obj := _as_result(value, skill))]
+        if usable:
+            break
+    if not usable:
+        if any(value is None for _, _, value, _ in blocks):
+            issues.append("The JSON in the output couldn't be read, so it wasn't used; check its quotes, commas and brackets.")
+        elif any(isinstance(value, list) for _, _, value, _ in blocks):
+            issues.append("The JSON in the output is a list, so it wasn't used; put it in an object under the skill's own key.")
+        return text, None
+    used, obj = [usable[-1]], usable[-1][2]
+    sections = skill_checks.SECTION_KEYS.get(skill, set())
+    if sections & set(skill_checks._keys(obj)):
+        for block in reversed(usable[:-1]):
+            keys = set(skill_checks._keys(block[2]))
+            if keys & sections and not keys & set(skill_checks._keys(obj)):
+                obj = {**block[2], **obj}
+                used.insert(0, block)
+    if len(used) > 1:
+        issues.append(f"The output had {len(used)} JSON blocks with different sections, so the app joined them.")
+    if any(rep for *_, rep in used):
+        issues.append("The JSON had curly quotes or a trailing comma, which the app repaired.")
+    if any(value is None and a > used[-1][0] for a, _, value, _ in blocks):
+        issues.append("The last JSON block couldn't be read, so an earlier one was used; check that it's the right one.")
+    for a, b, *_ in reversed(used):
+        text = text[:a] + text[b:]
+    return text.strip(), obj
 
 
 SECTION_KEYS = {"original isolate": "original_isolate", "transmission vectors": "transmission_vectors",
                 "modern presentation": "modern_presentation", "inoculation strategy": "inoculation_strategy"}
 
 
+_BOLD = r"(?:\*\*|__)?"
+_HEADING = re.compile(rf"^(?P<mark>[^\n]{{0,40}}?)(?P<name>{'|'.join(SECTION_KEYS)})\b[ \t]*(?P<end>{_BOLD}[ \t]*:?{_BOLD})[ \t]*(?P<rest>[^\n]?)", re.I | re.M)
+_MARK = re.compile(rf"[-*+>]?#*{_BOLD}(?:section|part)?(?:\d+[.):])?{_BOLD}", re.I)  # with its spaces taken out: '-', '##', '1.', '**', 'Section 1:'
+
+
 def memetic_sections(text: str) -> dict:
-    """Split the epidemiologist's report into its four named sections, by heading."""
-    pattern = re.compile(r"^\s*(?:#+\s*|\d+\.\s*)?\**\s*(original isolate|transmission vectors|modern presentation|inoculation strategy)\s*\**\s*:?\**\s*",
-                         re.I | re.M)
-    hits = list(pattern.finditer(text or ""))
-    out = {}
-    for i, m in enumerate(hits):
-        end = hits[i + 1].start() if i + 1 < len(hits) else len(text)
-        out[SECTION_KEYS[m.group(1).lower()]] = text[m.end():end].strip()
-    return out
+    """Split the epidemiologist's report into its four named sections, by heading. A sentence that starts with a section's name
+    isn't a heading, a contents list isn't a section, and the first heading of each name counts."""
+    text = text or ""
+    hits = [m for m in _HEADING.finditer(text) if _MARK.fullmatch(re.sub(r"\s", "", m["mark"]))
+            and (re.search(r"[#\d]", m["mark"]) or m["end"] or m["rest"] in ("", "-", "–", "—", "("))]
+    names = [SECTION_KEYS[m["name"].lower()] for m in hits]
+    adjacent = [not text[a.start("rest"):b.start()].strip() for a, b in zip(hits, hits[1:])]
+    listed = {k for i, touching in enumerate(adjacent) if touching for k in (i, i + 1)}
+    keep: dict = {}
+    for i, name in enumerate(names):
+        if name not in keep and not (i in listed and name in names[i + 1:]):
+            keep[name] = hits[i]
+    order = list(keep.items())
+    return {name: text[m.start("rest"):order[i + 1][1].start() if i + 1 < len(order) else len(text)].strip() for i, (name, m) in enumerate(order)}
 
 
 # ---------------------------------------------------------------- validation
@@ -159,7 +288,7 @@ def _int_in(v, lo, hi, field, issues, default=None):
         return default
     try:
         n = int(round(float(v)))
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         issues.append(f"{field} should be a whole number from {lo} to {hi}; got {v!r}.")
         return default
     if not lo <= n <= hi:
@@ -180,6 +309,11 @@ def _direction(v) -> str:
                                       "directed": "forward", "undirected": "none"}.get(s, "forward")
 
 
+def _node_id(*values) -> str:
+    """The first value that isn't empty, as an id; 0 is an id like any other."""
+    return next((t for t in (str(v).strip()[:120] for v in values if v is not None) if t), "")
+
+
 def clean_graph(graph: dict, issues: list) -> dict:
     nodes_in = graph.get("nodes") or []
     edges_in = graph.get("edges") or graph.get("links") or []
@@ -192,7 +326,7 @@ def clean_graph(graph: dict, issues: list) -> dict:
         if not isinstance(n, dict):
             issues.append(f"Node {i + 1} isn't an object; skipped.")
             continue
-        nid = str(n.get("id") or n.get("name") or n.get("label") or "").strip()[:120]
+        nid = _node_id(n.get("id"), n.get("name"), n.get("label"))
         if not nid or nid in seen:
             issues.append(f"Node {i + 1} has a missing or repeated id; skipped.")
             continue
@@ -208,7 +342,7 @@ def clean_graph(graph: dict, issues: list) -> dict:
         if not isinstance(e, dict):
             issues.append(f"Edge {i + 1} isn't an object; skipped.")
             continue
-        src, dst = str(e.get("source") or e.get("from") or ""), str(e.get("target") or e.get("to") or "")
+        src, dst = _node_id(e.get("source"), e.get("from")), _node_id(e.get("target"), e.get("to"))
         if src not in seen or dst not in seen:
             issues.append(f"Edge {i + 1} ({src} to {dst}) points at a node that isn't in the graph; skipped.")
             continue
@@ -234,7 +368,7 @@ def _year(v):
     s = str(v).replace(",", "").strip()
     m = re.match(r"^(\d+(?:\.\d+)?)\s*(BC|BCE)$", s, re.I)
     if m:
-        return 1 - float(m.group(1))
+        return 1 - float(m.group(1)) if float(m.group(1)) else None  # there is no year 0 BC
     m = re.match(r"^(?:AD|CE)?\s*(-?\d+(?:\.\d+)?)\s*(?:AD|CE)?$", s, re.I)
     return float(m.group(1)) if m else None
 
@@ -244,16 +378,31 @@ def archaeo_checks(obj: dict, issues: list) -> list[dict]:
     from app import sky
 
     target = obj.get("target") or obj.get("site") or {}
-    lat = target.get("lat") if isinstance(target, dict) else None
     aligns = _alignments(obj)
     if not aligns:
         return []
-    if not isinstance(lat, (int, float)):
+    raw_lat = target.get("lat") if isinstance(target, dict) else None
+    lat = skill_checks.degrees(raw_lat)
+    if raw_lat is None:
         issues.append("Alignments were given without a target latitude, so the app couldn't recompute them.")
         return []
-    years = [y for y in (_year(obj.get("orthodox_date")), _year(obj.get("alternative_date"))) if y is not None]
+    if lat is None or not -90 <= lat <= 90:
+        issues.append(f"The target latitude {skill_checks._shown(raw_lat)} isn't a number of degrees from -90 to 90, so the app couldn't recompute "
+                      "the alignments.")
+        return []
+    years: list = []
+    for key in ("orthodox_date", "alternative_date"):
+        value = obj.get(key)
+        if skill_checks._empty(value):
+            continue
+        span, why = skill_checks.read_date(value)
+        if why:
+            issues.append(f"{key} {skill_checks._date_text(value)} {why}{'' if span else ', so the sky was not checked at that date'}.")
+        years += [y for y in dict.fromkeys(span or ()) if y not in years]
+    if len(aligns) > MAX_ALIGNMENTS:
+        issues.append(f"The output has {len(aligns)} alignments; the app checked the first {MAX_ALIGNMENTS}.")
     targets = []
-    for a in aligns[:8]:
+    for a in aligns[:MAX_ALIGNMENTS]:
         if not isinstance(a, dict) or "star" not in a or "value" not in a:
             issues.append("Each alignment needs at least a star and a value in degrees; one was skipped.")
             continue
@@ -261,12 +410,23 @@ def archaeo_checks(obj: dict, issues: list) -> list[dict]:
         if q not in ("meridian_altitude", "rising_azimuth"):
             issues.append(f"Alignment quantity '{q}' isn't one the sky engine checks; skipped.")
             continue
-        targets.append({"label": str(a.get("label") or a["star"])[:120], "star": str(a["star"]), "value": float(a["value"]),
+        label, value = str(a.get("label") or a["star"])[:120], skill_checks.degrees(a["value"])
+        if value is None:
+            given = "nothing given" if skill_checks._empty(a["value"]) else skill_checks._shown(a["value"])
+            issues.append(f"Alignment '{label}' has no usable value in degrees ({given}); skipped.")
+            continue
+        targets.append({"label": label, "star": str(a["star"]), "value": value,
                         "quantity": q, "side": a.get("side", "auto") if a.get("side") in ("auto", "north", "south") else "auto"})
     if not targets:
         return []
-    spec = {"site": {"name": str(target.get("name", ""))[:120], "lat": float(lat)}, "tolerance": float(obj.get("tolerance", 1.0)),
-            "years": years[:4], "targets": targets}
+    tolerance = 1.0
+    if obj.get("tolerance") is not None:
+        given = skill_checks.degrees(obj["tolerance"])
+        if given is None or given <= 0:
+            issues.append(f"The tolerance {skill_checks._shown(obj['tolerance'])} isn't a number of degrees, so the app used 1.")
+        else:
+            tolerance = given
+    spec = {"site": {"name": str(target.get("name", ""))[:120], "lat": lat}, "tolerance": tolerance, "years": years[:4], "targets": targets}
     try:
         return [{"kind": "alignment", "result": sky.alignment_check(spec)}]
     except sky.SkyError as exc:
@@ -285,21 +445,28 @@ def _with_site(section, site: dict | None):
     return {**section, "target": {**base, "name": base.get("name") or site.get("name"), "lat": site["lat"]}}
 
 
-def normalise(skill: str, text: str | None, payload: dict | None, find_site=None, site: dict | None = None) -> tuple[str, dict, list, list]:
+def normalise(skill: str, text: str | None, payload: dict | None, find_site=None, site: dict | None = None,
+              locate=None) -> tuple[str, dict, list, list]:
     """Return (report, payload, engine_checks, issues) for a skill's output given as raw text, JSON, or both.
-    find_site(name, qid) looks a place up in the atlas; site is the record the analysis is filed on, if any."""
+    find_site(name, qid) looks a place up in the atlas; site is the record the analysis is filed on, if any;
+    locate(name) finds that record from the name a dossier gives."""
     if skill not in FILING_SKILLS:
         raise SkillError(f"Analyses can be filed for {', '.join(FILING_SKILLS)}.")
     issues: list = []
-    report, obj = split_report(text or "") if text else ("", None)
-    obj = {**(obj or {}), **(payload or {})}
-    report = (obj.pop("report", None) or report or "").strip()
+    found: set = set()
+    report, obj = split_report(clean_json(text, found), issues, skill) if text else ("", None)
+    obj = clean_json({**(obj or {}), **(payload or {})}, found, numbers=False)
+    if isinstance(obj.get("report"), str):
+        report = obj.pop("report") or report
+    elif obj.get("report") is not None:
+        issues.append("The JSON's 'report' isn't text, so the text around the JSON was kept as the report.")
+    report = report.strip()
     out: dict = {}
     checks: list = []
     if skill == "esoteric-truth-decoder":
         graph = obj.get("graph") if isinstance(obj.get("graph"), dict) else obj if ("nodes" in obj) else None
         if graph is None:
-            raise SkillError("The decoder's output needs its JSON graph block (nodes and edges). Paste the whole output, including the JSON.")
+            raise SkillError(" ".join(issues[:1]) + " " * bool(issues) + "The decoder's output needs its JSON graph block (nodes and edges). Paste the whole output, including the JSON.")
         out["graph"] = clean_graph(graph, issues)
         if obj.get("threat_level") is not None:
             out["threat_level"] = _int_in(obj.get("threat_level"), 0, 10, "threat_level", issues)
@@ -322,14 +489,15 @@ def normalise(skill: str, text: str | None, payload: dict | None, find_site=None
             issues.append(f"Sections not found: {', '.join(missing)}.")
         out.update(sections)
     else:
-        from app import skill_checks
-
         fn = skill_checks.SKILL_CHECKS[skill]
-        if not obj:
+        if not obj and any("JSON in the output" in i for i in issues):
+            pass  # already explained: there is JSON, but it couldn't be used
+        elif not obj:
             issues.append("No JSON block was found, so the app had nothing of its own to recompute; end the output with the skill's JSON.")
         elif skill == "universal-symbol-tracer":
             out, checks = fn(obj, issues, find_site=find_site)
         elif skill == "archaeological-intelligence-orchestrator":
+            site = site or (locate(skill_checks.dossier_name(obj)) if locate else None)
             out, checks = fn(obj, issues, find_site=find_site, sky_check=lambda sec, iss: archaeo_checks(_with_site(sec, site), iss))
         else:
             out, checks = fn(obj, issues)
@@ -337,13 +505,14 @@ def normalise(skill: str, text: str | None, payload: dict | None, find_site=None
         raise SkillError("Nothing to file: paste the skill's output.")
     if len(report) > 60000:
         raise SkillError("The report is longer than 60,000 characters.")
-    return report, out, checks, issues
+    out, checks = clean_json(out, found), clean_json(checks, found)
+    return report, out, checks, clean_json(issues) + [CLEANED[k] for k in CLEANED if k in found]
 
 
 def to_dict(a: Analysis) -> dict:
     return {"id": a.id, "skill": a.skill, "skill_title": SKILLS.get(a.skill, {}).get("title", a.skill), "claim_id": a.claim_id,
-            "anomaly_id": a.anomaly_id, "site_id": a.site_id, "title": a.title, "report": a.report, "payload": a.payload or {},
-            "engine_checks": a.engine_checks or [], "issues": a.issues or [], "produced_by": a.produced_by,
+            "anomaly_id": a.anomaly_id, "site_id": a.site_id, "title": a.title, "report": a.report, "payload": clean_json(a.payload or {}),
+            "engine_checks": clean_json(a.engine_checks or []), "issues": clean_json(a.issues or []), "produced_by": a.produced_by,
             "created_at": a.created_at.isoformat() if a.created_at else None}
 
 
@@ -360,18 +529,23 @@ def file_analysis(session, skill: str, *, claim_id=None, anomaly_id=None, site_i
         raise SkillError(f"No site or object with id {site_id}.")
     find = lambda name, qid=None: gazetteer.find_site(session, name, qid)  # noqa: E731
     here = {"name": site.name, "lat": site.lat, "lon": site.lon} if site else None
-    report, out, checks, issues = normalise(skill, text, payload, find_site=find, site=here)
-    if site is None and not (claim_id or anomaly_id) and skill == "archaeological-intelligence-orchestrator":
-        named = str(out.get("site_or_artifact_id") or "")
-        m = re.search(r"\b(?:SITE|OBJ)-[A-Za-z0-9-]+", named)
+    hit = None
+
+    def locate(named):  # a dossier names what it covers; file it there when the atlas knows that place or object
+        nonlocal hit
+        m = re.search(r"\b(?:SITE|OBJ)-[A-Za-z0-9-]+", named or "")
         atlas = session.get(Site, m.group(0)) if m else None
-        hit = ({"site_id": atlas.site_id, "name": atlas.name} if atlas else find(named, None)) if named else None
-        if hit:  # a dossier names what it covers; file it there when the atlas knows that place or object
-            site_id = hit["site_id"]
-            issues.append(f"Filed on {hit['name']} ({site_id}) in the atlas, the record its site_or_artifact_id names.")
+        hit = ({"site_id": atlas.site_id, "name": atlas.name, "lat": atlas.lat, "lon": atlas.lon} if atlas else find(named, None)) if named else None
+        return hit
+
+    report, out, checks, issues = normalise(skill, text, payload, find_site=find, site=here,
+                                            locate=None if site or claim_id or anomaly_id else locate)
+    if hit:
+        site_id = hit["site_id"]
+        issues.append(f"Filed on {hit['name']} ({site_id}) in the atlas, the record its site_or_artifact_id names.")
     first_line = next((ln.strip("# *") for ln in report.splitlines() if ln.strip()), "")
-    a = Analysis(skill=skill, claim_id=claim_id, anomaly_id=anomaly_id, site_id=site_id, title=(title or first_line or SKILLS[skill]["title"])[:200],
-                 report=report, payload=out, engine_checks=checks, issues=issues, produced_by=(produced_by or None) and produced_by[:120],
+    a = Analysis(skill=skill, claim_id=claim_id, anomaly_id=anomaly_id, site_id=site_id, title=clean_json(title or first_line or SKILLS[skill]["title"])[:200],
+                 report=report, payload=out, engine_checks=checks, issues=issues, produced_by=(produced_by or None) and clean_json(produced_by[:120]),
                  created_at=_now())
     session.add(a)
     session.commit()
@@ -410,15 +584,15 @@ def graph_json(session, include_sources: bool = False) -> dict:
     for a in session.query(Analysis).filter_by(skill="esoteric-truth-decoder").order_by(Analysis.id):
         if a.claim_id:
             decoder[a.claim_id] = a  # latest wins
+    decoded = {cid: clean_json(a.payload or {}) for cid, a in decoder.items()}
     claim_ids = set()
     for c in session.query(Claim).order_by(Claim.claim_id):
-        v = _latest(session, c.claim_id)
-        an = decoder.get(c.claim_id)
+        grade, confidence = shown_grade(_latest(session, c.claim_id))
         claim_ids.add(c.claim_id)
         nodes.append({"id": c.claim_id, "label": c.text, "kind": "claim", "group": c.cluster, "stance": c.stance,
                       "weight": claim_weight(ev_count.get(c.claim_id, 0)),
-                      "threat_level": (an.payload or {}).get("threat_level") if an else None,
-                      "grade": v.grade if v else None, "confidence": v.confidence if v else None,
+                      "threat_level": decoded.get(c.claim_id, {}).get("threat_level"),
+                      "grade": grade, "confidence": confidence,
                       "url": f"#/claim/{c.claim_id}"})
     for e in session.query(Edge):
         if e.src in claim_ids and e.dst in claim_ids and e.rel in ("DEPENDS_ON", "RIVAL_OF"):
@@ -434,7 +608,7 @@ def graph_json(session, include_sources: bool = False) -> dict:
                 edges.append({"id": f"{a.anomaly_id}>{cid}", "source": a.anomaly_id, "target": cid, "rel": "BEARS_ON",
                               "weight": 3, "directionality": "forward"})
     for cid, an in decoder.items():
-        g = (an.payload or {}).get("graph") or {}
+        g = decoded[cid].get("graph") or {}
         prefix = f"A{an.id}:"
         for n in g.get("nodes", []):
             nodes.append({"id": prefix + n["id"], "label": n["label"], "kind": "symbol", "group": n.get("group"), "stance": None,
