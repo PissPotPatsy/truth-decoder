@@ -46,14 +46,14 @@ def test_every_skill_is_shipped_installed_described_and_in_the_contract():
     assert set(NEW) <= names
     assert {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")} == names
     assert set(json.loads(_text("docs/contracts/analysis.schema.json"))["properties"]["skill"]["enum"]) == set(skills.FILING_SKILLS)
-    for path in ("skills/install.sh", "skills/install.ps1", "skills/README.md", "README.md", "frontend/app.js"):
+    for path in ("skills/install.sh", "skills/install.ps1", "skills/README.md", "docs/REFERENCE.md", "frontend/app.js"):
         assert [n for n in names if n not in _text(path)] == [], path
     prompts = _text("frontend/app.js").split("const SKILL_PROMPTS = {")[1].split("\n};")[0]
     assert set(re.findall(r'^  "([a-z-]+)":', prompts, re.M)) == names
 
 
 def test_no_page_still_says_nine_skills():
-    for path in ("skills/install.sh", "skills/install.ps1", "skills/README.md", "README.md", "frontend/app.js"):
+    for path in ("skills/install.sh", "skills/install.ps1", "skills/README.md", "README.md", "docs/REFERENCE.md", "frontend/app.js"):
         assert not re.search(r"\b(?:all )?nine\b(?= (?:agent )?skills| into both)", _text(path), re.I), path
 
 

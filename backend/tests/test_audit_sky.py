@@ -202,7 +202,7 @@ def test_the_chance_window_holds_the_date_asked_about():
 
 
 def test_published_shaft_shares_match_the_angles_on_file():
-    """README and ADR-007 quote two figures; recompute them from the angles in the gold set."""
+    """The reference and ADR-007 quote two figures; recompute them from the angles in the gold set."""
     import json
     from pathlib import Path
 
@@ -212,6 +212,6 @@ def test_published_shaft_shares_match_the_angles_on_file():
     shafts = next(a for a in gold["anomalies"] if a["anomaly_id"] == "ANOM-PYRAMID-SHAFTS")
     result = anomalies.run_checks(shafts)[0]["result"]
     figures = [f"{result[k]['share_of_centuries'] * 100:.1f}%" for k in ("joint_baseline", "joint_baseline_full")]
-    for doc in ("README.md", "docs/adr/ADR-007-sky-engine.md"):
+    for doc in ("docs/REFERENCE.md", "docs/adr/ADR-007-sky-engine.md"):
         text = (root / doc).read_text(encoding="utf-8")
         assert [f for f in figures if f not in text] == [], doc

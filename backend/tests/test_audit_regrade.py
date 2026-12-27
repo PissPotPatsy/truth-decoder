@@ -255,6 +255,7 @@ def test_mossbridge_moves_to_the_new_claim_in_an_archive_that_already_has_it(ses
 def test_documents_give_the_gold_sets_own_figures():
     root = Path(__file__).resolve().parents[2]
     readme, roadmap = ((root / p).read_text(encoding="utf-8") for p in ("README.md", "ROADMAP.md"))
+    assert f"{len(GOLD['claims'])} claims, {len(GOLD['sources'])} sources and {len(GOLD['evidence'])} pieces of evidence" in readme
     flagged = sum(bool(s.get("needs_verification")) for s in GOLD["sources"])
     assert f"{flagged} of its {len(GOLD['sources'])} sources are marked" in readme
     assert f"{len(GOLD['claims'])} graded claims, {len(GOLD['sources'])} sources and {len(GOLD['evidence'])} pieces of evidence" in roadmap

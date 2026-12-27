@@ -66,7 +66,7 @@ def test_no_skill_reads_precision_or_a_depth_gap_as_proof():
 
 # ---------------------------------------------------------------- the documents
 def test_the_documents_count_what_is_there():
-    readme, roadmap = _text("README.md"), _text("ROADMAP.md")
+    readme, roadmap = _text("README.md") + _text("docs/REFERENCE.md"), _text("ROADMAP.md")
     gold, library, sites = _json("gold_set.json"), _json("library.json"), _json("sites/curated.json")["records"]
     places = [s for s in sites if s.get("category") != "object"]
     objects = [s for s in sites if s.get("category") == "object"]

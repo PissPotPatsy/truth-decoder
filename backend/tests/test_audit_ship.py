@@ -41,22 +41,36 @@ def test_every_setting_is_in_the_example_env():
     assert missing == []
 
 
-def test_every_outside_host_the_app_contacts_is_in_the_readme():
+def test_every_outside_host_the_app_contacts_is_in_the_reference():
     links_only = {"doi.org", "github.com", "schema.org", "www.openstreetmap.org", "vo.imcce.fr", "www.w3.org", "creativecommons.org", "commons.wikimedia.org",
                   "covers.openlibrary.org", "mci.si.edu"}  # mci.si.edu: a source cited in a comment
     code = "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "backend" / "app").rglob("*.py"))) + text("frontend/index.html")
     hosts = set(re.findall(r"https?://([a-z0-9-]+(?:\.[a-z0-9-]+)+)", code)) - links_only
     hosts = {h for h in hosts if not re.match(r"127\.|tauri\.", h)}
     assert len(hosts) > 10
-    readme = text("README.md")
+    readme = text("docs/REFERENCE.md")
     assert sorted(h for h in hosts if h not in readme) == []
 
 
-def test_readme_links_and_pictures_exist():
-    readme = text("README.md")
-    targets = re.findall(r'src="([^"]+)"', readme) + re.findall(r"\]\(([^)#]+)\)", readme)
-    missing = [t for t in targets if not t.startswith("http") and not (ROOT / t).exists()]
-    assert len(targets) > 15 and missing == []
+def test_readme_and_reference_links_pictures_and_headings_exist():
+    slug = lambda h: re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-")  # noqa: E731
+    outside_code = lambda s: re.sub(r"(?ms)^```.*?^```", "", s)  # noqa: E731
+    anchors = lambda p: {slug(h) for h in re.findall(r"(?m)^#+ (.+)$", outside_code(p.read_text(encoding="utf-8")))}  # noqa: E731
+    seen = 0
+    for name in ("README.md", "docs/REFERENCE.md"):
+        page = ROOT / name
+        body = outside_code(text(name))
+        for target in re.findall(r'src="([^"]+)"', body) + re.findall(r"\]\(([^)\s]+)\)", body):
+            if target.startswith("http"):
+                continue
+            path, _, anchor = target.partition("#")
+            file = (page.parent / path).resolve() if path else page
+            assert file.exists(), (name, target)
+            assert not anchor or anchor in anchors(file), (name, target)
+            seen += 1
+    assert seen > 40
+    used = set(re.findall(r'src="docs/media/([^"]+)"', text("README.md")))
+    assert used == {p.name for p in (ROOT / "docs/media").iterdir()}  # no picture missing, none left over
 
 
 def test_ci_runs_pinned_actions_with_read_access_only():

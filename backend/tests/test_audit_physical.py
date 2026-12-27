@@ -25,7 +25,7 @@ def client(tmp_path_factory):
 # ---------------------------------------------------------------- what ships
 def test_the_open_licence_sources_are_credited():
     root = PHYSICAL.parents[2]
-    notices, readme = (root / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8"), (root / "README.md").read_text(encoding="utf-8")
+    notices, readme = (root / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8"), "".join((root / p).read_text(encoding="utf-8") for p in ("README.md", "docs/REFERENCE.md"))
     for doi in ("10.1038/s41598-026-49962-6", "10.1038/s41598-026-54151-6", "10.1186/s40494-020-0356-9", "10.1038/s41598-023-47423-y", "10.1121/1.4998721", "10.1017/S0956536126101011", "10.5194/esurf-3-441-2015", "10.16904/envidat.211"):
         assert doi in notices, doi
     assert "CC BY 4.0" in notices.split("## Measurements of stone, wear and sound")[1] and "seed/physical" in readme and "/api/measurements" in readme

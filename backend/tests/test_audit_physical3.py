@@ -246,7 +246,7 @@ def test_a_kind_given_in_the_file_is_kept():
 def test_the_readme_carries_the_models_own_wear_figures():
     from pathlib import Path
 
-    readme = (Path(__file__).resolve().parents[2] / "README.md").read_text(encoding="utf-8")
+    readme = "".join((Path(__file__).resolve().parents[2] / p).read_text(encoding="utf-8") for p in ("README.md", "docs/REFERENCE.md"))
     v = erosion.load().validation
     assert f"a typical miss is a factor of {v['typical_times_off']:.1f} for the {v['total']} structures of known age ({v['all_typical_times_off']:.1f} over all {v['all_total']} field records)" in readme
     trials = erosion.run({**SPHINX, "trial_mm": list(erosion.TRIAL_LOSSES)})["trials"]
