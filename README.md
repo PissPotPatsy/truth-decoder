@@ -7,9 +7,9 @@
 **Put the hidden history and the official story on the same scale.**
 
 A desktop research app for esoteric and alternative claims, and the mainstream's answers to them, graded by the same rules.
-It holds a claim archive, an anomaly ledger, a sky engine from 1,000,000 BC to AD 4000, an atlas of 20,000 ancient sites and 1,600 ancient objects, a library of 1,679 published works by people on both sides, a search across all of it, and a research pipeline that Claude or Gemini skills file into.
+It holds a claim archive, an anomaly ledger, a sky engine from 1,000,000 BC to AD 4000, an atlas of 20,000 ancient sites and 1,600 ancient objects, a library of 1,679 published works by people on both sides, what has been measured of stone, sound and wear at 93 places, a search across all of it, and a research pipeline that Claude or Gemini skills file into.
 
-[What it does](#what-it-does) · [Quick start](#quick-start) · [Reference](#reference) · [Limits](#current-limits)
+[What it does](#what-it-does) · [What's new](#whats-new-in-35) · [Quick start](#quick-start) · [Reference](#reference) · [Limits](#current-limits)
 
 </div>
 
@@ -24,6 +24,15 @@ You paste a passage. Truth-Decoder splits out each checkable claim, traces where
 - **One set of rules.** Where a mainstream claim answers the same question, it goes on trial too, on the same scale and from the same evidence. Being orthodox earns no credit, and being unorthodox costs none.
 - **No evidence is not a no.** A claim with nothing on file, for or against, is left ungraded and says so. That is not a verdict against it.
 - **Everything stays on file.** Anomalies are kept whatever happens to them, sites and objects are never deleted when a source drops them, and every verdict version is kept.
+
+### What's new in 3.5
+
+- **Stone, sound and wear.** Measurements from 93 places, one part at a time, with maps of where things differ and reasons from both sides; 108 stones and other materials; and a page that shows how much weather would take since each date, for both chronologies. [More below](#stone-sound-and-wear).
+- **Grades looked at again.** The archive now holds 51 claims, 241 sources and 379 pieces of evidence. On 15 claims the owner changed the grade (2) or only the confidence (13), and each claim's page says when and why. The precognition claim became three: Bem's experiments, the body reacting before an event, and the mainstream answer to that.
+- **The Smithsonian.** Nine claims about who can check its records, its legal status, lost objects, human remains, early Americans, giant skeletons and what it is said to have hidden, with four rival accounts, all graded by the same rules.
+- **Two new skills.** One writes a fair test before anyone looks at the answer; the other takes a "they hid it" claim apart step by step. The nine older ones ask harder questions of both sides.
+- **Fairer crews.** The app's check of a hauling claim now knows damp sand from mud, works out a short pull beside all-day hauling, and says "assumed" beside every figure that has no source behind it.
+- **A view-only copy.** One command turns the app into plain files that open in any browser, with nothing to install. [How](#a-view-only-copy).
 
 ### The sky of claims
 
@@ -67,6 +76,30 @@ Each object page gives where and how it was found, where it is held, what it is 
 
 <img src="docs/media/object.png" alt="The Antikythera mechanism's record: found off Antikythera in 1901, held at the National Archaeological Museum in Athens, with the mainstream reading and an alternative reading side by side" width="100%">
 
+### Stone, sound and wear
+
+What teams have measured inside and around 93 places, one part at a time: 245 sound and vibration results (167 measured, 63 calculated, 15 claimed), each with its method, its source and whether a second reader confirmed it. Teams that disagree stay side by side, and parts nobody has tested are listed.
+
+- **Difference maps.** The Great Pyramid in section, the King's Chamber walls, the Hypogeum's rooms, the Sphinx enclosure and Petra's quarry faces, coloured by what was measured. Other places show their parts as coloured tiles, each marked measured, calculated or claimed. Measured and calculated figures never share a colour scale. Two parts only get different colours when they differ by more than the error and their ranges don't overlap.
+- **Why it might differ.** 49 differences, with reasons from the alternative side, the mainstream side and everyday causes. A reason carries a name only when that person or paper says it; the app's own ideas are marked as its own.
+- **Stones.** 108 stones, metals and other materials with density, strength, pores and make-up. A stone nobody tested borrows from a similar one and says "estimate", and so does every wear figure. Figures that are quoted or not yet re-checked say so.
+- **Wear and age.** How much weather would take since each date, and which dates suit a loss, with both chronologies side by side and every input open to change. Every answer is a 90% range. Tested on 12 structures of known age, 9 fell inside; soft limestone, the Sphinx's kind of stone, has no such test and the page says so. Wear can't settle a date by itself.
+  - *Which dates are in the range:* every date that fits the loss at least 26% as well as the best date of all, the usual cut for a 90% range. The best date is looked for back to 100,000 BC every time, so the dates you list never change the answer for one another.
+  - *The Sphinx:* No loss has been measured at the Sphinx, so the page shows three trial losses side by side. Of the five dates compared, 100 mm fits 2500 BC best, 300 mm 7000 BC and 1,000 mm 9700 BC, and every date stays in range each time. A 7000 BC start fits 0.82, 1.22 and 2.04 times as well as 2500 BC at 100, 300 and 1,000 mm; the balance tips between 150 and 200 mm.
+- **On site pages:** the stones a site is built of, how fast they wear, and links to scans you can open or download, each with its licence.
+
+None of this changes a grade. Only evidence filed on a claim does.
+
+<img src="docs/media/measurements-map.png" alt="The Great Pyramid cut from north to south, its rooms and passages coloured by how strongly the stone shakes, with a key and the figures for the King's Chamber" width="100%">
+
+<img src="docs/media/measurements-why.png" alt="Reasons why the pyramid's rooms might shake differently, in three columns: alternative, mainstream and everyday causes, each with its author, what it predicts and how to test it" width="100%">
+
+<img src="docs/media/measurements-hypogeum.png" alt="A plan of the Hypogeum's rooms showing which of them a measured note would fit" width="100%">
+
+<img src="docs/media/measurements-stones.png" alt="The stones table: density, crushing strength dry and soaked, and wear in 1,000 years, with estimates and quoted figures marked" width="100%">
+
+<img src="docs/media/measurements-wear.png" alt="Three trial losses for the Sphinx side by side: how well five starting dates fit 100, 300 and 1,000 mm, which date each loss favours and all the dates in range" width="100%">
+
 ### Search everything, research anything
 
 One search box at the top of every page covers claims, anomalies, sites, objects, sources, evidence, the library, skill analyses, the lexicon and saved subjects. **Research as a subject** adds what outside sources hold: Wikipedia, Wikidata, papers from OpenAlex, books from Open Library, old texts from the Internet Archive and independent research on Zenodo. Saved subjects are re-checked every week, and anything new is marked **New**.
@@ -105,7 +138,7 @@ The example dossier below was filed to show the checks; its figures are sample i
 
 ### Skills that work alongside it
 
-Nine agent skills in `skills/`, for Claude and Gemini CLI, read from the archive through its API and file their findings back beside a claim, an anomaly or an atlas record. An analysis is kept as context; it never changes a verdict, which only evidence can do.
+Eleven agent skills in `skills/`, for Claude and Gemini CLI, read from the archive through its API and file their findings back beside a claim, an anomaly or an atlas record. An analysis is kept as context; it never changes a verdict, which only evidence can do.
 
 <img src="docs/media/skills.png" alt="The Skills page listing the agent skills, what each reads and what it files back" width="100%">
 
@@ -123,7 +156,7 @@ The whole archive as a 3D graph: size is weight, particles flow along dependenci
 
 ### On a phone
 
-The interface fits phone widths. The app itself answers only on the computer it runs on.
+The interface fits phone widths. The app itself answers only on the computer it runs on; [a view-only copy](#a-view-only-copy) can be read on any phone.
 
 <img src="docs/media/mobile.png" alt="Three phone screens: the atlas with its counts of sites and objects, the Antikythera mechanism's record, and a claim about Predynastic Egyptian stone vases graded Contested, with its rival account" width="100%">
 
@@ -197,7 +230,7 @@ cd ..
 bash skills/install.sh
 ```
 
-Then start the app as usual. The last line installs the skills again, because updates change them too: eight of the nine changed in this release. If you use the desktop app, also run `npm install` in `electron` (`npm.cmd install` on Windows).
+Then start the app as usual. The last line installs the skills again, because updates change them too: in 3.5 two are new and the other nine changed. If you use the desktop app, also run `npm install` in `electron` (`npm.cmd install` on Windows).
 
 Corrections and additions to the shipped claims, sources, evidence, lexicon, anomalies and atlas reach your archive at the next start. Anything you added or edited stays as you left it: evidence, anomalies, sites, notes, saved subjects, filed analyses and model verdicts.
 
@@ -248,7 +281,7 @@ powershell -ExecutionPolicy Bypass -File skills\install.ps1     # Windows
 
 `-ExecutionPolicy Bypass` applies to that one command only; Windows blocks script files by default.
 
-They copy the nine skills into Claude Code's and Gemini CLI's skill folders (`~/.claude/skills` and `~/.gemini/skills`), replacing the versions already there, so run the same line again after an update. In the Claude app you can also add them from each skill's SKILL.md.
+They copy the eleven skills into Claude Code's and Gemini CLI's skill folders (`~/.claude/skills` and `~/.gemini/skills`), replacing the versions already there, so run the same line again after an update. In the Claude app you can also add them from each skill's SKILL.md.
 
 ### Settings
 
@@ -285,7 +318,7 @@ The **Models** screen sets a provider and model for each role. You can pick a re
 
 - **Why mix vendors.** The design depends on the advocate and critic not sharing blind spots. Putting them on different vendors is the strongest way to get that. The Models screen warns you when the advocate and critic share a model family.
 - **Keys.** Put keys in `backend/.env` (for Gemini, `GOOGLE_API_KEY` works as well as `GEMINI_API_KEY`). They're re-read whenever you open the Models screen, so you don't need to restart. Keys are never written anywhere else, and the screen only shows whether each one was found.
-- **Privacy and cost.** Claim text and evidence summaries go to the providers you choose. Each new claim takes three model calls (advocate, critic, judge), and a full `eval_gold` run takes 96. Anthropic has no embedding API, so "Claude only" keeps your current embedding provider.
+- **Privacy and cost.** Claim text and evidence summaries go to the providers you choose. Each new claim takes three model calls (advocate, critic, judge), and a full `eval_gold` run takes 141. Anthropic has no embedding API, so "Claude only" keeps your current embedding provider.
 - **Model names.** These defaults were current in October 2026. If a provider retires a model, you'll get a clear "doesn't recognise the model" message; type the new name into the role's box and save. A line-up you saved earlier keeps its models when the ready-made ones change.
 - **Answer length.** `TD_MAX_OUTPUT_TOKENS` is now 25000, because a model's reasoning counts towards it. If you copied an older `.env.example`, your `backend/.env` still says 8000: change that line or delete it.
 
@@ -302,7 +335,7 @@ The **Models** screen sets a provider and model for each role. You can pick a re
 - **Library.** Works, claims and people on both sides (see below), with search and filters by person, side and kind. Every claim page has "More in the library", the same works for a claim and its rival.
 - **Constellation.** The archive graph in 3D. Size is weight, particles flow along dependencies, and a red aura marks a threat level above 7 set by the esoteric-truth-decoder skill. Sound (a quiet 432 Hz drone) is off until you switch it on.
 - **Coincidences.** Tests whether numbers "encode" constants, including the precessional numbers 72, 108, 432, 2,160 and 25,920, beyond what chance produces.
-- **Lexicon, Skills, Models.** Esoteric terms beside their modern counterparts; the nine agent skills and a place to paste their output; and the model line-up.
+- **Lexicon, Skills, Models.** Esoteric terms beside their modern counterparts; the eleven agent skills and a place to paste their output; and the model line-up.
 
 ### Evidence
 
@@ -391,7 +424,7 @@ If you edit the files in `seed/sites/research/`, run `python -m scripts.build_si
 
 ### Skills
 
-Nine agent skills in `skills/` (SKILL.md format, for Claude and Gemini CLI) work alongside the app. [Install them](#installing-the-skills) with one command, or save them from the cards in Claude.
+Eleven agent skills in `skills/` (SKILL.md format, for Claude and Gemini CLI) work alongside the app. [Install them](#installing-the-skills) with one command, or save them from the cards in Claude.
 
 | Skill | Reads | Files back |
 |---|---|---|
@@ -403,6 +436,8 @@ Nine agent skills in `skills/` (SKILL.md format, for Claude and Gemini CLI) work
 | megalithic-engineering-calculator | site briefs | Blocks: force, crew, ground pressure and tool wear, recomputed |
 | anomalous-archaeometry-analyzer | site and object briefs | Metrology, materials and the three-hypothesis matrix, checked |
 | universal-symbol-tracer | search, the atlas, briefs | A dated symbol catalogue, each place linked to the atlas |
+| fair-test-planner | claim briefs, anomalies, the sky engine | A test plan written before the answer is looked at, and its report |
+| suppression-claim-investigator | claim briefs, search | Which steps of a "they hid it" claim are on paper |
 | webgl-state-machine-architect | `GET /api/graph.json` | Nothing |
 
 **The research pipeline.** Every site and object page shows the orchestrator's seven phases: 1 geology (geological-weathering-evaluator), 2 engineering (megalithic-engineering-calculator), 3 materials and metrology (anomalous-archaeometry-analyzer), 4 the sky (archaeoastronomy-verifier), 5 symbols (universal-symbol-tracer), 6 textual parity and 7 the dual-paradigm synthesis (the orchestrator). Each phase has a request ready to copy into Claude or Gemini; the skill reads the record's brief (`GET /api/sites/{id}/brief.json`) and files back with `site_id`, and the phase shows as filed. A dossier covers several phases at once. The app redoes each skill's figures with the constants the skill itself states and shows them beside the skill's own, flagging any figure more than 25% off.
@@ -431,7 +466,7 @@ python -m scripts.eval_gold --out report.json              # uses the line-up sa
 python -m scripts.eval_gold --preset mixed --out mixed.json # or test a line-up without switching to it
 ```
 
-This runs every gold claim through the pipeline on a throwaway in-memory database and reports exact-grade accuracy, near misses (one step off), and the Brier score of the confidence. The test-mode heuristic scores 0.64 exact and 0.83 exact-or-near, so your model line-up should beat that. Re-run it whenever you change models or prompts. Comparing `--preset local`, `claude`, `gpt`, `gemini` and `mixed` is the quickest way to see which line-up grades best.
+This runs every gold claim through the pipeline on a throwaway in-memory database and reports exact-grade accuracy, near misses (one step off), and the Brier score of the confidence. The test-mode heuristic scores 0.61 exact and 0.80 exact-or-near, so your model line-up should beat that. Re-run it whenever you change models or prompts. Comparing `--preset local`, `claude`, `gpt`, `gemini` and `mixed` is the quickest way to see which line-up grades best.
 
 ### Tests
 
@@ -444,7 +479,7 @@ cd ..
 node --test frontend/tests/*.test.js electron/tests/*.test.js
 ```
 
-There are 1,521 Python tests and 42 Node tests, and GitHub runs both on every change. They cover gold-set integrity, evidence types, rival accounts, the anomaly ledger, the sky engine against published values (Polaris's declination, Thuban's closest approach to the pole, the equinox's entry into Pisces and Aquarius, Laskar's solution against ERFA near the present, deep-time magnitudes and error bars), the atlas (merging without duplicates, refreshes, file imports, objects, what an axis faced), search and saved subjects, the library, skill filing and the app's own checks of each archaeology skill, grade propagation, citation and quote validation, the confidence rubric, retrieval, the API, the desktop app's start and quit, and each cloud provider's request format (mocked, so no keys or network are needed).
+There are 1,980 Python tests and 53 Node tests, and GitHub runs both on every change. They cover gold-set integrity, evidence types, rival accounts, the anomaly ledger, the sky engine against published values (Polaris's declination, Thuban's closest approach to the pole, the equinox's entry into Pisces and Aquarius, Laskar's solution against ERFA near the present, deep-time magnitudes and error bars), the atlas (merging without duplicates, refreshes, file imports, objects, what an axis faced), search and saved subjects, the library, the stones, measurements and wear sums, skill filing and the app's own checks of each archaeology skill, grade propagation, citation and quote validation, the confidence rubric, retrieval, the API, the desktop app's start and quit, and each cloud provider's request format (mocked, so no keys or network are needed).
 
 One more set opens every page in a real browser, on its own scratch database. It isn't part of the normal run:
 
@@ -454,7 +489,7 @@ python -m playwright install chromium
 TD_BROWSER_TESTS=1 python -m pytest tests/browser -q
 ```
 
-In PowerShell, replace the last line with `$env:TD_BROWSER_TESTS = "1"; python -m pytest tests/browser -q`.
+In PowerShell, replace the last line with `$env:TD_BROWSER_TESTS = "1"; python -m pytest tests/browser -q`. To test [a view-only copy](#a-view-only-copy) as well, set `TD_BROWSER_VIEW` to the full path of its folder.
 
 ### API (and calling it from n8n)
 
@@ -476,10 +511,25 @@ Every pipeline level is a plain HTTP endpoint, so an n8n HTTP Request node can c
 | `POST /api/sky/compute`, `/when`, `/matches`, `/alignment`; `GET /api/sky/precession` | The sky engine |
 | `GET /api/sites`, `/api/sites/points`, `/api/sites/facets`, `/api/sites/{id}`, `/api/sites/{id}/orientation`, `/api/sites/leads`, `/api/sites/export.csv` | The site gazetteer |
 | `POST /api/sites`, `/api/sites/{id}/additions`, `/api/sites/import`, `/api/sites/import/file` | Add sites, measurements and datings; run imports |
+| `GET /api/measurements`, `/api/measurements/{id}`, `/api/sites/{id}/physical` | What was measured at a place, part by part, with maps and scans |
+| `GET /api/materials` (`q`, `limit`, `offset`), `/api/materials/{id}`; `GET` and `POST /api/erosion` | Stones and their strength; how much weather takes, and which dates suit a loss (`measured_mm`) or several trial losses (`trial_mm`) |
 | `GET /api/library` (`q`, `person`, `side`, `claim`, `kind`, `status`, `basis`, `limit`, `offset`), `/api/library/people`, `/api/library/people/{id}`, `/api/library/claims` | The library |
 | `GET /api/search?q=`, `GET /api/subject/outside?q=&qid=` | Search everything; gather outside sources on a subject |
 | `GET /api/subjects`, `POST /api/subjects`, `PATCH`/`DELETE /api/subjects/{id}`, `POST /api/subjects/{id}/check` | Saved subjects and their re-checks |
 | `GET /api/claims/{id}/brief.json`, `GET /api/sites/{id}/brief.json`, `POST /api/analyses`, `GET /api/graph.json` | Working with agent skills |
+
+### A view-only copy
+
+`tools/build_web_view.py` writes the app as plain files that any web host can serve, so people can read it on a phone or without installing anything. From the project folder, with the app's Python:
+
+```bash
+python tools/build_web_view.py --out dist
+```
+
+- **What it holds:** the shipped claims with their evidence, the anomalies, the library, the atlas and its map, the measurements and stones, the search, the constellation, the coincidence test, and the sky on a set of dates.
+- **What needs the app:** decoding and grading, adding or changing anything, outside sources, the sky on any other date, and wear sums for your own stones and dates. Each page says so where the button would be.
+- **What it never holds:** your archive, keys or settings. It is built from a new, empty database.
+- When it's done it asks the copy and the app the same 200 random questions (this needs Node) and stops if any answer differs. It also stops if the copy is over 255 files or 64 MB. Nothing is published.
 
 ### What the app contacts
 
@@ -512,17 +562,21 @@ backend/
   app/skill_checks.py  the app's own figures for the five archaeology skills
   app/search.py   search across everything, saved subjects;  app/subject_sources.py  Wikipedia, Wikidata, OpenAlex, Open Library, Internet Archive, Zenodo
   app/library.py  the library
+  app/measurements.py, materials.py, erosion.py  what was measured part by part, the stones, and the wear sums
   seed/           gold_set.json (claims, sources, evidence, edges, lexicon, anomalies), library.json, stars.json, IAU boundaries
   seed/deep/      Laskar's solutions (IMCCE) and stars_deep.json (XHIP)
   seed/sites/     the researched sites and objects (research/), the Wikidata megalith and artefact snapshots
+  seed/physical/  measurements, maps, stones, wear records and scan links, written by scripts/build_physical.py (its wording in physical_words.py)
   scripts/        seed_db.py, backup.py, eval_gold.py, verify_sources.py, sky.py, sites.py, build_deep_catalogue.py,
                   build_site_seed.py, build_library.py (with library_fixes.json, its hand corrections)
   tests/
-frontend/         index.html, styles.css, app.js, helpers.js, library.js, coincidence.js, coincidence-worker.js, constellation.js, world.js,
+frontend/         index.html, styles.css, app.js, helpers.js, library.js, measurements.js, coincidence.js, coincidence-worker.js, constellation.js, world.js,
+                  webview.js (used only in a view-only copy),
                   vendor/three (no build step)
 electron/         desktop shell and its tests
-skills/           the nine agent skills and their installers
-tools/            coincidence-cli.js, build_world_outline.py (the atlas map's outline, from Natural Earth)
+skills/           the eleven agent skills and their installers
+tools/            coincidence-cli.js, build_world_outline.py (the atlas map's outline, from Natural Earth),
+                  build_web_view.py and web_view_check.js (the view-only copy)
 docs/             research notes, decision records, contracts
 ```
 
@@ -540,12 +594,13 @@ The interface borrows from Renaissance astronomical and alchemical manuscripts.
 
 ## Current limits
 
-- **The gold set still needs some checking.** 12 of its 169 sources are marked "Detail to verify"; most are books, films or press quotes. The Queen's Chamber north shaft angle is an estimate, because it varies along its length. JRE episode numbers haven't been checked against the episodes yet. The December 2026 source check changed no grade, so claims with new evidence are waiting to be re-graded.
+- **The gold set still needs some checking.** 31 of its 241 sources are marked "Detail to verify"; most are books, films, press quotes, or papers of which only the abstract or record could be read. The Queen's Chamber north shaft angle is an estimate, because it varies along its length. JRE episode numbers haven't been checked against the episodes yet. The claims with new evidence were re-graded by hand on 26 December 2026; each changed grade shows its date and reason on the claim's page.
 - **Skill analyses aren't graded.** They're kept as context. Evidence a skill turns up moves a verdict only once it's filed as evidence.
 - **Deep time is uncertain, and the engine says so.** Before about 200,000 BC no one can measure how Earth's flattening changed, so the sky could be turned by anything from under a degree to tens of degrees. Star positions are better known than Earth's orientation at those dates.
 - **The recent-era catalogue has 35 bright stars.** Enough for most alignment claims, and site pages use the larger list at every date. On the Sky page, choose "Every star brighter than magnitude 5" for a full check, or add stars to `seed/stars.json` (SIMBAD values).
 - **The gazetteer is as complete as its sources.** Wikidata records megaliths well in Europe and sparsely in Africa, Asia and the Americas; OpenStreetMap and national heritage registers fill some of the gap. Import a register or survey as a file to add it. Orientation measurements exist for only a few dozen sites, and some researched entries rest on secondary sources; each entry says where its figures come from.
 - **Wikidata's object records are as good as Wikidata.** Its artefact classes are broad, so a few entries are medieval or later, and a few dates are wrong at source (the Cyrus Cylinder is recorded as AD 539, not 539 BC). The researched objects take precedence wherever both exist.
+- **Wear figures are rough.** Records from dated buildings scatter widely: a typical miss is a factor of 3.3 for the 12 structures of known age (2.2 over all 41 field records), and the worst was 17. Nobody has published the Sphinx's wear in millimetres, wall by wall. No bending strength is on file for granite, so granite roof beams come back as "no figure".
 - **Outside sources can refuse.** Wikipedia and OpenAlex sometimes turn away requests from shared or cloud networks; the subject page then says so and shows the rest. On a home connection they normally answer.
 - **Skill figures are recomputed, not verified.** The app redoes the arithmetic with the inputs a skill gives; it can't check the inputs themselves (a block's mass, a measured runout) beyond flagging uncalibrated instruments and unprovenanced finds.
 - **Local use only.** The API has no login. It answers only on 127.0.0.1 and localhost (`TD_ALLOWED_HOSTS` adds names) and refuses changes sent from any other web page. Programs on your own computer, such as curl, skills and scripts, can read and change it. Pages from the origins in `TD_CORS_ORIGINS` can only read (GET).
@@ -553,4 +608,4 @@ The interface borrows from Renaissance astronomical and alchemical manuscripts.
 
 ## Licence
 
-The code is released under the [MIT License](LICENSE): anyone may use, change and share it, as long as they keep the copyright notice. The bundled data keeps its own terms, set out in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): Wikidata records are CC0, the constellation files come from Astropy (BSD), Natural Earth outlines are public domain, and the star catalogues and orbital solutions are credited there. OpenStreetMap data, which the app fetches while it runs, is [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL: keep that credit if you share an export that includes it.
+The code is released under the [MIT License](LICENSE): anyone may use, change and share it, as long as they keep the copyright notice. The bundled data keeps its own terms, set out in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): Wikidata records are CC0, the constellation files come from Astropy (BSD), Natural Earth outlines are public domain, and the star catalogues, the orbital solutions and the studies behind the stone, sound and wear figures (many under CC BY) are credited there. The rain histories are treated as CC BY-SA. OpenStreetMap data, which the app fetches while it runs, is [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL: keep that credit if you share an export that includes it.

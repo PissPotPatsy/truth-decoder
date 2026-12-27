@@ -18,7 +18,7 @@ Four agent skills (esoteric-truth-decoder, archaeoastronomy-verifier, memetic-ep
 - A skill's findings need one extra step (filing a source) to count as evidence.
 
 ## Update, 2026-12-26
-There are now nine skills; eight file analyses, on a claim, an anomaly, or a site or object in the atlas. What the app does with a value it can't use:
+There are now eleven skills; ten file analyses, on a claim, an anomaly, or a site or object in the atlas. What the app does with a value it can't use:
 - A filing with a bad value is kept, and the problem is written into its `issues` in plain words. It is refused only when there is nothing to file: no graph in a decoder's output, an empty output, or a report over 60,000 characters.
 - NaN, infinity and broken characters are cleaned when an analysis is filed and again when it is read, so rows saved before this rule load too.
 - A plain number is read in the unit its key names. A unit written beside it is converted. A unit the app doesn't know is reported, and the figure isn't used.

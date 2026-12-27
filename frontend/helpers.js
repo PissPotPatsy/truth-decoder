@@ -1,6 +1,6 @@
 /* Small helpers with no page in them, so Node can test them. */
 (function (root) {
-  const VIEWS = ["dashboard", "claims", "lexicon", "models", "decode", "coincidence", "anomalies", "sky", "sites", "constellation", "skills", "search", "subject", "library"];
+  const VIEWS = ["dashboard", "claims", "lexicon", "models", "decode", "coincidence", "anomalies", "sky", "sites", "constellation", "skills", "search", "subject", "library", "measurements"];
 
   function parseRoute(hash) {
     let h = String(hash || "").replace(/^#\/?/, "");
@@ -65,7 +65,49 @@
   }
   const withStanding = (c) => (!c.grade && c.last_graded ? { ...c, grade: c.last_graded.grade, confidence: c.last_graded.confidence } : c);
 
-  const api = { readNumber, standingVerdict, withStanding, degText, earthErrText, parseRoute, pageTitle, errorText, linkHost, wikiFilePage, unreadLines };
+  /* The colour steps of a map, five at most. Values are numbers, or ranges {lo, hi} placed by their middle. Two parts only
+     get different colours when they differ by at least `smallest` and their ranges don't overlap, so a step can only fall in
+     a gap that wide. By ratio when the figures span more than tenfold. A signed scale has a neutral middle step for
+     differences too small to count. */
+  function heatScale(values, { smallest = 0, signed = false } = {}) {
+    const mid = (v) => (v && typeof v === "object" ? (v.lo + v.hi) / 2 : v);
+    const items = values.filter((v) => Number.isFinite(mid(v))).map((v) => (typeof v === "object" ? { lo: v.lo, hi: v.hi, at: mid(v) } : { lo: v, hi: v, at: v })).sort((a, b) => a.at - b.at);
+    if (!items.length) return { steps: [], stepOf: () => null };
+    const xs = items.map((x) => x.at), lo = xs[0], hi = xs[xs.length - 1], ranged = values.some((v) => typeof v === "object");
+    if (signed) {
+      const small = smallest || 1e-9, top = Math.max(small * 2, Math.abs(lo), Math.abs(hi)), half = (small + top) / 2;
+      const edges = [-top, -half, -small, small, half, top];
+      const stepOf = (v) => { const x = mid(v); return Math.abs(x) < small ? 2 : x < 0 ? (x < -half ? 0 : 1) : x > half ? 4 : 3; };
+      return { signed: true, stepOf, steps: edges.slice(0, 5).map((e, i) => ({ step: i, lo: e, hi: edges[i + 1], used: xs.some((v) => stepOf(v) === i) })) };
+    }
+    const ratio = lo > 0 && hi / lo > 10, wide = ratio ? Math.log : (x) => x;
+    const gaps = [];
+    for (let i = 1, top = items[0].hi; i < items.length; top = Math.max(top, items[i++].hi)) {
+      if (xs[i] > xs[i - 1] && xs[i] - xs[i - 1] >= smallest - 1e-9 && (!ranged || top < Math.min(...items.slice(i).map((x) => x.lo)))) gaps.push((xs[i] + xs[i - 1]) / 2);
+    }
+    const n = Math.min(5, new Set(xs).size, smallest ? Math.max(1, Math.floor((hi - lo) / smallest + 1e-9)) : 5), cuts = new Set();
+    for (let i = 1; i < n && gaps.length; i++) {
+      const even = ratio ? lo * (hi / lo) ** (i / n) : lo + ((hi - lo) * i) / n;
+      cuts.add(gaps.reduce((a, b) => (Math.abs(wide(b) - wide(even)) < Math.abs(wide(a) - wide(even)) ? b : a)));
+    }
+    const edges = [lo, ...[...cuts].sort((a, b) => a - b), hi], count = edges.length - 1;
+    const bin = (x) => { let i = 0; while (i < count - 1 && x >= edges[i + 1]) i++; return i; };
+    const shade = (i) => (count === 1 ? 2 : Math.round((i * 4) / (count - 1)));
+    return { ratio, stepOf: (v) => (Number.isFinite(mid(v)) ? shade(bin(mid(v))) : null),
+      steps: Array.from({ length: count }, (_, i) => {
+        const own = items.filter((x) => bin(x.at) === i);  // for ranges the key names the figures themselves, as the parts do
+        return { step: shade(i), lo: ranged ? Math.min(...own.map((x) => x.lo)) : edges[i], hi: ranged ? Math.max(...own.map((x) => x.hi)) : edges[i + 1], used: own.length > 0 };
+      }) };
+  }
+
+  // "T30 mid" from a paper's table, in words.
+  function decayWords(name) {
+    const t = String(name).replace(/\b(?:RT|T)(\d0)?\b/, (_, n) => `Time to die away${n && n !== "60" ? ` (judged over ${n} dB)` : ""}`).replace(/\bEDT\b/, "Time to die away (judged over the first 10 dB)")
+      .replace(/(\)|away) mid\b/, "$1, middle notes").replace(/(\)|away) (?=\w)/, "$1, ");
+    return t.replace(/^./, (c) => c.toUpperCase());
+  }
+
+  const api = { decayWords, heatScale, readNumber, standingVerdict, withStanding, degText, earthErrText, parseRoute, pageTitle, errorText, linkHost, wikiFilePage, unreadLines };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.TDHelpers = api;
 })(typeof window !== "undefined" ? window : globalThis);

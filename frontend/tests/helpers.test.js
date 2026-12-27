@@ -81,3 +81,67 @@ test("a card without a grade takes the one that still counts", () => {
   assert.deepEqual(H.withStanding({ claim_id: "A", grade: null, last_graded: null }), { claim_id: "A", grade: null, last_graded: null });
   assert.equal(H.withStanding({ grade: "speculative", last_graded: { grade: "speculative" } }).grade, "speculative");
 });
+
+test("map colours never show a step finer than the error", () => {
+  const s = H.heatScale([0.6, 1.4, 2.6], { smallest: 0.3 });
+  assert.equal(s.steps.length, 3);
+  assert.deepEqual([0.6, 2.6].map(s.stepOf), [0, 4]);
+  assert.equal(H.heatScale([2948, 3067, 3035], { smallest: 90 }).steps.length, 1);  // the King's Chamber walls: 119 apart, blocks scatter by 90
+  assert.deepEqual([2948, 3067].map(H.heatScale([2948, 3067], { smallest: 90 }).stepOf), [2, 2]);
+  assert.equal(H.heatScale([0, 2], { smallest: 1 }).steps.length, 2);
+  for (const [xs, smallest] of [[[1, 2.9], 1], [[10, 14.5, 19], 2], [[0.6, 2.6], 0.3]]) for (const step of H.heatScale(xs, { smallest }).steps) assert.ok(step.hi - step.lo >= smallest - 1e-9);
+  assert.equal(H.heatScale([117, 121], { smallest: 6 }).steps.length, 1);  // smaller than counts: one colour
+  assert.equal(s.stepOf(undefined), null);
+});
+
+test("figures that span more than tenfold are stepped by ratio", () => {
+  const s = H.heatScale([1.6, 4, 14, 45, 30, 9]);
+  assert.ok(s.ratio && s.stepOf(1.6) === 0 && s.stepOf(45) === 4 && s.stepOf(9) > 0 && s.stepOf(9) < 4);
+});
+
+test("a signed scale keeps small differences neutral", () => {
+  const s = H.heatScale([-2.8, 2], { smallest: 3, signed: true });
+  assert.deepEqual([-2.8, 2, -5.9, 5.9, 3.5].map(s.stepOf), [2, 2, 0, 4, 3]);
+});
+
+test("one value, or none, still gives a scale", () => {
+  assert.equal(H.heatScale([7.3]).stepOf(7.3), 2);
+  assert.deepEqual(H.heatScale([]).steps, []);
+});
+
+test("the measurements page has its own address", () => {
+  assert.deepEqual(H.parseRoute("#/measurements/place/great-pyramid-of-khufu"), { view: "measurements", id: "place/great-pyramid-of-khufu" });
+});
+
+test("two parts only get different colours when they differ by at least the error", () => {
+  const differ = (xs, smallest) => { const { stepOf } = H.heatScale(xs, { smallest }); return xs.flatMap((a, i) => xs.slice(i + 1).filter((b) => stepOf(a) !== stepOf(b) && Math.abs(a - b) < smallest - 1e-9).map((b) => [a, b])); };
+  const shake = [1.35, 1.5, 1.4, 1.3, 1.3, 2.2, 2.45, 2.4, 2.4, 2.4, 0.615];  // the Great Pyramid's notes, in Hz
+  assert.deepEqual(differ(shake, 0.3), []);
+  assert.equal(new Set(shake.map(H.heatScale(shake, { smallest: 0.3 }).stepOf)).size, 3);
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 400; i++) {
+    const xs = Array.from({ length: 2 + Math.floor(rnd() * 12) }, () => rnd() * (i % 2 ? 10 : 300)), small = rnd() * 20;
+    assert.deepEqual(differ(xs, small), [], JSON.stringify([xs, small]));
+    assert.ok(H.heatScale(xs, { smallest: small }).steps.length <= 5);
+  }
+});
+
+test("ranges that overlap share a colour, and the key gives the figures it stands for", () => {
+  const petra = [{ lo: 60, hi: 80 }, { lo: 30, hi: 50 }, { lo: 20, hi: 40 }, { lo: 15, hi: 30 }], s = H.heatScale(petra, { smallest: 4 });
+  const steps = petra.map(s.stepOf);
+  assert.ok(steps[0] !== steps[1] && steps[1] === steps[2] && steps[2] === steps[3]);
+  assert.deepEqual(s.steps.map((x) => [x.lo, x.hi]), [[15, 50], [60, 80]]);
+  const floor = [{ lo: 1.2, hi: 1.2 }, { lo: 1.8, hi: 2.5 }, { lo: 1.8, hi: 2.5 }, { lo: 1.2, hi: 1.5 }], f = H.heatScale(floor);
+  assert.deepEqual(f.steps.map((x) => [x.lo, x.hi]), [[1.2, 1.5], [1.8, 2.5]]);  // the Sphinx's floor: the key names what the tiles name
+  assert.equal(H.heatScale([{ lo: 13, hi: 66 }, { lo: 7, hi: 18 }]).steps.length, 1);
+});
+
+test("sound shorthand is said in words", () => {
+  assert.equal(H.decayWords("T30 mid"), "Time to die away (judged over 30 dB), middle notes");
+  assert.equal(H.decayWords("T60 ends open, direction x"), "Time to die away, ends open, direction x");
+  assert.equal(H.decayWords("RT20 mean"), "Time to die away (judged over 20 dB), mean");
+  assert.equal(H.decayWords("RT"), "Time to die away");
+  assert.equal(H.decayWords("EDT occluded"), "Time to die away (judged over the first 10 dB), occluded");
+  assert.equal(H.decayWords("entrance"), "Entrance");
+});

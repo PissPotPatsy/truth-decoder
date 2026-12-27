@@ -11,17 +11,17 @@ CLM = {c["claim_id"]: c for c in GOLD["claims"]}
 EV = {e["evidence_id"]: e for e in GOLD["evidence"]}
 ANOM = {a["anomaly_id"]: a for a in GOLD["anomalies"]}
 
-# The December 2026 pass added evidence but left every verdict for the owner to re-grade.
+# The December 2026 pass added evidence and left every verdict for the owner, who re-graded these on 26 December 2026.
 GRADES = {
-    "CLM-SPHINX-001": ("plausible_contested", 0.5), "CLM-ORTH-SPHINX": ("plausible_contested", 0.55),
+    "CLM-SPHINX-001": ("plausible_contested", 0.5), "CLM-ORTH-SPHINX": ("plausible_contested", 0.5),
     "CLM-YDIH-001": ("plausible_contested", 0.55), "CLM-ORTH-YD": ("plausible_contested", 0.55),
-    "CLM-GT43-001": ("speculative", 0.55), "CLM-ORTH-GT43": ("speculative", 0.5),
+    "CLM-GT43-001": ("speculative", 0.6), "CLM-ORTH-GT43": ("speculative", 0.6),
     "CLM-VASES-001": ("plausible_contested", 0.55), "CLM-ORTH-VASES": ("plausible_contested", 0.55),
-    "CLM-PSI-GANZ": ("plausible_contested", 0.6), "CLM-ORTH-GANZ": ("speculative", 0.5),
-    "CLM-STARE-001": ("plausible_contested", 0.5), "CLM-ORTH-STARE": ("plausible_contested", 0.5),
-    "CLM-PSI-PRECOG": ("unsupported", 0.85), "CLM-DMT-PINEAL": ("unsupported", 0.75),
-    "CLM-KYKEON-001": ("speculative", 0.7), "CLM-STONEDAPE-001": ("speculative", 0.7),
-    "CLM-GIZA-SAR-001": ("unsupported", 0.8), "CLM-EGRAV-001": ("contradicted", 0.85),
+    "CLM-PSI-GANZ": ("plausible_contested", 0.65), "CLM-ORTH-GANZ": ("speculative", 0.65),
+    "CLM-STARE-001": ("plausible_contested", 0.55), "CLM-ORTH-STARE": ("plausible_contested", 0.55),
+    "CLM-PSI-PRECOG": ("contradicted", 0.8), "CLM-DMT-PINEAL": ("unsupported", 0.75),
+    "CLM-KYKEON-001": ("speculative", 0.7), "CLM-STONEDAPE-001": ("speculative", 0.6),
+    "CLM-GIZA-SAR-001": ("unsupported", 0.8), "CLM-EGRAV-001": ("contradicted", 0.8),
 }
 
 
@@ -30,7 +30,7 @@ def sources_for(claim_id, stance):
 
 
 @pytest.mark.parametrize("claim_id", GRADES)
-def test_new_evidence_did_not_move_a_grade(claim_id):
+def test_grades_are_the_ones_the_owner_chose(claim_id):
     g = CLM[claim_id]["gold"]
     assert (g["grade"], g["confidence"]) == GRADES[claim_id]
 

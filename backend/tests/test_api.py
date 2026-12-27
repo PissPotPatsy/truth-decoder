@@ -58,7 +58,7 @@ def test_dashboard_summarises_the_archive(tmp_path):
         assert d["totals"]["evidence"] == len(GOLD["evidence"])
         assert sum(d["grade_counts"].values()) == len(GOLD["claims"])
         assert d["anomalies"]["total"] == len(GOLD["anomalies"])
-        assert d["grade_counts"]["documented"] == 4
+        assert d["grade_counts"]["documented"] == sum(c["gold"]["grade"] == "documented" for c in GOLD["claims"])
         assert {"src": "CLM-GT43-001", "dst": "CLM-YDIH-001"} in d["edges"]
         assert set(d["layers"]) <= {"advocate", "counter", "primary", "neutral"}
         assert d["tiers"]["1"] >= 1 and d["tiers"]["2"] >= 10

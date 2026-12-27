@@ -4,6 +4,7 @@ import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+from app.grades import GRADE_NAMES
 from app.models import Anomaly, Chunk, Claim, Edge, EvidenceItem, GoldSnapshot, LexiconEntry, Source, Verdict
 
 # What databases from before snapshots were seeded with; never edit this file, corrections go in gold_set.json.
@@ -62,6 +63,17 @@ def _evidence(e: dict, src: Source) -> tuple[EvidenceItem, Chunk]:
     return ev, ch
 
 
+def change_note(c: dict) -> str:
+    """One re-grading by hand, in words: when, from what to what, and why."""
+    day, old, new = datetime.fromisoformat(c["at"]), c["from"], c["to"]
+    names = [GRADE_NAMES[x["grade"]] for x in (old, new)]
+    if old["grade"] == new["grade"]:
+        what = f"confidence changed from {old['confidence']:.2f} to {new['confidence']:.2f}; the grade stays {names[0]}."
+    else:
+        what = f"changed from {names[0]} (confidence {old['confidence']:.2f}) to {names[1]} (confidence {new['confidence']:.2f})."
+    return f"{day.day} {day:%B %Y}: {what} {c['why']}"
+
+
 def _gold_verdict(c: dict, filed: dict | None = None) -> Verdict:
     """`filed` maps shipped evidence that was left out to the owner's item from the same paper, so citations still lead somewhere."""
     g, filed = c["gold"], filed or {}
@@ -70,6 +82,8 @@ def _gold_verdict(c: dict, filed: dict | None = None) -> Verdict:
                    confidence=g["confidence"], rationale=items,
                    would_change_if=g.get("would_change_if", ""), open_questions=g.get("open_questions", []),
                    cited_evidence=sorted({cid for i in items for cid in i["cites"]}),
+                   notes=[change_note(x) for x in g.get("changes", [])],
+                   judged_at=datetime.fromisoformat(g["changes"][-1]["at"]).replace(tzinfo=timezone.utc) if g.get("changes") else datetime.now(timezone.utc),
                    judged_by="gold:hand-graded")
 
 
@@ -295,10 +309,12 @@ def sync_gold(session, data: dict) -> dict:
     for c in data["claims"]:
         v0 = session.query(Verdict).filter_by(claim_id=c["claim_id"], version=0).first()
         fresh = _gold_verdict(c, filed)
-        graded = ("grade", "confidence", "rationale", "would_change_if", "open_questions", "cited_evidence")
+        graded = ("grade", "confidence", "rationale", "would_change_if", "open_questions", "cited_evidence", "notes")
         if v0 is None:
             session.add(fresh)
         elif (v0.judged_by or "").startswith("gold") and any(getattr(v0, k) != getattr(fresh, k) for k in graded):
+            if fresh.notes != v0.notes:
+                v0.judged_at = fresh.judged_at
             for k in graded:
                 setattr(v0, k, getattr(fresh, k))
             out["regraded"] += 1

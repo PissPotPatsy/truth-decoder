@@ -120,7 +120,8 @@ def test_brief_has_what_a_skill_needs(tmp_path):
         info = c.get("/api/skills").json()
         assert set(info["skills"]) == {"esoteric-truth-decoder", "archaeoastronomy-verifier", "memetic-epidemiologist", "webgl-state-machine-architect",
                                        "archaeological-intelligence-orchestrator", "geological-weathering-evaluator",
-                                       "megalithic-engineering-calculator", "anomalous-archaeometry-analyzer", "universal-symbol-tracer"}
+                                       "megalithic-engineering-calculator", "anomalous-archaeometry-analyzer", "universal-symbol-tracer",
+                                       "fair-test-planner", "suppression-claim-investigator"}
 
 
 def test_a_tauri_app_may_read_the_graph_but_not_write(tmp_path):

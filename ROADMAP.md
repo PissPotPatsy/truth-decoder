@@ -35,12 +35,21 @@
 **Release 3.1: deep time**
 - The sky engine reaches 1,000,000 BC: Laskar's solutions for Earth's wobble, 2,742 Hipparcos stars brighter than magnitude 5 at some point in that time, magnitudes at the date, a Monte Carlo error bar on every star, and the spread between Earth models on every result.
 
-**Release 3.4 (this release): the library, and a full check**
+**Release 3.4: the library, and a full check**
 - The library: 1,679 published works by 338 people on both sides, and 227 claims in their proponents' strongest form, with the best reply and the answer to it where one was found.
 - Every source in the gold set opened and checked, and the strongest papers added for each side: 169 sources and 234 pieces of evidence.
 - A verdict is reused only for a claim with the same words; with nothing on file for or against, a claim stays ungraded instead of being marked down.
 - Updates keep everything a person or skill added, and a backup command saves a dated copy.
 - The desktop app stops its backend when you quit, and says what is wrong when it can't start.
+
+**Release 3.5 (this release): stone, sound and wear**
+- Measurements from 93 places, part by part, with maps, 49 differences explained from both sides, 108 stones and materials, and links to scans.
+- Wear and age: what weather would take since each date, and which dates suit a loss, for both chronologies, tested on 12 structures of known age.
+- New evidence on both sides, and claims re-graded by hand; a changed grade shows when and why. The archive holds 51 graded claims, 241 sources and 379 pieces of evidence.
+- The Smithsonian on file: nine claims about its records, status, lost objects and human remains, and what it is said to have hidden, with four rival accounts.
+- Two more agent skills: a fair-test planner and a suppression-claim investigator. The nine older skills now put both sides to tests they could fail.
+- Crew sums that know damp sand from mud and short pulls from all-day hauling, checked against the 1994 Stonehenge trial; figures with no source are called assumed.
+- A view-only copy of the app as plain files, for any browser.
 
 ## Release 4: deeper investigation
 

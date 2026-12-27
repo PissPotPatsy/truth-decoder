@@ -16,6 +16,8 @@ import re
 from datetime import datetime
 from functools import wraps
 
+from app import materials
+
 # ---------------------------------------------------------------- the skills' own constants
 G = 9.81
 MAX_LIST, MAX_STR, MAX_DEPTH = 50, 2000, 5
@@ -23,26 +25,29 @@ TOLERANCE = 0.25  # a claimed figure more than 25% outside the app's range is fl
 LIMIT = 1e15  # larger magnitudes are treated as unusable
 
 DENSITY_G_CM3 = {"granite": (2.6, 2.8), "limestone": (2.3, 2.6), "andesite": (2.5, 2.8), "basalt": (2.9, 3.1)}
-# Wet is matched before sand, so "wet sand" counts as a wetted surface.
-SURFACES = [
-    ("wood on wetted mud or silt", ("wet", "mud", "silt"), (0.15, 0.25)),
-    ("wood on wooden rollers or tracks", ("roller", "track", "rail", "sleeper"), (0.05, 0.10)),
-    ("wood on dry sand or soil", ("sand", "soil", "dry", "earth", "ground"), (0.35, 0.50)),
-]
-DEFAULT_SURFACE = SURFACES[2]
-PULL_N = (150.0, 200.0)
+# (name, friction, where that comes from). _surface() reads which one a phrase means.
+NO_SOURCE = "a working value; no source was found for it"
+MUD = ("wood on wetted mud or silt", (0.15, 0.25), NO_SOURCE)
+DAMP_SAND = ("wood on damp sand", (0.30, 0.40), "small-sledge lab tests, Fall and others 2014, doi 10.1103/PhysRevLett.112.175502; the sand and how wet it is matter, and too much water raises it again")
+TRACKS = ("wood on wooden rollers or tracks", (0.05, 0.10), "for greased timber rails, engineers put grease at 0.05 and tallow at about 0.1 (Richards and Whitby 1997); for rollers it is a working value")
+DRY_SAND = ("wood on dry sand or soil", (0.35, 0.50), NO_SOURCE)
+DEFAULT_SURFACE = DRY_SAND
+PULL_N = (150.0, 200.0)  # a working value for hauling all day
+SHORT_PULL_N = 300.0  # 130 people, 40 t, 1 in 20, greased rails: the 1994 Stonehenge trial (Richards and Whitby 1997), if the grease was at 0.05
 WET_SOIL_KPA = 150.0
 HIGH_ALTITUDE_M = 2500.0
-GRANITE_PER_CU = (3.7, 4.7)  # cm3 of granite removed per cm3 of copper lost, loose quartz slurry
+GRANITE_PER_CU = (3.7, 4.7)  # cm3 of granite removed per cm3 of copper lost, loose quartz slurry; no source found
 CU_G_CM3 = 8.96
-CHARCOAL_PER_KG_CU = (15.0, 20.0)
+CHARCOAL_PER_KG_CU = (15.0, 20.0)  # no source found
+CHARCOAL_SOURCED = (20.0, 40.0)  # a Penn Museum article on metalworkers' fuel: at least 20 in historic European records, up to 40 in smelting trials
+COPPER_ASSUMED = (f"copper ratio {GRANITE_PER_CU[0]} to {GRANITE_PER_CU[1]} cm³ of granite for each cm³ of copper: {NO_SOURCE}. One weighed trial, with corundum in place of quartz sand, gave 5.8 (Kruglyakov 2018)")
 
 ROCK_KG_M3 = 2500.0
 PURITY = 0.9
 C_EFF_KG_M3 = (0.03, 0.05)
 
 FREEHAND_RUNOUT_MM = 0.05
-POWER_FEED_MM_PER_REV = 1.0
+POWER_FEED_MM_PER_REV = 1.0  # a mark for a closer look; no source found
 ANCIENT_MAX_C = 1250.0  # top of the hottest documented ancient process in the analyzer's table (iron bloomery)
 TEMP_MARGIN_C = 50.0
 MODERN = "electrolysis or modern high-temperature processing"
@@ -524,7 +529,7 @@ def _flag_issue(who: str, field: str, claimed, computed, c: dict, unit: str, iss
                       f"{against} {what} of {_fmt_range(computed, unit)}.")
 
 
-def _claim(d, keys, computed, who: str, issues: list, unit: str = "", kilo=(), kind: str | None = None, units=(None, None)):
+def _claim(d, keys, computed, who: str, issues: list, unit: str = "", kilo=(), kind: str | None = None, units=(None, None), against: str = "the app's"):
     """Compare whichever of keys the skill used with the app's range, as (key, comparison); an issue if it's flagged.
     Keys listed in kilo are in thousands (kN, t) and scaled to the app's unit. With a kind, units are the unit of the plain keys and
     of the kilo keys, and a unit written beside the figure is converted."""
@@ -541,7 +546,7 @@ def _claim(d, keys, computed, who: str, issues: list, unit: str = "", kilo=(), k
     if k in kilo:
         r = (r[0] * 1000, r[1] * 1000)
     c = _compare(r, computed)
-    _flag_issue(who, k, r, computed, c, unit, issues)
+    _flag_issue(who, k, r, computed, c, unit, issues, against)
     return k, c
 
 
@@ -612,12 +617,16 @@ BLOCK_CLAIM_KEYS = set(CREW_KEYS + FORCE_KEYS + PRESSURE_KEYS + COPPER_KEYS + CH
 ENGINEERING_ASSUMPTIONS = (
     f"g = {G} m/s².",
     "Pulling force F = m g (sin θ + μ cos θ), low with the low μ and high with the high μ.",
-    f"Each hauler pulls {PULL_N[0]:.0f} to {PULL_N[1]:.0f} N unless the skill gave pull_per_person_n; crews are rounded up "
+    f"Each hauler pulls {PULL_N[0]:.0f} to {PULL_N[1]:.0f} N unless the skill gave pull_per_person_n: a working value for hauling all day. Crews are rounded up "
     "(low = low force / strongest pull, high = high force / weakest pull).",
-    "A volume with a named material uses the midpoint of the skill's density range for that material.",
-    f"Contact pressure = m g cos θ / contact area, against the skill's {WET_SOIL_KPA:.0f} kPa wet-soil threshold.",
+    f"Short pulls with rests are also worked out at {SHORT_PULL_N:.0f} N each. That is what the 1994 Stonehenge trial implies (130 people, 40 t, 1 in 20, greased rails), "
+    "so it isn't independent proof that the trial fits.",
+    "Friction depends on the ground. Where the answer says 'a working value', no measurement was found behind it.",
+    "A volume with a named material uses the midpoint of a density range: the stone's own published tests when the quarry or monument is named and tested, "
+    "or else the skill's range for granite, limestone, andesite or basalt.",
+    f"Contact pressure = m g cos θ / contact area, against the skill's {WET_SOIL_KPA:.0f} kPa wet-soil threshold, a rough working value.",
     f"Copper loss: 1 cm³ of copper per {GRANITE_PER_CU[0]} to {GRANITE_PER_CU[1]} cm³ of granite removed (loose quartz slurry), "
-    f"at {CU_G_CM3} g/cm³; charcoal {CHARCOAL_PER_KG_CU[0]:.0f} to {CHARCOAL_PER_KG_CU[1]:.0f} kg per kg of refined copper.",
+    f"at {CU_G_CM3} g/cm³; charcoal {CHARCOAL_PER_KG_CU[0]:.0f} to {CHARCOAL_PER_KG_CU[1]:.0f} kg per kg of refined copper. Both ranges are assumed: no source was found for them.",
     f"A claimed figure is flagged when it is more than {TOLERANCE:.0%} outside the app's range.",
 )
 
@@ -627,9 +636,35 @@ def _material(text):
     return next((m for m in DENSITY_G_CM3 if m in s), None)
 
 
+def _stone_density(text, mat):
+    """(range in g/cm³, whose it is) for a named stone: its own tests, then the skill's range for its kind, then its relatives'."""
+    stone, words = materials.named(text)
+    if mat and (materials.unsure(text) or stone and mat not in words):
+        mat = None  # the word stands for something else in the phrase: a quarry nearby, or one of two stones
+    own = materials.value(stone["id"], "bulk_density") if stone else None
+    note = "" if own is None or own["checked"] else ", not re-checked yet"
+    if own and not own["estimate"]:
+        return (own["low"], own["high"]), f"{stone['name']} (published tests{note})"
+    if mat:
+        return DENSITY_G_CM3[mat], mat
+    if own:
+        return (own["low"], own["high"]), f"{stone['name']} ({own['label'][0].lower()}{own['label'][1:]}{note})"
+    return None, None
+
+
 def _surface(text):
     s = (text or "").lower()
-    return next((surf for surf in SURFACES if any(w in s for w in surf[1])), None)
+    has = lambda *words: any(w in s for w in words)  # noqa: E731
+    wet = re.search(r"(?<!not )(?<!never )(?<!no )(?<!without )\b(?:wet|damp|moist)", s)
+    if has("mud", "silt"):
+        return MUD
+    if has("roller", "rail", "sleeper", "wooden track", "timber track"):
+        return TRACKS
+    if wet:
+        return DAMP_SAND if "sand" in s else MUD
+    if has("track"):
+        return TRACKS
+    return DRY_SAND if has("sand", "soil", "dry", "earth", "ground") else None
 
 
 def _copper(d: dict, who: str, issues: list, material: str | None = None):
@@ -644,12 +679,15 @@ def _copper(d: dict, who: str, issues: list, material: str | None = None):
     cu_kg = (cu_cm3[0] * CU_G_CM3 / 1000, cu_cm3[1] * CU_G_CM3 / 1000)
     charcoal = (cu_kg[0] * CHARCOAL_PER_KG_CU[0], cu_kg[1] * CHARCOAL_PER_KG_CU[1])
     out = {"removed_cm3": _sig(removed), "copper_cm3": _pair(cu_cm3), "copper_loss_kg": _pair(cu_kg), "charcoal_kg": _pair(charcoal),
-           "claimed": {}, "flags": []}
+           "claimed": {}, "flags": [], "assumed": [COPPER_ASSUMED]}
+    sourced = (cu_kg[0] * CHARCOAL_SOURCED[0], cu_kg[1] * CHARCOAL_SOURCED[1])
+    out["assumed"].append(f"charcoal {CHARCOAL_PER_KG_CU[0]:.0f} to {CHARCOAL_PER_KG_CU[1]:.0f} kg for each kg of copper: {NO_SOURCE}. A Penn Museum article gives "
+                          f"{CHARCOAL_SOURCED[0]:.0f} to {CHARCOAL_SOURCED[1]:.0f}, which would be {_fmt_range(sourced)} kg here")
     if material == "limestone":
         out["flags"].append("The 3.7 to 4.7 copper ratio is for granite and other Mohs 6-7 stone; this is limestone (Mohs 3-4), "
                             "so the copper figure overstates the wear.")
-    for keys, rng in ((COPPER_KEYS, cu_kg), (CHARCOAL_KEYS, charcoal)):
-        ck, c = _claim(d, keys, rng, who, issues, " kg", kind="mass", units=("kg", None))
+    for keys, rng in ((COPPER_KEYS, cu_kg), (CHARCOAL_KEYS, (charcoal[0], sourced[1]))):  # charcoal is judged by both ranges together
+        ck, c = _claim(d, keys, rng, who, issues, " kg", kind="mass", units=("kg", None), against="the app's assumed")
         if c:
             out["claimed"][ck] = c
     return out
@@ -680,10 +718,13 @@ def _block(raw: dict, i: int, where: str, issues: list) -> tuple[dict, dict]:
             elif not had_unit and (dk == "density_kg_m3" or x > 100):
                 x /= 1000
             density, density_range = x, (x, x)
-    if density is None and mat:
-        density_range = DENSITY_G_CM3[mat]
-        density = sum(density_range) / 2
-        assumed.append(f"density {density_range[0]} to {density_range[1]} g/cm³ for {mat}; the midpoint {_fmt(density)} was used")
+    if density is None and material:
+        density_range, name = _stone_density(material, mat)
+        if ask := materials.unsure(material):
+            issues.append(f"{who}{ask[0].lower()}{ask[1:]}")
+        if density_range:
+            density = sum(density_range) / 2
+            assumed.append(f"density {_fmt_range(density_range)} g/cm³ for {name}" + ("" if density_range[0] == density_range[1] else f"; the midpoint {_fmt(density)} was used"))
     _, volume = _positive(b, VOLUME_KEYS, who, issues, "volume", "volume", "m3")
 
     mass_t, mass_source = None, None
@@ -708,7 +749,7 @@ def _block(raw: dict, i: int, where: str, issues: list) -> tuple[dict, dict]:
             claimed[mass_source] = c
             _flag_issue(who, mass_source, (mass_t, mass_t), mass_range, c, " t", issues, against="volume × density's")
     elif volume and mass_t is None:
-        issues.append(f"{who}gives a volume but no density_g_cm3 or known material (granite, limestone, andesite, basalt), "
+        issues.append(f"{who}gives a volume but no density_g_cm3 or known material (see /api/materials for the stones on file), "
                       "so its mass couldn't be computed.")
     if mass_t is None and not volume:
         issues.append(f"{who}has no mass_t, mass_kg, or volume_m3 with a density or material, so its forces weren't computed.")
@@ -751,16 +792,17 @@ def _block(raw: dict, i: int, where: str, issues: list) -> tuple[dict, dict]:
             mu_source = mk
     case = _surface(surface) if surface else None
     if case and mu is None:
-        mu, mu_source = case[2], f"surface '{surface}' ({case[0]})"
+        mu, mu_source = case[1], f"surface '{surface}' ({case[0]})"
+        assumed.append(f"friction {_fmt_range(mu)} for {case[0]}: {case[2]}")
     elif case:
-        c = _compare(mu, case[2])
+        c = _compare(mu, case[1])
         claimed[mk] = c
-        _flag_issue(who, mk, mu, case[2], c, "", issues, against=f"the skill's {case[0]}")
+        _flag_issue(who, mk, mu, case[1], c, "", issues, against=f"the app's {case[0]}")
     elif surface and mu is None:
-        issues.append(f"{who}surface '{surface[:80]}' isn't one of the skill's friction cases (dry sand or soil, wet mud or silt, "
+        issues.append(f"{who}surface '{surface[:80]}' isn't one of the skill's friction cases (dry sand or soil, damp sand, wet mud or silt, "
                       "rollers or tracks), so the app assumed dry sand or soil.")
     if mu is None:
-        mu, mu_source = DEFAULT_SURFACE[2], f"assumed {DEFAULT_SURFACE[0]}"
+        mu, mu_source = DEFAULT_SURFACE[1], f"assumed {DEFAULT_SURFACE[0]}"
         if not surface:
             issues.append(f"{who}gives neither mu nor a surface, so the app assumed dry sand or soil (mu 0.35 to 0.50).")
 
@@ -774,11 +816,11 @@ def _block(raw: dict, i: int, where: str, issues: list) -> tuple[dict, dict]:
         else:
             pull = r
     else:
-        assumed.append("150 to 200 N per hauler")
+        assumed.append("150 to 200 N per hauler, a working value for hauling all day")
     _, area = _positive(b, AREA_KEYS, who, issues, "contact area", "area", "m2")
     _, altitude = _positive(b, ALTITUDE_KEYS, who, issues, "altitude", "length", "m")
 
-    computed = {"mass_t": _sig(mass_t), "mass_range_t": _pair(mass_range), "force_n": None, "crew": None,
+    computed = {"mass_t": _sig(mass_t), "mass_range_t": _pair(mass_range), "force_n": None, "crew": None, "crew_short_pull": None,
                 "contact_pressure_kpa": None, "wet_soil_threshold_kpa": WET_SOIL_KPA, "exceeds_wet_soil_threshold": None, "copper": None}
     if mass_t is not None:
         m = mass_t * 1000
@@ -788,17 +830,22 @@ def _block(raw: dict, i: int, where: str, issues: list) -> tuple[dict, dict]:
             flags.append("On this downhill grade the block would slide on its own at the lower friction; that force is shown as 0.")
         force = (max(0.0, f_lo), max(0.0, f_hi))
         crew = (math.ceil(force[0] / pull[1]), math.ceil(force[1] / pull[0]))
-        computed.update(force_n=_pair(force), crew=list(crew))
+        short = None if pk is not None else (math.ceil(force[0] / SHORT_PULL_N), math.ceil(force[1] / SHORT_PULL_N))
+        computed.update(force_n=_pair(force), crew=list(crew), crew_short_pull=short and list(short))
         for keys, rng, unit, kilo, kind in ((CREW_KEYS, crew, " haulers", (), None), (FORCE_KEYS, force, " N", FORCE_KN_KEYS, "force")):
+            told = len(issues)
             ck, cmp_ = _claim(b, keys, rng, who, issues, unit, kilo, kind, ("n", "kn"))
+            if cmp_ and keys is CREW_KEYS and cmp_["status"] == "below" and short and (again := _compare(_range(b[ck]), short))["off_by_fraction"] <= 0.05 and again["status"] != "above":
+                del issues[told:]  # too few for hauling all day, but not for a short pull with rests
+                cmp_ = {**again, "status": "short pull", "note": f"a short pull with rests, at about {SHORT_PULL_N:.0f} N each"}
             if cmp_:
                 claimed[ck] = cmp_
         if area:
             p = m * G * c / area / 1000
             computed.update(contact_pressure_kpa=_sig(p), exceeds_wet_soil_threshold=p > WET_SOIL_KPA)
             if p > WET_SOIL_KPA:
-                flags.append(f"Contact pressure {_fmt(p)} kPa exceeds the skill's {WET_SOIL_KPA:.0f} kPa wet-soil threshold; "
-                             "a sled would dig in regardless of roller count.")
+                flags.append(f"Contact pressure {_fmt(p)} kPa exceeds the skill's {WET_SOIL_KPA:.0f} kPa wet-soil threshold, a rough working value; "
+                             "check the soil's own strength, because a sled may dig in however many rollers it has.")
             ck, cmp_ = _claim(b, PRESSURE_KEYS, (p, p), who, issues, " kPa", kind="pressure", units=("kpa", None))
             if cmp_:
                 claimed[ck] = cmp_
@@ -808,6 +855,7 @@ def _block(raw: dict, i: int, where: str, issues: list) -> tuple[dict, dict]:
     if copper:
         claimed.update(copper.pop("claimed"))
         flags.extend(copper.pop("flags"))
+        assumed.extend(copper.pop("assumed"))
         computed["copper"] = copper
 
     inputs = {"label": label, "material": material, "mass_t": _sig(mass_t), "mass_source": mass_source, "volume_m3": _sig(volume),
@@ -820,6 +868,69 @@ def _block(raw: dict, i: int, where: str, issues: list) -> tuple[dict, dict]:
     return clean, row
 
 
+MEMBER_LISTS = {"members": None, "beams": "beam", "lintels": "beam", "columns": "column", "pillars": "column"}
+SPAN_KEYS = ("span_m", "clear_span_m", "span")
+DEEP_KEYS = ("depth_m", "thickness_m", "depth", "thickness")
+WIDE_KEYS = ("width_m", "breadth_m", "width")
+TALL_KEYS = ("height_m", "height")
+FOOT_KEYS = ("area_m2", "base_area_m2", "section_area_m2", "area")
+LOAD_KEYS = ("load_t", "carried_t", "load")
+MEMBER_KEYS = set(LABEL_KEYS + MATERIAL_KEYS + DENSITY_KEYS + SPAN_KEYS + DEEP_KEYS + WIDE_KEYS + TALL_KEYS + FOOT_KEYS + LOAD_KEYS + ("type", "kind"))
+MEMBER_ASSUMPTIONS = (
+    "Beam: it rests on two supports and its load is spread evenly; greatest bending stress = 3 ρ g L² / 4 h, plus 3 P L / 4 b h² for the load.",
+    "Column: pressure at its foot = ρ g H, plus the load over its area. Buckling isn't checked.",
+    "Where no bending test is on file, a pulling test (the stone split in tension) stands in and is named as such. Stone usually takes somewhat more in bending.",
+    "Strengths come from small test pieces without cracks. Large blocks are usually weaker, so a comfortable margin matters more than a narrow pass.",
+)
+
+
+def _member(raw: dict, i: int, kind: str | None, where: str, issues: list) -> tuple[dict, dict] | None:
+    """A beam or column against its stone's strength, dry and soaked."""
+    b = _keys(raw)
+    label = _text(_pick(b, *LABEL_KEYS)[1], 200) or f"Member {i + 1}"
+    who = f"{where} member '{label}' " if where else f"Member '{label}' "
+    kind = kind or ("column" if re.search(r"col|pillar|pier|post", str(_pick(b, "type", "kind")[1]), re.I) else "beam" if _pick(b, "type", "kind")[0] or _pick(b, *SPAN_KEYS)[0] else "column")
+    material, stone = _text(_pick(b, *MATERIAL_KEYS)[1], 200), None
+    stone = materials.find(material)
+    if ask := materials.unsure(material):
+        issues.append(f"{who}{ask[0].lower()}{ask[1:]}")
+    _, given = _positive(b, DENSITY_KEYS, who, issues, "density", "density", "g/cm3")
+    if given and given > 100:
+        given /= 1000
+    density, name = ((given, given), "the density given") if given else _stone_density(material, _material(material))
+    def size(keys, what, unit="m", dim="length"):
+        return _positive(b, keys, who, issues, what, dim, unit)[1]
+    load = size(LOAD_KEYS, "load", "t", "mass")
+    if kind == "beam":
+        dims = {"span_m": size(SPAN_KEYS, "span"), "depth_m": size(DEEP_KEYS, "depth"), "width_m": size(WIDE_KEYS, "width")}
+        needed = [dims["span_m"], dims["depth_m"]]
+    else:
+        dims = {"height_m": size(TALL_KEYS, "height"), "area_m2": size(FOOT_KEYS, "area", "m2", "area")}
+        needed = [dims["height_m"]]
+    if None in needed or not density:
+        issues.append(f"{who}needs {'span_m and depth_m' if kind == 'beam' else 'height_m'} and a density_g_cm3 or a stone the app knows, so its stress wasn't computed.")
+        return None
+    if load and not dims.get("width_m" if kind == "beam" else "area_m2"):
+        issues.append(f"{who}has a load but no {'width_m' if kind == 'beam' else 'area_m2'}, so only its own weight was counted.")
+        load = None
+    s = materials.beam(dims["span_m"], dims["depth_m"], density, dims["width_m"], load) if kind == "beam" else materials.column(dims["height_m"], density, dims["area_m2"], load)
+    stress, computed, flags = (s["low"], s["high"]), {"stress_mpa": _pair((s["low"], s["high"]))}, []
+    if not all(math.isfinite(x) for x in stress):
+        issues.append(f"{who}gives sizes too large to work with.")
+        return None
+    for state in ("dry", "wet"):
+        strong = materials.strength(stone["id"], "bend" if kind == "beam" else "crush", wet=state == "wet") if stone else None
+        computed[state] = {"verdict": materials.verdict(stress, strong), "strength_mpa": _pair((strong["low"], strong["high"])) if strong else None,
+                           "label": strong and strong["label"], "test": strong and strong["test"], "stones": strong["names"] if strong else [], "checked": bool(strong and strong["checked"]),
+                           "times_stress": _pair((strong["low"] / stress[1], strong["high"] / stress[0])) if strong and stress[0] > 0 else None}
+    if computed["wet"]["verdict"] == "fails" and computed["dry"]["verdict"] != "fails":
+        flags.append("Dry, this stone could carry the stress; soaked, it couldn't.")
+    inputs = {"label": label, "type": kind, "material": material, "stone": stone and stone["name"], "density_g_cm3": _pair(density), **{k: _sig(v) for k, v in dims.items()}, "load_t": _sig(load)}
+    clean = {k: v for k, v in inputs.items() if v is not None}
+    clean.update(_extras(b, MEMBER_KEYS, (200, 4000)))
+    return clean, {"label": label, "inputs": inputs, "assumed": [f"density {_fmt_range(density)} g/cm³ for {name}"], "computed": computed, "flags": flags}
+
+
 def _looks_like_block(d: dict) -> bool:
     return any(not _empty(d.get(k)) for k in MASS_T_KEYS + MASS_KG_KEYS + MASS_BARE_KEYS + VOLUME_KEYS)
 
@@ -829,7 +940,8 @@ def _engineering(obj, issues: list, where: str = "") -> tuple[dict, list]:
     k, raw = _pick(d, *BLOCK_LIST_KEYS)
     single = k is None and _looks_like_block(d)
     blocks = _list([d] if single else raw, _p(where, k or "blocks")[:-1], issues)
-    skip = set(BLOCK_LIST_KEYS) | set(TOOL_WEAR_KEYS) | {"engineering_physics"} | (BLOCK_INPUT_KEYS | BLOCK_CLAIM_KEYS if single else set())
+    member_lists = [k for k in MEMBER_LISTS if isinstance(d.get(k), dict) or isinstance(d.get(k), list) and any(isinstance(m, dict) for m in d[k])]
+    skip = set(BLOCK_LIST_KEYS) | set(member_lists) | set(TOOL_WEAR_KEYS) | {"engineering_physics"} | (BLOCK_INPUT_KEYS | BLOCK_CLAIM_KEYS if single else set())
     payload, rows = _extras(d, skip), []
     for i, b in enumerate(blocks):
         if not isinstance(b, dict):
@@ -838,6 +950,16 @@ def _engineering(obj, issues: list, where: str = "") -> tuple[dict, list]:
         clean, row = _block(b, i, where, issues)
         payload.setdefault("blocks", []).append(clean)
         rows.append(row)
+    members = []
+    for mk in member_lists:
+        for i, m in enumerate(_list(d[mk], f"{_p(where)}{mk}", issues)):
+            if not isinstance(m, dict):
+                issues.append(f"{_p(where)}{mk} entry {i + 1} isn't an object; skipped.")
+                continue
+            done = _member(m, i, MEMBER_LISTS[mk], where, issues)
+            payload.setdefault("members", []).append(done[0] if done else _bounded(m, [200, 4000]))
+            if done:
+                members.append(done[1])
     tk, tw = _pick(d, *TOOL_WEAR_KEYS)
     tool_wear = None
     if isinstance(tw, dict):
@@ -845,11 +967,13 @@ def _engineering(obj, issues: list, where: str = "") -> tuple[dict, list]:
         payload[tk] = _bounded(tw, [200, 8000])
     elif not single:
         tool_wear = _copper(d, _p(where), issues)
-    if not rows and not tool_wear:
+    if not rows and not tool_wear and not members:
         issues.append(f"{where or 'The analysis'} has no blocks the app could recompute; give blocks with mass_t (or volume_m3 and a "
                       "material), incline_deg, and mu or a surface.")
         return payload, []
     result = {"blocks": rows, "assumptions": list(ENGINEERING_ASSUMPTIONS)}
+    if members:
+        result["members"], result["member_assumptions"] = members, list(MEMBER_ASSUMPTIONS)
     if tool_wear:
         result["tool_wear"] = tool_wear
     return payload, [{"kind": "engineering", "result": result}]
@@ -1114,7 +1238,8 @@ def _metrology(m: dict, where: str, issues: list):
             out["beyond_freehand_threshold"] = runout < FREEHAND_RUNOUT_MM
             if runout < FREEHAND_RUNOUT_MM:
                 out["flags"].append(f"Runout {_fmt(runout)} mm is under {FREEHAND_RUNOUT_MM} mm, beyond the freehand threshold the skill "
-                                    "names (it points to machine-guided rotation or rigid lathe-like clamping).")
+                                    "names. That is a screening flag, not a finding: compare the piece with controls measured the same way "
+                                    "(modern lathe work, modern handwork, excavated pieces). It says nothing about when the piece was made.")
     for name, keys in PRECISION_KEYS.items():
         pk, pv = _pick(m, *keys)
         if pk is not None:
@@ -1143,8 +1268,8 @@ def _metrology(m: dict, where: str, issues: list):
     if pitch is not None:
         out["striation_pitch_mm_per_rev"] = _sig(pitch)
         if pitch > POWER_FEED_MM_PER_REV:
-            out["flags"].append(f"Striation pitch {_fmt(pitch)} mm/rev exceeds the {POWER_FEED_MM_PER_REV:.0f} mm/rev that the engineering "
-                                "skill associates with rigid axial power feed, if the spiral is continuous and uniform.")
+            out["flags"].append(f"Grooves {_fmt(pitch)} mm a turn apart are over the {POWER_FEED_MM_PER_REV:.0f} mm mark for a possible power feed. That is a screening flag, not a finding: "
+                                "trace the groove at several heights and note its breaks. Christopher Dunn measured 1.27 to 2.03 mm on Petrie's Core 7 and argued from its unevenness against a precise mechanical feed.")
     clean = {**_extras(m, METROLOGY_FIELD_KEYS, (300, 10000)),
              **{k2: out[k2] for k2 in ("runout_mm", *PRECISION_KEYS, "instrument", "calibrated", "striation_pitch_mm_per_rev")
                 if out.get(k2) is not None}}

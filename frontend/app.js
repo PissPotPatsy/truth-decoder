@@ -41,8 +41,11 @@ const typeOptions = (sel) => Object.entries(EVIDENCE_TYPES).map(([k, [n, d]], i)
 const { readNumber, standingVerdict, withStanding, degText, earthErrText, parseRoute, pageTitle, errorText, linkHost, wikiFilePage, unreadLines } = TDHelpers;
 const state = { claims: [], selected: null, view: null, health: null };
 const isPreview = () => state.health?.mode === "preview";
+const needsApp = (what, verb = "needs") => `<p class="small muted needs-app">${what} ${verb} the app.</p>`;  // the view-only copy says so where the control would be
 const $ = (id) => document.getElementById(id);
 const reduced = () => document.documentElement.dataset.motion === "off" || matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Light or dark: the computer's setting, unless the page around this one sets data-theme.
+const onScheme = (fn) => { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", fn); new MutationObserver(fn).observe(document.documentElement, { attributeFilter: ["data-theme"] }); };
 const gradeVar = (g) => `var(--g-${g || "ungraded"})`;
 const textTint = (v) => `color-mix(in srgb, ${v} 60%, var(--ink))`;  // the same hue, dark or light enough to read as text
 const gradeText = (g) => (g && g !== "ungraded" ? textTint(gradeVar(g)) : "var(--ink-soft)");
@@ -96,7 +99,7 @@ function send(path, options) {
 }
 async function request(path, options) {
   let res;
-  try { res = await fetch(path, { headers: { "Content-Type": "application/json" }, ...options }); }
+  try { res = await (window.TDWebView?.ask || fetch)(path, { headers: { "Content-Type": "application/json" }, ...options }); }
   catch (_) { throw new Error("Truth-Decoder's backend isn't answering. Check that the app is still running, then try again."); }
   if (state.healthLost && path !== "/api/health") loadHealth();  // it's back
   if (!res.ok) {
@@ -117,7 +120,7 @@ function latest(name) {
    render() starts a page: it numbers it, names it, and puts the old one out of use. paint() draws it. When the drawing
    function has finished its first pass, land() sets the title and moves the focus and the scroll position, once per page. */
 const PAGE_NAMES = { dashboard: "The sky of claims", claims: "Claims", decode: "Decode a passage", lexicon: "Lexicon", coincidence: "Coincidence test",
-  anomalies: "Anomalies", sky: "The sky engine", sites: "The atlas", constellation: "The constellation", skills: "Skills", models: "Models", search: "Search", subject: "Subject", library: "The library" };
+  anomalies: "Anomalies", sky: "The sky engine", sites: "The atlas", constellation: "The constellation", skills: "Skills", models: "Models", search: "Search", subject: "Subject", library: "The library", measurements: "Measurements" };
 const SLOW_MS = 250;
 const heading = () => document.querySelector("#view h1");
 function whenSlow(fn, ms = SLOW_MS) {
@@ -196,7 +199,7 @@ function startSky() {
   readColor(); resize(); draw(0); kick();
   addEventListener("resize", () => { resize(); draw(performance.now()); });
   document.addEventListener("visibilitychange", kick);
-  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { readColor(); draw(performance.now()); });
+  onScheme(() => { readColor(); draw(performance.now()); });
   matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", kick);
 }
 
@@ -415,7 +418,7 @@ async function viewHome() {
       <div>
         <h1 class="display" tabindex="-1">Put the hidden history and the official story on the same scale.</h1>
         <p class="lede">Truth-Decoder starts from the claims mainstream scholarship tends to wave away: lost civilisations, ancient astronomy, psi, esoteric texts. It grades them, and the mainstream's own answers, against the evidence by the same rules. Authority counts for nothing; only what the evidence shows counts.</p>
-        <div class="actions"><a class="btn solid" href="#/decode">Decode a passage</a><a class="btn ghost" href="#/dashboard">Open the dashboard</a></div>
+        <div class="actions">${isPreview() ? `<a class="btn solid" href="#/claims">Read the claims</a>` : `<a class="btn solid" href="#/decode">Decode a passage</a>`}<a class="btn ghost" href="#/dashboard">Open the dashboard</a></div>
       </div>
       <div class="seal-wrap">${seal()}</div>
     </section>
@@ -485,13 +488,13 @@ async function viewDashboard() {
           `<li><a href="#/claim/${encodeURIComponent(c.claim_id)}">${esc(c.text)}</a></li>`).join("")}</ul>` : `<p class="empty">Nothing is waiting for review.</p>`}</section>
         <section class="stat frame"><h2>Source checks</h2>
           <p class="small" style="margin:0">${d.totals.unverified ?? 0} source${d.totals.unverified === 1 ? "" : "s"} still ${d.totals.unverified === 1 ? "has" : "have"} a detail to verify${d.totals.retracted ? `, and ${d.totals.retracted} ${d.totals.retracted === 1 ? "is" : "are"} retracted` : ""}.</p>
-          <div class="decoder-actions"><button class="btn ghost small" id="verify-btn">${isPreview() ? "Show the live source check" : "Check sources against OpenAlex"}</button></div>
-          <div id="verify-out" class="small" role="status"></div></section>
+          ${isPreview() ? needsApp("Checking them against OpenAlex") : `<div class="decoder-actions"><button class="btn ghost small" id="verify-btn">Check sources against OpenAlex</button></div>
+          <div id="verify-out" class="small" role="status"></div>`}</section>
         <section class="stat frame"><h2>Strength of the evidence</h2><div class="tiers">${tiers}</div>
           <p class="small muted" style="margin:8px 0 0">Tiers rank the kind of evidence, not who produced it: tier 1 is replicated data, tier 6 is testimony.</p></section>
         <section class="stat frame"><h2>Where the sources stand</h2><div class="tally">${layers}</div></section>
-        <section class="stat frame"><h2>Grading line-up</h2><p class="small" style="margin:0">${d.jury?.length ? `Jury: ${d.jury.map((x) => esc(fmtModel(x))).join(", ")}` : `Judge: ${esc(fmtModel(d.models.judge))}`}<br>Advocate: ${esc(fmtModel(d.models.advocate))}<br>Critic: ${esc(fmtModel(d.models.critic))}</p>
-          <p class="small" style="margin:10px 0 0"><a href="#/models">Change models</a></p></section>
+        ${isPreview() ? "" : `<section class="stat frame"><h2>Grading line-up</h2><p class="small" style="margin:0">${d.jury?.length ? `Jury: ${d.jury.map((x) => esc(fmtModel(x))).join(", ")}` : `Judge: ${esc(fmtModel(d.models.judge))}`}<br>Advocate: ${esc(fmtModel(d.models.advocate))}<br>Critic: ${esc(fmtModel(d.models.critic))}</p>
+          <p class="small" style="margin:10px 0 0"><a href="#/models">Change models</a></p></section>`}
       </div>
     </div>
     <section class="landing-section" id="rivals" aria-labelledby="rivals-h">
@@ -510,7 +513,7 @@ async function runVerify() {
   try {
     const r = await api("/api/sources/verify", { method: "POST" });
     const flagged = r.items.filter((i) => ["mismatched", "retracted", "suggested", "error"].includes(i.result));
-    out.innerHTML = `<p style="margin:10px 0 6px">${r.snapshot_note ? esc(r.snapshot_note) + " " : ""}Checked ${r.checked}: ${r.confirmed} confirmed, ${r.mismatched} pointing to the wrong work, ${r.retracted} retracted, ${r.suggested} with a suggested DOI, ${r.not_found} not found, ${r.skipped} not indexed.${r.stopped_early ? ` Stopped early: ${esc(r.stopped_early)}` : ""}</p>
+    out.innerHTML = `<p style="margin:10px 0 6px">Checked ${r.checked}: ${r.confirmed} confirmed, ${r.mismatched} pointing to the wrong work, ${r.retracted} retracted, ${r.suggested} with a suggested DOI, ${r.not_found} not found, ${r.skipped} not indexed.${r.stopped_early ? ` Stopped early: ${esc(r.stopped_early)}` : ""}</p>
       ${flagged.length ? `<ul class="review-list">${flagged.map((i) => `<li><strong>${esc(i.title || i.source_id)}</strong>: ${esc(i.note)}</li>`).join("")}</ul>` : ""}`;
   } catch (err) {
     out.innerHTML = `<span class="error">${esc(err.message)}</span>`;
@@ -554,7 +557,7 @@ function evidenceItem(e) {
   const verify = e.needs_verification ? ` <span class="verify">Detail to verify.</span>` : "";
   const origin = e.origin_claim_id && e.origin_claim_id !== state.selected
     ? ` Filed under <a href="#/claim/${encodeURIComponent(e.origin_claim_id)}">another claim</a>.` : "";
-  const citing = e.doi && e.source_id && (!isPreview() || (state.health.citing || []).includes(e.source_id)) ? ` <button class="cite" data-citing="${esc(e.source_id)}">Who cites this?</button>` : "";
+  const citing = e.doi && e.source_id && !isPreview() ? ` <button class="cite" data-citing="${esc(e.source_id)}">Who cites this?</button>` : "";
   return `<li id="ev-${esc(e.evidence_id)}" class="t${e.tier || 6}"><p class="summary">${esc(e.summary)}</p><p class="src">${tier}${title}${year}.${verify}${origin}${citing}</p></li>`;
 }
 const evidenceList = (items, emptyText) => items.length ? `<ul class="evidence">${items.map(evidenceItem).join("")}</ul>` : `<p class="empty">${emptyText}</p>`;
@@ -592,7 +595,7 @@ function renderDetail(d) {
         ${v.confidence != null ? `<span class="confidence">Confidence ${v.confidence.toFixed(2)}, shown by the inner gold arc</span>` : ""}${status}</div>
     </div>
     <p class="provenance-line">${judgedBy}${goldNote}${provenance}${disamb}</p>
-    ${c.claim_type === "metaphysical" || preview ? "" : `<div class="actions-row"><button class="btn ghost" id="rerun">Re-run verdict</button>
+    ${c.claim_type === "metaphysical" ? "" : preview ? needsApp("Finding and adding evidence, and running a verdict again,", "need") : `<div class="actions-row"><button class="btn ghost" id="rerun">Re-run verdict</button>
       <a class="btn ghost" href="/api/claims/${encodeURIComponent(c.claim_id)}/dossier.md" download>Export dossier</a><span id="rerun-status" role="status"></span></div>`}
     ${d.rivals?.length ? `<section class="block rival-block"><h2>${c.stance === "orthodox" ? "The alternative account" : "The rival account"}</h2>
       <p class="small muted" style="margin:0 0 10px">${c.stance === "orthodox" ? "The alternative answer to the same question, graded by the same rules." : "The mainstream answer to the same question, graded by the same rules. Being orthodox earns it no credit."}</p>
@@ -604,7 +607,7 @@ function renderDetail(d) {
     ${v.notes?.length ? `<section class="block notes"><ul>${v.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></section>` : ""}
     ${v.jury?.length ? `<section class="block"><h2>How the jury voted</h2><ul class="jury">${v.jury.map((r) =>
       `<li><span class="swatch" style="background:${gradeVar(r.grade)}"></span><span>${esc(fmtModel(r.juror))}</span><strong style="color:${gradeText(r.grade)}">${esc(r.valid ? GRADE_NAMES[r.grade] || r.grade : "No vote")}</strong>${!r.valid && r.error ? `<span class="small muted jury-why">${esc(r.error)}</span>` : ""}</li>`).join("")}</ul></section>` : ""}
-    ${c.claim_type === "metaphysical" ? "" : gatherPanel()}
+    ${c.claim_type === "metaphysical" || preview ? "" : gatherPanel()}
     ${c.claim_type === "metaphysical" ? "" : `<div class="ledger">
       <section class="for"><h3>For</h3>${evidenceList(byStance("supports"), "No supporting evidence on file.")}</section>
       <section class="against"><h3>Against</h3>${evidenceList(byStance("refutes"), "No refuting evidence on file.")}</section></div>`}
@@ -631,11 +634,6 @@ function renderDetail(d) {
 
 /* ---------- Gather evidence ---------- */
 function gatherPanel() {
-  if (isPreview()) {
-    return `<details class="gather frame" id="gather"><summary>Gather evidence</summary>
-      <p class="small muted" style="margin:10px 0 0">This preview holds real search results captured on ${esc(state.health.snapshot)}. Assessing a result and filing it need the app with your models connected.</p>
-      <div class="gather-actions" id="gather-actions"></div><div id="candidates"></div></details>`;
-  }
   const kinds = Object.entries(KIND_NAMES).map(([k, n]) => `<option value="${k}" ${k === "peer_review" ? "selected" : ""}>${esc(n)}</option>`).join("");
   return `<details class="gather frame" id="gather"><summary>Gather evidence</summary>
     <div class="gather-actions" id="gather-actions"></div>
@@ -676,7 +674,6 @@ function bindGather() {
   const actions = $("gather-actions");
   if (!actions) return;
   actions.innerHTML = gatherButtons();
-  if (isPreview()) { bindGatherButtons(); return; }
   $("ev-add").addEventListener("click", () => {
     const v = (id) => $(id).value.trim();
     if (v("ev-title").length < 3) { fieldError("ev-title", "ev-status", "Give the source a title."); return; }
@@ -714,7 +711,7 @@ async function runFinder(path, method, message, heading = "") {
     const searched = r.queries ? `Searched for ${r.queries.map((q) => `"${esc(q.query)}" (${AIM_NAMES[q.aim] || "for"})`).join(", ")}. ` : "";
     st.textContent = `${state.cands.length} result${state.cands.length === 1 ? "" : "s"} below.`;
     const via = (r.service ? ` Found through ${esc(r.service)}.` : "") + (r.notes?.length ? ` ${r.notes.map(esc).join(" ")}` : "");
-    const how = isPreview() ? ` ${esc(r.snapshot_note || "")}` : " Assess a result before adding it; nothing is filed until you choose.";
+    const how = " Assess a result before adding it; nothing is filed until you choose.";
     $("candidates").innerHTML = `<p class="small muted" style="margin:12px 0 0">${heading ? `<strong>${esc(heading)}</strong> ` : ""}${searched}${state.cands.length} result${state.cands.length === 1 ? "" : "s"}.${via}${how}</p>
       ${state.cands.length ? `<ul class="cands">${state.cands.map(candItem).join("")}</ul>` : `<p class="empty">Nothing found. Try adding a source by hand.</p>`}`;
   } catch (err) {
@@ -731,7 +728,7 @@ function candItem(c, i) {
   const href = safeUrl(c.url);
   return `<li class="cand"><h4>${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>` : esc(c.title)}${c.is_retracted ? `<span class="badge retracted">Retracted</span>` : ""}</h4>
     <p class="meta">${meta}${c.on_file ? ". Already on file for this claim" : ""}${c.aim ? (c.aim === "independent" ? ". Found while looking for independent researchers' own work" : `. Found while looking for evidence ${c.aim === "challenge" ? "against" : "for"} the claim`) : ""}.</p>${text}
-    ${c.on_file || isPreview() ? "" : `<div class="decoder-actions"><button class="btn ghost small" data-assess="${i}">Assess</button></div><div class="assess" id="as-${i}"></div>`}</li>`;
+    ${c.on_file ? "" : `<div class="decoder-actions"><button class="btn ghost small" data-assess="${i}">Assess</button></div><div class="assess" id="as-${i}"></div>`}</li>`;
 }
 
 async function assessCandidate(i) {
@@ -798,19 +795,19 @@ async function viewClaims(id, { openDecoder = false } = {}) {
       <div id="claim-list"></div>
     </nav>
     <div class="work">
-      <details class="decoder frame" id="decoder" ${openDecoder ? "open" : ""}>
+      ${isPreview() ? (openDecoder ? needsApp("Decoding a passage of your own") : "") : `<details class="decoder frame" id="decoder" ${openDecoder ? "open" : ""}>
         <summary>Decode a passage</summary>
         <label class="visually-hidden" for="decode-text">Passage to decode</label>
         <textarea id="decode-text" rows="3" placeholder="Paste a quote, transcript excerpt or passage. Each checkable claim is split out and graded against the evidence."></textarea>
         <div class="decoder-actions"><button class="btn solid" id="decode-btn">Decode claims</button><span id="decode-status" role="status"></span></div>
         <ol id="decode-results" class="decode-results"></ol>
-      </details>
+      </details>`}
       <article id="detail"></article>
     </div></div>`, openDecoder ? "#decode-text" : null);
-  if (openDecoder && state.decodeText) { $("decode-text").value = state.decodeText; state.decodeText = null; }
+  if ($("decode-btn") && openDecoder && state.decodeText) { $("decode-text").value = state.decodeText; state.decodeText = null; }
   $("filter").addEventListener("input", renderRail);
-  $("decode-btn").addEventListener("click", decode);
-  $("decode-text").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) decode(); });
+  $("decode-btn")?.addEventListener("click", decode);
+  $("decode-text")?.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) decode(); });
   if (!target) return;
   await selectClaim(target);
   if (openDecoder) { setTitle(); return; }
@@ -882,6 +879,15 @@ function presetMatches(p, cfg) {
   return p.roles && Object.entries(p.roles).every(([r, [prov, model]]) => cfg.roles[r]?.provider === prov && cfg.roles[r]?.model === model);
 }
 function renderModels(s, message = "") {
+  if (s.preview) {
+    paint(`<div class="page" style="max-width:980px">
+      <h1 class="title" tabindex="-1" style="margin-top:26px">Models that can grade claims</h1>
+      <p class="lede">The verdicts here were graded by hand from the evidence on file. In the app, models can grade new claims: one argues for, one against, and a third judges.</p>
+      ${needsApp("Choosing models")}
+      <section class="block" style="max-width:none;margin-top:26px"><h2>Line-ups the app offers</h2><ul class="presets" style="list-style:none;padding:0">${Object.values(s.presets).map((p) =>
+        `<li class="preset frame" style="display:block;cursor:auto"><span class="p-label" style="display:block">${esc(p.label)}</span><span class="p-desc">${esc(p.description)}</span></li>`).join("")}</ul></section></div>`);
+    return;
+  }
   const roleRow = (key, label, purpose, entry, embedOnly) => {
     const disabled = s.editable ? "" : "disabled";
     const options = s.editable ? Object.entries(s.providers).filter(([, p]) => !embedOnly || p.embeds)
@@ -892,9 +898,9 @@ function renderModels(s, message = "") {
       <td><label class="visually-hidden" for="model-${key}">${esc(label)} model</label><input id="model-${key}" value="${esc(entry.model)}" spellcheck="false" ${disabled}></td></tr>`;
   };
   const presets = Object.entries(s.presets).map(([k, p]) => {
-    const keys = s.preview ? "" : p.providers.filter((x) => s.providers[x]?.key_env).map((x) =>
+    const keys = p.providers.filter((x) => s.providers[x]?.key_env).map((x) =>
       `<span class="${s.keys[x] ? "key-ok" : "key-missing"}">${esc(s.providers[x].label)}${s.keys[x] ? " key found" : " key missing"}</span>`).join("");
-    const current = (s.editable || s.preview) && presetMatches(p, s);
+    const current = s.editable && presetMatches(p, s);
     return `<label class="preset frame"><input type="radio" name="preset" value="${esc(k)}" ${current ? "checked" : ""} ${s.editable ? "" : "disabled"}>
       <span class="p-label">${esc(p.label)}${current ? " (in use)" : ""}</span><span class="p-desc">${esc(p.description)}</span>${keys ? `<span class="p-keys">${keys}</span>` : ""}</label>`;
   }).join("");
@@ -902,7 +908,7 @@ function renderModels(s, message = "") {
     `<li><strong>${esc(p.label)}:</strong> ${s.keys[k] ? "key found." : `no key. Add <code>${esc(p.key_env)}</code> to backend/.env, then reopen this screen.`}</li>`).join("");
   paint(`<div class="page" style="max-width:980px">
     <h1 class="title" tabindex="-1" style="margin-top:26px">Choose which models grade claims</h1>
-    <p class="lede">Claim text and evidence summaries are sent to the providers you choose. Cloud providers bill per token: each new claim takes three model calls, and re-checking the built-in set of hand-graded claims takes about 96.</p>
+    <p class="lede">Claim text and evidence summaries are sent to the providers you choose. Cloud providers bill per token: each new claim takes three model calls, and re-checking the built-in set of hand-graded claims takes about 141.</p>
     ${s.note ? `<p class="flag" style="margin-top:16px">${esc(s.note)}</p>` : ""}
     ${!s.editable && !s.note ? `<p class="flag" style="margin-top:16px">Offline test mode is on. Set TD_LLM_MODE=live in backend/.env and restart to choose models.</p>` : ""}
     ${s.warnings?.length ? `<ul class="warnings">${s.warnings.map((w) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
@@ -914,7 +920,7 @@ function renderModels(s, message = "") {
       </tbody></table>
       ${s.editable ? `<div class="decoder-actions"><button class="btn ghost" id="save-models">Save models</button><span id="models-status" role="status">${esc(message)}</span></div>` : ""}</section>
     ${juryBlock(s)}
-    ${s.preview ? "" : `<section class="block"><h2>API keys</h2><ul>${keyList}</ul></section>`}</div>`);
+    <section class="block"><h2>API keys</h2><ul>${keyList}</ul></section></div>`);
   $("save-jury")?.addEventListener("click", async () => {
     const jurors = [0, 1, 2].map((i) => ({ provider: $(`jp-${i}`).value, model: $(`jm-${i}`).value.trim() })).filter((x) => x.model);
     await saveModels({ jury: { enabled: $("jury-on").checked, jurors } }, $("jury-on").checked ? "Jury switched on." : "Jury switched off.", "jury-status", "save-jury");
@@ -1103,7 +1109,7 @@ async function viewAnomalies(id) {
     <p class="lede">Observations that don't fit the standard account. Each stays on file whatever happens to it, with every explanation on offer, so the ledger also records the times the anomaly won and the consensus changed.</p>
     <div class="chips" role="group" aria-label="Show anomalies by status">${chips}</div>
     <ul class="anomalies" id="anomaly-list"></ul>
-    ${isPreview() ? "" : logForm()}</div>`, id ? `details[data-aid="${CSS.escape(id)}"] summary` : null);
+    ${isPreview() ? needsApp("Logging an anomaly, or changing the status of one,") : logForm()}</div>`, id ? `details[data-aid="${CSS.escape(id)}"] summary` : null);
   renderAnomalyList(id);
   document.querySelectorAll("[data-afilter]").forEach((b) => b.addEventListener("click", () => {
     state.anomalyFilter = b.dataset.afilter;
@@ -1186,9 +1192,20 @@ const fmtR = (r, unit = "", d = 3) => (Array.isArray(r) ? (r[0] === r[1] ? fmtN(
 function claimedList(claimed, unit = {}) {
   const rows = Object.entries(claimed || {}).filter(([, c]) => c && typeof c === "object" && "claimed" in c);
   if (!rows.length) return "";
-  return `<ul class="small a-claimed">${rows.map(([k, c]) => `<li>${c.flagged ? `<span class="error">Off by ${Math.round((c.off_by_fraction || 0) * 100)}%:</span> ` : "Within range: "}the skill's ${esc(k.replace(/^claimed_/, "").replace(/_/g, " "))} was ${fmtN(c.claimed, 4)}${esc(unit[k] || "")}; the app gets ${fmtR(c.computed, esc(unit[k] || ""), 4)}.</li>`).join("")}</ul>`;
+  return `<ul class="small a-claimed">${rows.map(([k, c]) => `<li>${c.flagged ? `<span class="error">Off by ${Math.round((c.off_by_fraction || 0) * 100)}%:</span> ` : c.note ? `Fits ${esc(c.note)}: ` : "Within range: "}the skill's ${esc(k.replace(/^claimed_/, "").replace(/_/g, " "))} was ${fmtN(c.claimed, 4)}${esc(unit[k] || "")}; the app gets ${fmtR(c.computed, esc(unit[k] || ""), 4)}.</li>`).join("")}</ul>`;
 }
 const assumedNote = (list) => (list?.length ? `<p class="small muted">Assumed: ${list.map(esc).join("; ")}.</p>` : "");
+// Beams and columns against their stone's strength, dry and soaked.
+const HOLDS = { holds: "holds", fails: "over the limit", unclear: "too close to call", "no figure": "no strength on file" };
+function membersHtml(r) {
+  if (!r.members?.length) return "";
+  return `${r.members.map((m) => { const k = m.computed, i = m.inputs;
+    const beam = i.type === "beam", what = (s) => ({ pull: "Pulling strength (splitting test)", "bend and pull": "Bending and pulling strength" }[k[s].test] || (beam ? "Bending strength" : "Crushing strength"));
+    const state = (s) => `<div><dt>${what(s)}, ${s === "dry" ? "dry" : "soaked"}</dt><dd>${k[s].strength_mpa ? `${fmtR(k[s].strength_mpa, " MPa")}: <strong>${HOLDS[k[s].verdict]}</strong> <span class="muted small">${esc(k[s].label)}${k[s].checked ? "" : ", not re-checked yet"}</span>` : HOLDS["no figure"]}</dd></div>`;
+    return `<div class="a-block"><h4>${esc(m.label)}</h4><dl class="a-dl"><div><dt>${i.type === "beam" ? "Greatest bending stress" : "Pressure at the foot"}</dt><dd>${fmtR(k.stress_mpa, " MPa")}</dd></div>
+      ${state("dry")}${state("wet")}</dl>${m.flags.map((f) => `<p class="small flag">${esc(f)}</p>`).join("")}${assumedNote(m.assumed)}</div>`; }).join("")}
+    <p class="small muted">${(r.member_assumptions || []).map(esc).join(" ")}</p>`;
+}
 function checkHtml(c) {
   const r = c?.result;
   if (!r) return "";
@@ -1207,14 +1224,14 @@ function checkHtml(c) {
       <p class="small muted">Scores are the skill's own; the app checks they are between 0 and 1 and lists what each model left out.</p></section>`;
   }
   if (c.kind === "engineering") {
-    return `<section class="a-check"><h3>Recomputed: moving the blocks</h3>${(r.blocks || []).map((b) => { const k = b.computed || {}, i = b.inputs || {};
+    return `<section class="a-check"><h3>Recomputed: ${r.blocks?.length || !r.members?.length ? "moving the blocks" : "beams and columns"}</h3>${(r.blocks || []).map((b) => { const k = b.computed || {}, i = b.inputs || {};
       return `<div class="a-block"><h4>${esc(b.label || i.label || "Block")}</h4><dl class="a-dl">
         <div><dt>Mass</dt><dd>${fmtR(k.mass_range_t || k.mass_t, " t")}</dd></div><div><dt>Friction <span style="text-transform:none">μ</span></dt><dd>${fmtR(i.mu)}${i.mu_source ? ` <span class="muted small">${esc(i.mu_source)}</span>` : ""}</dd></div>
         <div><dt>Incline</dt><dd>${fmtN(i.incline_deg)}°</dd></div><div><dt>Pulling force</dt><dd>${fmtR(k.force_n ? k.force_n.map((x) => x / 1000) : null, " kN")}</dd></div>
-        <div><dt>Crew at ${fmtR(i.pull_per_person_n, " N")} each</dt><dd>${fmtR(k.crew, "", 4)}</dd></div>
-        ${k.contact_pressure_kpa != null ? `<div><dt>Ground pressure</dt><dd>${fmtR(k.contact_pressure_kpa, " kPa")}${k.exceeds_wet_soil_threshold ? ` <span class="error">above the ${fmtN(k.wet_soil_threshold_kpa)} kPa wet-soil limit</span>` : ""}</dd></div>` : ""}
+        <div><dt>Crew at ${fmtR(i.pull_per_person_n, " N")} each</dt><dd>${fmtR(k.crew, "", 4)}</dd></div>${k.crew_short_pull ? `<div><dt>Crew for a short pull</dt><dd>${fmtR(k.crew_short_pull, "", 4)} <span class="muted small">at about 300 N each, with rests</span></dd></div>` : ""}
+        ${k.contact_pressure_kpa != null ? `<div><dt>Ground pressure</dt><dd>${fmtR(k.contact_pressure_kpa, " kPa")}${k.exceeds_wet_soil_threshold ? ` <span class="error">above the ${fmtN(k.wet_soil_threshold_kpa)} kPa mark for wet soil</span>` : ""}</dd></div>` : ""}
         ${k.copper ? `<div><dt>Copper worn away</dt><dd>${fmtR(k.copper.copper_loss_kg, " kg")}</dd></div><div><dt>Charcoal to recast it</dt><dd>${fmtR(k.copper.charcoal_kg, " kg")}</dd></div>` : ""}</dl>
-        ${claimedList(b.claimed, { claimed_crew: " haulers", haulers: " haulers", force_n: " N", claimed_force_kn: " kN" })}${(b.flags || []).map((f) => `<p class="small flag">${esc(f)}</p>`).join("")}${assumedNote(b.assumed)}</div>`; }).join("")}</section>`;
+        ${claimedList(b.claimed, { claimed_crew: " haulers", haulers: " haulers", force_n: " N", claimed_force_kn: " kN" })}${(b.flags || []).map((f) => `<p class="small flag">${esc(f)}</p>`).join("")}${assumedNote(b.assumed)}</div>`; }).join("")}${membersHtml(r)}</section>`;
   }
   if (c.kind === "weathering") {
     const d = r.dissolution, f = r.diffusion;
@@ -1231,7 +1248,7 @@ function checkHtml(c) {
         ${m.instrument ? `Measured with ${esc(m.instrument)}${m.calibrated ? ", calibrated" : m.calibrated === false ? ", no calibration stated" : ""}${m.consumer_instrument ? " (a consumer scanner, not certified metrology)" : ""}.` : "No instrument named."}</p>${(m.flags || []).map((f) => `<p class="small flag">${esc(f)}</p>`).join("")}` : ""}
       ${r.processes?.length ? `<h4>Materials and processes</h4><div class="table-scroll" tabindex="0" role="group" aria-label="Table; scrolls sideways if it doesn't fit"><table class="matches"><thead><tr><th>Material or process</th><th>Documented range</th><th>Stated</th><th>Needs</th></tr></thead><tbody>
         ${r.processes.map((p) => `<tr><td>${esc(p.name)}</td><td>${p.table_c ? fmtR(p.table_c, " °C", 4) : "—"}</td><td>${p.stated_c != null ? `${fmtN(p.stated_c, 4)} °C` : "—"}</td><td>${esc({ modern: "Modern processing", "blast furnace": "A blast furnace", documented: "Documented ancient furnace" }[p.capability] || "Not in the table")}${p.note ? `<br><span class="small muted">${esc(p.note)}</span>` : ""}</td></tr>`).join("")}</tbody></table></div>` : ""}
-      ${w ? `<h4>Tool wear</h4><p class="small">Removing ${fmtN(w.removed_cm3)} cm³ of stone wears away ${fmtR(w.copper_loss_kg, " kg")} of copper, and recasting it takes ${fmtR(w.charcoal_kg, " kg")} of charcoal.</p>${claimedList(w.claimed)}` : ""}
+      ${w ? `<h4>Tool wear</h4><p class="small">Removing ${fmtN(w.removed_cm3)} cm³ of stone wears away ${fmtR(w.copper_loss_kg, " kg")} of copper, and recasting it takes ${fmtR(w.charcoal_kg, " kg")} of charcoal.</p>${assumedNote(w.assumed)}${claimedList(w.claimed)}` : ""}
       ${h ? `<h4>Hypotheses</h4><ul class="hyp-list">${["A", "B", "C"].map((k) => `<li><strong>${k}</strong> ${esc(h[k]?.label || "")}: ${h[k]?.present ? (h[k].score != null ? `<span class="sc-bar"><span style="width:${Math.round(h[k].score * 100)}%"></span></span> ${h[k].score.toFixed(2)}` : "no score") : '<span class="muted">not given</span>'}</li>`).join("")}</ul>` : ""}</section>`;
   }
   if (c.kind === "symbols") {
@@ -1402,14 +1419,14 @@ async function viewSky() {
   const y0 = parseYear(fm.year) ?? -2559;
   paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">The sky engine</h1>
-    <p class="lede">Where the stars and the Sun stood at any site on any date between ${esc(yearLabel(info.min_year))} and ${esc(yearLabel(info.max_year))}. Use it to test alignment claims at the date the mainstream gives and at the date the alternative proposes. Before 20,000 BC every star carries an error bar, and every result says how far models of Earth's wobble disagree.</p>
+    <p class="lede">Where the stars and the Sun stood at any site ${isPreview() ? "on a set of dates" : "on any date"} between ${esc(yearLabel(info.min_year))} and ${esc(yearLabel(info.max_year))}. Use it to test alignment claims at the date the mainstream gives and at the date the alternative proposes. Before 20,000 BC every star carries an error bar, and every result says how far models of Earth's wobble disagree.</p>
     <section class="frame sky-form"><div class="form-grid sky-grid">
       <label class="wide-2">Find any site<input id="sk-find" list="sk-find-list" placeholder="Search the gazetteer: Newgrange, Carnac, Mnajdra ..." autocomplete="off"><datalist id="sk-find-list"></datalist></label>
       <label>Site<select id="sk-site">${siteOpts}</select></label>
       <label>Latitude<input id="sk-lat" inputmode="decimal" value="${esc(fm.lat)}"></label>
       <label>Year<input id="sk-year" value="${esc(fm.year)}" placeholder="2560 BC or AD 1200"></label>
       <label>Horizon altitude, degrees<input id="sk-hz" inputmode="decimal" value="${esc(fm.horizon)}"></label>
-      <label class="wide-2">Stars<select id="sk-cat">${Object.entries(CATALOGUE_NAMES).map(([k, n]) => `<option value="${k}" ${k === (fm.catalogue || "") ? "selected" : ""}>${esc(n)}${k === "" ? ", chosen by date" : ""}</option>`).join("")}</select>
+      <label class="wide-2" ${isPreview() ? "hidden" : ""}>Stars<select id="sk-cat">${Object.entries(CATALOGUE_NAMES).map(([k, n]) => `<option value="${k}" ${k === (fm.catalogue || "") ? "selected" : ""}>${esc(n)}${k === "" ? ", chosen by date" : ""}</option>`).join("")}</select>
         <span class="small muted" style="font-weight:400">Automatic uses the 35 bright stars until 20,000 BC and every star brighter than magnitude 5 before that. A search that starts before 20,000 BC uses the larger list throughout.</span></label>
       <label class="check small"><input type="checkbox" id="sk-ref" ${fm.refraction ? "checked" : ""}> Include atmospheric refraction</label>
       <div class="decoder-actions" style="margin:0"><button class="btn solid" id="sk-go">Compute the sky</button><span id="sk-status" role="status" class="small"></span></div>
@@ -1423,7 +1440,7 @@ async function viewSky() {
       <section id="sk-out"><p class="empty">Computing.</p></section>
     </div>
     <section class="block" style="max-width:none" id="sk-stars"></section>
-    <div class="sky-tools">
+    ${isPreview() ? needsApp("Finding the years a star stood at a claimed angle, and checking whether another star fits,") : `<div class="sky-tools">
       <section class="frame stat"><h2>When does it line up?</h2>
         <p class="small muted" style="margin:0 0 8px">Find the years when a star stood at a claimed angle. Precession moves every star, so an alignment dates itself.</p>
         <div class="form-grid">
@@ -1445,14 +1462,14 @@ async function viewSky() {
         </div>
         <div class="decoder-actions"><button class="btn ghost small" id="mt-go">Check</button></div>
         <div id="mt-out" aria-live="polite"></div></section>
-    </div>
+    </div>`}
     <section class="block" style="margin-top:30px"><h2>How it works</h2><ul>
       <li>Star positions start from ${esc(info.source.split(";")[0])} for the 35 bright stars, and from ${esc(info.catalogues.full.source.split(":")[0])} for the ${info.catalogues.full.stars.toLocaleString("en-US")} stars brighter than magnitude 5 at some point in the last million years. Each star moves in a straight line through space; over a million years the Galaxy bends those paths less than the measurement errors do.</li>
       <li>Earth's wobble comes from the long-term model of Vondrák, Capitaine and Wallace (2011) for dates after 15,000 BC, and from Laskar's La2004 solution before 25,000 BC, blended in between. Nutation and aberration are ignored; they are far smaller than any alignment claim's precision.</li>
       <li>Deep-time error bars: each star is re-run hundreds of times with its parallax, proper motion and radial velocity drawn from their measured errors; the ± is the radius that holds 90% of those runs. Earth's side is reported separately as the spread between published models.</li>
       <li>Constellations use the official IAU boundaries. Azimuths are degrees east of true north. Altitudes include refraction unless you switch it off.</li>
       <li>Stars are seldom visible right at the horizon; a dim star appears only a few degrees up. Set the horizon altitude for hills or for this effect.</li>
-      <li>The engine is also a command-line tool: <code>python -m scripts.sky --help</code>.</li></ul></section></div>`);
+      ${isPreview() ? "" : "<li>The engine is also a command-line tool: <code>python -m scripts.sky --help</code>.</li>"}</ul></section></div>`);
   const syncSite = () => { const k = $("sk-site").value; if (info.sites[k]) $("sk-lat").value = info.sites[k].lat; };
   $("sk-site").addEventListener("change", syncSite);
   let findT = 0, found = [];
@@ -1478,9 +1495,9 @@ async function viewSky() {
     $("sk-ages").innerHTML = agesStrip(state.skyPre, y);
   });
   $("sk-scrub").addEventListener("change", runSky);
-  $("wh-go").addEventListener("click", runWhen);
-  $("mt-go").addEventListener("click", runMatches);
-  runSky().then(() => { if (state.skyWhenAuto !== false) runWhen(); });
+  $("wh-go")?.addEventListener("click", runWhen);
+  $("mt-go")?.addEventListener("click", runMatches);
+  runSky().then(() => { if (state.skyWhenAuto !== false && $("wh-go")) runWhen(); });
 }
 
 const siteOptionLabel = (x) => `${x.name}${x.country ? `, ${x.country}` : ""} (${x.kind_label})`;
@@ -1667,7 +1684,7 @@ async function viewConstellation(focus) {
       ${threat ? `<li><span class="swatch" style="background:#FF3B30;box-shadow:0 0 8px #FF3B30"></span>Threat level above 7</li>` : ""}
     </ul>
     <details class="const-list"><summary>List everything in this chart (${graph.nodes.filter((n) => n.url).length})</summary>${[["claim", "Claims"], ["anomaly", "Anomalies"], ["symbol", "Decoded symbols"]].map(([k, name]) => { const rows = graph.nodes.filter((n) => n.kind === k && n.url); return rows.length ? `<h2 class="sj-h3">${name}</h2><ul>${rows.map((n) => `<li><a href="${esc(n.url)}">${esc(n.label)}</a> <span class="small muted">${esc(k === "claim" ? GRADE_NAMES[n.grade || "ungraded"] : k === "anomaly" ? ANOMALY_STATUS[n.status]?.[0] || "" : n.group || "")}</span></li>`).join("")}</ul>` : ""; }).join("")}</details>
-    <p class="small muted" style="max-width:76ch">Size is weight: for a claim, the evidence on file; for a decoded symbol, the weight the skill gave it. Threat levels come only from esoteric-truth-decoder analyses; ${assessed ? `${assessed} node${assessed === 1 ? " has" : "s have"} one${threat ? `, and ${threat} ${threat === 1 ? "is" : "are"} above 7` : ""}` : "none has been filed yet, so no node carries one"}. The same graph is available to other apps at <code>/api/graph.json</code>.</p></div>`);
+    <p class="small muted" style="max-width:76ch">Size is weight: for a claim, the evidence on file; for a decoded symbol, the weight the skill gave it. Threat levels come only from esoteric-truth-decoder analyses; ${assessed ? `${assessed} node${assessed === 1 ? " has" : "s have"} one${threat ? `, and ${threat} ${threat === 1 ? "is" : "are"} above 7` : ""}` : "none has been filed yet, so no node carries one"}.${isPreview() ? "" : " The same graph is available to other apps at <code>/api/graph.json</code>."}</p></div>`);
   const mount = async () => {
     const stage = $("c-stage");
     try {
@@ -1715,6 +1732,8 @@ const SKILL_PROMPTS = {
   "megalithic-engineering-calculator": "Use megalithic-engineering-calculator on the Baalbek trilithon blocks. Find the record with /api/sites?q=baalbek, read its brief.json, and file your blocks to /api/analyses with its site_id.",
   "anomalous-archaeometry-analyzer": "Use anomalous-archaeometry-analyzer on the Predynastic Egyptian stone vessels (an object in my Truth-Decoder atlas; find it with /api/sites?category=object&q=stone vessels). File your metrology and hypothesis matrix with its site_id.",
   "universal-symbol-tracer": "Use universal-symbol-tracer on the 'handbag' motif. Search the archive with http://127.0.0.1:8765/api/search?q=handbag, give each occurrence's Wikidata id where you know it, and file the catalogue to /api/analyses.",
+  "fair-test-planner": "Use fair-test-planner on the staring claim. Read http://127.0.0.1:8765/api/claims/CLM-STARE-001/brief.json, write a test that both sides would accept, with its pass mark, and file the plan to /api/analyses.",
+  "suppression-claim-investigator": "Use suppression-claim-investigator on 'the 1909 Grand Canyon cave was covered up'. Say which steps are on paper and which aren't, for the accuser and the institution alike, and give me the report.",
   "webgl-state-machine-architect": "Use webgl-state-machine-architect to render http://127.0.0.1:8765/api/graph.json in my Tauri app, following docs/contracts/graph.schema.json.",
 };
 
@@ -1732,9 +1751,9 @@ async function viewSkills() {
   const recent = info.recent.map(analysisRow).join("");
   paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">Skills that work alongside the archive</h1>
-    <p class="lede">Nine agent skills, used from Claude or Gemini, read from the archive through its API and file what they find back beside a claim, an anomaly, or a site or object in the atlas. Six of them form the archaeological research pipeline; every site and object page shows its seven phases with a request ready to copy. An analysis is kept as context. It never changes a verdict; only evidence does.</p>
+    <p class="lede">Eleven agent skills, used from Claude or Gemini, read from the archive through its API and file what they find back beside a claim, an anomaly, or a site or object in the atlas. Six of them form the archaeological research pipeline; every site and object page shows its seven phases with a request ready to copy. An analysis is kept as context. It never changes a verdict; only evidence does.</p>
     <ul class="skills">${cards}</ul>
-    ${isPreview() ? "" : `<section class="frame gather" style="margin-top:30px"><h2 class="section-title">File a skill's output</h2>
+    ${isPreview() ? needsApp("Skills read from the app and file to it, so running one") : `<section class="frame gather" style="margin-top:30px"><h2 class="section-title">File a skill's output</h2>
       <p class="small muted" style="margin:0">Ran a skill in a chat? Paste its whole output here, including any JSON block. The app pulls out the graph, the alignments or the four sections, checks them, and recomputes any alignment with its own sky engine.</p>
       <div class="form-grid">
         <label>Skill<select id="sk-skill">${Object.keys(info.skills).filter((k) => k !== "webgl-state-machine-architect").map((k) => `<option value="${k}">${esc(info.skills[k].title)}</option>`).join("")}</select></label>
@@ -1840,7 +1859,7 @@ async function viewSites(id) {
   const lastNew = fac.imports.find((r) => r.added && !String(r.source).startsWith("seed:"));
   paint(`<div class="page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">The atlas: sites and objects</h1>
-    <p class="lede">Every megalithic site the app knows, and the ancient objects, tools, devices and texts that go with them, from its own researched list, Wikidata and OpenStreetMap, and anything you or your skills add. It keeps itself current: new records in those databases, new files and new reports are merged in as they arrive, and nothing already on file is lost.</p>
+    <p class="lede">Every megalithic site the app knows, and the ancient objects, tools, devices and texts that go with them, from its own researched list, Wikidata and OpenStreetMap${isPreview() ? "." : ", and anything you or your skills add. It keeps itself current: new records in those databases, new files and new reports are merged in as they arrive, and nothing already on file is lost."}</p>
     <div class="site-stats">
       <div class="frame"><strong>${fmtCount(cats.site ?? fac.total)}</strong><span>sites and monuments</span></div>
       <div class="frame"><strong>${fmtCount(cats.object || 0)}</strong><span>objects, tools, devices and texts</span></div>
@@ -1856,7 +1875,7 @@ async function viewSites(id) {
       <label>Kind<select id="st-kind"><option value="">Every kind</option>${kindOpts}</select></label>
       <label>Country<select id="st-country"><option value="">Every country</option>${countryOpts}</select></label>
       <label>Status<select id="st-status"><option value="">Any status</option>${statusOpts}</select></label>
-      <label>Added<select id="st-new"><option value="">Any time</option>${[7, 30, 365].map((d) => `<option value="${d}" ${String(d) === String(fl.new_days) ? "selected" : ""}>In the last ${d === 365 ? "year" : `${d} days`}</option>`).join("")}</select></label>
+      <label ${isPreview() ? "hidden" : ""}>Added<select id="st-new"><option value="">Any time</option>${[7, 30, 365].map((d) => `<option value="${d}" ${String(d) === String(fl.new_days) ? "selected" : ""}>In the last ${d === 365 ? "year" : `${d} days`}</option>`).join("")}</select></label>
       <div class="site-checks wide-2">
         <label class="check small"><input type="checkbox" id="st-cur" ${fl.curated ? "checked" : ""}> Researched only</label>
         <label class="check small"><input type="checkbox" id="st-ori" ${fl.oriented ? "checked" : ""}> With an orientation</label>
@@ -1872,18 +1891,18 @@ async function viewSites(id) {
         <li><span class="swatch ring"></span>Researched</li></ul>
       <p class="small muted" style="margin:4px 0 0">Objects are mapped where they were found, when that is known. Drag to move (on a phone, sideways; use the arrows for up and down), scroll or pinch to zoom, select a point to open it. Land outline: Natural Earth. Site data: Wikidata (CC0), <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a> (ODbL) and the app's own research.</p>
     </section>
-    <div class="sites-cols">
-      <section><h2 class="section-title">${fl.category === "object" ? "Objects" : fl.category === "site" ? "Sites" : "Sites and objects"}</h2><ul class="site-list" id="st-list"></ul>
+    <div class="sites-cols" ${isPreview() ? `style="grid-template-columns:minmax(0,1fr)"` : ""}>
+      <section><h2 class="section-title">${fl.category === "object" ? "Objects" : fl.category === "site" ? "Sites" : "Sites and objects"}</h2><ul class="site-list ${isPreview() ? "sj-atlas-list" : ""}" id="st-list"></ul>
         <div class="decoder-actions"><button class="btn ghost small" id="st-more" hidden>Show more</button>
-          <a class="small" id="st-csv" href="#">Download these as CSV</a><a class="small" id="st-geo" href="#">GeoJSON</a></div></section>
-      <aside class="site-side">
+          ${isPreview() ? "" : `<a class="small" id="st-csv" href="#">Download these as CSV</a><a class="small" id="st-geo" href="#">GeoJSON</a>`}</div></section>
+      ${isPreview() ? needsApp("Adding sites and objects, bringing in new ones and downloading the list", "need") : `<aside class="site-side">
         <section class="stat frame"><h2>Keeping it current</h2>
           <p class="small" style="margin:0 0 8px">${fac.refresh.every_days ? `Wikidata and OpenStreetMap are checked every ${fac.refresh.every_days} days while the app runs.` : "Automatic refreshes are off (TD_SITES_REFRESH_DAYS=0)."}
             ${lastNew ? ` The last refresh that found new sites added ${fmtCount(lastNew.added)}.` : ""}</p>
           <ul class="small site-imports">${fac.imports.slice(0, 6).map((r) => `<li><span>${esc(importName(r.source))}</span><span class="muted">${esc((r.finished_at || r.started_at || "").slice(0, 10))}</span><span>${r.status === "done" ? `${fmtCount(r.added)} new, ${fmtCount(r.updated)} updated` : esc(r.status)}</span></li>`).join("")}</ul>
           ${fac.refresh.running ? `<p class="small flag">Importing from ${esc(fac.refresh.running.source)} now.</p>` : ""}
           ${fac.refresh.last_error ? `<p class="small error">Last refresh of ${esc(fac.refresh.last_error.source)} failed: ${esc(fac.refresh.last_error.error)}</p>` : ""}
-          ${isPreview() ? `<p class="small muted">Refreshing and importing need the app on your computer.</p>` : `<div class="decoder-actions">
+          <div class="decoder-actions">
             <button class="btn ghost small" data-refresh="wikidata">Check Wikidata now</button><button class="btn ghost small" data-refresh="osm">Check OpenStreetMap now</button>
             <button class="btn ghost small" data-refresh="wikidata_objects">Check Wikidata for objects</button></div>
           <details class="small site-more-import"><summary>Import every archaeological site, not only megaliths</summary>
@@ -1894,12 +1913,12 @@ async function viewSites(id) {
               <label class="wide">Area for OpenStreetMap: south, west, north, east<input id="sx-bbox" placeholder="47, -5, 49, -1"></label></div>
             <div class="decoder-actions"><button class="btn ghost small" id="sx-go">Import</button></div></details>
           <label class="small file-pick">Import a file of sites (CSV, GeoJSON, KML or JSON)<input type="file" id="st-file" accept=".csv,.tsv,.txt,.geojson,.json,.kml"></label>
-          <span id="st-imp" role="status" class="small"></span>`}</section>
+          <span id="st-imp" role="status" class="small"></span></section>
         <section class="stat frame"><h2>New research to check</h2>
           <p class="small" style="margin:0 0 8px">Recent papers on megalithic sites and new discoveries. When one gives a location, add the site.</p>
           <button class="btn ghost small" id="st-leads">Find recent papers</button><div id="st-leads-out" class="small"></div></section>
-        ${isPreview() ? "" : addSiteForm()}
-      </aside></div></div>`);
+        ${addSiteForm()}
+      </aside>`}</div></div>`);
   wireSiteFilters();
   initSiteMap();
   document.querySelectorAll("[data-refresh]").forEach((b) => b.addEventListener("click", () => startRefresh(b.dataset.refresh)));
@@ -1911,7 +1930,7 @@ async function viewSites(id) {
     if (bb.length === 4 && bb.every(Number.isFinite)) body.bbox = bb;
     startRefresh(source, body);
   });
-  $("st-leads").addEventListener("click", showLeads);
+  $("st-leads")?.addEventListener("click", showLeads);
   $("sa-go")?.addEventListener("click", addSite);
   $("sa-cat")?.addEventListener("change", () => {
     const obj = $("sa-cat").value === "object";
@@ -1976,9 +1995,10 @@ function wireSiteFilters() {
 const siteError = (err) => { $("st-count").innerHTML = `<span class="error">${esc(err.message)}</span>`; };
 async function refreshSites() {
   const qs = siteQuery(), current = latest("sites");
-  $("st-csv").href = `/api/sites/export.csv?${qs}`;
-  $("st-geo").href = `/api/sites/export.geojson?${qs}`;
-  if (isPreview()) { $("st-csv").hidden = true; $("st-geo").hidden = true; }
+  if (!isPreview()) {
+    $("st-csv").href = `/api/sites/export.csv?${qs}`;
+    $("st-geo").href = `/api/sites/export.geojson?${qs}`;
+  }
   try {
     const [pts] = await Promise.all([api(`/api/sites/points?${qs}`), loadSiteList(false)]);
     if (!current()) return;
@@ -2003,7 +2023,7 @@ async function loadSiteList(append) {
       <span class="sl-tags">${x.curated || x.status !== "recorded" ? siteStatusChip(x.status) : ""}${x.orientations ? `<span class="site-tag">Orientation</span>` : ""}${x.alternatives ? `<span class="site-tag">${x.alternatives} alternative date${x.alternatives > 1 ? "s" : ""}</span>` : ""}${x.readings ? `<span class="site-tag">${x.readings} alternative reading${x.readings > 1 ? "s" : ""}</span>` : ""}${x.category === "object" && state.siteFilters?.category !== "object" ? `<span class="site-tag">Object</span>` : ""}</span>
       ${x.category === "object" && x.held_at ? `<span class="small muted">Held at ${esc(x.held_at)}</span>` : ""}</a></li>`).join("");
   if (append) $("st-list").insertAdjacentHTML("beforeend", rows);
-  else $("st-list").innerHTML = rows || `<li class="empty">Nothing matches. Clear a filter, or add it if it's missing.</li>`;
+  else $("st-list").innerHTML = rows || `<li class="empty">Nothing matches. ${isPreview() ? "Clear a filter." : "Clear a filter, or add it if it's missing."}</li>`;
   $("st-more").hidden = r.offset + r.sites.length >= r.total;
   const noun = state.siteFilters?.category === "object" ? ["object", "objects"] : state.siteFilters?.category === "site" ? ["site", "sites"] : ["record", "records"];
   $("st-count").textContent = `${fmtCount(r.total)} ${r.total === 1 ? noun[0] : noun[1]} match`;
@@ -2205,7 +2225,7 @@ async function showLeads() {
     out.innerHTML = r.leads.length ? `<ul class="site-leads">${r.leads.slice(0, 15).map((x) => {
       const link = x.doi ? `https://doi.org/${encodeURI(x.doi)}` : safeUrl(x.url);
       return `<li>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a>` : esc(x.title)}<br><span class="muted">${esc([x.authors?.slice(0, 2).join(", "), x.venue, x.date].filter(Boolean).join(" · "))}</span></li>`;
-    }).join("")}</ul>${r.snapshot_note ? `<p class="muted">${esc(r.snapshot_note)}</p>` : ""}` : `<p class="muted">No recent papers found.</p>`;
+    }).join("")}</ul>` : `<p class="muted">No recent papers found.</p>`;
   } catch (err) { out.innerHTML = `<p class="error">${esc(err.message)}</p>`; }
 }
 
@@ -2245,7 +2265,7 @@ async function viewSite(id) {
     <p class="small muted">${esc(d.status_text)}.</p>
     <div class="decoder-actions">${d.lat != null && !obj ? `<button class="btn solid" id="site-sky">Open in the sky engine</button>` : ""}
       ${d.pipeline?.length ? `<button class="btn ghost small" id="site-pipe">Research pipeline, ${d.pipeline.filter((p) => p.status !== "open").length} of 7</button>` : ""}
-      <a class="btn ghost small" href="#/subject/${encodeURIComponent(d.name)}${d.external_ids?.wikidata ? `?qid=${encodeURIComponent(d.external_ids.wikidata)}` : ""}">Research this ${obj ? "object" : "site"}</a>
+      ${isPreview() ? `<a class="btn ghost small" href="#/search/${encodeURIComponent(d.name)}">Search the archive for this</a>` : `<a class="btn ghost small" href="#/subject/${encodeURIComponent(d.name)}${d.external_ids?.wikidata ? `?qid=${encodeURIComponent(d.external_ids.wikidata)}` : ""}">Research this ${obj ? "object" : "site"}</a>`}
       ${(d.links || []).map((l) => `<a class="btn ghost small" href="${esc(safeUrl(l.url) || "#")}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join("")}</div>
     ${objectBlock}
     <section class="site-accounts">
@@ -2260,6 +2280,7 @@ async function viewSite(id) {
           <p class="small">${ref(o.source)}${o.added_by ? ` <span class="muted">Added by ${esc(o.added_by)}.</span>` : ""}</p></li>`).join("")}</ul>` : `<p class="empty">No published orientation on file.</p>`}
       ${d.orientations ? `<h3 style="margin-top:22px">What it faced</h3><div class="decoder-actions" style="margin-top:4px"><label class="small so-tol">Tolerance <select id="so-tol"><option value="0.5">±0.5°</option><option value="1" selected>±1°</option><option value="2">±2°</option></select></label></div><div id="site-orient"><p class="small muted">Computing.</p></div>` : ""}
     </section>`}
+    <section class="block wide-block" id="site-physical" hidden></section>
     ${d.claim_ids.length || d.anomaly_ids.length ? `<section class="block"><h2>In the archive</h2><ul class="a-claims">
       ${d.claim_ids.map((c) => `<li><a href="#/claim/${encodeURIComponent(c)}">${esc(claimText(c))}</a></li>`).join("")}
       ${d.anomaly_ids.map((a) => `<li><a href="#/anomalies/${encodeURIComponent(a)}">Anomaly ledger: ${esc(a)}</a></li>`).join("")}</ul></section>` : ""}
@@ -2269,8 +2290,9 @@ async function viewSite(id) {
       return `<li><strong>${esc(importName(x.origin === "curated" ? "seed:curated.json" : x.origin === "wikidata" ? "Wikidata" : x.origin === "osm" ? "OpenStreetMap" : x.origin === "file" ? `file:${x.name || "a file"}` : x.origin))}</strong>${link ? ` <a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(x.record || "record")}</a>` : x.record ? ` ${esc(x.record)}` : ""}
         <span class="muted">${esc(x.license || "")}${x.first_seen ? `; first seen ${esc(x.first_seen.slice(0, 10))}` : ""}${x.last_seen && x.last_seen !== x.first_seen ? `, last seen ${esc(x.last_seen.slice(0, 10))}` : ""}</span></li>`;
     }).join("")}</ul>${d.coords_from ? `<p class="small muted">Name and position from ${esc({ curated: "the researched list (Wikidata coordinates)", wikidata: "Wikidata", osm: "OpenStreetMap", file: "an imported file", user: "a person's report", skill: "a skill's report" }[d.coords_from] || d.coords_from)}.</p>` : ""}</section>
-    ${isPreview() ? "" : addDetailsForm(d)}</div>`);
+    ${isPreview() ? needsApp("Adding to this record, and running the seven-phase research pipeline on it,") : addDetailsForm(d)}</div>`);
   $("site-sky")?.addEventListener("click", () => openSiteInSky(d));
+  sitePhysical(d);
   if (d.orientations) {
     const run = () => loadOrientation(d, Number($("so-tol").value));
     $("so-tol").addEventListener("change", run);
@@ -2444,24 +2466,29 @@ async function viewSearch(q) {
   if (!state.siteFacets) { try { state.siteFacets = await api("/api/sites/facets"); } catch (_) { /* labels only */ } }
   paint(`<div class="page search-page">
     <h1 class="title" tabindex="-1" style="margin-top:26px">${q ? `Search: ${esc(q)}` : "Search everything"}</h1>
-    <p class="lede">One search across claims, the anomaly ledger, every site and object in the atlas, sources, evidence, skill analyses, the lexicon, your saved subjects and the library of published work. To pull in Wikipedia, Wikidata, papers, books, old texts and independent research too, research it as a subject.</p>
+    <p class="lede">One search across claims, the anomaly ledger, every site and object in the atlas, sources, evidence, ${isPreview() ? "the lexicon, the library of published work, and the stones and places with measurements." : "skill analyses, the lexicon, your saved subjects, the library of published work, and the stones and places with measurements. To pull in Wikipedia, Wikidata, papers, books, old texts and independent research too, research it as a subject."}</p>
     <form class="find-big" id="sr-form" role="search" aria-label="Search the archive and atlas"><label class="visually-hidden" for="sr-q">Search everything</label>
       <input id="sr-q" type="search" value="${esc(q)}" placeholder="Göbekli Tepe, Antikythera, Younger Dryas, Orion, vitrified forts ..." autocomplete="off">
       <button class="btn solid" type="submit">Search</button></form>
-    ${q ? `<p class="decoder-actions"><a class="btn ghost" href="${subjectHash(q)}">Research “${esc(q)}” as a subject, with outside sources</a></p>` : ""}
+    ${q && !isPreview() ? `<p class="decoder-actions"><a class="btn ghost" href="${subjectHash(q)}">Research “${esc(q)}” as a subject, with outside sources</a></p>` : ""}
     <div id="sr-out">${q ? `<p class="muted">Searching.</p>` : ""}</div>
     <section class="block" id="sr-subjects"></section></div>`, q ? null : "#sr-q");
   $("sr-form").addEventListener("submit", (e) => { e.preventDefault(); const v = $("sr-q").value.trim(); if (v) goTo(`#/search/${encodeURIComponent(v)}`); });
-  loadSubjectList(q ? "" : "Your subjects");
+  if (!isPreview()) loadSubjectList(q ? "" : "Your subjects");
   if (!q) return;
   try {
-    const r = await api(`/api/search?q=${encodeURIComponent(q)}&per_group=8`);
-    const groups = GROUP_ORDER.map((t) => r.groups.find((g) => g.type === t)).filter(Boolean);
-    $("sr-out").innerHTML = groups.length ? `<p class="small muted" role="status">${fmtCount(r.total)} matching record${r.total === 1 ? "" : "s"}.</p>
+    const words = q.toLowerCase().split(/\s+/), quiet = (p) => p.catch(() => null);  // the two lists beside the archive: the page stands without them
+    const [r, stones, measured] = await Promise.all([api(`/api/search?q=${encodeURIComponent(q)}&per_group=8`), quiet(api(`/api/materials?limit=8&q=${encodeURIComponent(q.slice(0, 200))}`)), quiet(api("/api/measurements"))]);
+    const places = (measured?.places || []).filter((p) => words.every((w) => p.name.toLowerCase().includes(w)));
+    const more = [["Stones and metals", stones?.total || 0, (stones?.items || []).map((m) => ({ title: m.name, route: `#/measurements/stone/${encodeURIComponent(m.id)}`, snippet: m.sites ? `Used at ${m.sites} place${m.sites === 1 ? "" : "s"} on file` : "" }))],
+      ["Places with measurements", places.length, places.slice(0, 8).map((p) => ({ title: p.name, route: `#/measurements/place/${encodeURIComponent(p.id)}`, snippet: "Sound, stone, wear or precision, part by part" }))]].filter(([, n]) => n);
+    const groups = GROUP_ORDER.map((t) => r.groups.find((g) => g.type === t)).filter(Boolean), total = r.total + more.reduce((a, [, n]) => a + n, 0);
+    $("sr-out").innerHTML = groups.length || more.length ? `<p class="small muted" role="status">${fmtCount(total)} matching record${total === 1 ? "" : "s"}.</p>
       <div class="search-groups">${groups.map((g) => `<section class="search-group"><h2 class="section-title">${esc(g.label)} <span class="muted small">${fmtCount(g.total)}</span></h2>
         <ul class="site-list">${g.items.map((it) => resultItem(g.type, it)).join("")}</ul>
-        ${(g.type === "sites" || g.type === "objects") && g.total > g.items.length ? atlasLink(g.type, g.total, q) : g.type === "library" && g.total > g.items.length ? `<a class="small" href="#/library/find/${encodeURIComponent(q)}">Search the library for this</a>` : g.total > g.items.length ? `<p class="small muted">Showing the best ${g.items.length}.</p>` : ""}</section>`).join("")}</div>`
-      : `<p class="empty" role="status">Nothing in the archive or the atlas matches “${esc(q)}”. Every word has to match; try fewer words, or research it as a subject to see what outside sources hold.</p>`;
+        ${(g.type === "sites" || g.type === "objects") && g.total > g.items.length ? atlasLink(g.type, g.total, q) : g.type === "library" && g.total > g.items.length ? `<a class="small" href="#/library/find/${encodeURIComponent(q)}">Search the library for this</a>` : g.total > g.items.length ? `<p class="small muted">Showing the best ${g.items.length}.</p>` : ""}</section>`).join("")}${more.map(([label, n, items]) => `<section class="search-group"><h2 class="section-title">${label} <span class="muted small">${fmtCount(n)}</span></h2>
+        <ul class="site-list">${items.map((it) => resultItem("measured", it)).join("")}</ul>${n > items.length ? `<p class="small muted">Showing the first ${items.length}.</p>` : ""}</section>`).join("")}</div>`
+      : `<p class="empty" role="status">Nothing in the archive or the atlas matches “${esc(q)}”. Every word has to match; try fewer words${isPreview() ? "" : ", or research it as a subject to see what outside sources hold"}.</p>`;
   } catch (err) { $("sr-out").innerHTML = `<p class="error">${esc(err.message)}</p>`; }
 }
 
@@ -2491,7 +2518,7 @@ async function viewSubject(arg) {
     <section class="block wide-block"><h2 class="section-title">In the atlas</h2><div id="sj-atlas"><p class="muted small">Looking.</p></div></section>
     <div class="subject-cols">
       <section><h2 class="section-title">In the archive</h2><div id="sj-local"><p class="muted small">Looking.</p></div></section>
-      <section><h2 class="section-title">Outside sources</h2><div id="sj-outside"><p class="muted small">Asking Wikipedia, Wikidata, OpenAlex, Open Library, the Internet Archive and Zenodo. This takes a few seconds.</p></div></section>
+      <section><h2 class="section-title">Outside sources</h2><div id="sj-outside">${isPreview() ? needsApp("Gathering what Wikipedia, Wikidata, OpenAlex, Open Library, the Internet Archive and Zenodo hold") : `<p class="muted small">Asking Wikipedia, Wikidata, OpenAlex, Open Library, the Internet Archive and Zenodo. This takes a few seconds.</p>`}</div></section>
     </div></div>`);
   const ctx = { q, qid: qidIn, subject: null, outside: null };
   const local = api(`/api/search?q=${encodeURIComponent(q)}&per_group=6`).catch((e) => ({ error: e.message, groups: [] }));
@@ -2503,12 +2530,12 @@ async function viewSubject(arg) {
   const atlas = ["sites", "objects"].map((t) => lr.groups.find((g) => g.type === t)).filter(Boolean);
   $("sj-atlas").innerHTML = lr.error ? `<p class="error">${esc(lr.error)}</p>` : atlas.length ? atlas.map((g) => `<h3 class="sj-h3">${esc(g.label)} <span class="muted small">${fmtCount(g.total)}</span></h3>
       <ul class="site-list sj-atlas-list">${g.items.map((it) => resultItem(g.type, it)).join("")}</ul>${g.total > g.items.length ? atlasLink(g.type, g.total, q) : ""}`).join("")
-    : `<p class="empty">No site or object in the atlas matches. If this is a place or find that should be there, add it on the Atlas page.</p>`;
+    : `<p class="empty">No site or object in the atlas matches.${isPreview() ? "" : " If this is a place or find that should be there, add it on the Atlas page."}</p>`;
   const rest = GROUP_ORDER.filter((t) => !["sites", "objects", "subjects"].includes(t)).map((t) => lr.groups.find((g) => g.type === t)).filter(Boolean);
   $("sj-local").innerHTML = lr.error ? `<p class="error">${esc(lr.error)}</p>` : rest.length ? rest.map((g) => `<h3 class="sj-h3">${esc(g.label)} <span class="muted small">${fmtCount(g.total)}</span></h3>
       <ul class="site-list">${g.items.map((it) => resultItem(g.type, it)).join("")}</ul>`).join("")
-    : `<p class="empty">Nothing in the archive yet. Decode a text or add a claim about it to start.</p>`;
-  loadOutside(ctx, false).then(() => { setTitle(); });
+    : `<p class="empty">Nothing in the archive yet.${isPreview() ? "" : " Decode a text or add a claim about it to start."}</p>`;
+  if (!isPreview()) loadOutside(ctx, false).then(() => { setTitle(); });
 }
 
 function drawSubjectActions(ctx) {
@@ -2596,7 +2623,7 @@ function drawOutside(ctx) {
   box.innerHTML = `${wp ? `<div class="frame sj-wiki">${wp.thumbnail && safeUrl(wp.thumbnail) ? `<img src="${esc(safeUrl(wp.thumbnail))}" alt="" loading="lazy">` : ""}<p>${esc(wp.extract || "")}</p><p class="small">${link(wp.url, "Read on Wikipedia")}. <span class="muted">Text: Wikipedia contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.${wp.thumbnail && wikiFilePage(wp.thumbnail) ? ` Photo: ${link(wikiFilePage(wp.thumbnail), "author and licence")}.` : ""}</span>${wp.others?.length ? ` <span class="muted">Other articles: ${wp.others.map((t) => esc(t)).join("; ")}</span>` : ""}</p></div>` : err("wikipedia")}
     ${facts.length ? `<div class="frame sj-facts"><h3 class="sj-h3">Wikidata ${wd.qid ? link(`https://www.wikidata.org/wiki/${wd.qid}`, wd.qid) : ""}</h3><dl>${facts.map((f) => `<div><dt>${esc(f.property)}</dt><dd>${esc((f.values || []).slice(0, 4).join("; "))}</dd></div>`).join("")}</dl></div>` : err("wikidata")}
     ${lists}
-    <p class="small muted">${o.taken ? `Captured ${esc(o.taken)}. ` : ""}Outside results are fetched live and kept for six hours.${isPreview() ? "" : ` <button class="btn ghost small" id="sj-fresh">Fetch again now</button>`}</p>`;
+    <p class="small muted">Outside results are fetched live and kept for six hours. <button class="btn ghost small" id="sj-fresh">Fetch again now</button></p>`;
   $("sj-fresh")?.addEventListener("click", () => { box.innerHTML = `<p class="muted small">Fetching again.</p>`; loadOutside(ctx, true); });
 }
 
@@ -2631,9 +2658,10 @@ async function show(route) {
     else if (route.view === "search") await viewSearch(route.id);
     else if (route.view === "subject") await viewSubject(route.id);
     else if (route.view === "library") await viewLibrary(route.id);
+    else if (route.view === "measurements") await viewMeasurements(route.id);
   } catch (err) {
     paint(`<div class="page"><h1 class="title" tabindex="-1" style="margin-top:26px">Can't load this page</h1><p class="error">${esc(err.message)}</p>
-      <p class="muted">If the backend isn't running, start it from backend/ with: uvicorn app.main:create_app --factory --port 8765</p></div>`);
+      ${isPreview() ? "" : `<p class="muted">If the backend isn't running, start it from backend/ with: uvicorn app.main:create_app --factory --port 8765</p>`}</div>`);
   }
 }
 // Each history entry gets a number, so going back can return to where that page was scrolled.
@@ -2648,7 +2676,7 @@ function visit() {
   state.scrollBack = places.get(entry) || 0;
 }
 // Asking for the page you're on loads it again, so a search that failed can be retried.
-function goTo(hash) { if (location.hash === hash) render(); else location.hash = hash; }
+function goTo(hash) { const at = parseRoute(location.hash), to = parseRoute(hash); if (at.view === to.view && at.id === to.id) render(); else location.hash = hash; }
 async function render() {
   navSeq++;
   visit();
@@ -2685,7 +2713,7 @@ function setModeLine() {
   const m = state.health?.models || {};
   const el = $("mode");
   el.classList.remove("offline");
-  if (state.health?.mode === "preview") el.textContent = "Preview with hand-graded verdicts. Decoding and re-running need the desktop app.";
+  if (state.health?.mode === "preview") el.textContent = `View-only copy, made ${new Date(`${state.health.built}T12:00`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}. Verdicts were graded by hand.`;
   else if (state.health?.mode === "fake") { el.textContent = "Offline test mode. Re-run verdicts are a heuristic, not model judgements."; el.classList.add("offline"); }
   else el.textContent = state.health?.jury
     ? `Jury of ${state.health.jury} judges. Advocate: ${fmtModel(m.advocate)}. Critic: ${fmtModel(m.critic)}.`
@@ -2739,7 +2767,7 @@ document.addEventListener("click", async (e) => {
 addEventListener("hashchange", render);
 addEventListener("keydown", (e) => { if (e.key === "Escape") $("tip").hidden = true; });
 document.querySelector(".skip").addEventListener("click", (e) => { e.preventDefault(); $("view").focus(); $("view").scrollIntoView(); });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if ($("site-map")) drawSiteMap(); });
+onScheme(() => { if ($("site-map")) drawSiteMap(); });
 function setMotion(off) {
   if (off) document.documentElement.dataset.motion = "off"; else delete document.documentElement.dataset.motion;
   $("motion").setAttribute("aria-pressed", String(off));

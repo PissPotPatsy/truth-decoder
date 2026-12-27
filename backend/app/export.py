@@ -1,13 +1,11 @@
 """Markdown dossiers: one claim, or the whole archive."""
 from datetime import date
 
+from app.grades import GRADE_NAMES
 from app.models import Claim, Edge, EvidenceItem, Source, Verdict
 from app.pipeline.trace import latest_graded
 from app.rivals import rivals, shown_grade
 
-GRADE_NAMES = {"documented": "Documented", "established": "Established", "plausible_contested": "Contested",
-               "speculative": "Speculative", "unsupported": "Unsupported", "contradicted": "Contradicted",
-               "fabricated_provenance": "Fabricated source", "untestable": "Untestable", None: "Not graded"}
 STANCE_TITLES = [("supports", "Evidence for"), ("refutes", "Evidence against"), ("qualifies", "Evidence that qualifies it"),
                  ("context", "Context")]
 

@@ -77,6 +77,23 @@ SKILLS = {
                  "each place to its record in the atlas.",
         "phase": 5, "for": "sites, objects and symbols",
     },
+    "fair-test-planner": {
+        "title": "Fair-test planner",
+        "does": "Writes a test of a contested claim down before anyone looks at the answer: the pass mark, like-for-like decoys, how many tries, "
+                "and a planted target, so a yes can be believed and a no is fair. It also judges published tests, for or against.",
+        "reads": ["GET /api/claims/{id}/brief.json", "GET /api/anomalies/{id}", "GET /api/sites/{id}/orientation", "POST /api/sky/alignment"],
+        "files": "The plan with its date and hash, and the report. The app keeps the text as it is and redoes none of its figures.",
+        "for": "claims, anomalies and sites",
+    },
+    "suppression-claim-investigator": {
+        "title": "Suppression-claim investigator",
+        "does": "Takes a claim that an institution hid, destroyed or shut out evidence step by step, and says which steps are on paper. "
+                "The accuser and the institution are held to the same rules.",
+        "reads": ["GET /api/claims/{id}/brief.json", "GET /api/search?q="],
+        "files": "A report with a status and a source for each step, and the first step that isn't documented. The app keeps the text as it is; "
+                 "sources go in as evidence.",
+        "for": "claims about museums, agencies, churches, journals and companies",
+    },
     "webgl-state-machine-architect": {
         "title": "WebGL state-machine architect",
         "does": "Turns weighted node-and-edge JSON into a Three.js scene.",
@@ -87,6 +104,7 @@ SKILLS = {
 SKILLS["archaeoastronomy-verifier"]["reads"].insert(1, "GET /api/sites/{id}/brief.json")
 SKILLS["archaeoastronomy-verifier"]["phase"] = 4
 FILING_SKILLS = [k for k in SKILLS if k != "webgl-state-machine-architect"]
+TEXT_SKILLS = {"fair-test-planner", "suppression-claim-investigator"}  # their output is prose; any JSON is kept beside it
 SITE_SKILLS = ["archaeological-intelligence-orchestrator", "geological-weathering-evaluator", "megalithic-engineering-calculator",
                "anomalous-archaeometry-analyzer", "archaeoastronomy-verifier", "universal-symbol-tracer"]
 DIRECTIONS = {"forward", "backward", "both", "none"}
@@ -488,6 +506,8 @@ def normalise(skill: str, text: str | None, payload: dict | None, find_site=None
         if missing:
             issues.append(f"Sections not found: {', '.join(missing)}.")
         out.update(sections)
+    elif skill in TEXT_SKILLS:
+        out.update(obj)
     else:
         fn = skill_checks.SKILL_CHECKS[skill]
         if not obj and any("JSON in the output" in i for i in issues):

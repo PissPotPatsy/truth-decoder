@@ -62,7 +62,9 @@ Sources still marked "Detail to verify": 16, down to 11.
 - Herz-Fischler 2000, *The Shape of the Great Pyramid* (Wilfrid Laurier University Press)
 - Jurčič Zlobec and Rubiano 2016, *Dimensiones de las pirámides egipcias*, Boletín de Matemáticas 23(1)
 
-In December 2026 a second check went through the whole gold set. It corrected citations and summaries, gave every alternative claim its proponents' own published case, and added the strongest papers found on each side. Each new source was opened, and its abstract or text read, before it was filed; where only a description of a book, film or video was available, the source is marked "Detail to verify". No grade or confidence was changed, so claims with new evidence are waiting to be re-graded by hand.
+In December 2026 a second check went through the whole gold set. It corrected citations and summaries, gave every alternative claim its proponents' own published case, and added the strongest papers found on each side. Each new source was opened, and its abstract or text read, before it was filed; where only a description of a book, film or video was available, the source is marked "Detail to verify". That check changed no grade or confidence.
+
+On 26 December 2026 the owner re-graded the claims with new evidence. Further studies were filed first, on a claim and on its rival, including two 2026 retractions with the authors' reply. Where only an abstract, a news report or a catalogue record could be read, the source is marked "Detail to verify" or the evidence says so. Precognition was split: one claim about Bem's experiments, one about the body reacting before events, and the rival to that. Every changed grade keeps its date, the old and new figures, and the reason, on the claim's page and in its dossier.
 
 # Release 3: alternative research at the front
 

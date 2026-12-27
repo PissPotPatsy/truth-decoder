@@ -1,6 +1,6 @@
 # Skills that work with Truth-Decoder
 
-Nine agent skills in the open SKILL.md format, so the same folders work in Claude and in Gemini CLI. Each keeps the text you wrote and adds a "Working with Truth-Decoder" section on how to read from the app and file results back into it.
+Eleven agent skills in the open SKILL.md format, so the same folders work in Claude and in Gemini CLI. Each keeps the text you wrote and adds a "Working with Truth-Decoder" section on how to read from the app and file results back into it.
 
 | Skill | Reads from the app | Files back |
 |---|---|---|
@@ -12,6 +12,8 @@ Nine agent skills in the open SKILL.md format, so the same folders work in Claud
 | megalithic-engineering-calculator | Site briefs | Blocks with mass, surface and incline; the app recomputes force, crew, ground pressure and copper wear |
 | anomalous-archaeometry-analyzer | Object and site briefs | Measurements, processes and the A/B/C hypothesis matrix, which the app checks |
 | universal-symbol-tracer | `GET /api/search`, `GET /api/sites?q=`, site briefs | A dated symbol catalogue; the app finds the earliest occurrence and the spread, and links each place to the atlas |
+| fair-test-planner | Claim briefs, anomalies, chance figures from the sky engine | The plan, written before the answer is looked at, and the report |
+| suppression-claim-investigator | Claim briefs, search | A report on each step of a "they hid it" claim, with what is on paper |
 | webgl-state-machine-architect | `GET /api/graph.json` | Nothing |
 
 ## The research pipeline
@@ -36,7 +38,7 @@ Each site or object page in the **Atlas** shows the seven phases, which ones hav
 - **Claude Code:** copy the folders into `~/.claude/skills/` (all projects) or `.claude/skills/` in a project.
 - **Gemini CLI:** copy the folders into `~/.gemini/skills/` (or the `~/.agents/skills/` alias).
 
-`install.ps1` (Windows) and `install.sh` (macOS and Linux) copy all nine into both the Claude Code and Gemini CLI folders.
+`install.ps1` (Windows) and `install.sh` (macOS and Linux) copy all eleven into both the Claude Code and Gemini CLI folders.
 
 ## Where the app has to be
 

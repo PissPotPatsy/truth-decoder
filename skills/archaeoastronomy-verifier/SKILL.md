@@ -14,16 +14,22 @@ An analytical pipeline designed to test mythological and esoteric claims against
 ## Core Directives
 1. No Orthodox Bias: Do not automatically dismiss alternative dating models (e.g., 10,500 BCE for Giza) as pseudoscience or coincidence. Treat them as valid theoretical models to be mapped mathematically.
 2. Epoch-Specific Sky Mapping: Always account for stellar drift and the Precession of the Equinoxes. Provide the alignments for both orthodox and alternative epochs.
-3. Reject Coincidence: If a myth or structure utilizes exact mathematics (like Pi, Phi, or precessional numbers), treat it as deliberate, encrypted astronomical/mathematical observation.
-4. Computational Mandate: You MUST use live computational math or generate Python scripts to calculate exact trigonometric alignments, run inverse-square law gravity simulations, calculate lithostatic pressures, or parse raw ephemeris data. Prove the alignments mathematically; do not rely solely on static memory.
+3. Give Every Match a Test It Could Fail: exact mathematics (Pi, Phi, precessional numbers) or a star in the right place may be deliberate encoding. It may also be luck, because there are many stars, many centuries and many ways to combine numbers. Encoding is worth claiming only when it beats luck, so run the fair test below and say "beats chance" or "fits, but so would chance". The orthodox date's alignments get exactly the same test.
+4. Computational Mandate: You MUST use live computational math or generate Python scripts to calculate exact trigonometric alignments, run inverse-square law gravity simulations, calculate lithostatic pressures, or parse raw ephemeris data. Compute alignments; do not recall them from memory. A calculation shows that a match exists. Only the chance figure shows whether it means anything.
 
 ## Verification Protocol
 1. Target Identification: Define the monument, geographic coordinate, or mythological event.
 2. Chronological Anchoring: Establish BOTH the orthodox date and the alternative esoteric date.
 3. Computational Cross-Reference: 
-   - Execute exact calculations for precessional alignments at the alternative epoch.
+   - Execute exact calculations at BOTH epochs, with the same stars, tolerance, horizon and refraction. If an epoch misses, give the miss in degrees.
    - Calculate physical/geological forces if structural integrity is claimed.
-4. Verdict: Conclude by mapping the empirical alignments of the alternative claims, focusing on the data and mathematical proofs.
+4. Fair Test: do this for either side's claim.
+   - Fix first, in writing, before computing: which stars count and why (a text, or the claimant's own list), the tolerance (no smaller than the error of the measured angle), the epochs, and the pass mark. Default pass mark: chance below 1 in 100 for the whole set.
+   - Say who chose the star and the date. A star named beforehand is a strong test. A star or a century picked because it fits is a weak one, and a date read off the best fit is not evidence for that date.
+   - Count the tries: every star, century, angle, tolerance and number combination that was looked at, including the ones that missed. Report the count beside the best match.
+   - Get chance from the same calculation on random directions. "Some bright star, some century" fits most random shafts, so quote `joint_baseline` and `joint_baseline_full`. For stars named beforehand, use random angles against those same stars.
+   - Numbers: list every measurement you had, not only those that matched, and quote the coincidence tool's p-value.
+5. Verdict: for each epoch give the fit, the miss, the chance figure and the number of tries, then one of: beats chance, fits but so would chance, does not fit, or can't tell (error bars wider than the question). A miss at one epoch does not prove the other.
 
 ## Working with Truth-Decoder
 
@@ -38,7 +44,7 @@ Truth-Decoder is the user's claim archive and grading app. When it is running, w
 
 **Filing back.** `POST /api/analyses` with `{"skill": "<this skill's name>", "claim_id": "...", "text": "<your full output, including the JSON block>", "produced_by": "<model or agent>"}`. Use `anomaly_id` instead of `claim_id` for a ledger entry. The response lists any `issues` the app found in your JSON; fix and re-file if needed. An analysis is kept beside the claim as context. It doesn't change the claim's verdict.
 
-**When you find a source the archive lacks.** File it as evidence, which is what moves a verdict: `POST /api/claims/{id}/evidence` with `{"source": {"title", "authors": ["<name>", ...], "year", "doi" or "url", "kind", "layer": "advocate" | "counter" | "primary" | "neutral"}, "stance": "supports" | "refutes" | "qualifies" | "context", "evidence_type": "replicated" | "measurement" | "analysis" | "primary_text" | "argument" | "testimony", "summary": "<your own words>", "origin": "skill"}`. The evidence type describes what the source offers, not who wrote it or where it appeared.
+**When you find a source the archive lacks.** File it as evidence, which is what moves a verdict: `POST /api/claims/{id}/evidence` with `{"source": {"title", "authors": ["<name>", ...], "year", "doi" or "url", "kind": "replication" | "consensus_review" | "peer_review" | "review" | "comment" | "gov_report" | "conference" | "retraction" | "preprint" | "dataset" | "book_specialist" | "lab_report" | "primary_text" | "fact_check" | "book_advocate" | "book" | "press" | "self_published" | "patent" | "testimony" | "podcast" | "user_input", "layer": "advocate" | "counter" | "primary" | "neutral"}, "stance": "supports" | "refutes" | "qualifies" | "context", "evidence_type": "replicated" | "measurement" | "analysis" | "primary_text" | "argument" | "testimony", "summary": "<your own words>", "origin": "skill"}`. The evidence type describes what the source offers, not who wrote it or where it appeared.
 
 ### For this skill
 
@@ -61,7 +67,7 @@ The app has a sky engine you can call for the computation step, for any year fro
   - `GET /api/sites/{site_id}/orientation?tolerance=1` checks every published axis against the Sun's solstices and equinoxes, the Moon's standstills and bright stars, at the mainstream date, each alternative date and today, with `chance_sun_moon`: how often a random axis would match some Sun or Moon direction there. Report that figure with any solar or lunar alignment.
   - When you find a measured azimuth or a published alternative dating, add it with its source: `POST /api/sites/{site_id}/additions` `{"orientations": [{"feature", "azimuth_deg", "horizon_altitude_deg", "claimed_target", "source": {"title", "url"}}], "alternative_dates": [{"from": "10500 BC", "to": null, "proposed_by", "basis", "source": {...}}], "origin": "skill", "added_by": "archaeoastronomy-verifier"}`.
   - For a site that isn't on file (a new discovery, say), `POST /api/sites` `{"name", "lat", "lon", "kinds": ["stone_circle"], "notes", "source": {"title", "url"}, "origin": "skill", "added_by": "archaeoastronomy-verifier"}`. It's kept as *Newly reported* until an independent source confirms it; if it matches a site already on file, your details are added to that one.
-  - To file on the site itself, put `"site_id": "SITE-..."` in `POST /api/analyses` instead of a claim or anomaly id. If your JSON has no target latitude, the app takes it from the record. This skill is phase 4 of the archaeological-intelligence-orchestrator's pipeline, so the site's brief (`GET /api/sites/{site_id}/brief.json`) shows whether it has been filed and gives a ready request for it.
+  - To file on the site itself, put `"site_id": "SITE-..."` in `POST /api/analyses` instead of a claim or anomaly id. If your JSON has no target latitude, the app takes it from the record. It checks at most 8 alignments. This skill is phase 4 of the archaeological-intelligence-orchestrator's pipeline, so the site's brief (`GET /api/sites/{site_id}/brief.json`) shows whether it has been filed and gives a ready request for it.
 - For numbers in myth or monuments (72, 108, 432, 2,160, 25,920, pi, phi): `node tools/coincidence-cli.js --numbers "Name = value, ..." --targets both --json` from the app's folder, or the **Coincidences** page.
 
 When you file, include a JSON block so the app can recompute your alignments with its own engine and show its figures beside yours:

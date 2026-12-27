@@ -21,7 +21,7 @@ from typing import Annotated, Literal
 import re
 from xml.etree.ElementTree import ParseError as ET_ParseError
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_validator
 
 DOI_RE = re.compile(r"^10\.\d{4,9}/[^\s?#]+$")
 
@@ -123,7 +123,7 @@ from app import skills as skillbook  # noqa: E402
 from app import sites as gazetteer  # noqa: E402
 from app import site_sources  # noqa: E402
 from app import search as finder  # noqa: E402
-from app import library  # noqa: E402
+from app import erosion, library, materials, measurements  # noqa: E402
 from app import subject_sources  # noqa: E402
 
 AnomalyStatus = Literal["open", "disputed_observation", "partially_explained", "explained", "overturned_consensus"]
@@ -181,6 +181,71 @@ class AnomalyPatch(BaseModel):
 
 Year = Field(ge=sky.MIN_YEAR, le=sky.MAX_YEAR)
 Lat = Field(ge=-89, le=89)
+
+
+def _within(low: float, high: float, words: str, above: bool = False):
+    """A number between two limits, refused in plain words. `above` leaves out the lower limit itself."""
+    def check(v: float) -> float:
+        if not (low < v <= high if above else low <= v <= high):  # also refuses NaN
+            raise ValueError(words)
+        return v
+    return AfterValidator(check)
+
+
+Years = Annotated[float, _within(erosion.OLDEST, erosion.NOW, f"dates run from 100,000 BC to AD {erosion.NOW}")]
+Share = Annotated[float, _within(0, 1, "a share is between 0 and 100%")]
+Rain = Annotated[float, _within(0, 20_000, "rain is between 0 and 20,000 mm a year")]
+Rate = Annotated[float, _within(0, 100_000, "a rate is above 0 and at most 100,000 mm in 1,000 years", above=True)]
+Loss = Annotated[float, _within(erosion.SMALLEST_LOSS, 1e6, f"a loss is above 0: at least {erosion.SMALLEST_LOSS} and at most 1,000,000 mm")]
+
+
+class WearSpan(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+    from_: Years = Field(alias="from")
+    to: Years
+
+
+class RainSpan(WearSpan):
+    low: Rain
+    typical: Rain
+    high: Rain
+
+
+class OpenSpan(WearSpan):
+    low: Share
+    high: Share
+
+
+class WearStart(BaseModel):
+    year: Years
+    label: str | None = Field(default=None, max_length=120)
+    side: Literal["alternative", "mainstream"] | None = None
+
+
+class ErosionIn(BaseModel):
+    """How much weather takes from a stone. Years BC are negative."""
+    stone: str | None = Field(default=None, max_length=200)
+    rate_class: Literal["carbonate", "soft_limestone", "sandstone", "hard_igneous", "tuff"] | None = None
+    rate: tuple[Rate, Rate] | None = None
+    region: str | None = Field(default=None, max_length=60)
+    rain: list[RainSpan] = Field(default_factory=list, max_length=40)
+    exposure: list[OpenSpan] = Field(default_factory=list, max_length=40)
+    starts: list[WearStart]
+    measured_mm: tuple[Loss, Loss] | None = None
+    trial_mm: list[Loss] = Field(default_factory=list, max_length=6)
+    process: Literal["any", "rain"] = "any"
+    runoff: Annotated[float, _within(0.01, 10_000, "rain gathered from uphill is between 0.01 and 10,000 times the rain that falls")] = 1
+    buried_share: Share = 0
+    end_year: Years = erosion.NOW
+    try_from: Years | None = None
+    try_to: Years | None = None
+
+    @field_validator("starts")
+    @classmethod
+    def _some_dates(cls, v):
+        if not 1 <= len(v) <= 12:
+            raise ValueError("give between 1 and 12 starting dates")
+        return v
 
 
 class SkyBody(BaseModel):
@@ -770,6 +835,10 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
     async def _sky(_req: Request, exc: sky.SkyError):
         return JSONResponse(status_code=422, content={"detail": str(exc)})
 
+    @app.exception_handler(erosion.ErosionError)
+    async def _erosion(_req: Request, exc: erosion.ErosionError):
+        return JSONResponse(status_code=422, content={"detail": str(exc)})
+
     @app.exception_handler(skillbook.SkillError)
     async def _skill(_req: Request, exc: skillbook.SkillError):
         return JSONResponse(status_code=422, content={"detail": str(exc)})
@@ -1175,6 +1244,44 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
     def library_claims(q: Asked = None, person: Asked = None, app_claim: Asked = None, limit: int = Query(default=30, ge=1, le=200), offset: Offset = 0):
         return library.claims(q, person, app_claim, limit, offset)
 
+    @app.get("/api/materials")
+    def list_materials(q: str = Query("", max_length=200), limit: int = Query(200, ge=1, le=500), offset: int = Query(0, ge=0)):
+        """Stones, metals and other materials with their density and strength; those used at the most sites first."""
+        r = materials.listing(q, limit, offset)
+        for x in r["items"]:
+            x["wear"] = erosion.wear(x["id"])
+        return r
+
+    @app.get("/api/materials/{material_id}")
+    def read_material(material_id: str):
+        m = materials.one(material_id)
+        if m is None:
+            raise HTTPException(404, "This material isn't on file. See /api/materials for the ones that are.")
+        return {**m, "wear": erosion.wear(material_id)}
+
+    @app.get("/api/measurements")
+    def list_measurements():
+        """Places with sound, stone, wear or precision results, those with a map first."""
+        return measurements.listing()
+
+    @app.get("/api/measurements/{place_id}")
+    def read_measurements(place_id: str, s=Depends(db)):
+        """One place, part by part: every result with its method and source, what differs and why it might, and what nobody has tested."""
+        p = measurements.one(place_id)
+        if p is None:
+            raise HTTPException(404, "No measurements are on file under that name. See /api/measurements for the places that have some.")
+        return {**p, "site": gazetteer.find_site(s, None, p["qid"]) if p.get("qid") else None}
+
+    @app.get("/api/erosion")
+    def erosion_info():
+        """Rain histories, field records, examples and the test record for the wear sums."""
+        return erosion.info()
+
+    @app.post("/api/erosion")
+    def erosion_run(body: ErosionIn):
+        """The loss to expect for each starting date and, for a measured loss, the range of dates that suits it. Changes nothing."""
+        return erosion.run(body.model_dump(by_alias=True))
+
     @app.get("/api/subject/outside")
     async def subject_outside(q: str = Query(min_length=2, max_length=200, pattern=r"\S"), qid: str | None = Query(default=None, pattern=r"^Q\d+$"),
                               fresh: bool = False):
@@ -1338,6 +1445,20 @@ def create_app(settings: Settings | None = None, llm=None, embedder=None, schola
         site = get_site(s, site_id)
         return {**gazetteer.detail(site), "analyses": skillbook.list_analyses(s, site_id=site_id, limit=50),
                 "pipeline": skillbook.pipeline(s, site, base_of(request))}
+
+    @app.get("/api/sites/{site_id}/physical")
+    def site_physical(site_id: str, s=Depends(db)):
+        """What a site or object is made of, each stone with the source that names it, and how fast weather wears a site's stone."""
+        site = get_site(s, site_id)
+        out = materials.for_site((site.external_ids or {}).get("wikidata"), site.name)
+        near = erosion.region_near(site.lat, site.lon) if site.category != "object" else None
+        starts = erosion.dates_of(gazetteer.detail(site))
+        for x in out["stones"]:
+            x["wear"] = None if site.category == "object" else erosion.wear(x["id"], near and near["id"], starts)
+        kinds = [x["wear"]["kind"] for x in out["stones"] if (x.get("wear") or {}).get("kind")]
+        qid = (site.external_ids or {}).get("wikidata")
+        record = materials.record_of(qid, site.name)
+        return {**out, **measurements.for_site(qid, record["name"] if record else site.name), "rain_history": near and {"id": near["id"], "name": near["name"]}, "test_record": erosion.record(*kinds) if kinds else None}
 
     @app.get("/api/sites/{site_id}/brief.json")
     def site_brief(site_id: str, request: Request, s=Depends(db)):

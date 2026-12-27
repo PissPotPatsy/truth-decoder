@@ -24,9 +24,11 @@ Evaluate physical, chemical, and metrological data of anomalous artifacts to det
 2. Evaluate Geometric and Rotational Tolerances
    * If inspecting turned vessels:
      * Measure runout between interior cavity and exterior profile.
-     * Runout <0.05 mm (50 microns) on Mohs 6-7 stone indicates machine-guided, multi-axis rotational balance or rigid lathe-like clamping.
+     * Runout <0.05 mm (50 microns) on Mohs 6-7 stone marks a piece for closer study. It is this skill's screening mark, not a published limit of handwork, and it says nothing about when the piece was made: ancient guided rotation, modern lathe work and patient hand-finishing against a gauge can all be candidates.
+     * Report every feature measured, not the best one. One well-known private granite vase is round to about 0.02 mm at the mouth but within 0.31 mm over the whole body, so the feature chosen decides which side of the mark it falls.
      * Check for center turning dimples, eccentric chatter marks, or concentric grooves.
-   * Compare against known capabilities of freehand rotary grinding (horizontal lapidary wheels with loose abrasives).
+   * Compare against three control groups measured the same way: modern lathe-made pieces, modern handmade pieces, and excavated pieces with a recorded find spot. A precision figure with no controls beside it can't choose between hypotheses.
+   * Fix the measure, the features and the pass mark before looking at the disputed piece, and count how many pieces and features were tried.
 
 3. Analyze Material and Smelting Constraints
    * Check melting point and reduction atmosphere requirements:
@@ -40,6 +42,8 @@ Evaluate physical, chemical, and metrological data of anomalous artifacts to det
    * Analyze slag inclusions: glassy matrix, sulfur content, and refractory crucible signatures to verify genuine antiquity vs modern industrial contamination.
 
 4. Formulate Hypothesis Evaluation Matrix
+   * For each result, ask what A, B and C each predicted. A result that fits two of them equally moves neither: high precision alone fits B and C alike, and only provenance, tool traces or dating can separate those.
+   * Give the reason for every score, and what finding would raise or lower it. Hold A to the same standard: "skilled labour could do it" needs a replica measured the same way.
    * Hypothesis A: Genuine Ancient Craftsmanship (Mainstream)
      * Account for cumulative skilled manual labor, long-term grinding with hard stone pebbles, and loose quartz/corundum sand slurry.
    * Hypothesis B: Advanced or Lost Technological Processes (Alternative)
@@ -60,7 +64,7 @@ Evaluate physical, chemical, and metrological data of anomalous artifacts to det
 
 ## Working with Truth-Decoder
 
-Truth-Decoder is the user's claim archive and grading app. It also keeps an atlas of more than 20,000 megalithic sites and about 1,700 objects, tools, devices and texts. When it is running, work from its data and file your results back into it, so each finding sits beside the site, object or claim it concerns.
+Truth-Decoder is the user's claim archive and grading app. It also keeps an atlas of more than 20,000 megalithic sites and about 1,600 objects, tools, devices and texts. When it is running, work from its data and file your results back into it, so each finding sits beside the site, object or claim it concerns.
 
 **Finding the app.** It listens on `http://127.0.0.1:8765` by default (set `TD_URL` to override). Check `GET /api/health` first. If the app isn't reachable from where you are running (a hosted chat, say), do the work anyway and end with the JSON block described below; the user can paste your whole output into the site's or object's page in the app's **Atlas**, or into the **Skills** page, which read it the same way.
 
@@ -73,7 +77,7 @@ Truth-Decoder is the user's claim archive and grading app. It also keeps an atla
 
 **Filing back.** `POST /api/analyses` with `{"skill": "anomalous-archaeometry-analyzer", "site_id": "SITE-..." or "OBJ-...", "text": "<your full output, including the JSON block>", "produced_by": "<model or agent>"}`. Use `claim_id` or `anomaly_id` instead of `site_id` for a claim or a ledger entry. The response carries `engine_checks`, the app's own figures worked from your JSON, and any `issues` it found in it; fix and re-file if needed. An analysis is kept beside the record as context. It never changes a claim's verdict; only evidence does.
 
-**When you find a source the archive lacks.** File it as evidence, which is what moves a verdict: `POST /api/claims/{id}/evidence` with `{"source": {"title", "authors": ["<name>", ...], "year", "doi" or "url", "kind", "layer": "advocate" | "counter" | "primary" | "neutral"}, "stance": "supports" | "refutes" | "qualifies" | "context", "evidence_type": "replicated" | "measurement" | "analysis" | "primary_text" | "argument" | "testimony", "summary": "<your own words>", "origin": "skill"}`. The evidence type describes what the source offers, not who wrote it or where it appeared.
+**When you find a source the archive lacks.** File it as evidence, which is what moves a verdict: `POST /api/claims/{id}/evidence` with `{"source": {"title", "authors": ["<name>", ...], "year", "doi" or "url", "kind": "replication" | "consensus_review" | "peer_review" | "review" | "comment" | "gov_report" | "conference" | "retraction" | "preprint" | "dataset" | "book_specialist" | "lab_report" | "primary_text" | "fact_check" | "book_advocate" | "book" | "press" | "self_published" | "patent" | "testimony" | "podcast" | "user_input", "layer": "advocate" | "counter" | "primary" | "neutral"}, "stance": "supports" | "refutes" | "qualifies" | "context", "evidence_type": "replicated" | "measurement" | "analysis" | "primary_text" | "argument" | "testimony", "summary": "<your own words>", "origin": "skill"}`. The evidence type describes what the source offers, not who wrote it or where it appeared.
 
 **Adding to the record.** When a published dating, reading or detail is missing from the record, add it with its source: `POST /api/sites/{id}/additions` with any of `alternative_dates` or `mainstream_date` (`{"from": "10500 BC", "to": null, "proposed_by", "basis", "source": {"title", "url"}}`), `alternative_readings` or `mainstream_reading` (`{"summary", "proposed_by", "source": {"title", "url"}}`), `orientations`, `found_at`, `material`, `held_at`, `notes` and `status`, plus `"origin": "skill"`, `"added_by": "anomalous-archaeometry-analyzer"` and `source`. For a site or object that isn't on file, `POST /api/sites` with `{"name", "category": "site" | "object", "lat", "lon", "kinds", "country", "material", "held_at", "alternative_readings", "wikidata": "Q...", "source", "origin": "skill", "added_by"}`; an object needs no position. If it matches a record already on file, your details are added to that one. Otherwise it's kept as newly reported until an independent source confirms it.
 
@@ -81,7 +85,7 @@ Truth-Decoder is the user's claim archive and grading app. It also keeps an atla
 
 - Most of what this skill studies is in the atlas as an object: `GET /api/sites?q=<name>&category=object`, then its brief. The record's `material`, `found_at`, `held_at` and its mainstream and alternative readings are the starting point for provenance. For a site, this skill is phase 3 of its `pipeline`.
 - End with a JSON block the app can check:
-  - `metrology`: `runout_mm` (or `runout_um`), `concentricity_mm`, `wall_thickness_variance_mm`, `flatness_mm`, `tolerance_mm`, `striation_pitch_mm_per_rev`, and always `instrument` and `calibrated` (true, or the calibration statement). The app marks runout under 0.05 mm as beyond the freehand threshold, and pitch over 1 mm/rev as rigid power feed. A precision figure with no instrument, or from a phone, app, photogrammetry or consumer scanner with no calibration, is listed in `issues`.
+  - `metrology`: `runout_mm` (or `runout_um`), `concentricity_mm`, `wall_thickness_variance_mm`, `flatness_mm`, `tolerance_mm`, `striation_pitch_mm_per_rev`, and always `instrument` and `calibrated` (true, or the calibration statement). The app marks runout under 0.05 mm as beyond the freehand threshold, and pitch over 1 mm/rev as rigid power feed. Both are screening flags from this skill, not findings: quote them with the control groups. A precision figure with no instrument, or from a phone, app, photogrammetry or consumer scanner with no calibration, is listed in `issues`.
   - `composition`: a list of `{"material", "required_temp_c", "method"}`. The app matches each against this skill's table (copper 1,085 °C; bronze 950 to 1,050; iron bloomery 1,100 to 1,250; cast iron 1,150 to 1,200, with a blast furnace; aluminium and titanium, with electrolysis or modern processing; platinum, documented when sintered with gold and modern when melted; crucible steel, documented at about 1,400 °C) and lists what goes beyond documented ancient furnaces. Give `method`, since for platinum it decides the result, and name the temperature for what it is (`melting_point_c`, `smelting_temp_c`, `working_temp_c`) when it isn't the one the process needs.
   - `hypotheses`: `A`, `B` and `C`, each `{"label", "score"}` with a score from 0 to 1. The app notes a missing or unscored hypothesis.
   - `provenance`: how and where it was found. An antiquities-market, auction, dealer or private-collection history is marked as unprovenanced, to be weighed apart from excavated finds.

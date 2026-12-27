@@ -90,8 +90,8 @@ async function viewLibraryList(tab) {
     <ul class="${{ works: "lib-works", claims: "lib-claims", people: "site-list lib-people" }[tab]}" id="lib-list"></ul>
     <div class="decoder-actions"><button class="btn ghost" id="lib-more" hidden>Show more</button></div></div>`);
   const ids = ["q", "person", "side", "kind"].filter((k) => $(`lib-${k}`));
-  const read = () => { ids.forEach((k) => { fl[k] = $(`lib-${k}`).value.trim(); }); loadLibrary(tab); };
   let t = 0;
+  const read = () => { clearTimeout(t); ids.forEach((k) => { fl[k] = $(`lib-${k}`).value.trim(); }); loadLibrary(tab); };  // a filter picked right after typing covers both
   $("lib-q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { if ($("lib-q")) read(); }, 300); });
   ids.slice(1).forEach((k) => $(`lib-${k}`).addEventListener("change", read));
   $("lib-more").addEventListener("click", () => loadLibrary(tab, true));

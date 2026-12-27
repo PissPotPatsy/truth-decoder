@@ -1,6 +1,6 @@
 {
  "version": 1,
- "notes": "Hand-graded seed corpus. Summaries are paraphrases, not quotes. Entries with needs_verification=true have a detail (DOI, title, locator, or secondhand quote) to confirm against the original before relying on it. JRE episode numbers haven't been checked against the episodes yet. Source checks run in October 2026 against OpenAlex and Crossref confirmed or corrected DOIs; the Biondi and Malanga 2022 DOI in the first version was wrong, and the paper turned out to be retracted. On 8 October 2026 evidence was re-ranked by type (replicated data, measurement, analysis, primary text, argument, testimony) instead of by venue, and the gold verdicts were re-graded under that rule. Anomalies record observations that challenge a standard account, with every explanation on offer and a status that can change, including 'overturned consensus' when the anomaly won. In December 2026 a second source check corrected citations and summaries and added missing evidence on both sides; no grade or confidence was changed, so claims with new evidence are waiting to be re-graded.",
+ "notes": "Hand-graded seed corpus. Summaries are paraphrases, not quotes. Entries with needs_verification=true have a detail (DOI, title, locator, or secondhand quote) to confirm against the original before relying on it. JRE episode numbers haven't been checked against the episodes yet. Source checks run in October 2026 against OpenAlex and Crossref confirmed or corrected DOIs; the Biondi and Malanga 2022 DOI in the first version was wrong, and the paper turned out to be retracted. On 8 October 2026 evidence was re-ranked by type (replicated data, measurement, analysis, primary text, argument, testimony) instead of by venue, and the gold verdicts were re-graded under that rule. Anomalies record observations that challenge a standard account, with every explanation on offer and a status that can change, including 'overturned consensus' when the anomaly won. In December 2026 a second source check corrected citations and summaries and added missing evidence on both sides; on 26 December 2026 the claims with new evidence were re-graded by hand, and each changed grade keeps its date and reason.",
  "sources": [
   {
    "source_id": "S-schoch-1991",
@@ -2060,6 +2060,861 @@
    ],
    "year": 2020,
    "doi": "10.1073/pnas.2007869117"
+  },
+  {
+   "source_id": "S-walleczek-2025",
+   "kind": "replication",
+   "layer": "neutral",
+   "title": "Metascientific replication project with the advanced meta-experimental protocol of the transparent psi project procedures for testing the precognitive effect claimed by Bem (PLOS ONE 20(11):e0335330)",
+   "authors": [
+    "Jan Walleczek",
+    "Nikolaus von Stillfried",
+    "Stefan Schmidt",
+    "et al."
+   ],
+   "year": 2025,
+   "doi": "10.1371/journal.pone.0335330"
+  },
+  {
+   "source_id": "S-schlitz-2021",
+   "kind": "replication",
+   "layer": "advocate",
+   "title": "Two Replication Studies of a Time-Reversed (Psi) Priming Task and the Role of Expectancy in Reaction Times (Journal of Scientific Exploration 35(1):65-90)",
+   "authors": [
+    "Marilyn Schlitz",
+    "Daryl Bem",
+    "David Marcusson-Clavertz",
+    "et al."
+   ],
+   "year": 2021,
+   "doi": "10.31275/20211903"
+  },
+  {
+   "source_id": "S-wiseman-watt-2026",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Study preregistration: an early example and analysis (PeerJ 14:e21360)",
+   "authors": [
+    "Richard Wiseman",
+    "Caroline Watt"
+   ],
+   "year": 2026,
+   "doi": "10.7717/peerj.21360"
+  },
+  {
+   "source_id": "S-sheldrake-smart-2008",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Investigating Scopesthesia: Attentional Transitions, Controls and Error Rates in Repeated Tests (Journal of Scientific Exploration 22(4):517-527)",
+   "authors": [
+    "Rupert Sheldrake",
+    "Pamela Smart"
+   ],
+   "year": 2008,
+   "url": "https://journalofscientificexploration.org/index.php/jse/article/view/119"
+  },
+  {
+   "source_id": "S-palner-2026",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "N,N-dimethyltryptamine (DMT) is neither formed nor retained in serotonin terminals in the rat brain (Neuropharmacology 289:110874)",
+   "authors": [
+    "Mikael Palner",
+    "Elisabeth Kolesnik",
+    "Christina Baun",
+    "Sandra N. Poetzsch",
+    "Paul Cumming"
+   ],
+   "year": 2026,
+   "doi": "10.1016/j.neuropharm.2026.110874",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-glynos-2023",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Indolethylamine N-methyltransferase (INMT) is not essential for endogenous tryptamine-dependent methylation activity in rats (Scientific Reports 13:280)",
+   "authors": [
+    "Nicolas G. Glynos",
+    "Lily Carter",
+    "Jimo Borjigin",
+    "et al."
+   ],
+   "year": 2023,
+   "doi": "10.1038/s41598-023-27538-y"
+  },
+  {
+   "source_id": "S-talley-1991",
+   "kind": "gov_report",
+   "layer": "neutral",
+   "title": "Twenty First Century Propulsion Concept (PL-TR-91-3009, Phillips Laboratory, US Air Force)",
+   "authors": [
+    "Robert L. Talley"
+   ],
+   "year": 1991,
+   "url": "https://scispace.com/pdf/twenty-first-century-propulsion-concept-3q5s2fk02z.pdf"
+  },
+  {
+   "source_id": "S-may-1996",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "The American Institutes for Research Review of the Department of Defense's STAR GATE Program: A Commentary (Journal of Parapsychology 60:3-23)",
+   "authors": [
+    "Edwin C. May"
+   ],
+   "year": 1996,
+   "url": "https://www.ics.uci.edu/~jutts/may.pdf"
+  },
+  {
+   "source_id": "S-clinton-2025",
+   "kind": "press",
+   "layer": "counter",
+   "title": "Comments on Eleusis and drug use (quoted in Reason, February 2025)",
+   "authors": [
+    "Kevin Clinton (quoted)"
+   ],
+   "year": 2025,
+   "url": "https://reason.com/2025/02/09/the-strange-case-of-the-immortality-key/",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-duggan-tressoldi-2018",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Predictive physiological anticipatory activity preceding seemingly unpredictable stimuli: An update of Mossbridge et al's meta-analysis (F1000Research 7:407, version 2)",
+   "authors": [
+    "Michael Duggan",
+    "Patrizio Tressoldi"
+   ],
+   "year": 2018,
+   "doi": "10.12688/f1000research.14330.2"
+  },
+  {
+   "source_id": "S-schwarzkopf-2014",
+   "kind": "comment",
+   "layer": "counter",
+   "title": "We should have seen this coming (Frontiers in Human Neuroscience 8:332)",
+   "authors": [
+    "D. Samuel Schwarzkopf"
+   ],
+   "year": 2014,
+   "doi": "10.3389/fnhum.2014.00332"
+  },
+  {
+   "source_id": "S-mossbridge-2015",
+   "kind": "preprint",
+   "layer": "advocate",
+   "title": "We Did See This Coming: Response to, We Should Have Seen This Coming, by D. Sam Schwarzkopf (arXiv:1501.03179)",
+   "authors": [
+    "Julia Mossbridge",
+    "Patrizio Tressoldi",
+    "Jessica Utts",
+    "et al."
+   ],
+   "year": 2015,
+   "url": "https://arxiv.org/abs/1501.03179v2"
+  },
+  {
+   "source_id": "S-siller-2015",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Investigating expectation effects using multiple physiological measures (Frontiers in Psychology 6:1553)",
+   "authors": [
+    "Alexander Siller",
+    "Wolfgang Ambach",
+    "Dieter Vaitl"
+   ],
+   "year": 2015,
+   "doi": "10.3389/fpsyg.2015.01553"
+  },
+  {
+   "source_id": "S-exodus-2026",
+   "kind": "podcast",
+   "layer": "advocate",
+   "title": "Interview on American Alchemy about Exodus Propulsion Technologies (March 2026)",
+   "authors": [
+    "Charles Buhler",
+    "Jesse Michels"
+   ],
+   "year": 2026,
+   "url": "https://pocketcasts.com/podcast/american-alchemy-with-jesse-michels/7f237770-6369-013d-199f-0acc26574db2/nasa-chief-we-just-built-antigravity-propulsion/7123a968-4ccf-4dd6-99c8-695371e92f09",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-moore-halls-cave-2026",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Impact-Related Proxies, Environmental Change, and Faunal Extinctions across the Younger Dryas Boundary in Hall’s Cave, Texas (Airbursts and Cratering Impacts 4(1))",
+   "authors": [
+    "Christopher R. Moore",
+    "Allen West",
+    "James P. Kennett",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.14293/aci.2026.0006"
+  },
+  {
+   "source_id": "S-kennett-greenland-2026",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "Platinum-group elements, shocked quartz, and nanodiamonds in a Greenland ice-margin sequence at the Younger Dryas onset (Airbursts and Cratering Impacts 4(1))",
+   "authors": [
+    "James P. Kennett",
+    "Paul A. Mayewski",
+    "Andrei V. Kurbatov",
+    "et al."
+   ],
+   "year": 2026,
+   "doi": "10.14293/aci.2026.0007"
+  },
+  {
+   "source_id": "S-shelekhova-2026",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Preliminary evidence for possible extraterrestrial material in bottom sediments from periglacial Lake Onega (Karelia, Russia) (Quaternary Science Reviews 389:110101)",
+   "authors": [
+    "Tatyana Shelekhova",
+    "Oleg Lavrov",
+    "Grigorii Rodionov"
+   ],
+   "year": 2026,
+   "doi": "10.1016/j.quascirev.2026.110101",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-wu-2025",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Quantitative Estimates of Younger Dryas Freshening From Lipid δ2H Analysis in the Beaufort Sea (Geophysical Research Letters 52(4))",
+   "authors": [
+    "Junjie Wu",
+    "Ruediger Stein",
+    "Julian P. Sachs",
+    "et al."
+   ],
+   "year": 2025,
+   "doi": "10.1029/2024gl112485"
+  },
+  {
+   "source_id": "S-plos-baffin-retraction",
+   "kind": "retraction",
+   "layer": "counter",
+   "title": "Retraction: A 12,800-year-old layer with cometary dust, microspherules, and platinum anomaly recorded in multiple cores from Baffin Bay (PLOS One 21(2):e0342613)",
+   "authors": [
+    "The PLOS One Editors"
+   ],
+   "year": 2026,
+   "doi": "10.1371/journal.pone.0342613"
+  },
+  {
+   "source_id": "S-plos-quartz-retraction",
+   "kind": "retraction",
+   "layer": "counter",
+   "title": "Retraction: Shocked quartz at the Younger Dryas onset (12.8 ka) supports cosmic airbursts/impacts contributing to North American megafaunal extinctions and collapse of the Clovis technocomplex (PLOS One 21(2):e0342620)",
+   "authors": [
+    "The PLOS One Editors"
+   ],
+   "year": 2026,
+   "doi": "10.1371/journal.pone.0342620"
+  },
+  {
+   "source_id": "S-howard-2026",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Retraction Over Nuisance Disputes (The Cosmic Tusk)",
+   "authors": [
+    "George Howard"
+   ],
+   "year": 2026,
+   "url": "https://cosmictusk.com/retraction-over-nuisance-disputes"
+  },
+  {
+   "source_id": "S-giresse-2012",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Étude paléoenvironnementale des sédiments quaternaires du Guelb er Richât (Adrar de Mauritanie) en regard des sites voisins ou associés du Paléolithique inférieur (L'Anthropologie 116(1):12-38)",
+   "authors": [
+    "Pierre Giresse",
+    "Ousmane Sao",
+    "Henry de Lumley"
+   ],
+   "year": 2012,
+   "doi": "10.1016/j.anthro.2011.12.001",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-kelley-2026",
+   "kind": "peer_review",
+   "layer": "advocate",
+   "title": "How Plato's Atlantis and the Green Sahara explain Each Other (Science of Climate Change 6.3)",
+   "authors": [
+    "Jack Kelley"
+   ],
+   "year": 2026,
+   "doi": "10.53234/scc202608/05"
+  },
+  {
+   "source_id": "S-richter-2005",
+   "kind": "conference",
+   "layer": "advocate",
+   "title": "Paper on salt domes and Plato's ringed city (Atlantis Conference, Milos, 2005; as reported on Atlantipedia)",
+   "authors": [
+    "Ulf Richter"
+   ],
+   "year": 2005,
+   "url": "https://atlantipedia.ie/samples/tag/ulf-richter",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-sedigh-2026",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Early Cretaceous carbonatite magmatism at the Richat Structure, Mauritania: geochronological and isotopic constraints (Lithos 550-551:108852)",
+   "authors": [
+    "Maham Eboubekrine Sedigh",
+    "Lucas J. Tatnell"
+   ],
+   "year": 2026,
+   "doi": "10.1016/j.lithos.2026.108852",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-bull-2018",
+   "kind": "book_specialist",
+   "layer": "neutral",
+   "title": "The Tradition of Hermes Trismegistus: The Egyptian Priestly Figure as a Teacher of Hellenized Wisdom (Brill)",
+   "authors": [
+    "Christian H. Bull"
+   ],
+   "year": 2018,
+   "doi": "10.1163/9789004370845"
+  },
+  {
+   "source_id": "S-jasnow-2016",
+   "kind": "book_specialist",
+   "layer": "neutral",
+   "title": "Between Two Waters: The Book of Thoth and the Problem of Greco-Egyptian Interaction (in Greco-Egyptian Interactions, Oxford University Press, 317-356)",
+   "authors": [
+    "Richard Jasnow"
+   ],
+   "year": 2016,
+   "doi": "10.1093/acprof:oso/9780199656127.003.0013"
+  },
+  {
+   "source_id": "S-gerdes-data-2025",
+   "kind": "dataset",
+   "layer": "neutral",
+   "title": "ArcSci precision metrics dataset (precision_metrics_data.csv) and scan catalogue",
+   "authors": [
+    "Stine Gerdes"
+   ],
+   "year": 2025,
+   "url": "https://arcsci.org/data_assets/precision_metrics_data.csv"
+  },
+  {
+   "source_id": "S-fomitchev-replicas-2026",
+   "kind": "self_published",
+   "layer": "counter",
+   "title": "The 'Impossible' Granite Vase Replicas Revealed",
+   "authors": [
+    "Max Fomitchev-Zamilov"
+   ],
+   "year": 2026,
+   "url": "https://maximus.energy/index.php/2026/04/22/the-impossible-granite-vase-replicas-revealed/"
+  },
+  {
+   "source_id": "S-reader-2026",
+   "kind": "book_specialist",
+   "layer": "neutral",
+   "title": "Rewriting the History of the Great Sphinx (Archaeopress)",
+   "authors": [
+    "Colin D. Reader"
+   ],
+   "year": 2026,
+   "doi": "10.32028/9781805832096"
+  },
+  {
+   "source_id": "S-lacovara-2027",
+   "kind": "review",
+   "layer": "counter",
+   "title": "Review of Rewriting the History of the Great Sphinx (American Journal of Archaeology 131(1), published online in 2026)",
+   "authors": [
+    "Peter Lacovara"
+   ],
+   "year": 2027,
+   "doi": "10.1086/744239"
+  },
+  {
+   "source_id": "S-zavalii-2025",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Cosmological Aspects of the Stelae of Göbekli Tepe and Their Parallels with the Religious Symbolism of the Trypillia Culture (International Journal of Culture and History 12(1):1-55)",
+   "authors": [
+    "Oleksandr Zavalii"
+   ],
+   "year": 2025,
+   "doi": "10.5296/ijch.v12i1.22688"
+  },
+  {
+   "source_id": "S-si-dong-1997",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Dong v. Smithsonian Institution, 125 F.3d 877 (D.C. Cir.)",
+   "authors": [
+    "U.S. Court of Appeals, District of Columbia Circuit"
+   ],
+   "year": 1997,
+   "url": "https://media.cadc.uscourts.gov/opinions/docs/1997/10/96-5303a.txt"
+  },
+  {
+   "source_id": "S-si-sd807",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Smithsonian Directive 807: Requests for Smithsonian Institution Information",
+   "authors": [
+    "Smithsonian Institution"
+   ],
+   "year": 2009,
+   "url": "https://www.si.edu/sites/default/files/unit/OGC/sd_807_w_attachsmithsonian_directive_807_-_requests_for_smithsonian_institution_information_disclosure_policy.pdf"
+  },
+  {
+   "source_id": "S-si-sd600",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Smithsonian Directive 600: Collections Management",
+   "authors": [
+    "Smithsonian Institution"
+   ],
+   "year": 2024,
+   "url": "https://www.si.edu/sites/default/files/about/SD600.pdf"
+  },
+  {
+   "source_id": "S-si-nagpra-defs",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "25 U.S.C. 3001 (Native American Graves Protection and Repatriation Act, definitions)",
+   "authors": [
+    "U.S. Congress"
+   ],
+   "year": 1990,
+   "url": "https://www.law.cornell.edu/uscode/text/25/3001"
+  },
+  {
+   "source_id": "S-si-olc-1988",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Opinion on the Smithsonian and the Federal Advisory Committee Act, 12 Op. O.L.C. 122",
+   "authors": [
+    "U.S. Department of Justice, Office of Legal Counsel"
+   ],
+   "year": 1988,
+   "url": "https://www.justice.gov/file/150986/dl"
+  },
+  {
+   "source_id": "S-si-olc-1997",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Immunity of Smithsonian Institution from State Insurance Laws, 21 Op. O.L.C. 81",
+   "authors": [
+    "U.S. Department of Justice, Office of Legal Counsel"
+   ],
+   "year": 1997,
+   "url": "https://www.justice.gov/file/146711/dl"
+  },
+  {
+   "source_id": "S-si-crs-2024",
+   "kind": "gov_report",
+   "layer": "neutral",
+   "title": "CRS In Focus IF12718 (Smithsonian Institution)",
+   "authors": [
+    "Congressional Research Service"
+   ],
+   "year": 2024,
+   "url": "https://www.everycrsreport.com/reports/IF12718.html"
+  },
+  {
+   "source_id": "S-si-oig-2006",
+   "kind": "gov_report",
+   "layer": "primary",
+   "title": "Report A-05-06: Physical Security and Inventory Control Measures, National Museum of Natural History (one-page summary)",
+   "authors": [
+    "Smithsonian Office of the Inspector General"
+   ],
+   "year": 2006,
+   "url": "https://webarchive.library.unt.edu/web/20090115173433/http:/www.si.edu/oig/AuditReports/IBA-05-06.pdf"
+  },
+  {
+   "source_id": "S-si-oig-2011",
+   "kind": "gov_report",
+   "layer": "primary",
+   "title": "Report A-10-03-1: Collections inventory controls, National Museum of American History",
+   "authors": [
+    "Smithsonian Office of the Inspector General"
+   ],
+   "year": 2011,
+   "url": "https://www.iccrom.org/sites/default/files/2011%20report%20by%20the%20Inspector%20General.pdf"
+  },
+  {
+   "source_id": "S-si-oig-2020",
+   "kind": "gov_report",
+   "layer": "primary",
+   "title": "Report OIG-A-20-05: National Museum of African American History and Culture collections",
+   "authors": [
+    "Smithsonian Office of the Inspector General"
+   ],
+   "year": 2020,
+   "url": "https://www.oversight.gov/sites/default/files/oig-reports/OIG-A-20-05_0.pdf"
+  },
+  {
+   "source_id": "S-si-oig-2022",
+   "kind": "gov_report",
+   "layer": "primary",
+   "title": "Report OIG-A-22-03: Collections inventory plans across 19 units",
+   "authors": [
+    "Smithsonian Office of the Inspector General"
+   ],
+   "year": 2022,
+   "url": "https://www.oversight.gov/sites/default/files/oig-reports/SI/OIG-22-03.pdf"
+  },
+  {
+   "source_id": "S-si-zahm-1914",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "The First Man-Carrying Aeroplane Capable of Sustained Free Flight, in the Smithsonian Annual Report for 1914",
+   "authors": [
+    "Albert F. Zahm"
+   ],
+   "year": 1915,
+   "url": "https://archive.org/download/in.gov.ignca.24447/24447_djvu.txt"
+  },
+  {
+   "source_id": "S-si-abbot-1942",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "The 1914 Tests of the Langley \"Aerodrome\", Smithsonian Miscellaneous Collections 103(8)",
+   "authors": [
+    "Charles G. Abbot"
+   ],
+   "year": 1942,
+   "url": "https://archive.org/download/smithsonianmisce1031943smit/smithsonianmisce1031943smit_djvu.txt"
+  },
+  {
+   "source_id": "S-si-wright-1948",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Agreement between the executors of Orville Wright and the United States of America, 23 November 1948 (reproduced text)",
+   "authors": [
+    "Harold S. Miller",
+    "Harold W. Steeper",
+    "Alexander Wetmore"
+   ],
+   "year": 1948,
+   "url": "https://www.wright-brothers.org/History_Wing/History_of_the_Airplane/Who_Was_First/Smithsonian_Contract/Smithsonian_Contract.htm"
+  },
+  {
+   "source_id": "S-si-crouch-2013",
+   "kind": "press",
+   "layer": "counter",
+   "title": "Statement of 15 March 2013 on the Wright contract (quoted at wright-brothers.org)",
+   "authors": [
+    "Tom Crouch"
+   ],
+   "year": 2013,
+   "url": "https://www.wright-brothers.org/History_Wing/History_of_the_Airplane/Who_Was_First/Smithsonian_Contract/Smithsonian_Contract.htm",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-holmes-1907",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Prefatory note to Skeletal Remains Suggesting or Attributed to Early Man in North America (Bureau of American Ethnology Bulletin 33)",
+   "authors": [
+    "William H. Holmes"
+   ],
+   "year": 1907,
+   "url": "https://archive.org/download/skeletalremains00hrdlrich/skeletalremains00hrdlrich_djvu.txt"
+  },
+  {
+   "source_id": "S-si-stewart-1946",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "A Reexamination of the Fossil Human Skeletal Remains from Melbourne, Florida, with Further Data on the Vero Skull, Smithsonian Miscellaneous Collections 106(10)",
+   "authors": [
+    "T. D. Stewart"
+   ],
+   "year": 1946,
+   "url": "https://archive.org/download/smithsonianmisce1061947smit/smithsonianmisce1061947smit_djvu.txt"
+  },
+  {
+   "source_id": "S-si-clewlow-1970",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Some Thoughts on the Background of Early Man, Hrdlicka, and Folsom, Kroeber Anthropological Society Papers 42",
+   "authors": [
+    "C. William Clewlow Jr."
+   ],
+   "year": 1970,
+   "url": "https://digitalassets.lib.berkeley.edu/anthpubs/ucb/text/kas042-003.pdf"
+  },
+  {
+   "source_id": "S-si-macfadden-2012",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Humans were contemporaneous with late Pleistocene mammals in Florida: evidence from rare earth elemental analyses (Journal of Vertebrate Paleontology 32(3):708-716)",
+   "authors": [
+    "Bruce J. MacFadden",
+    "Barbara A. Purdy",
+    "et al."
+   ],
+   "year": 2012,
+   "doi": "10.1080/02724634.2012.655639",
+   "url": "https://www.floridamuseum.ufl.edu/science/early-north-americans-lived-with-extinct-giant-beasts",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-taskforce-2024",
+   "kind": "gov_report",
+   "layer": "primary",
+   "title": "Human Remains Task Force Report to the Secretary",
+   "authors": [
+    "Smithsonian Human Remains Task Force"
+   ],
+   "year": 2024,
+   "url": "https://www.si.edu/sites/default/files/about/human-remains-task-force-report.pdf"
+  },
+  {
+   "source_id": "S-si-wapo-2023",
+   "kind": "press",
+   "layer": "neutral",
+   "title": "The Collection (Washington Post investigation, reprint)",
+   "authors": [
+    "The Washington Post"
+   ],
+   "year": 2023,
+   "url": "https://poynter.org/wp-content/uploads/2024/05/WashPost-The%20Collection.pdf"
+  },
+  {
+   "source_id": "S-si-wapo-staff-2023",
+   "kind": "press",
+   "layer": "neutral",
+   "title": "Former employees say Smithsonian resisted action on human remains (Washington Post, in Anchorage Daily News)",
+   "authors": [
+    "Nicole Dungca",
+    "Claire Healy"
+   ],
+   "year": 2023,
+   "url": "https://adn.com/nation-world/2023/12/18/former-employees-say-smithsonian-resisted-action-on-human-remains"
+  },
+  {
+   "source_id": "S-si-remains-page",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Human Remains (Smithsonian web page)",
+   "authors": [
+    "Smithsonian Institution"
+   ],
+   "year": 2024,
+   "url": "https://si.edu/collections/human-remains",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-childress",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "Archeological Cover Ups? (reposted copy)",
+   "authors": [
+    "David Hatcher Childress"
+   ],
+   "url": "https://mysticalinfantasyworldd.blogspot.com/2009/12/archeological-cover-ups.html",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-crump-1892",
+   "kind": "gov_report",
+   "layer": "primary",
+   "title": "The Crump Burial Cave, Report of the U.S. National Museum for 1892, pp. 451-454",
+   "authors": [
+    "Frank Burns"
+   ],
+   "year": 1892,
+   "url": "https://repository.si.edu/server/api/core/bitstreams/30cde332-fc53-4851-8a26-e29e93d5d7b5/content",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-gazette-1909",
+   "kind": "press",
+   "layer": "advocate",
+   "title": "Explorations in Grand Canyon, Arizona Gazette, 5 April 1909 (transcript)",
+   "authors": [
+    "Arizona Gazette"
+   ],
+   "year": 1909,
+   "url": "https://www.jasoncolavito.com/the-1909-grand-canyon-hoax.html",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-cocosun-1909",
+   "kind": "press",
+   "layer": "counter",
+   "title": "Looks Like a Mulhatton Story, Coconino Sun, 16 April 1909 (transcript)",
+   "authors": [
+    "Coconino Sun"
+   ],
+   "year": 1909,
+   "url": "https://www.jasoncolavito.com/the-1909-grand-canyon-hoax.html",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-thomas-1894",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Report on the Mound Explorations of the Bureau of Ethnology (12th Annual Report)",
+   "authors": [
+    "Cyrus Thomas"
+   ],
+   "year": 1894,
+   "url": "https://archive.org/download/bureauofethnology00thomrich/bureauofethnology00thomrich_djvu.txt"
+  },
+  {
+   "source_id": "S-si-adena-tall",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "The Adena Giant Revealed: Profile of Prehistoric Mound Builders (citing Webb and Snow 1959, and Dragoo 1963)",
+   "authors": [
+    "Jason Jarrell",
+    "Sarah Farmer"
+   ],
+   "year": 2015,
+   "url": "https://www.ancient-origins.net/node/4876",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-mainfort-2004",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "The Bat Creek Stone Revisited: A Fraud Exposed, American Antiquity",
+   "authors": [
+    "Robert C. Mainfort Jr.",
+    "Mary L. Kwas"
+   ],
+   "year": 2004,
+   "url": "https://tn.gov/content/dam/tn/environment/archaeology/documents/staffpubs/arch_Mainfort%20and%20Kwas%202004.pdf",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-mcculloch-batcrk",
+   "kind": "self_published",
+   "layer": "advocate",
+   "title": "The Bat Creek Stone",
+   "authors": [
+    "J. Huston McCulloch"
+   ],
+   "year": 2010,
+   "url": "https://www.asc.ohio-state.edu/mcculloch.2/arch/batcrk.html"
+  },
+  {
+   "source_id": "S-si-jelderks-2002",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Bonnichsen v. United States, Opinion and Order (D. Or., 30 August 2002)",
+   "authors": [
+    "John Jelderks"
+   ],
+   "year": 2002,
+   "url": "https://rla.unc.edu/saa/repat/Judicial/Jelderks.2002-08-30.pdf"
+  },
+  {
+   "source_id": "S-si-politifact-2022",
+   "kind": "fact_check",
+   "layer": "counter",
+   "title": "Smithsonian didn't admit to destroying giant human skeletons",
+   "authors": [
+    "PolitiFact"
+   ],
+   "year": 2022,
+   "url": "https://www.politifact.com/factchecks/2022/nov/03/viral-image/smithsonian-didnt-admit-to-destroying-giant-human/",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-hrdlicka-1934",
+   "kind": "press",
+   "layer": "counter",
+   "title": "Measure Your Giant Carefully and His Size Will Shrink, Science News Letter 25(672)",
+   "authors": [
+    "Science News Letter",
+    "Aleš Hrdlička (quoted)"
+   ],
+   "year": 1934,
+   "url": "https://www.sciencenews.org/article/measure-your-giant-carefully-and-his-size-will-shrink",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-brooks-1984",
+   "kind": "peer_review",
+   "layer": "counter",
+   "title": "Re-examination of the Reid collection skeletons, Nevada Historical Society Quarterly 27 (as summarised on Wikipedia)",
+   "authors": [
+    "Sheilagh Brooks"
+   ],
+   "year": 1984,
+   "url": "https://en.wikipedia.org/wiki/Giant_human_skeletons",
+   "needs_verification": true
+  },
+  {
+   "source_id": "S-si-meggers-obit",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Betty Jane Meggers (obituary and bibliography), Andean Past 11",
+   "authors": [
+    "Monica Barnes"
+   ],
+   "year": 2013,
+   "url": "https://journals.maine.edu/andean_past/article/download/2844/2837/2839"
+  },
+  {
+   "source_id": "S-si-a90748",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Catalogue record A90748, accession 014255 (1884), Smith Mound, Kanawha County, West Virginia (last changed 9 November 2026)",
+   "authors": [
+    "National Museum of Natural History, Department of Anthropology"
+   ],
+   "year": 2026,
+   "url": "http://n2t.net/ark:/65665/35d9e0a7a-246f-4211-9a9f-9b6f3f241b32"
+  },
+  {
+   "source_id": "S-si-naa-army",
+   "kind": "primary_text",
+   "layer": "primary",
+   "title": "Guide to the United States Army Medical Museum records concerning skeletal material transferred to the Smithsonian Institution, 1868-1897 (NAA.XXXX.0330)",
+   "authors": [
+    "National Anthropological Archives"
+   ],
+   "url": "https://sirismm.si.edu/EADpdfs/NAA.XXXX.0330.pdf"
+  },
+  {
+   "source_id": "S-si-petersen-2011",
+   "kind": "peer_review",
+   "layer": "neutral",
+   "title": "Technical note: a re-evaluation of stature estimation from skeletal length in the grave (American Journal of Physical Anthropology 144(2):327-330)",
+   "authors": [
+    "Hans Chr. Petersen"
+   ],
+   "year": 2011,
+   "doi": "10.1002/ajpa.21427"
+  },
+  {
+   "source_id": "S-si-norton-2024",
+   "kind": "press",
+   "layer": "counter",
+   "title": "Archaeologists debunk myth of prehistoric giants in West Virginia (West Virginia Explorer)",
+   "authors": [
+    "Charity Moore Norton",
+    "Olivia Jones (quoted)"
+   ],
+   "year": 2024,
+   "url": "https://wvexplorer.com/scholars-debunk-myth-of-prehistoric-giants-in-west-virginia/"
   }
  ],
  "claims": [
@@ -2073,7 +2928,7 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.5,
-    "rationale": "The redating rests on field measurements of weathering on the enclosure walls [EV-sphinx-schoch] and seismic profiles of its floor [EV-sphinx-dobecki]. Fieldwork mapping the quarry ties the enclosure to the Khafre-era building programme [EV-sphinx-quarry], and other weathering processes could produce similar profiles [EV-sphinx-matthusen] [EV-sphinx-gauri]. Both sides rest on measured data, so the question is open.",
+    "rationale": "Schoch reads the deep weathering of the enclosure walls as the work of long rainfall [EV-sphinx-schoch], and seismic surveys found uneven weathering under its floor [EV-sphinx-dobecki]. Later papers argue for an older lion monument from early hieroglyphs [EV-sphinx-lion] and a court title [EV-sphinx-mehit]. Against a date before 5000 BC, the quarry work ties the enclosure to Khafre's buildings [EV-sphinx-quarry], and dry-climate weathering [EV-sphinx-gauri] or rising groundwater [EV-sphinx-schneiker] could produce the same profile. A review of Reader's book adds that nothing older than the Fourth Dynasty has been found close by [EV-sphinx-lacovara]. The geologist Colin Reader stands between the two: his 2026 book puts the Sphinx before the first pyramids, but not before 5000 BC [EV-sphinx-reader2026]. No dating of the enclosure walls was found, so the question is open.",
     "would_change_if": "Direct dating of the enclosure surfaces; material from a pre-4th-Dynasty builder; or a weathering model that fits the measured depths and rates for one age and not the other.",
     "open_questions": [
      "How much weathering can salt crystallisation alone produce on this limestone in 4,500 years?"
@@ -2091,10 +2946,26 @@
    "cluster": "Cataclysm & geomythology",
    "gold": {
     "grade": "contradicted",
-    "confidence": 0.9,
-    "rationale": "Plato's ringed city is the only ancient source [EV-richat-plato]. Corsetti points to the matching rings, a similar width and mountains to the north [EV-richat-corsetti]. But the Richat rings are eroded, outward-dipping strata over a Cretaceous intrusion [EV-richat-matton2005], and NASA describes the feature as an eroded geologic dome [EV-richat-nasa].",
+    "confidence": 0.8,
+    "rationale": "Corsetti points to the rings, a width near Plato's 127 stadia, mountains to the north and a matching date [EV-richat-corsetti]. Lake sediments show that the Richat's basins held fresh water in a period that covers that date [EV-richat-lakes], and a 2026 paper argues that Plato's word for the sea can mean a partly enclosed one, which would suit a green Sahara [EV-richat-kelley]. The strongest case against comes from Plato himself: his island lies in front of the Pillars of Heracles, is larger than Libya and Asia together, and sinks, leaving a shoal of mud [EV-richat-platotext]. The Richat is a standing dome of rock [EV-richat-matton2005], 40 km or more across, with tools, rock art and burial mounds but no city on record [EV-richat-feagans]. An Atlantis researcher also rejects it as too wide, too high and too far from the sea [EV-richat-richter]. That the rings are natural doesn't count against the claim by itself, since a city could stand on a natural dome. No modern excavation was found, so the ground itself hasn't been tested.",
     "would_change_if": "Documented Holocene urban remains at the site.",
-    "open_questions": []
+    "open_questions": [
+     "Has any modern excavation looked for a settlement at the Richat?"
+    ],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "contradicted",
+       "confidence": 0.9
+      },
+      "to": {
+       "grade": "contradicted",
+       "confidence": 0.8
+      },
+      "why": "Evidence in its favour has been added: the rings held fresh water around Plato's date. The reasons now rest on Plato's own description, since a city could stand on a natural dome."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": "The Richat Structure"
@@ -2109,10 +2980,11 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Impact-type markers were measured at a proposed boundary layer [EV-ydih-firestone], and platinum was found in Greenland ice [EV-ydih-petaev] and across North America [EV-ydih-moore2017], though a volcano may be its source [EV-ydih-green]. A specialist review concludes the hypothesis is untenable and that boundary ages scatter [EV-ydih-holliday], while proponents dispute how that review represents their data [EV-ydih-moore], and a related airburst paper was retracted [EV-ydih-retraction]. With measured data and analyses on both sides, it is contested. An independent team couldn't reproduce the markers [EV-ydih-surovell], while another reports confirming them [EV-ydih-lecompte].",
+    "rationale": "Impact-type markers were first reported at the boundary layer in 2007 [EV-ydih-firestone], and a separate team found a platinum spike in Greenland ice [EV-ydih-petaev]. New sites have been added in 2026, among them a Swedish bog [EV-ydih-sweden], old ice at the edge of Greenland [EV-ydih-icemargin] and a Texas cave with no mercury peak from volcanoes [EV-ydih-hallscave]. Most of them come from one overlapping team. Against that, one team found no peaks at seven sites [EV-ydih-surovell], though a later team did and blamed the sampling [EV-ydih-lecompte]. A test in two labs of samples from Lubbock Lake went against the markers [EV-ydih-blind], and a specialist review finds that the boundary dates scatter [EV-ydih-holliday]. Two of the impact team's papers were retracted in February 2026 over dating, sampling and references [EV-ydih-retr-baffin] [EV-ydih-retr-quartz], and the team disputes that [EV-ydih-howard]. Two other 2026 studies point to volcanoes [EV-ydih-ro] [EV-ydih-nanayobo]. Measurements still stand on both sides, so it is contested.",
     "would_change_if": "Consistent, independently dated impact markers at a single synchronous horizon across many sites.",
     "open_questions": [
-     "Does the 2026 proponent response identify errors that change the review's conclusions, or only its framing?"
+     "Does the 2026 proponent response identify errors that change the review's conclusions, or only its framing?",
+     "Is the possible space material in Lake Onega the same age, and does it confirm the markers from outside the impact team?"
     ]
    },
    "stance": "alternative",
@@ -2127,10 +2999,24 @@
    "cluster": "Cataclysm & geomythology",
    "gold": {
     "grade": "speculative",
-    "confidence": 0.55,
-    "rationale": "The date-stamp reading is a statistical match of carved animals to star patterns [EV-gt43-sweatman]. The excavators' rejection is an interpretation of the same carvings [EV-gt43-notroff]. A test planned in advance found the layout matches the proposed constellations no better than chance [EV-gt43-vaatainen], though it didn't test which animals stand for which stars. With that, and the impact hypothesis it depends on still contested, it is a coherent hypothesis without confirming data.",
+    "confidence": 0.6,
+    "rationale": "Sweatman and Tsikritsis match the animals on the pillar to constellations and read a date of about 10,950 BC [EV-gt43-sweatman]. Later work adds matches in European cave art [EV-gt43-coombs] and a calendar reading [EV-gt43-sweatman2024]. On the authors' own scores the match is unusual, about 1 in 391,000, but nobody has repeated the scoring blind [EV-gt43-pomposi]. Two tests planned in advance went against it: the layout fits the constellations no better than chance [EV-gt43-vaatainen], and a fresh calculation of the sky gives 11,256 BC, outside the published margin [EV-gt43-zhang]. The excavators read the carvings as symbols of the region [EV-gt43-notroff]. The impact that it is said to record is itself contested. It is a coherent idea without confirming data.",
     "would_change_if": "A pre-specified archaeoastronomical test that beats chance matching; revival of the impact hypothesis.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "speculative",
+       "confidence": 0.55
+      },
+      "to": {
+       "grade": "speculative",
+       "confidence": 0.6
+      },
+      "why": "Two tests planned in advance went against the star map, and nothing confirms it, so we are a little surer that it is still only an idea."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": "Göbekli Tepe Pillar 43"
@@ -2212,10 +3098,24 @@
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "contradicted",
-    "confidence": 0.85,
-    "rationale": "The book first appeared in Chicago in 1908 under a pen name [EV-kyb-1908]. Its likely author, the New Thought writer William Walker Atkinson, listed himself as sole author [EV-kyb-atkinson], and a critical edition places its ideas in New Thought rather than the Corpus Hermeticum [EV-kyb-deslippe]. Mitch Horowitz answers that it still keeps some real Hermetic themes, probably drawn from Mead's 1906 translation [EV-kyb-horowitz].",
+    "confidence": 0.75,
+    "rationale": "The Kybalion first appeared in Chicago in 1908 under a pen name [EV-kyb-1908], and the New Thought writer William Walker Atkinson is reported to have named himself as its sole author in 1912 [EV-kyb-atkinson]. Two studies that set its ideas beside the ancient Hermetic texts place them in the New Thought movement instead [EV-kyb-chapel] [EV-kyb-deslippe]. On the other side, Mitch Horowitz, who once dismissed the book, argues that it keeps some real Hermetic themes, such as mind as creator, probably drawn from Mead's 1906 translation [EV-kyb-horowitz]. Recent scholarship also finds real Egyptian roots in the ancient texts [EV-kyb-bull] [EV-kyb-jasnow], but that speaks for the tradition, not for this book's link to it. No source for its seven principles from before 1908 is on file.",
     "would_change_if": "Pre-1908 manuscript sources for its seven principles.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "contradicted",
+       "confidence": 0.85
+      },
+      "to": {
+       "grade": "contradicted",
+       "confidence": 0.75
+      },
+      "why": "The old figure was higher than the app's own rules allow for this evidence (0.80 at most), and Horowitz's case for some real Hermetic themes counts for something."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": null
@@ -2246,10 +3146,24 @@
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "unsupported",
-    "confidence": 0.8,
-    "rationale": "One reviewer judged laboratory psychic functioning established [EV-sg-utts], while the other accepted above-chance results but disputed a paranormal explanation [EV-sg-hyman]. Operationally, the review found the information was never used to guide intelligence operations [EV-sg-air]. People from the programme disagree: Puthoff describes a sketch of a Soviet crane made from map coordinates alone [EV-sg-puthoff], and May's volume of declassified memos reports that most agencies came back for more [EV-sg-may]. A meta-analysis of mostly laboratory studies finds a strong effect [EV-sg-tressoldi], but a re-analysis of the same studies finds strong signs of publication bias [EV-sg-bierman].",
+    "confidence": 0.65,
+    "rationale": "The 1995 review ordered by the government found that remote-viewing reports had never guided an intelligence operation [EV-sg-air]. People from the programme dispute that. Its director says that the review saw only a small, late part of the operational record [EV-sg-may-1996], reprinted memos show that 17 of the 19 agencies that asked for remote viewing came back [EV-sg-may], and its founder describes a drawing of a secret Soviet crane made from map coordinates alone [EV-sg-puthoff]. In the laboratory, a pooled study of 36 experiments finds a strong effect [EV-sg-tressoldi]. A re-analysis of the same studies finds strong signs of selective publication, and leaves open whether a small effect survives [EV-sg-bierman]. Most of the support is about whether something happened in tests, not whether it was useful to spies.",
     "would_change_if": "Preregistered operational trials with blinded targets and independent judging.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "unsupported",
+       "confidence": 0.8
+      },
+      "to": {
+       "grade": "unsupported",
+       "confidence": 0.65
+      },
+      "why": "The proponents' case is stronger now that the project director's reply to the 1995 review is on file, and the 2026 re-analysis turns out to be less one-sided than the file said."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": null
@@ -2263,11 +3177,25 @@
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "plausible_contested",
-    "confidence": 0.6,
-    "rationale": "A 2010 meta-analysis reports a small positive effect across ganzfeld studies [EV-ganz-storm], while an earlier meta-analysis found no significant effect across 30 studies [EV-ganz-milton]. A registered report on studies from 1974 to 2020 finds a small effect that passed four bias tests [EV-ganz-tressoldi], and a separate re-analysis also found no sign of publication bias in those studies [EV-ganz-bierman]. Specialists still disagree about analytic choices, and a large preregistered replication is still needed.",
+    "confidence": 0.65,
+    "rationale": "Pooled results from 29 studies give a hit rate of about 32 percent where chance gives 25 [EV-ganz-storm]. A registered review of studies from 1974 to 2020 finds a small effect that passed four checks for publication bias [EV-ganz-tressoldi], and a separate re-analysis found no sign of that bias either [EV-ganz-bierman]. On the other side, an earlier review of 30 studies found no significant effect [EV-ganz-milton], and stricter choices of studies cut the odds from billions to one to at most 330 to 1 [EV-ganz-rouder]. Psi studies registered beforehand also succeed less often than others, though that paper doesn't separate out ganzfeld [EV-ganz-wiseman-watt]. Loose research choices probably inflate the result without explaining all of it [EV-ganz-qrp]. A large repeat planned in advance is still needed.",
     "would_change_if": "A large preregistered multi-lab ganzfeld replication.",
     "open_questions": [
      "Does the small effect that passes bias tests hold in a large preregistered multi-lab study?"
+    ],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "plausible_contested",
+       "confidence": 0.6
+      },
+      "to": {
+       "grade": "plausible_contested",
+       "confidence": 0.65
+      },
+      "why": "A 2026 paper on psi studies registered beforehand has been added, and with strong analyses on both sides it is surer that the question is open."
+     }
     ]
    },
    "stance": "alternative",
@@ -2275,17 +3203,31 @@
   },
   {
    "claim_id": "CLM-PSI-PRECOG",
-   "text": "People can sense future events before they happen (precognition), as shown by Bem's experiments.",
+   "text": "Bem's experiments show that people can sense future events.",
    "claim_type": "empirical_world",
    "originator": "Dean Radin",
    "origin_ref": "JRE #2513 (episode not yet checked)",
    "cluster": "Anomalies & parapsychology",
    "gold": {
-    "grade": "unsupported",
-    "confidence": 0.85,
-    "rationale": "Bem reported significant effects in eight of nine experiments [EV-precog-bem], and a later meta-analysis of 90 experiments finds a small effect [EV-precog-bem2015]. But preregistered close replications failed [EV-precog-ritchie], and a 10-lab protocol agreed by proponents and skeptics found chance-level performance [EV-precog-kekecs].",
-    "would_change_if": "A successful preregistered multi-lab replication.",
-    "open_questions": []
+    "grade": "contradicted",
+    "confidence": 0.8,
+    "rationale": "Bem reported significant effects in eight of nine experiments [EV-precog-bem], and a later pooled study of 90 experiments finds a small effect that is still there in repeats by independent teams [EV-precog-bem2015]. The most direct repeats went the other way. Ten labs, using a design agreed by proponents and sceptics, got chance results on his first experiment [EV-precog-kekecs], and so did three online studies with 26,483 people [EV-precog-walleczek]. Repeats of his recall tests found nothing [EV-precog-ritchie] [EV-precog-galak], and two repeats of his priming test, with Bem on the team, also failed their main prediction [EV-precog-schlitz]. A tiny effect that shows only in some people or settings isn't ruled out. This verdict is about Bem's experiments, not about every kind of precognition.",
+    "would_change_if": "A successful repeat of any of Bem's nine experiments, planned in advance and run by several labs.",
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "unsupported",
+       "confidence": 0.85
+      },
+      "to": {
+       "grade": "contradicted",
+       "confidence": 0.8
+      },
+      "why": "The claim now covers Bem's experiments only. Direct repeats of them have failed, the newest with 26,483 people in 2025. The body reacting before events is now a claim of its own."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": null
@@ -2299,10 +3241,24 @@
    "cluster": "Anomalies & parapsychology",
    "gold": {
     "grade": "plausible_contested",
-    "confidence": 0.5,
-    "rationale": "Large datasets report above-chance detection [EV-stare-sheldrake]. One lab found positive results only with trial-by-trial feedback, consistent with learning the sequences [EV-stare-colwell], though Sheldrake reports that hit rates don't rise as tests go on, as learning predicts [EV-stare-hitrates]. Sensory-shielded replications of the guessing test found no overall effect [EV-stare-lobach], while a meta-analysis of remote-staring studies found a small one [EV-stare-schmidt]. Measured data point both ways.",
+    "confidence": 0.55,
+    "rationale": "Sheldrake's large datasets report detection above chance [EV-stare-sheldrake], and his review lists positive tests without feedback [EV-stare-review]. In a 2008 test with two people, the blindfolded one was right 52.8 percent of the time, and at chance when nobody stared [EV-stare-scopesthesia]. One lab got positive results only when people were told after each trial whether they were right, which points to learning [EV-stare-colwell], but Sheldrake finds that scores don't climb during a test [EV-stare-hitrates]. With the senses shielded, three repeats found no overall effect [EV-stare-lobach], while pooled studies of remote staring found a small one [EV-stare-schmidt]. Measurements point both ways, and no test on file clearly combines random sequences, no feedback and full shielding.",
     "would_change_if": "Replication with true randomisation, no feedback and full sensory shielding.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "plausible_contested",
+       "confidence": 0.5
+      },
+      "to": {
+       "grade": "plausible_contested",
+       "confidence": 0.55
+      },
+      "why": "A 2008 test in favour was missing from the file and has been added. It has weak points that its authors list themselves, so the change is small."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": "Sense of being stared at"
@@ -2317,7 +3273,7 @@
    "gold": {
     "grade": "speculative",
     "confidence": 0.7,
-    "rationale": "The ergot hypothesis is a scholarly proposal [EV-kykeon-wasson] whose main physical support is a single unreplicated residue report from a different region and period [EV-kykeon-residue]. Laboratory tests show that ancient methods could have turned ergot's toxic compounds into psychoactive ones [EV-kykeon-antonopoulos]. A leading archaeochemist calls the evidence ambiguous and overinterpreted [EV-kykeon-mcgovern].",
+    "rationale": "In 2026 a team showed that ancient methods could turn ergot's toxic compounds into psychoactive ones [EV-kykeon-antonopoulos], which answers the old objection that ergot is simply too poisonous. The idea goes back to Wasson, Hofmann and Ruck [EV-kykeon-wasson]. Its main physical support is ergot reported in a ritual vase and in a man's dental plaque at a sanctuary in Spain, from another region and period and not repeated since [EV-kykeon-residue]. Against it, a leading archaeochemist calls the evidence thin and over-read [EV-kykeon-mcgovern], and a specialist in the Mysteries says that the sanctuary's accounts list no spending on ergot or drugs [EV-kykeon-clinton]. No test of a vessel from Eleusis is on file. So it is shown that the drink could have been made, but not that it was drunk there.",
     "would_change_if": "Ergot alkaloids identified in residues from Eleusis itself, replicated by an independent lab.",
     "open_questions": [
      "Do any vessels from Eleusis itself hold ergot residues?"
@@ -2353,7 +3309,7 @@
    "gold": {
     "grade": "unsupported",
     "confidence": 0.75,
-    "rationale": "The pineal hypothesis was popularised in Strassman's book [EV-dmt-strassman-book]. DMT has been detected in the rat pineal gland [EV-dmt-barker]. In rats, though, cortical DMT levels did not differ with or without the pineal gland [EV-dmt-dean], and endogenous concentrations appear too low to be psychoactive [EV-dmt-nichols]. Strassman's clinical studies documented injected DMT's effects, not a pineal source [EV-dmt-strassman-1994].",
+    "rationale": "Strassman proposed that the pineal gland releases DMT at key moments [EV-dmt-strassman-book], and DMT has been found in fluid from the rat pineal gland [EV-dmt-barker]. But levels in rat cortex were the same with or without the gland [EV-dmt-dean], and the rise after the heart stopped also came without it [EV-dmt-dean-arrest]. A review argues that the amounts in the brain are too small to act [EV-dmt-nichols]. In 2026 a separate team found no natural DMT in rat brain above its detection limit [EV-dmt-palner]. That weakens the wider idea of brain-made DMT but doesn't report on the pineal gland. Nobody has measured pineal DMT in a living person, so the claim isn't ruled out.",
     "would_change_if": "Measured pineal DMT release in humans at psychoactive concentrations during such states.",
     "open_questions": [
      "What does endogenous DMT do, if anything?"
@@ -2371,10 +3327,24 @@
    "cluster": "Entheogens & consciousness",
    "gold": {
     "grade": "speculative",
-    "confidence": 0.7,
-    "rationale": "The idea comes from McKenna's popular book [EV-ape-mckenna], and a 2021 paper argues that early hominins probably ate such mushrooms and could have gained from it [EV-ape-arce]. Archaeological reviews of prehistoric psychoactive use offer no evidence bearing on early hominin mushroom use [EV-ape-guerra].",
+    "confidence": 0.6,
+    "rationale": "McKenna proposed that eating psilocybin mushrooms sped up human evolution [EV-ape-mckenna]. A 2021 paper gives the best version of the case: early hominins probably ate them, and could have gained from the effects on bonding and communication [EV-ape-arce]. Both are arguments, not measurements. A review of the archaeology of mind-altering plants holds nothing that bears on early hominins eating mushrooms, either way [EV-ape-guerra]. The idea hangs together, but nothing on file tests it directly.",
     "would_change_if": "Direct archaeological or genetic evidence linking psilocybin exposure to cognitive change in early hominins.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "speculative",
+       "confidence": 0.7
+      },
+      "to": {
+       "grade": "speculative",
+       "confidence": 0.6
+      },
+      "why": "Only arguments are on file, for or against, and they can't carry a confidence of 0.70."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": null
@@ -2389,10 +3359,11 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Scans of a privately owned vase report sub-0.1 mm deviations [EV-vases-qvist], though its analyst now doubts that vase is ancient [EV-vases-qvist2025]. Shop measurements of six private vessels found them comparable to modern lathe work [EV-vases-danville]. A larger metrology study found distinct classes, possible forgeries, and no way to confirm the most precise pieces are genuine [EV-vases-fomitchev]. Museum pieces look different: the errors in 19 Petrie Museum vessels match modern handmade vases, not lathe-turned ones [EV-vases-zhang].",
+    "rationale": "Six private granite vessels measured like modern lathe work in an engineering shop [EV-vases-danville], and a separate study of the best-known vase confirms a precision of about 0.022 mm [EV-vases-gerdes]. Museum pieces add to that case on the inside: one Petrie Museum vessel is round to 0.026 mm through most of its depth, though the report gives no find spot for it, and two from recorded tombs reach 0.032 and 0.044 mm near the mouth [EV-vases-arf-inside]. Van Kerkwyk adds that the private pieces have worn surfaces and that some trace back to the 1960s [EV-vases-vankerkwyk]. On the other side, the outsides of tomb vessels are ordinary, from about 0.11 to 0.8 mm [EV-vases-arf], and museum pieces can't be told apart from modern handmade vases [EV-vases-comparative] [EV-vases-zhang]. A modern workshop has made granite replicas that their author scores as good as a leading private vase [EV-vases-replicas]. That shows that the private ones could be modern, not that they are. The most precise pieces have no recorded excavation, so the question is open.",
     "would_change_if": "High-precision scans of vessels with secure excavation provenance.",
     "open_questions": [
-     "Do any vessels with a recorded excavation match the precision of the private pieces? A few Petrie Museum vessels come within about 110 microns; the finest private ones are several times rounder."
+     "Can the vessels from recorded tombs be scanned to full depth? Their very round insides (0.032 and 0.044 mm) were measured only near the mouth.",
+     "Does any vessel with a recorded excavation match the finest private pieces outside? The best from a recorded tomb is about 0.11 mm; the private ones reach 0.022 to 0.040 mm."
     ]
    },
    "stance": "alternative",
@@ -2406,12 +3377,26 @@
    "origin_ref": "JRE #1785 (episode not yet checked)",
    "cluster": "Entheogens & consciousness",
    "gold": {
-    "grade": "established",
-    "confidence": 0.75,
-    "rationale": "The Fitness-Beats-Truth theorem is a proven result within its stated model assumptions [EV-fbt-prakash]. What it says about real perception is disputed: Mattes argues that the theorem assumes its conclusion [EV-fbt-mattes], and simulations with many goals favour truer perception [EV-fbt-berke].",
-    "would_change_if": "A flaw in the proof, or evidence that the model's assumptions do not apply to real perceptual evolution.",
+    "grade": "plausible_contested",
+    "confidence": 0.65,
+    "rationale": "Within its own model the theorem is proven: perception tuned to usefulness beats perception tuned to truth [EV-fbt-prakash], and a follow-up extends it to four kinds of structure [EV-fbt-fff]. The dispute is about how it applies. Mattes accepts the mathematics, but in his models, where payoffs evolve along with perception, most runs with occasional large changes ended with mostly accurate perception [EV-fbt-mattes]. In others, having many goals [EV-fbt-berke] or having to combine several kinds of information [EV-fbt-martinez] pushes perception back towards the truth. So game theory now points both ways. All of this is modelling, not tests on living animals.",
+    "would_change_if": "Tests on living animals, or a model that both sides accept as realistic, that clearly favour one answer.",
     "open_questions": [
      "How well do the model's assumptions describe real organisms?"
+    ],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "established",
+       "confidence": 0.75
+      },
+      "to": {
+       "grade": "plausible_contested",
+       "confidence": 0.65
+      },
+      "why": "The theorem still stands, but the claim speaks of what game theory shows in general, and three papers with game-theory models of their own now point the other way."
+     }
     ]
    },
    "stance": "neutral",
@@ -2477,10 +3462,27 @@
    "cluster": "Ceremonial magick & occult history",
    "gold": {
     "grade": "contradicted",
-    "confidence": 0.85,
-    "rationale": "Brown's patents claim the effect [EV-egrav-patent], and a few preprints report small unexplained forces on charged capacitors [EV-egrav-porcelli] [EV-egrav-bhatt]. A NASA contractor study saw no movement in a vacuum apart from one jolt put down to arcing, though it couldn't detect very small forces [EV-egrav-canning], and a peer-reviewed experiment found no thrust beyond corona (ion) wind [EV-egrav-tajmar]. A later, far more sensitive search in high vacuum found nothing with steady fields [EV-egrav-tajmar2024].",
+    "confidence": 0.8,
+    "rationale": "Three teams tested steady high voltage in a vacuum and found no steady thrust: a NASA contractor, apart from one jolt put down to arcing [EV-egrav-canning], a US Air Force contractor, down to about two billionths of a newton [EV-egrav-talley-steady], and a 2024 search of many capacitors and coils [EV-egrav-tajmar2024]. On the other side, two tests in the Air Force report showed a force that its author couldn't explain, only while sparks were breaking across a ceramic [EV-egrav-talley-breakdown]. Later papers also report small unexplained forces [EV-egrav-porcelli] [EV-egrav-bhatt], and Exodus Propulsion says that it has seen thrust in about 2,000 vacuum runs, though its data aren't released [EV-egrav-exodus]. The null results cover steady voltage. Forces during electrical breakdown have barely been tested.",
     "would_change_if": "Reproducible thrust in hard vacuum with arcing excluded.",
-    "open_questions": []
+    "open_questions": [
+     "Can the report of the French Project Montgolfier tests (1955-56) be found? It is said to describe Brown's discs moving in high vacuum, and is known only second-hand.",
+     "Does the force seen during sparking return when an outside team repeats the test?"
+    ],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "contradicted",
+       "confidence": 0.85
+      },
+      "to": {
+       "grade": "contradicted",
+       "confidence": 0.8
+      },
+      "why": "A US Air Force report has been added on both sides: no steady thrust in vacuum, but an unexplained force while sparks were breaking across a ceramic. That case has barely been tested."
+     }
+    ]
    },
    "stance": "alternative",
    "topic": null
@@ -2566,10 +3568,24 @@
    "topic": "Age of the Sphinx",
    "gold": {
     "grade": "plausible_contested",
-    "confidence": 0.55,
-    "rationale": "The Khafre date rests on fieldwork tying the enclosure to his building programme [EV-osph-quarry] and on a study showing an arid climate can produce the weathering profile [EV-osph-gauri]. Schoch's weathering and seismic measurements are read as pointing much earlier [EV-osph-schoch] [EV-osph-dobecki]. With measured data read both ways, the question is open.",
+    "confidence": 0.5,
+    "rationale": "Fieldwork ties the enclosure to Khafre's building programme, with its limestone used in the temples beside it [EV-osph-quarry]. Dry-climate weathering [EV-osph-gauri] and rising groundwater [EV-osph-schneiker] can explain the worn walls without great age. Dates on the Sphinx Temple fit Khafre, though their early end also fits an older monument [EV-osph-liritzis]. Against it, Schoch reads the weathering [EV-osph-schoch] and the seismic surveys [EV-osph-dobecki] as far older. Reader's fieldwork [EV-osph-reader] and his 2026 book [EV-osph-reader2026] put the Sphinx before the pyramids, and studies of the Inventory Stele [EV-osph-stele] and of early hieroglyphs [EV-osph-lion] also argue for an older monument. A review defends the Khafre date without new measurements [EV-osph-lacovara]. Measured data are read both ways, so the question is open.",
     "would_change_if": "Direct dating of the enclosure surfaces, or a weathering model that fits the measured depths and rates for one age and not the other.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "plausible_contested",
+       "confidence": 0.55
+      },
+      "to": {
+       "grade": "plausible_contested",
+       "confidence": 0.5
+      },
+      "why": "It now has the same confidence as its rival, because nearly the same evidence is filed on both. Reader's 2001 fieldwork counts against this date, and his 2026 book has been added."
+     }
+    ]
    }
   },
   {
@@ -2584,9 +3600,11 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Dated flood records place meltwater pulses at or just before the cooling [EV-oyd-murton] [EV-oyd-keigwin], and one independent team couldn't reproduce the impact markers [EV-oyd-surovell]. Other teams report finding them [EV-oyd-lecompte] [EV-oyd-firestone], and platinum appears at close to the same time [EV-oyd-petaev] [EV-oyd-moore2017], so whether an impact also played a part is still disputed. Others point to volcanic eruptions instead [EV-oyd-ro] [EV-oyd-nanayobo].",
+    "rationale": "Dated flood records put meltwater pulses at or just before the start of the cooling [EV-oyd-murton] [EV-oyd-keigwin], and a 2025 study measures strong freshening of the Beaufort Sea as it began [EV-oyd-wu]. The studies favour different flood routes, north-west [EV-oyd-norris] and east [EV-oyd-leydet]. Against it, a 2026 study names a cluster of volcanic eruptions as the trigger [EV-oyd-nanayobo], and Greenland ice shows fast cooling within about four years of a large eruption [EV-oyd-ro]. Impact markers are also reported at about the same time [EV-oyd-firestone] [EV-oyd-petaev] [EV-oyd-hallscave], though others couldn't find them [EV-oyd-surovell] [EV-oyd-blind]. Cave records that date the cooling closely leave its trigger unclear [EV-oyd-cheng]. The claim has two halves. If volcanoes were the trigger, 'without an impact' would be right and 'triggered by meltwater' would be wrong.",
     "would_change_if": "Consistent results from independent teams sampling the same boundary sites with an agreed protocol.",
-    "open_questions": []
+    "open_questions": [
+     "Did volcanoes trigger the cooling, or only affect its timing?"
+    ]
    }
   },
   {
@@ -2600,10 +3618,24 @@
    "topic": "Göbekli Tepe Pillar 43",
    "gold": {
     "grade": "speculative",
-    "confidence": 0.5,
-    "rationale": "The symbolic reading is the excavators' interpretation [EV-ogt-notroff], set against a statistical star-pattern reading of the same carvings [EV-ogt-sweatman]. A test planned in advance found the star layout fits no better than chance [EV-ogt-vaatainen], but it didn't test the symbolic reading, so both are still hypotheses.",
+    "confidence": 0.6,
+    "rationale": "The excavators read the carvings within the symbolism of the region [EV-ogt-notroff], and a 2025 paper sees a picture of a two-level world, not a dated map, though it looks for parallels as far away as Ukraine [EV-ogt-zavalii]. Both are readings, not tests. Two tests planned in advance went against the star map [EV-ogt-vaatainen] [EV-ogt-zhang], but neither checked the symbolic reading, and a weaker rival doesn't prove this account. Supporters of the star map point to their matches with the constellations [EV-ogt-sweatman], with cave art [EV-ogt-coombs] and with a calendar [EV-ogt-sweatman2024].",
     "would_change_if": "A test, agreed in advance, that one reading predicts and the other doesn't, such as carvings yet to be excavated.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "speculative",
+       "confidence": 0.5
+      },
+      "to": {
+       "grade": "speculative",
+       "confidence": 0.6
+      },
+      "why": "Its evidence mirrors its rival's, so it now has the same figure. The two planned tests went against the star map but didn't check the symbolic reading."
+     }
+    ]
    }
   },
   {
@@ -2618,10 +3650,11 @@
    "gold": {
     "grade": "plausible_contested",
     "confidence": 0.55,
-    "rationale": "Experiments show Egyptian tools can make stone vessels [EV-ov-stocks], and the errors in 19 Petrie Museum vessels match modern handmade vases [EV-ov-zhang]. But one privately owned vase, whose age its analyst now doubts [EV-ov-qvist2025], is reported precise to under 0.1 mm [EV-ov-qvist], and six private vessels measured like modern lathe work [EV-ov-danville]. Whether those tools reach that precision, and whether the most precise vessels are genuine ancient pieces, is unresolved [EV-ov-fomitchev].",
+    "rationale": "Experiments with more than 250 rebuilt tools reproduce Egyptian stoneworking, vessels included [EV-ov-stocks], and museum vessels measure like modern handmade ones [EV-ov-comparative] [EV-ov-zhang]. A replica made with simple tools came out 0.827 mm off round, where a typical museum vessel is about 0.3, and a closer replica was finished on a modern turntable [EV-ov-gerdes-data]. So simple tools can make vessels, but no simple-tool replica on file matches the best pieces. Against it, six private vessels measured like modern lathe work [EV-ov-danville], and some museum vessels are very round inside, down to 0.026 mm [EV-ov-arf-inside]. Sand also didn't leave the ringed grooves seen on Egyptian drill cores, while harder abrasives did [EV-ov-gorelick]. The private vessels are of unknown age, and one analyst now thinks that the best-known one is modern or was reworked [EV-ov-qvist2025].",
     "would_change_if": "Precision scans of experimentally made replicas and of vessels with secure excavation provenance, measured the same way.",
     "open_questions": [
-     "Do any vessels with a recorded excavation match the precision of the private pieces? A few Petrie Museum vessels come within about 110 microns; the finest private ones are several times rounder."
+     "Can the vessels from recorded tombs be scanned to full depth? Their very round insides (0.032 and 0.044 mm) were measured only near the mouth.",
+     "Does any vessel with a recorded excavation match the finest private pieces outside? The best from a recorded tomb is about 0.11 mm; the private ones reach 0.022 to 0.040 mm."
     ]
    }
   },
@@ -2636,10 +3669,24 @@
    "topic": "Sense of being stared at",
    "gold": {
     "grade": "plausible_contested",
-    "confidence": 0.5,
-    "rationale": "Positive results appeared with trial-by-trial feedback, consistent with sequence learning [EV-ost-colwell], and sensory-shielded replications found no overall effect [EV-ost-lobach]. Sheldrake's analysis finds hit rates don't rise as tests go on, as learning would predict [EV-ost-hitrates], so the learning explanation is itself unproven.",
+    "confidence": 0.55,
+    "rationale": "Positive results appeared only with feedback after every trial, which fits learning the patterns in the sequences [EV-ost-colwell]. Three repeats with the senses shielded found no overall effect, which fits sensory cues [EV-ost-lobach]. Against the learning half, Sheldrake finds that scores don't climb as tests go on [EV-ost-hitrates], and his review reports positive results with no feedback and pattern-free sequences [EV-ost-review]. A 2008 test gave feedback for 10 sessions without any rise, but its authors accept that slight sounds or the timing of the clicks could have given clues [EV-ost-scopesthesia]. So the learning half is in doubt and the sensory half is still open.",
     "would_change_if": "Large, fully randomised, sensory-shielded trials without feedback, run by teams on both sides.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "plausible_contested",
+       "confidence": 0.5
+      },
+      "to": {
+       "grade": "plausible_contested",
+       "confidence": 0.55
+      },
+      "why": "A 2008 test that gave feedback, yet saw no rise in scores, has been added. It counts against learning but leaves sensory cues open."
+     }
+    ]
    }
   },
   {
@@ -2653,10 +3700,24 @@
    "topic": "Ganzfeld results",
    "gold": {
     "grade": "speculative",
-    "confidence": 0.5,
-    "rationale": "One meta-analysis found no significant effect [EV-oga-milton] and a later one found a positive effect [EV-oga-storm]. Two later analyses found no sign of publication bias in these studies [EV-oga-tressoldi] [EV-oga-bierman]. Flexible analysis could still explain the excess, but hasn't been shown to, so the sceptical explanation is itself a hypothesis.",
+    "confidence": 0.65,
+    "rationale": "An early review of 30 studies found no significant effect [EV-oga-milton], and stricter choices of studies cut the odds for psi from billions to one to at most 330 to 1 [EV-oga-rouder]. In psi studies registered beforehand, 16 of 100 predictions held, against 95 of 204 in others, which fits loose research choices [EV-oga-wiseman-watt]. That paper covers all psi work, not ganzfeld alone. Against this account, two later analyses found no sign of publication bias in the ganzfeld studies [EV-oga-tressoldi] [EV-oga-bierman], and a simulation of loose practices leaves a smaller effect standing [EV-oga-qrp]. The publication-bias half has failed two direct checks, so the explanation as a whole is still a hypothesis.",
     "would_change_if": "A large preregistered multi-lab ganzfeld study, whose result would settle which explanation holds.",
-    "open_questions": []
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "speculative",
+       "confidence": 0.5
+      },
+      "to": {
+       "grade": "speculative",
+       "confidence": 0.65
+      },
+      "why": "A 2026 paper found that psi studies registered beforehand succeed far less often. It supports this account, but covers all psi work, so the grade stays and we are surer of it."
+     }
+    ]
    }
   },
   {
@@ -2671,7 +3732,7 @@
    "gold": {
     "grade": "established",
     "confidence": 0.85,
-    "rationale": "Field mapping and dating show the rings are eroded, tilted rock layers over an intrusion about 100 million years old [EV-ori-matton], consistent with NASA's description [EV-ori-nasa].",
+    "rationale": "Field mapping and dating show that the rings are eroded, tilted rock layers over an intrusion about 100 million years old [EV-ori-matton], as NASA also describes them [EV-ori-nasa]. A 2024 study adds an older first stage, 230 to 200 million years ago, and agrees that doming and erosion made the rings [EV-ori-abdeina]. A 2026 paper dates some of the volcanic rock to the Early Cretaceous too [EV-ori-sedigh]. The two stages mean that 'over a Cretaceous intrusion' isn't quite the whole story. Nothing on file gives the rings another origin, and the lakes that later filled the basins don't bear on it [EV-ori-lakes].",
     "would_change_if": "Dated evidence that the rings were shaped by people, or dating that contradicts the Cretaceous intrusion.",
     "open_questions": []
    }
@@ -2687,11 +3748,317 @@
    "topic": "Endogenous DMT",
    "gold": {
     "grade": "speculative",
-    "confidence": 0.45,
-    "rationale": "The argument that levels are too low [EV-odmt-nichols] predates measurements finding DMT in rat cortex at levels comparable to serotonin [EV-odmt-dean]. No one has measured it in the human brain during visionary states, so the claim is untested.",
+    "confidence": 0.65,
+    "rationale": "In 2026 a team could find no natural DMT in rat brain, even with the enzyme that breaks it down blocked [EV-odmt-palner], and an earlier review argues that the amounts are too small to act [EV-odmt-nichols]. Against that, another lab measured DMT in rat cortex at levels similar to serotonin, rising after the heart stopped [EV-odmt-dean]. The two results haven't been reconciled, and how rats would make DMT is unclear [EV-odmt-glynos]. Nobody has measured it in a living human brain during visions, and that is what the claim is about.",
     "would_change_if": "Measurements of brain DMT in humans during visionary or near-death states.",
+    "open_questions": [],
+    "changes": [
+     {
+      "at": "2026-12-26",
+      "from": {
+       "grade": "speculative",
+       "confidence": 0.45
+      },
+      "to": {
+       "grade": "speculative",
+       "confidence": 0.65
+      },
+      "why": "The first direct measurement on this side has been added: a 2026 study found no natural DMT in rat brain. It is in rats, and the claim is about people, so the grade stays."
+     }
+    ]
+   }
+  },
+  {
+   "claim_id": "CLM-PSI-PRESENT",
+   "text": "The human body reacts slightly before an unpredictable event, in a way that guessing or expectation doesn't explain.",
+   "originator": "Dean Radin; Dick Bierman; Julia Mossbridge",
+   "origin_ref": "Mossbridge and others, 2012",
+   "claim_type": "empirical_world",
+   "cluster": "Anomalies & parapsychology",
+   "stance": "alternative",
+   "topic": "Bodily anticipation",
+   "gold": {
+    "grade": "plausible_contested",
+    "confidence": 0.55,
+    "rationale": "Pooled results from 26 studies in seven labs show body signals shifting slightly before random events, in the direction of the later reaction [EV-precog-mossbridge]. A second review of 27 newer experiments finds a similar effect, no smaller where the analysis was fixed in advance [EV-pres-duggan]. Against that, a neuroscientist explains how expectation and the way the data are processed could create such a signal [EV-pres-schwarzkopf]. The original authors answer that expectation would slip past the usual check in only about 8 percent of studies [EV-pres-reply]. A study of 154 people found signs of expectation and no early signal, though its authors say that their design may not have suited one [EV-pres-siller]. The support comes from two reviews that share an author, and no large test across several labs is on file, so the question is open.",
+    "would_change_if": "A large study planned in advance and run by several labs with one shared method, using only each person's first trial.",
+    "open_questions": [
+     "Radin's and Bierman's original experiments aren't filed one by one yet. What does each show?"
+    ]
+   }
+  },
+  {
+   "claim_id": "CLM-ORTH-PRESENT",
+   "text": "Body signals that seem to come before an unpredictable event are caused by expectation building up over a run of trials and by choices made in the analysis.",
+   "originator": "D. Samuel Schwarzkopf",
+   "origin_ref": "Schwarzkopf, 2014",
+   "claim_type": "empirical_world",
+   "cluster": "Anomalies & parapsychology",
+   "stance": "orthodox",
+   "topic": "Bodily anticipation",
+   "gold": {
+    "grade": "speculative",
+    "confidence": 0.65,
+    "rationale": "A neuroscientist sets out how expectation, uneven numbers of calm and arousing trials, and data processing could each create an early signal [EV-opres-schwarzkopf]. That shows it is possible, not that it happened. In a study of 154 people, body signals did follow expectation, but its authors don't claim that this explains the earlier results [EV-opres-siller]. Against this account, the early signal stayed in the studies that had checked for expectation [EV-opres-mossbridge], and it was no smaller where the analysis was fixed in advance [EV-opres-duggan]. A simulation by the original authors suggests that expectation would go unnoticed too rarely to explain it all [EV-opres-reply].",
+    "would_change_if": "The same large study. If the signal survives on first trials alone, expectation can't be the cause.",
     "open_questions": []
    }
+  },
+  {
+   "claim_id": "CLM-SI-RECORDS",
+   "text": "Federal law gives outsiders no dependable way to make the Smithsonian open its records; release rests mostly on its own policy.",
+   "claim_type": "textual_provenance",
+   "originator": "Critics of the Smithsonian",
+   "origin_ref": "Dong v. Smithsonian, 1997",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "documented",
+    "confidence": 0.75,
+    "rationale": "An appeals court held that the Smithsonian isn't an agency under the Privacy Act, and the open-records law, FOIA, uses the same definition [EV-si-rec-dong]. The Smithsonian follows FOIA's principles as its own policy and decides appeals itself [EV-si-rec-sd807]. That policy doesn't cover most collection information, which each museum handles under its own rules [EV-si-rec-sd600]. The Native American graves law leaves it out by name [EV-si-rec-nagpra]. On the other side, one trial judge applied FOIA to it in 1992 [EV-si-rec-cotton], its policy presumes disclosure [EV-si-rec-presume], and tribes have rights under a separate law [EV-si-rec-nmai].",
+    "would_change_if": "A ruling or a new law that puts the Smithsonian under FOIA.",
+    "open_questions": [
+     "The 1997 ruling was about the Privacy Act. Has any appeals court decided the FOIA question itself?"
+    ]
+   },
+   "stance": "alternative",
+   "topic": "Who can check the Smithsonian"
+  },
+  {
+   "claim_id": "CLM-ORTH-SI-RECORDS",
+   "text": "The Smithsonian's disclosure policy and its inspector general give outsiders a working check on its collections.",
+   "claim_type": "empirical_world",
+   "originator": "Smithsonian Institution",
+   "origin_ref": "Smithsonian Directive 807; inspector general reports",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "plausible_contested",
+    "confidence": 0.6,
+    "rationale": "The inspector general has sampled objects in the museums and published embarrassing results [EV-si-orec-2011], and the policy presumes disclosure [EV-si-orec-807]. But the 2022 audit found that senior management didn't know how far units had fallen behind on inventories [EV-si-orec-2022], and appeals over records stay in-house [EV-si-orec-appeal]. Both sides rest on real documents, so how well the check works is open.",
+    "would_change_if": "Published figures on requests refused and appeals won, or an outside audit of what the Smithsonian withholds.",
+    "open_questions": [
+     "How many requests for collection records are refused each year?"
+    ]
+   },
+   "stance": "orthodox",
+   "topic": "Who can check the Smithsonian"
+  },
+  {
+   "claim_id": "CLM-SI-FEDERAL",
+   "text": "The Smithsonian is part of the federal government under some laws and not under others.",
+   "claim_type": "textual_provenance",
+   "originator": "U.S. courts; U.S. Department of Justice",
+   "origin_ref": "Expeditions Unlimited, 1977; Dong, 1997",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "documented",
+    "confidence": 0.85,
+    "rationale": "One 1997 ruling shows both answers: the Smithsonian counts as federal for injury claims, yet isn't an agency under the Privacy Act [EV-si-fed-dong]. The Justice Department treated it as federal for immunity from state insurance law [EV-si-fed-olc97], but placed it outside the advisory-committee law and quoted a Chief Justice who called it private [EV-si-fed-olc88]. Congress's researchers call it a government establishment or 'trust instrumentality' [EV-si-fed-crs].",
+    "would_change_if": "A statute or Supreme Court ruling that settles its status for every purpose.",
+    "open_questions": [
+     "'It's a federal agency' and 'it's a private body' are both too simple. Which law is being asked about?"
+    ]
+   },
+   "stance": "neutral",
+   "topic": "Is the Smithsonian a government agency?"
+  },
+  {
+   "claim_id": "CLM-SI-INVENTORY",
+   "text": "The Smithsonian can't fully account for the objects it holds.",
+   "claim_type": "empirical_world",
+   "originator": "Smithsonian Office of the Inspector General",
+   "origin_ref": "Audits of 2006, 2011, 2020 and 2022",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "established",
+    "confidence": 0.75,
+    "rationale": "Auditors couldn't find 212 of 2,216 sampled objects at American History [EV-si-inv-2011]. By August 2020 only 3 of the 15 units with an inventory plan had done every required check, and Natural History's plan set no schedule for its 146 million items [EV-si-inv-2022]. An earlier audit had found that museum's inventory records inadequate or missing [EV-si-inv-2006]. In the museums' favour, all but one of 93 sampled items at African American History could be found, though 44 records had gaps or errors [EV-si-inv-2020]. One entry shows how much a record can leave out: it says that nine human bones from a mound were destroyed in 1951, but not why [EV-si-inv-destroyed].",
+    "would_change_if": "A completed inventory of the anthropology collections, checked from outside, that matches the records.",
+    "open_questions": [
+     "How many archaeological finds are missing? None of these audits counted them.",
+     "All four audits come from the same inspector's office."
+    ]
+   },
+   "stance": "alternative",
+   "topic": "Lost and unchecked objects"
+  },
+  {
+   "claim_id": "CLM-SI-LANGLEY",
+   "text": "The Smithsonian published a claim about Langley's 1903 aeroplane that its own tests didn't support, and later signed a contract limiting what it may say about any aircraft older than the Wrights'.",
+   "claim_type": "historical_event",
+   "originator": "Orville Wright; William O'Dwyer",
+   "origin_ref": "Smithsonian paper, 24 October 1942; contract of 23 November 1948",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "documented",
+    "confidence": 0.75,
+    "rationale": "The 1914 annual report said Langley's machine had shown it could fly a man with its original structure and power [EV-si-lang-1914]. In 1942 the Smithsonian's Secretary printed a long list of other changes and wrote that the flights did not warrant that statement [EV-si-lang-1942]. The 1948 contract bars any statement or label claiming that an earlier aircraft could carry a man in controlled powered flight, on pain of losing the Wright Flyer [EV-si-lang-contract]. On the other side, the 1914 report did tell readers about the floats, the bracing and the later engine swap [EV-si-lang-disclosed], and a senior curator said in 2013 that he hoped good evidence of an earlier flight would be admitted whatever the cost [EV-si-lang-crouch].",
+    "would_change_if": "Records showing that the 1914 machine matched the 1903 one, or an amendment that removes paragraph 2(d).",
+    "open_questions": [
+     "Is the contract still in force today? The latest statement found is from 2013.",
+     "The contract doesn't show that anyone flew before the Wrights."
+    ]
+   },
+   "stance": "alternative",
+   "topic": "Who flew first, and what the Smithsonian may say"
+  },
+  {
+   "claim_id": "CLM-SI-EARLYMAN",
+   "text": "Smithsonian scientists shut out good evidence that people reached the Americas in the Ice Age.",
+   "claim_type": "historical_event",
+   "originator": "E. H. Sellards; Kirk Bryan",
+   "origin_ref": "Vero, Florida, 1916; Bryan, 1937",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "plausible_contested",
+    "confidence": 0.7,
+    "rationale": "The Smithsonian's own T. D. Stewart wrote that its leading bone expert, Aleš Hrdlička, 'definitely was biased'. He found the Melbourne skull, which Hrdlička had called an ordinary Florida type, rebuilt far too round with pieces misplaced [EV-si-early-stewart]. Hrdlička also gave no measurements for the Vero skull and didn't say it was long-headed, the shape linked with the earliest Americans [EV-si-early-vero]. Tests in 2012 matched the Vero human bones in age to the Ice Age animals [EV-si-early-macfadden]. Against that, Stewart alleges no fraud and the Smithsonian published him [EV-si-early-printed], and a Bureau archaeologist was among the first to confirm the Folsom find [EV-si-early-roberts]. Bias, a wrong skull and an omission are on record. That evidence was kept from being heard isn't.",
+    "would_change_if": "Letters showing that Hrdlička or Holmes stopped publication, funding or a job because of an early date; or a review showing that they judged finds alike whatever the date.",
+    "open_questions": [
+     "Did Hrdlička know that the Melbourne skull was put together wrongly?",
+     "How old are the Vero bones? They hold too little collagen for radiocarbon dating."
+    ]
+   },
+   "stance": "alternative",
+   "topic": "Early humans in the Americas"
+  },
+  {
+   "claim_id": "CLM-ORTH-SI-EARLYMAN",
+   "text": "Smithsonian scientists set a strict but fair test for early human finds, and accepted the evidence when it was good enough.",
+   "claim_type": "historical_event",
+   "originator": "C. William Clewlow Jr.",
+   "origin_ref": "Clewlow, 1970",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "plausible_contested",
+    "confidence": 0.55,
+    "rationale": "Clewlow shows that Hrdlička asked for finds to be photographed in place and checked by geologists, and that many earlier claims had been mistaken [EV-si-oearly-clewlow]. The Folsom find met that test, and a Bureau archaeologist backed it [EV-si-oearly-roberts]. But Hrdlička judged the Melbourne skull from a badly wrong rebuild and left out the Vero skull's telling shape, and his successor called him biased [EV-si-oearly-stewart]. Later tests support the finder at Vero [EV-si-oearly-macfadden]. The test he asked for was sound. The record on Florida counts against its being applied evenly.",
+    "would_change_if": "A find-by-find review of what Holmes and Hrdlička rejected, and why, set against modern dates.",
+    "open_questions": [
+     "Did Hrdlička ever publicly accept the Folsom date?"
+    ]
+   },
+   "stance": "orthodox",
+   "topic": "Early humans in the Americas"
+  },
+  {
+   "claim_id": "CLM-SI-REMAINS",
+   "text": "The Smithsonian collected and kept the remains of thousands of people without their consent.",
+   "claim_type": "historical_event",
+   "originator": "Smithsonian Human Remains Task Force; The Washington Post",
+   "origin_ref": "Task force report, January 2024",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "documented",
+    "confidence": 0.85,
+    "rationale": "The Smithsonian's own task force says it holds the remains of more than 30,000 people, the vast majority without consent, and lists 'plunder' among Hrdlička's methods [EV-si-rem-taskforce]. A newspaper investigation counted at least 30,700 body parts, including 255 brains [EV-si-rem-wapo]. A staff member had warned her department about the brains in 1998 [EV-si-rem-mudar]. Its policy now requires remains held without consent to be offered back [EV-si-rem-sd600], and it says that about 5,000 Native American people have been returned [EV-si-rem-returned].",
+    "would_change_if": "Records showing that consent was given for most of the collection. The Smithsonian doesn't claim this.",
+    "open_questions": [
+     "The totals differ (30,000, 30,700 or 33,000) because some count people and others body parts.",
+     "No return count dated 2026 was found."
+    ]
+   },
+   "stance": "neutral",
+   "topic": "Human remains"
+  },
+  {
+   "claim_id": "CLM-SI-HIDES",
+   "text": "The Smithsonian has deliberately hidden or destroyed ancient finds that challenge accepted history, giant skeletons among them.",
+   "claim_type": "historical_event",
+   "originator": "David Hatcher Childress; Richard Dewhurst",
+   "origin_ref": "Childress, Archeological Cover Ups?; Dewhurst, The Ancient Giants Who Ruled America (2014)",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "unsupported",
+    "confidence": 0.6,
+    "rationale": "One case of destruction is on record. The museum's own catalogue says that nine hand and arm bones from a West Virginia mound were condemned in 1950 and destroyed on 29 June 1951 [EV-si-hide-destroyed]. It gives no reason, and a 2026 staff note matches them to another body in the vault, not the one reported at 7 feet 6 inches. Childress's best-documented case is a set of wooden coffins from an Alabama cave: a curator wrote in 1950 that records showed them received but they couldn't be found, and in 1992 a researcher was told that they were in a closed warehouse [EV-si-hide-coffins]. He adds a second-hand story of artifacts dumped at sea [EV-si-hide-barge] and the 1909 Grand Canyon report [EV-si-hide-gazette]. Critics of the Bat Creek stone argue that a Smithsonian man came to see it as a fake and stayed quiet [EV-si-hide-batcreek]. None of these shows that a find was hidden or destroyed because of what it meant. Against the claim, the museum had printed and exhibited those coffins by the 1890s [EV-si-hide-crump], the Bureau printed the tall skeletons itself [EV-si-hide-printed], and the Smithsonian published a case for ocean contact before Columbus [EV-si-hide-meggers]. A nearby paper doubted the 1909 story within days [EV-si-hide-cocosun], and the tale of a court admission began on a satire site [EV-si-hide-politifact]. Many bones from the mounds also went to the Army Medical Museum first, which may explain some gaps [EV-si-hide-army]. The claim isn't ruled out: no audit looked for hidden finds, and weak inventories make a bare 'no record' worth less than it sounds [EV-si-hide-audit]. A letter, order or named witness showing that one particular find was withheld or destroyed because of what it implied would settle it.",
+    "would_change_if": "A letter, order, accession entry or named witness showing that a particular find was withheld or destroyed because of what it implied.",
+    "open_questions": [
+     "Why were the nine bones destroyed in 1951, and what else was on that list?",
+     "Where are the Alabama coffins now, and has anyone outside seen them since 1950?",
+     "What do the accession and shipping records from Yuma for 1908-1909 show?",
+     "Which skeletons from the 1894 report were kept, and where did they go?",
+     "Do the Army Medical Museum's papers name any of the tall skeletons?"
+    ]
+   },
+   "stance": "alternative",
+   "topic": "Does the Smithsonian hide ancient finds?"
+  },
+  {
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "text": "Missing or unseen Smithsonian finds are explained by poor records, theft, decay and legal limits, not by a plan to hide them.",
+   "claim_type": "empirical_world",
+   "originator": "Smithsonian Institution",
+   "origin_ref": "Inspector general reports; replies to enquirers",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "speculative",
+    "confidence": 0.6,
+    "rationale": "Audits show objects that couldn't be found and unfinished inventories [EV-si-ohide-2011], and thefts by insiders [EV-si-ohide-theft]. Field reports say that two of the tall skeletons crumbled or were too decayed to save [EV-si-ohide-decay]. Many bones from the mounds also went to the Army Medical Museum first, and skulls came back in 1898 and skeletons in 1904 [EV-si-ohide-army]. These causes are real. But at least one lot was neither lost nor decayed: the museum's record shows a signed recommendation, and then the destruction of nine bones in 1951, with no reason given [EV-si-ohide-destroyed]. No source was found that traces a disputed find, such as the Alabama coffins, to an ordinary cause step by step [EV-si-ohide-coffins]. Mainfort and Kwas argue that at least one embarrassment was knowingly left uncorrected [EV-si-ohide-batcreek].",
+    "would_change_if": "Tracing the disputed items one by one, with file numbers, to a shelf, a loss report, a return or a record that they never arrived.",
+    "open_questions": [
+     "No audit read here looked for suppressed finds, so silence on that point isn't an answer."
+    ]
+   },
+   "stance": "orthodox",
+   "topic": "Does the Smithsonian hide ancient finds?"
+  },
+  {
+   "claim_id": "CLM-SI-GIANTS",
+   "text": "Some of the people buried in ancient American mounds stood seven feet tall or more.",
+   "claim_type": "empirical_world",
+   "originator": "Jim Vieira and Hugh Newman; Ross Hamilton; Richard Dewhurst",
+   "origin_ref": "Bureau of Ethnology 12th Annual Report, 1894",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "plausible_contested",
+    "confidence": 0.55,
+    "rationale": "The Smithsonian's 1894 report prints seven skeletons of about seven feet or more by length, one 'proved by actual measurement' at between seven and eight feet, and judges an eighth at seven feet when alive [EV-si-giant-thomas]. In Tennessee the bones were measured in place at 7 feet 3 inches without the skull [EV-si-giant-roane]. Later archaeologists reported two more of about seven feet, though one of those figures is disputed [EV-si-giant-adena]. A 2011 study of ordinary graves found that length in the ground runs slightly short of living height, not long [EV-si-giant-petersen]. Against that, Hrdlička answered that finders misjudge thigh bones [EV-si-giant-hrdlicka], an archaeologist says that burial scatters bones and makes field lengths unreliable [EV-si-giant-jones], and a re-study of a Nevada collection found nobody above 5 feet 11 inches [EV-si-giant-brooks]. The only very large thigh bones the report measures point to about 6 feet 4 to 6 feet 6 [EV-si-giant-ripley]. None of the eight has been traced to a museum record, and nobody is known to have measured them again.",
+    "would_change_if": "Finding and measuring the thigh bones of any of the eight (seven feet needs about 25 to 26 inches), or a study of how much skeletons spread in mound burials.",
+    "open_questions": [
+     "Were any of the eight kept, and under what catalogue numbers?",
+     "Hrdlička's thigh-bone point doesn't fit skeletons measured full length in the ground. Spreading of the bones might, but nobody is known to have tested it on these."
+    ]
+   },
+   "stance": "alternative",
+   "topic": "Giant skeletons"
+  },
+  {
+   "claim_id": "CLM-ORTH-SI-GIANTS",
+   "text": "Reports of seven-foot skeletons in American mounds come from misjudged bones and field measurements that ran long.",
+   "claim_type": "empirical_world",
+   "originator": "Aleš Hrdlička",
+   "origin_ref": "Science News Letter, 24 February 1934",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "plausible_contested",
+    "confidence": 0.55,
+    "rationale": "Hrdlička described how a thigh bone misleads finders [EV-si-ogiant-hrdlicka], and an archaeologist says that burial breaks and scatters bones, so field lengths can't be trusted without good leg bones [EV-si-ogiant-jones]. A re-study of Nevada skeletons shows that reported heights can be badly wrong [EV-si-ogiant-brooks]. But the Smithsonian's skeletons were mostly given as full lengths in the ground, one of them measured with care before removal [EV-si-ogiant-thomas], and a 2011 study found that such lengths run about 2.5 cm short of living height, not long [EV-si-ogiant-petersen]. That study used ordinary graves, and bones in a collapsed mound may have shifted. Nobody is known to have measured any of them again.",
+    "would_change_if": "Re-measurement of any surviving mound skeleton from the list.",
+    "open_questions": [
+     "How much does a skeleton lengthen as it settles in a mound?"
+    ]
+   },
+   "stance": "orthodox",
+   "topic": "Giant skeletons"
+  },
+  {
+   "claim_id": "CLM-SI-HRDLICKA",
+   "text": "Aleš Hrdlička, the Smithsonian's bone expert, was biased about early Americans and misjudged two Florida skulls.",
+   "claim_type": "historical_event",
+   "originator": "T. D. Stewart",
+   "origin_ref": "Stewart, 1946",
+   "cluster": "Museums & hidden evidence",
+   "gold": {
+    "grade": "documented",
+    "confidence": 0.75,
+    "rationale": "In 1946 his successor at the Smithsonian, T. D. Stewart, wrote that Hrdlička 'definitely was biased' on how long people had been in America [EV-si-hrd-bias]. Stewart took the Melbourne skull apart and rebuilt it from its joins. The first version, which Hrdlička had called an ordinary Florida type, was 'unbelievably bad', and the head went from very round to long [EV-si-hrd-melbourne]. For the Vero skull, Hrdlička gave no measurements and didn't mention that it was long-headed, the shape then linked with the oldest Americans [EV-si-hrd-vero]. There are limits: Stewart alleges no fraud, one damaged joint leaves the Melbourne skull's true shape uncertain, and the Smithsonian published all this itself [EV-si-hrd-limits]. A later review judges Hrdlička generally right about early finds until the late 1920s [EV-si-hrd-clewlow]. Whether good evidence was shut out is its own claim.",
+    "would_change_if": "A new study of the two skulls that bears out Hrdlička's descriptions, or letters showing that he did report the Vero skull's shape.",
+    "open_questions": [
+     "Did Hrdlička know that the Melbourne skull was put together wrongly?"
+    ]
+   },
+   "stance": "neutral",
+   "topic": "Hrdlička and the Florida skulls"
   }
  ],
  "evidence": [
@@ -2774,7 +4141,7 @@
    "source_id": "S-bunch-2021-retraction",
    "stance": "qualifies",
    "tier": 4,
-   "summary": "A related airburst paper from the same research group was retracted in 2025 because its conclusion was judged not sufficiently supported by the data.",
+   "summary": "An airburst paper by the same research group about a different event, the Bronze Age city of Tall el-Hammam, was retracted in 2025 because its conclusion was judged not sufficiently supported by the data.",
    "evidence_type": "primary_text"
   },
   {
@@ -3313,7 +4680,7 @@
    "stance": "supports",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "Reports microspherule peaks at the boundary where an earlier team found none, attributing the difference to sampling protocol, and says several independent groups have confirmed them."
+   "summary": "Reports microspherule peaks at the boundary where an earlier team found none, attributing the difference to sampling protocol, and says several independent groups have confirmed them. LeCompte is a co-author on the impact team's later papers."
   },
   {
    "evidence_id": "EV-vases-stocks",
@@ -3394,7 +4761,7 @@
    "stance": "refutes",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "Reports microspherule peaks at the boundary where an earlier team found none, attributing the difference to sampling protocol, and says several independent groups have confirmed them."
+   "summary": "Reports microspherule peaks at the boundary where an earlier team found none, attributing the difference to sampling protocol, and says several independent groups have confirmed them. LeCompte is a co-author on the impact team's later papers."
   },
   {
    "evidence_id": "EV-oyd-firestone",
@@ -3580,7 +4947,7 @@
    "evidence_id": "EV-osph-reader",
    "claim_id": "CLM-ORTH-SPHINX",
    "source_id": "S-reader-2001",
-   "stance": "qualifies",
+   "stance": "refutes",
    "evidence_type": "measurement",
    "tier": 2,
    "summary": "Field study of erosion across the site that blames rainfall run-off, not rain itself, and suggests the Sphinx may be older than Khufu's reign."
@@ -3688,7 +5055,7 @@
    "evidence_id": "EV-oyd-nanayobo",
    "claim_id": "CLM-ORTH-YD",
    "source_id": "S-nana-yobo-2026",
-   "stance": "qualifies",
+   "stance": "refutes",
    "evidence_type": "measurement",
    "tier": 2,
    "summary": "Osmium and related metals in sediments from Florida and Texas look like volcanic fallout and line up with a cluster of eruptions, which the authors offer as the trigger instead of an impact."
@@ -3979,7 +5346,7 @@
    "stance": "refutes",
    "evidence_type": "analysis",
    "tier": 3,
-   "summary": "Re-analyses the same remote-viewing studies with corrected error estimates and finds strong signs of publication bias and moderate evidence against a real effect."
+   "summary": "Re-analyses the same remote-viewing studies with corrected error estimates and finds strong signs of publication bias. Its main method then points against a real effect, while a second method still finds a small one. The authors call that part unsettled."
   },
   {
    "evidence_id": "EV-sg-escola",
@@ -4033,7 +5400,7 @@
    "stance": "refutes",
    "evidence_type": "analysis",
    "tier": 3,
-   "summary": "Reports simulations with conditions Hoffman accepts that go against his conclusion, and argues that the theorem relies on an assumption that already rules out realism."
+   "summary": "Accepts the theorem's mathematics, but argues that it assumes payoffs have no link to the real world, which is the point in dispute. When payoffs evolved along with perception, most runs with occasional large changes ended with over half the systems accurate. He says that this isn't proof that perception is accurate."
   },
   {
    "evidence_id": "EV-babaloneff-parsons",
@@ -4141,7 +5508,7 @@
    "stance": "qualifies",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "Scans of Petrie Museum vessels, with figures read off the report's charts because the page prints none. The roundest outer surfaces are about 70 to 110 microns off true, one of them from a recorded Naqada tomb. Most others are 150 to 1,100."
+   "summary": "Scans of Petrie Museum vessels, typical figures per slice. The roundest outsides are about 0.07 to 0.11 mm off true, one of them from a recorded Naqada tomb. Outsides of vessels from recorded tombs run from about 0.11 to 0.8 mm."
   },
   {
    "evidence_id": "EV-ov-arf",
@@ -4150,7 +5517,7 @@
    "stance": "qualifies",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "Scans of Petrie Museum vessels, with figures read off the report's charts because the page prints none. The roundest outer surfaces are about 70 to 110 microns off true, one of them from a recorded Naqada tomb. Most others are 150 to 1,100."
+   "summary": "Scans of Petrie Museum vessels, typical figures per slice. The roundest outsides are about 0.07 to 0.11 mm off true, one of them from a recorded Naqada tomb. Outsides of vessels from recorded tombs run from about 0.11 to 0.8 mm."
   },
   {
    "evidence_id": "EV-vases-vankerkwyk",
@@ -4159,7 +5526,7 @@
    "stance": "supports",
    "evidence_type": "argument",
    "tier": 5,
-   "summary": "Van Kerkwyk replies that the Petrie Museum holds leftover teaching stock, that finer vessels are in Cairo and other museums, and that some private pieces trace back to collections from the 1960s."
+   "summary": "Van Kerkwyk replies that the Petrie Museum holds leftover teaching stock, that some of its vessels are very precise inside, that finer ones with the same shapes are in Cairo and Boston, that the private pieces have worn surfaces, and that some trace back to collections from the 1960s."
   },
   {
    "evidence_id": "EV-egrav-valone",
@@ -4447,7 +5814,7 @@
    "stance": "qualifies",
    "evidence_type": "analysis",
    "tier": 3,
-   "summary": "Simulates loose research practices and finds they probably inflate the ganzfeld result, but don't explain all of it: a smaller effect stays significant (p = .003)."
+   "summary": "Simulates loose research practices and finds they probably inflate the ganzfeld result, but don't explain all of it: a smaller effect stays significant (p = .003). In 2026 two of the authors said this needs revisiting, for reasons that could move it either way."
   },
   {
    "evidence_id": "EV-oga-qrp",
@@ -4456,16 +5823,16 @@
    "stance": "qualifies",
    "evidence_type": "analysis",
    "tier": 3,
-   "summary": "Simulates loose research practices and finds they probably inflate the ganzfeld result, but don't explain all of it: a smaller effect stays significant (p = .003)."
+   "summary": "Simulates loose research practices and finds they probably inflate the ganzfeld result, but don't explain all of it: a smaller effect stays significant (p = .003). In 2026 two of the authors said this needs revisiting, for reasons that could move it either way."
   },
   {
    "evidence_id": "EV-precog-mossbridge",
-   "claim_id": "CLM-PSI-PRECOG",
+   "claim_id": "CLM-PSI-PRESENT",
    "source_id": "S-mossbridge-2012",
    "stance": "supports",
    "evidence_type": "analysis",
    "tier": 3,
-   "summary": "Across 26 reports, the body's signals shifted slightly before unpredictable events in the direction of the later reaction (0.21), and better studies showed more. The authors ask for repeats by several labs."
+   "summary": "Pools 26 studies from seven labs, 1978 to 2010. Body signals shifted slightly before random events in the direction of the later reaction (0.21), and better-run studies didn't show less. The authors ask for repeats across labs."
   },
   {
    "evidence_id": "EV-precog-galak",
@@ -4555,7 +5922,7 @@
    "stance": "refutes",
    "evidence_type": "argument",
    "tier": 5,
-   "summary": "Grants that the size is close to Plato's 127 stadia, but argues that it depends on which stade and which ring you choose, and that the salt Corsetti points to comes from far older seabed rock."
+   "summary": "Grants that one ring comes close to Plato's 127 stadia (about 23.5 km), but puts the full width at 40 km or more and says that the match depends on which stade and which ring you choose. Lists very old stone tools, later spear points, rock art and thousands of burial mounds, but no city, and traces the salt Corsetti points to back to far older seabed rock."
   },
   {
    "evidence_id": "EV-sphinx-mehit",
@@ -4735,7 +6102,7 @@
    "stance": "supports",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "In a Swedish bog, a layer rich in platinum and tiny melted spheres lies above the Laacher See ash and about 150 years after it, just below the signs of sudden cooling."
+   "summary": "In a Swedish bog, a layer rich in platinum and tiny melted spheres lies above the Laacher See ash and about 150 years after it, just below the signs of sudden cooling. The team favours an impact or airburst, but says that another eruption can't be ruled out and that this core alone doesn't settle the cause."
   },
   {
    "evidence_id": "EV-oyd-sweden",
@@ -4744,7 +6111,7 @@
    "stance": "refutes",
    "evidence_type": "measurement",
    "tier": 2,
-   "summary": "In a Swedish bog, a layer rich in platinum and tiny melted spheres lies above the Laacher See ash and about 150 years after it, just below the signs of sudden cooling."
+   "summary": "In a Swedish bog, a layer rich in platinum and tiny melted spheres lies above the Laacher See ash and about 150 years after it, just below the signs of sudden cooling. The team favours an impact or airburst, but says that another eruption can't be ruled out and that this core alone doesn't settle the cause."
   },
   {
    "evidence_id": "EV-ydih-wolbach",
@@ -4808,6 +6175,1342 @@
    "evidence_type": "measurement",
    "tier": 2,
    "summary": "Cave records time the start of the cooling to about 12,870 years ago, in the north first and then southwards, like earlier natural cold swings. The authors say the trigger is still unclear."
+  },
+  {
+   "evidence_id": "EV-precog-walleczek",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-walleczek-2025",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Three preregistered online repeats of Bem's first experiment, with 26,483 people. None beat chance: 49.48, 49.65 and 50.07 percent, where Bem had 53.1. A small dip below chance came and went. One team, sharing an author and method with the 10-lab test.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-precog-schlitz",
+   "claim_id": "CLM-PSI-PRECOG",
+   "source_id": "S-schlitz-2021",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Two preregistered repeats of Bem's reversed priming test, with Bem on the team and about 1,060 people analysed, found no overall effect. An effect seen only among English speakers in the first study didn't return in the second.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oga-wiseman-watt",
+   "claim_id": "CLM-ORTH-GANZ",
+   "source_id": "S-wiseman-watt-2026",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "In psi studies registered beforehand, 16 of 100 predictions held, against 95 of 204 in others. That fits loose research choices inflating results. It covers all psi work, not ganzfeld alone, and the two groups may differ in other ways.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-ganz-wiseman-watt",
+   "claim_id": "CLM-PSI-GANZ",
+   "source_id": "S-wiseman-watt-2026",
+   "stance": "qualifies",
+   "tier": 3,
+   "summary": "Psi studies registered beforehand succeed less often: 16 of 100 predictions against 95 of 204. Mainstream psychology mostly shows a similar gap. Ganzfeld isn't separated out, and 16 in 100 is still above the 5 or so chance would give.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-stare-scopesthesia",
+   "claim_id": "CLM-STARE-001",
+   "source_id": "S-sheldrake-smart-2008",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Two people, one a co-author, took turns staring at each other's backs. The blindfolded one was right 52.8 percent of the time over 2,800 trials (p = .002), and at chance when nobody stared. The authors say slight sounds or the timing of the clicks could have given clues.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ost-scopesthesia",
+   "claim_id": "CLM-ORTH-STARE",
+   "source_id": "S-sheldrake-smart-2008",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Two people got feedback after every trial for 10 sessions, yet their scores didn't climb, as learning would predict. That counts against learning. But the authors accept that sounds or click timing could have given clues, so the sensory half stays open.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-dmt-palner",
+   "claim_id": "CLM-DMT-PINEAL",
+   "source_id": "S-palner-2026",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "No natural DMT could be detected in rat brain, even with the enzyme that breaks it down blocked. That weakens the case for brain-made DMT in general. The abstract doesn't mention the pineal gland.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-odmt-palner",
+   "claim_id": "CLM-ORTH-DMT",
+   "source_id": "S-palner-2026",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Natural DMT in rat brain stayed below what the test could detect, even with its breakdown blocked, and DMT given to the rats was almost gone in three and a half hours. The abstract, all that was read, doesn't give the test's limit.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-dmt-glynos",
+   "claim_id": "CLM-DMT-PINEAL",
+   "source_id": "S-glynos-2023",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Rats bred without the enzyme thought to make DMT showed the same activity as normal rats, and neither group's brain or lung extracts made DMT in the test tube. The human enzyme did. The authors still hold that living rat brain contains DMT.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-odmt-glynos",
+   "claim_id": "CLM-ORTH-DMT",
+   "source_id": "S-glynos-2023",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Rats bred without the enzyme thought to make DMT showed the same activity as normal rats, and neither group's brain or lung extracts made DMT in the test tube. The human enzyme did, and the authors stand by their lab's reports of DMT in living rat brain.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-dmt-dean-arrest",
+   "claim_id": "CLM-DMT-PINEAL",
+   "source_id": "S-dean-2019",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "After the heart stopped, DMT in rat visual cortex more than doubled on average (0.56 to 1.35 nanomolar). It also rose in rats without a pineal gland. Whether such amounts could cause visions is unknown.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-egrav-talley-steady",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-talley-1991",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "A US Air Force contractor tested Brown-type devices in high vacuum at steady voltages up to 19 kV and found no thrust, down to about two billionths of a newton. Occasional runs up to 33 kV gave no sign of one either.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-egrav-talley-breakdown",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-talley-1991",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "In two tests of the same report, devices with a piezoelectric ceramic showed a force the author couldn't explain, only while sparks were breaking across it. It grew with the spark rate. He urged further work; the data are very limited.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-sg-may-1996",
+   "claim_id": "CLM-STARGATE-EFF",
+   "source_id": "S-may-1996",
+   "stance": "supports",
+   "tier": 6,
+   "summary": "The project's director replies that the 1995 review saw only a small, late part of the operational record, skipped key people and passed over mostly favourable military reviews. He says he can't prove intent, and those reviews were still secret.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-kykeon-clinton",
+   "claim_id": "CLM-KYKEON-001",
+   "source_id": "S-clinton-2025",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "A specialist in the Eleusinian Mysteries says no trace of drug use has been found at the site, and that the sanctuary's published accounts list no spending on ergot or drugs. The inscriptions themselves weren't checked for this entry.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-opres-mossbridge",
+   "claim_id": "CLM-ORTH-PRESENT",
+   "source_id": "S-mossbridge-2012",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "Across 26 studies the early signal (0.21) stayed when only studies that had checked for expectation were counted, and in skin response alone (0.17), where there is less room for picking results.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-pres-duggan",
+   "claim_id": "CLM-PSI-PRESENT",
+   "source_id": "S-duggan-tressoldi-2018",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "Pools 27 newer experiments and finds a similar effect (0.28), no smaller in preregistered work (0.31) and still there without two leading proponents' studies (0.22). Results vary widely, and about half the reports weren't peer reviewed.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-opres-duggan",
+   "claim_id": "CLM-ORTH-PRESENT",
+   "source_id": "S-duggan-tressoldi-2018",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "In 27 newer experiments the effect was no smaller where the analysis was fixed in advance (0.31 against 0.24), which counts against flexible analysis. Only four reports were preregistered, and one author also wrote the original review.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-pres-schwarzkopf",
+   "claim_id": "CLM-PSI-PRESENT",
+   "source_id": "S-schwarzkopf-2014",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "A neuroscientist argues that people may learn what to expect because calm trials outnumber arousing ones, that the usual check for this is weak, and that baseline correction could create a false signal. He offers no new data.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-opres-schwarzkopf",
+   "claim_id": "CLM-ORTH-PRESENT",
+   "source_id": "S-schwarzkopf-2014",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "Sets out how expectation, uneven numbers of calm and arousing trials, and baseline correction could each create an early signal, and proposes experiments to separate them. It shows this is possible, not that it happened.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-pres-reply",
+   "claim_id": "CLM-PSI-PRESENT",
+   "source_id": "S-mossbridge-2015",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "The original authors answer point by point. Uneven trials should hide the effect, not create it, they argue, and in their simulation expectation would slip past the usual check in only about 8 percent of studies.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-opres-reply",
+   "claim_id": "CLM-ORTH-PRESENT",
+   "source_id": "S-mossbridge-2015",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "A simulation by the original authors suggests expectation could go unnoticed in about 8 percent of the studies, too few to explain the whole effect. It assumes expectation grows in a straight line, which they accept may be wrong.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-pres-siller",
+   "claim_id": "CLM-PSI-PRESENT",
+   "source_id": "S-siller-2015",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "A study of 154 people, using a staged theft and a lie-detection test, found no early body signal but did find signs of expectation. The authors say their design, unlike earlier ones, may not have been suited to bring one out.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-opres-siller",
+   "claim_id": "CLM-ORTH-PRESENT",
+   "source_id": "S-siller-2015",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Among 154 people, body signals tracked expectation and no early signal of any other kind appeared. The authors stop short of saying expectation explains earlier positive results, because their design was too different.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-egrav-exodus",
+   "claim_id": "CLM-EGRAV-001",
+   "source_id": "S-exodus-2026",
+   "stance": "supports",
+   "tier": 6,
+   "summary": "Exodus Propulsion, a private company, says that about 2,000 vacuum-chamber runs gave thrust in millinewtons with no propellant, lasting after the power is off, and that this bears Brown out. The data haven't been released and no outside team is known to have repeated it.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-ydih-hallscave",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-moore-halls-cave-2026",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "With 61 radiocarbon dates, finds melted spheres, nanodiamonds and shocked quartz in the boundary layer of a Texas cave, and no mercury peak, which the authors read as evidence against volcanoes. A 2020 study of the same cave had blamed volcanoes. The journal is run by the Comet Research Group, whose members lead the case for the impact.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oyd-hallscave",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-moore-halls-cave-2026",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "With 61 radiocarbon dates, finds melted spheres, nanodiamonds and shocked quartz in the boundary layer of a Texas cave, and no mercury peak, which the authors read as evidence against volcanoes. A 2020 study of the same cave had blamed volcanoes. The journal is run by the Comet Research Group, whose members lead the case for the impact.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ydih-icemargin",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-kennett-greenland-2026",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Finds platinum metals, shocked quartz and nanodiamonds together in one layer of old ice at the edge of Greenland. The authors say that no single marker proves an impact, and that melting and compression make the setting uncertain. The journal is run by the Comet Research Group, whose members lead the case for the impact.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oyd-icemargin",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-kennett-greenland-2026",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Finds platinum metals, shocked quartz and nanodiamonds together in one layer of old ice at the edge of Greenland. The authors say that no single marker proves an impact, and that melting and compression make the setting uncertain. The journal is run by the Comet Research Group, whose members lead the case for the impact.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ydih-onega",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-shelekhova-2026",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Russian researchers who don't appear on the impact team's papers here report possible material from space in the bed of an ice-age lake. Only the title and record have been read, so the layer's date and the authors' own cautions still need checking.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oyd-onega",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-shelekhova-2026",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Russian researchers who don't appear on the impact team's papers here report possible material from space in the bed of an ice-age lake. Only the title and record have been read, so the layer's date and the authors' own cautions still need checking.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oyd-wu",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-wu-2025",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Chemical traces in a sea-bed core show strong freshening of the Beaufort Sea as the cooling began, put at a drop of about 15 to 24 in salinity units.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ydih-wu",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-wu-2025",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Chemical traces in a sea-bed core show strong freshening of the Beaufort Sea as the cooling began. That fits a meltwater trigger. The study doesn't test for an impact.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ydih-retr-baffin",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-plos-baffin-retraction",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "In February 2026 PLOS One withdrew the impact team's 2025 paper on four sea-bed cores from Baffin Bay, citing wrong references, unclear dating, limited sampling and possible misread fossils. Eight authors disagreed and one agreed. As reported, the notice doesn't allege fabrication, and the team has published an expanded version.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-oyd-retr-baffin",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-plos-baffin-retraction",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "In February 2026 PLOS One withdrew the impact team's 2025 paper on four sea-bed cores from Baffin Bay, citing wrong references, unclear dating, limited sampling and possible misread fossils. Eight authors disagreed and one agreed. As reported, the notice doesn't allege fabrication, and the team has published an expanded version.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-ydih-retr-quartz",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-plos-quartz-retraction",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "In February 2026 PLOS One withdrew the impact team's 2025 paper on shocked quartz at three US sites, citing an age model that left out some dates and sampling that didn't cover the whole section. Eight authors disagreed. As reported, the notice doesn't allege fabrication, and the team stands by its data.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-oyd-retr-quartz",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-plos-quartz-retraction",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "In February 2026 PLOS One withdrew the impact team's 2025 paper on shocked quartz at three US sites, citing an age model that left out some dates and sampling that didn't cover the whole section. Eight authors disagreed. As reported, the notice doesn't allege fabrication, and the team stands by its data.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-ydih-howard",
+   "claim_id": "CLM-YDIH-001",
+   "source_id": "S-howard-2026",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "A co-author of several impact papers answers the two 2026 retractions: the notices allege no fabrication, they turn ordinary scientific disputes into something heavier, and the wider evidence still stands.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-oyd-howard",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-howard-2026",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "A co-author of several impact papers answers the two 2026 retractions: the notices allege no fabrication, they turn ordinary scientific disputes into something heavier, and the wider evidence still stands.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-oyd-wolbach",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-wolbach-2018",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Gathers platinum records from 26 sites and smoke traces from ice cores. The authors argue that fires after the impact burned about 9 percent of the Earth's plant life.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oyd-blind",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-holliday-blind-2016",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Two labs tested the same samples from Lubbock Lake, Texas. Impact markers were scarce at the boundary, and the one big peak came from a layer less than 11,500 years old.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oyd-daulton",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-daulton-2016",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Reviews the diamond evidence and adds new data. Finds no impact-type diamond in the boundary layer and no jump in nanodiamonds there.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-oyd-pigati",
+   "claim_id": "CLM-ORTH-YD",
+   "source_id": "S-pigati-2012",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Finds the same kinds of markers in dark wetland layers of many ages, from about 6,000 to over 40,000 years old, at 10 of 13 sites, and puts them down to ordinary wetland processes.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-richat-lakes",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-giresse-2012",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Lake sediments with freshwater fossils show that the Richat's basins once held water. Most are dated between 15,000 and 8,000 years ago, a span that covers Plato's date of about 11,600 years ago. Read through a summary, not the paper itself.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ori-lakes",
+   "claim_id": "CLM-ORTH-RICHAT",
+   "source_id": "S-giresse-2012",
+   "stance": "context",
+   "tier": 2,
+   "summary": "Lake sediments show that the Richat's basins held fresh water, mostly between 15,000 and 8,000 years ago. That is long after the rings formed, and says nothing about how they did. Read through a summary, not the paper itself.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-richat-kelley",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-kelley-2026",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "Argues that Plato's word pelagos means a partly enclosed sea, not the Atlantic, so that his account fits north-west Africa when the Sahara was green, with lakes and rivers. It is about the region, not about ruins at the Richat.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-richat-platotext",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-plato",
+   "stance": "refutes",
+   "tier": 4,
+   "summary": "Plato puts the island in front of the Pillars of Heracles, makes it larger than Libya and Asia together, and has it sink in a day and a night, leaving a shoal of mud that blocks ships. The Richat is a standing dome on land.",
+   "evidence_type": "primary_text",
+   "locator": "Timaeus 24e-25d"
+  },
+  {
+   "evidence_id": "EV-richat-richter",
+   "claim_id": "CLM-RICHAT-001",
+   "source_id": "S-richter-2005",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "A researcher who looks for a real Atlantis rejects the Richat as too wide, too high and too far from the sea. Known from a listing, not from the paper itself.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-ori-sedigh",
+   "claim_id": "CLM-ORTH-RICHAT",
+   "source_id": "S-sedigh-2026",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Dates some of the Richat's volcanic rock, called carbonatite, to the Early Cretaceous. Only the title and record have been read.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-kyb-bull",
+   "claim_id": "CLM-KYB-001",
+   "source_id": "S-bull-2018",
+   "stance": "qualifies",
+   "tier": 3,
+   "summary": "Argues that the ancient Hermetic writings come from small groups led by Egyptian priests who knew Greek philosophy. That supports the tradition's Egyptian roots, not this book's link to it.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-kyb-jasnow",
+   "claim_id": "CLM-KYB-001",
+   "source_id": "S-jasnow-2016",
+   "stance": "qualifies",
+   "tier": 3,
+   "summary": "Finds themes in an Egyptian text, the Book of Thoth, that seem to have counterparts in the Greek Hermetic writings. It bears on the ancient tradition, not on the Kybalion.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-vases-arf-inside",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-arf-petrie-2025",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "The insides of some Petrie Museum vessels are rounder than any outside. One (UC41053) is typically 0.026 mm off round per slice through most of its depth, but the report gives no find spot for it. Two from recorded tombs measure 0.032 mm (UC5408A) and 0.044 mm (UC4379), scanned only 6 to 9 mm down from the mouth.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ov-arf-inside",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-arf-petrie-2025",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "The insides of some Petrie Museum vessels are rounder than any outside. One (UC41053) is typically 0.026 mm off round per slice through most of its depth, but the report gives no find spot for it. Two from recorded tombs measure 0.032 mm (UC5408A) and 0.044 mm (UC4379), scanned only 6 to 9 mm down from the mouth.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-vases-gerdes-data",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-gerdes-data-2025",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Puts vessels on one measure of the outside. Three private vases are 0.022, 0.030 and 0.040 mm off round, and no Petrie Museum piece beats 0.071. The typical museum piece is about 0.3. Modern machine-made ones run from 0.040 to 0.244. The private vases' age is unknown.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ov-gerdes-data",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-gerdes-data-2025",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Puts vessels on one measure of the outside. A replica made with simple tools is 0.827 mm off round, and a closer one, 0.146, was finished on a ball-bearing turntable. The typical Petrie Museum vessel is about 0.3 and the best 0.071. Three private vases of unknown age reach 0.022 to 0.040.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-vases-replicas",
+   "claim_id": "CLM-VASES-001",
+   "source_id": "S-fomitchev-replicas-2026",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "A modern workshop turned six granite replicas on a lathe and ground the handles by hand. By the author's own score, two match or beat a leading private vase. That shows that the private ones could be modern, not that they are.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ov-replicas",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-fomitchev-replicas-2026",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "A modern workshop turned six granite replicas on a lathe and ground the handles by hand. By the author's own score, two match or beat a leading private vase. It shows what modern tools can do, and doesn't test copper, sand and simple drills.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-ov-vankerkwyk",
+   "claim_id": "CLM-ORTH-VASES",
+   "source_id": "S-vankerkwyk-2026",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "Van Kerkwyk replies that the Petrie Museum holds leftover teaching stock, that some of its vessels are very precise inside, that finer ones with the same shapes are in Cairo and Boston, that the private pieces have worn surfaces, and that some trace back to collections from the 1960s.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-sphinx-reader2026",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-reader-2026",
+   "stance": "qualifies",
+   "tier": 3,
+   "summary": "A geologist's book argues from geology and archaeology that the Sphinx was built early in the time of the pharaohs, before the first pyramids. That is older than Khafre, but not before 5000 BC.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-osph-reader2026",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-reader-2026",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "A geologist's book argues from geology and archaeology that the Sphinx was built early in the time of the pharaohs, before the first pyramids, and so well before Khafre.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-sphinx-lacovara",
+   "claim_id": "CLM-SPHINX-001",
+   "source_id": "S-lacovara-2027",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "Reviewing Reader's book, argues that weathering dates rock poorly, that blocks from the enclosure's lowest level went into the Sphinx Temple, and that nothing older than the Fourth Dynasty has been found close by. It reports no new measurements.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-osph-lacovara",
+   "claim_id": "CLM-ORTH-SPHINX",
+   "source_id": "S-lacovara-2027",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "Reviewing Reader's book, argues that weathering dates rock poorly, that blocks from the enclosure's lowest level went into the Sphinx Temple, and that nothing older than the Fourth Dynasty has been found close by. It reports no new measurements.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-ogt-zavalii",
+   "claim_id": "CLM-ORTH-GT43",
+   "source_id": "S-zavalii-2025",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "Reads the pillar as a sacred picture of a world in two levels, sky above and the dead below, not as a precise star map. It keeps a wider link to the sky and calendar, and looks for parallels as far away as the Trypillia culture of Ukraine. Read as an abstract and a news report.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-gt43-zavalii",
+   "claim_id": "CLM-GT43-001",
+   "source_id": "S-zavalii-2025",
+   "stance": "qualifies",
+   "tier": 5,
+   "summary": "Links the site's carvings to the sky and the calendar in a wide sense, but reads the pillar as a sacred picture of a world in two levels, not as a dated star map. Read as an abstract and a news report.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-si-rec-dong",
+   "claim_id": "CLM-SI-RECORDS",
+   "source_id": "S-si-dong-1997",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The court held that the Smithsonian is neither an establishment in the executive branch nor an authority of the government, so the Privacy Act doesn't cover it. It noted that FOIA's definition of an agency also governs the Privacy Act.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-rec-sd807",
+   "claim_id": "CLM-SI-RECORDS",
+   "source_id": "S-si-sd807",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The Smithsonian handles requests in line with FOIA's principles as its own policy. Its Deputy Secretary decides appeals, and an outside ombudsman can only advise. It may hold back collection values, and find-spots if that protects objects or sites.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-rec-sd600",
+   "claim_id": "CLM-SI-RECORDS",
+   "source_id": "S-si-sd600",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "For collections, the request policy covers only transaction papers such as gift and purchase agreements. Requests for other collection information go to the museum that keeps it, under that museum's own policy.",
+   "evidence_type": "primary_text",
+   "locator": "section 13, item 4"
+  },
+  {
+   "evidence_id": "EV-si-rec-nagpra",
+   "claim_id": "CLM-SI-RECORDS",
+   "source_id": "S-si-nagpra-defs",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The 1990 graves law leaves the Smithsonian out twice by name, under both 'Federal agency' and 'museum'.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-rec-cotton",
+   "claim_id": "CLM-SI-RECORDS",
+   "source_id": "S-si-dong-1997",
+   "stance": "refutes",
+   "tier": 4,
+   "summary": "The opinion records that a federal trial court found in 1992 (Cotton v. Adams) that the Smithsonian was an agency under FOIA. The 1997 ruling reversed a different case, on the Privacy Act.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-rec-presume",
+   "claim_id": "CLM-SI-RECORDS",
+   "source_id": "S-si-sd807",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "The policy applies a presumption of disclosure, promises an answer in 20 business days and allows an appeal within 60 days.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-rec-nmai",
+   "claim_id": "CLM-SI-RECORDS",
+   "source_id": "S-si-sd600",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "A separate 1989 law requires the Smithsonian to list, consult on and return affiliated Native American and Native Hawaiian remains and sacred objects.",
+   "evidence_type": "primary_text",
+   "locator": "section 16.2"
+  },
+  {
+   "evidence_id": "EV-si-orec-2011",
+   "claim_id": "CLM-ORTH-SI-RECORDS",
+   "source_id": "S-si-oig-2011",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Auditors looked for 2,216 sampled objects at American History and published that 212 were missing.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-orec-807",
+   "claim_id": "CLM-ORTH-SI-RECORDS",
+   "source_id": "S-si-sd807",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The policy presumes disclosure and lets a requester ask the National Archives' ombudsman for help with a dispute.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-orec-2022",
+   "claim_id": "CLM-ORTH-SI-RECORDS",
+   "source_id": "S-si-oig-2022",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "Senior management wasn't aware how far units were out of line with the inventory rules, because it wasn't overseeing them effectively.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-orec-appeal",
+   "claim_id": "CLM-ORTH-SI-RECORDS",
+   "source_id": "S-si-sd807",
+   "stance": "refutes",
+   "tier": 4,
+   "summary": "A refused request can be appealed only to the Smithsonian's own Deputy Secretary. The directive mentions no appeal to a court.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-fed-dong",
+   "claim_id": "CLM-SI-FEDERAL",
+   "source_id": "S-si-dong-1997",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The court kept its 1977 ruling that the Smithsonian is an independent establishment of the United States for injury claims, while holding that it isn't an agency for privacy law.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-fed-olc97",
+   "claim_id": "CLM-SI-FEDERAL",
+   "source_id": "S-si-olc-1997",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The Justice Department concluded that states can't apply their insurance and licensing laws to the Smithsonian, because it shares the federal government's immunity.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-fed-olc88",
+   "claim_id": "CLM-SI-FEDERAL",
+   "source_id": "S-si-olc-1988",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The Justice Department concluded that the advisory-committee law doesn't cover the Smithsonian, and quoted Chief Justice Taft calling it a private institution under the government's guardianship.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-fed-crs",
+   "claim_id": "CLM-SI-FEDERAL",
+   "source_id": "S-si-crs-2024",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "Describes the Smithsonian as a government establishment or trust instrumentality that receives money from Congress but carries out no direct government programme beyond running property assigned to it.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-inv-2011",
+   "claim_id": "CLM-SI-INVENTORY",
+   "source_id": "S-si-oig-2011",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Auditors searched for 2,216 sampled objects and couldn't locate 212, including 33 of 680 top-value or highly sensitive ones. One of the sampled records stood for a batch of 1,715 coins and tokens, none of which could be found. The sample mixed random and targeted groups.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-inv-2022",
+   "claim_id": "CLM-SI-INVENTORY",
+   "source_id": "S-si-oig-2022",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "As of August 2020, 4 of 19 units had no inventory plan. Of the other 15, 3 had done all their scheduled inventories, 7 had done 25 to 81 percent and 5 none.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-inv-2006",
+   "claim_id": "CLM-SI-INVENTORY",
+   "source_id": "S-si-oig-2006",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "At Natural History, auditors entered storage, handled collections and left by perimeter doors undetected. Inventory policies, plans and records were inadequate or missing.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-inv-2020",
+   "claim_id": "CLM-SI-INVENTORY",
+   "source_id": "S-si-oig-2020",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "At African American History, 44 of 93 sampled records were incomplete or wrong, but only one object couldn't be found.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-lang-1914",
+   "claim_id": "CLM-SI-LANGLEY",
+   "source_id": "S-si-zahm-1914",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The Smithsonian's observer wrote that the machine had shown that, 'with its original structure and power', it could fly with a pilot, and called it the first aeroplane of which that could truthfully be said. The Secretary's report in the same volume makes the same claim.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 9-10, 217-222"
+  },
+  {
+   "evidence_id": "EV-si-lang-1942",
+   "claim_id": "CLM-SI-LANGLEY",
+   "source_id": "S-si-abbot-1942",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "Secretary Abbot accepted Orville Wright's list of differences, regretted that officers had repeatedly mentioned only the changes needed for floats, and wrote that the 1914 flights did not warrant the published claim. He had already had the museum label changed in 1928.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 1-3, 8"
+  },
+  {
+   "evidence_id": "EV-si-lang-contract",
+   "claim_id": "CLM-SI-LANGLEY",
+   "source_id": "S-si-wright-1948",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "Paragraph 2(c) fixes the wording of the Flyer's label. Paragraph 2(d) bars statements or labels claiming that an earlier aircraft could carry a man under its own power in controlled flight. If a breach isn't put right within twelve months of written notice, title returns to the Wright side. No end date is given.",
+   "evidence_type": "primary_text",
+   "locator": "paragraphs 2(c), 2(d), 3, 4"
+  },
+  {
+   "evidence_id": "EV-si-lang-disclosed",
+   "claim_id": "CLM-SI-LANGLEY",
+   "source_id": "S-si-zahm-1914",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "The same report openly describes the added floats and bracing, the extra weight, the change to the rudders, and the Curtiss engine fitted after the first short flights. But it says that wings, rudders, engine and propellers were substantially as in 1903.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 219-220"
+  },
+  {
+   "evidence_id": "EV-si-lang-crouch",
+   "claim_id": "CLM-SI-LANGLEY",
+   "source_id": "S-si-crouch-2013",
+   "stance": "qualifies",
+   "tier": 6,
+   "summary": "A Smithsonian curator confirmed that the contract was in force, said that it wasn't secret and that he had sent out many copies, and hoped colleagues would accept persuasive evidence of an earlier flight.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-si-early-stewart",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-stewart-1946",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Stewart took the Melbourne skull apart and rebuilt it from its joins. The cranial index went from 89.0 (very round) to 73.1 (long). He called the first version 'unbelievably bad from every point of view'. The two halves meet at one damaged joint that can swing like a hinge, so the true shape isn't certain.",
+   "evidence_type": "measurement",
+   "locator": "pp. 5-10, 19"
+  },
+  {
+   "evidence_id": "EV-si-early-vero",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-stewart-1946",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Hrdlička's 1918 picture of the Vero skull shows a long head, but Stewart says that he 'fails to give measurements or to mention this fact'. Stewart measured an index of about 72, close to Melbourne's. Only about 4 percent of Hrdlička's undeformed Florida skulls fall in that class. Hrdlička did say that the skeleton differed from ordinary Florida Indians.",
+   "evidence_type": "measurement",
+   "locator": "pp. 11-13, 20"
+  },
+  {
+   "evidence_id": "EV-si-early-macfadden",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-macfadden-2012",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Rare-earth tests on 24 human bones and 48 animal fossils found the Vero people and the extinct animals to be of the same age, put at about 13,000 years. The method gives relative age, not a calendar date.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-early-drawer",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-stewart-1946",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "Limb bones and three skull pieces found with the Melbourne skull stayed in the museum's fossil-animal division, labelled 26 June 1925, and were left out of later studies until 1946. They supported Stewart's version. A brief search found them, which points to neglect rather than hiding.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 4, 24-25"
+  },
+  {
+   "evidence_id": "EV-si-early-holmes",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-holmes-1907",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The Bureau's chief states that its attitude to claims of great human age had been conservative, and that this was reinforced by a wish to counteract hasty acceptance.",
+   "evidence_type": "primary_text",
+   "locator": "Prefatory note"
+  },
+  {
+   "evidence_id": "EV-si-early-bryan",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-clewlow-1970",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "Quotes the geologist Kirk Bryan (1937): opinion was 'crystallizing into a dogma' and rejection had become more or less automatic. Clewlow says that Holmes and Hrdlička are usually held responsible.",
+   "evidence_type": "argument",
+   "locator": "pp. 32-33"
+  },
+  {
+   "evidence_id": "EV-si-early-printed",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-stewart-1946",
+   "stance": "refutes",
+   "tier": 4,
+   "summary": "Shows the case being heard: the Smithsonian's J. W. Gidley put the Melbourne skull before a scientific meeting in 1925, its own series printed his report in 1926, and it published Stewart's correction in 1946. Stewart doesn't accuse Hrdlička of deceit.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 1-5"
+  },
+  {
+   "evidence_id": "EV-si-early-roberts",
+   "claim_id": "CLM-SI-EARLYMAN",
+   "source_id": "S-si-clewlow-1970",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "In 1927 Frank Roberts of the Smithsonian's Bureau examined a Folsom point in place, judged the find genuine, urged a colleague to come and defended it to doubting anthropologists.",
+   "evidence_type": "analysis",
+   "locator": "pp. 38-39"
+  },
+  {
+   "evidence_id": "EV-si-oearly-clewlow",
+   "claim_id": "CLM-ORTH-SI-EARLYMAN",
+   "source_id": "S-si-clewlow-1970",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "Reviews Hrdlička's writings of 1907 and 1918: he asked for photographs in place, a geologist's opinion and conclusive proof. Clewlow judges him generally right until the late 1920s, while granting that he may have crossed ethical lines.",
+   "evidence_type": "analysis",
+   "locator": "pp. 33-34, 40"
+  },
+  {
+   "evidence_id": "EV-si-oearly-roberts",
+   "claim_id": "CLM-ORTH-SI-EARLYMAN",
+   "source_id": "S-si-clewlow-1970",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "Folsom was confirmed by experts who looked at points in place, which is the test Hrdlička had asked for. One of them was from the Smithsonian's Bureau.",
+   "evidence_type": "analysis",
+   "locator": "pp. 38-40"
+  },
+  {
+   "evidence_id": "EV-si-oearly-stewart",
+   "claim_id": "CLM-ORTH-SI-EARLYMAN",
+   "source_id": "S-si-stewart-1946",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Rebuilding the Melbourne skull moved its index from 89.0 to 73.1. Hrdlička had used the first version to call it an ordinary Florida mound type, and hadn't reported the Vero skull's long shape.",
+   "evidence_type": "measurement",
+   "locator": "pp. 5-13"
+  },
+  {
+   "evidence_id": "EV-si-oearly-macfadden",
+   "claim_id": "CLM-ORTH-SI-EARLYMAN",
+   "source_id": "S-si-macfadden-2012",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Rare-earth tests found the Vero human and Ice Age animal bones to be of the same age, contrary to Hrdlička's view.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-rem-taskforce",
+   "claim_id": "CLM-SI-REMAINS",
+   "source_id": "S-si-taskforce-2024",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "More than 30,000 people, about half of them Native American, and about 250 brains. With few exceptions, remains taken in Hrdlička's years (1904-1941) came without consent, and so did the vast majority of all holdings. The draft charter gives more than 33,000.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-rem-wapo",
+   "claim_id": "CLM-SI-REMAINS",
+   "source_id": "S-si-wapo-2023",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "By comparing inventories with accession files, reporters counted at least 30,700 body parts still held, and at least 268 brains collected, 255 of them still there.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-rem-mudar",
+   "claim_id": "CLM-SI-REMAINS",
+   "source_id": "S-si-wapo-staff-2023",
+   "stance": "supports",
+   "tier": 6,
+   "summary": "Karen Mudar, a former staff member, counted more than 280 brains in 1998 and warned her department's head in a memo that the paper quotes. She says he never replied. Five former staff describe resistance to returning remains; two others who worked there describe less or none. None of them alleges hidden ancient finds.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-si-rem-sd600",
+   "claim_id": "CLM-SI-REMAINS",
+   "source_id": "S-si-sd600",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "Policy since December 2024: offer to return remains of people who didn't consent, with all practicable speed. It sets no deadline and leaves out non-Native remains over 10,000 years old.",
+   "evidence_type": "primary_text",
+   "locator": "section 16.3"
+  },
+  {
+   "evidence_id": "EV-si-rem-returned",
+   "claim_id": "CLM-SI-REMAINS",
+   "source_id": "S-si-remains-page",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "Says that about 7,000 Native American people have been offered back since 1989 and about 5,000 returned.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-hide-coffins",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-childress",
+   "stance": "supports",
+   "tier": 6,
+   "summary": "Quotes a 1950 letter by Frederick Pohl. The Smithsonian's head curator of anthropology had told him that the coffins couldn't be found 'though records show that they were received'. In 1992 David Barron was told that they were wooden troughs in an asbestos-contaminated warehouse closed for ten years. The original letters weren't seen.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-si-hide-barge",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-childress",
+   "stance": "supports",
+   "tier": 6,
+   "summary": "Reports, through an unnamed researcher, that a dismissed employee said the Smithsonian dumped a barge of unusual artifacts in the Atlantic.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-si-hide-gazette",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-gazette-1909",
+   "stance": "supports",
+   "tier": 6,
+   "summary": "Describes a rock-cut vault with relics in the Grand Canyon, explored under a Prof. S. A. Jordan with the Smithsonian's money, and finds shipped to Washington. It names the Smithsonian openly.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-si-hide-batcreek",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-mainfort-2004",
+   "stance": "qualifies",
+   "tier": 3,
+   "summary": "Argues that the Bat Creek inscription was copied from a Masonic reference book, that the Smithsonian's field assistant was probably involved, and that Cyrus Thomas saw it was a fake by 1898, dropped it from later work and didn't say so plainly. That would be a hidden mistake, not a hidden ancient find.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-hide-mcculloch",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-mcculloch-batcrk",
+   "stance": "qualifies",
+   "tier": 5,
+   "summary": "Argues that the Bat Creek stone is genuine and in old Hebrew letters, that two strokes were scratched on it at the Smithsonian after 1894, and that it long lay out of sight there. The Smithsonian had published it in 1894 and later lent it for display.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-si-hide-crump",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-crump-1892",
+   "stance": "refutes",
+   "tier": 4,
+   "summary": "The museum's own 1892 report describes the Alabama coffins, about 7 1/2 feet long, says that they were sent to the Smithsonian, and that eight had been restored and were on show.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 451-454"
+  },
+  {
+   "evidence_id": "EV-si-hide-printed",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-thomas-1894",
+   "stance": "refutes",
+   "tier": 4,
+   "summary": "The Bureau's own report prints eight skeletons of about seven feet or more, with places and circumstances, and the Bat Creek stone with a picture.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 113, 117, 302, 335, 362, 394, 419, 426, 458"
+  },
+  {
+   "evidence_id": "EV-si-hide-cocosun",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-cocosun-1909",
+   "stance": "refutes",
+   "tier": 6,
+   "summary": "Eleven days after the Grand Canyon story, a nearby paper called it a splendid piece of imagination and said that nobody local knew of any such find.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-si-hide-politifact",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-politifact-2022",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "Traces the story that the Smithsonian admitted to destroying thousands of giant skeletons to World News Daily Report, a site that publishes fiction and satire. This bears on that one story only.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-hide-meggers",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-meggers-obit",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "Records that the Smithsonian's own Betty Meggers argued for Pacific contact with the Americas before Columbus, and that the Smithsonian published the Valdivia volume that made the case. That counts against a standing ban on such ideas.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-hide-jelderks",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-jelderks-2002",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "A judge found that the Army Corps buried the Kennewick Man site mainly to stop more remains being found, and that officials hadn't decided fairly. So official blocking does happen. In this case the Smithsonian objected, and two of its scientists sued to study the skeleton.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 5, 9, 23-24"
+  },
+  {
+   "evidence_id": "EV-si-hide-audit",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-oig-2022",
+   "stance": "qualifies",
+   "tier": 3,
+   "summary": "Most units hadn't done all their required inventories, and Natural History had no schedule for its 146 million items. So a bare 'we have no record' is weak evidence. The audit didn't look for hidden finds.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-ohide-2011",
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "source_id": "S-si-oig-2011",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Auditors couldn't find 212 of 2,216 sampled objects in a history museum with no link to disputed finds, and blamed missed inventories and poor records.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-ohide-theft",
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "source_id": "S-si-oig-2022",
+   "stance": "supports",
+   "tier": 3,
+   "summary": "Lists thefts since the 1970s, including an Air and Space curator who pleaded guilty to stealing 18 objects.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-ohide-decay",
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "source_id": "S-si-thomas-1894",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The Illinois skeleton of seven to eight feet crumbled on removal, and the seven-foot Georgia one was too decomposed to save. For the others the report doesn't say what became of the bones.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 113, 303"
+  },
+  {
+   "evidence_id": "EV-si-ohide-coffins",
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "source_id": "S-si-childress",
+   "stance": "refutes",
+   "tier": 6,
+   "summary": "Reports that the Alabama coffins were recorded as received, couldn't be found in 1950, and couldn't be viewed in 1992.",
+   "evidence_type": "testimony"
+  },
+  {
+   "evidence_id": "EV-si-ohide-batcreek",
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "source_id": "S-si-mainfort-2004",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "Argues that Cyrus Thomas knew by 1898 that the Bat Creek stone was a fake, and that the Smithsonian couldn't afford to say so after publishing it.",
+   "evidence_type": "analysis"
+  },
+  {
+   "evidence_id": "EV-si-giant-thomas",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-thomas-1894",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Lengths: Jo Daviess Co., Illinois, between 7 and 8 feet; Pike Co., Illinois, rather more than 7; Bartow Co., Georgia, about 7; Roane Co., Tennessee, 7 feet 3 inches; Kanawha Co., West Virginia, fully 7, and 7 1/2 by 19 inches across the shoulders; Coshocton Co., Ohio, 7, possibly a local report. The eighth, Caldwell Co., North Carolina, was squatting and is judged 'not less than 7 feet high when living'.",
+   "evidence_type": "measurement",
+   "locator": "pp. 113, 117, 302, 335, 362, 419, 426, 458"
+  },
+  {
+   "evidence_id": "EV-si-giant-roane",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-thomas-1894",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Roane County, Tennessee: 7 feet 3 inches from the base of the skull to the toe bones, measured before removal. The writer put living height at fully 7 1/2 feet.",
+   "evidence_type": "measurement",
+   "locator": "pp. 361-362"
+  },
+  {
+   "evidence_id": "EV-si-giant-adena",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-adena-tall",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Cites two later digs: Dover Mound, Kentucky, burial 40, 84 inches from skull to foot in the field (Webb and Snow 1959), and Cresap Mound, West Virginia, burial 54, about 7.04 feet in the tomb (Dragoo 1963). Those books weren't opened. The Cresap figure is disputed: a curator couldn't find it in the original notes and suggested a typo.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-giant-hrdlicka",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-hrdlicka-1934",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "Hrdlička says that finders hold a thigh bone against their own leg without knowing how high the hip joint sits, and so overestimate height. The article names no skeleton that he measured.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-si-giant-brooks",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-brooks-1984",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Re-measured Nevada skeletons once reported at up to 9 feet 6 inches; the tallest came out at 5 feet 11. A different collection from the mounds. Read second-hand.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-giant-ripley",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-thomas-1894",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Near Ripley, Ohio, thigh bones were scraped clean and measured at 22 1/2 inches. Common height formulas turn that into about 6 feet 4 to 6 feet 6: a very tall person, under seven feet.",
+   "evidence_type": "measurement",
+   "locator": "pp. 452-453"
+  },
+  {
+   "evidence_id": "EV-si-ogiant-hrdlicka",
+   "claim_id": "CLM-ORTH-SI-GIANTS",
+   "source_id": "S-si-hrdlicka-1934",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "Explains the thigh-bone mistake. The article gives the Smithsonian's view that there was no prehistoric race of giants in America, and names no specimen.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-si-ogiant-brooks",
+   "claim_id": "CLM-ORTH-SI-GIANTS",
+   "source_id": "S-si-brooks-1984",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "One Nevada collection, reported at up to 9 feet 6 inches, held nobody above 5 feet 11. Read second-hand.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-ogiant-thomas",
+   "claim_id": "CLM-ORTH-SI-GIANTS",
+   "source_id": "S-si-thomas-1894",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Seven skeletons of about seven feet or more are given as whole lengths, so the thigh-bone mistake doesn't explain them.",
+   "evidence_type": "measurement",
+   "locator": "pp. 113, 117, 302, 362, 419, 426, 458"
+  },
+  {
+   "evidence_id": "EV-si-hide-destroyed",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-a90748",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "The museum's own record says that nine human hand and arm bones from Smith Mound, West Virginia, were recommended for condemnation on 26 May 1950 and destroyed on 29 June 1951. It documents destruction, but gives no reason, so it doesn't show a motive. A 2026 staff note matches the bones, as likely, to a different body in the vault, not the one reported at 7 feet 6 inches.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-ohide-destroyed",
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "source_id": "S-si-a90748",
+   "stance": "refutes",
+   "tier": 4,
+   "summary": "Nine human hand and arm bones from a West Virginia mound were destroyed on 29 June 1951 after a signed recommendation, by the museum's own record. That was a decision, not loss, theft or decay. The record gives no reason, so it doesn't show a plan to hide them either.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-inv-destroyed",
+   "claim_id": "CLM-SI-INVENTORY",
+   "source_id": "S-si-a90748",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "For one lot the record does say what happened: nine human bones from a mound were condemned in 1950 and destroyed on 29 June 1951. But it gives no reason, and in 2026 staff were still working out whose bones they had been.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-ohide-army",
+   "claim_id": "CLM-ORTH-SI-HIDES",
+   "source_id": "S-si-naa-army",
+   "stance": "supports",
+   "tier": 4,
+   "summary": "Under an agreement with the Army, the Smithsonian passed human remains to the Army Medical Museum, among them many from the Bureau's mound survey. In May 1898, 2,206 skulls came over to the Smithsonian, and in January 1904 about 674 more items, skeletons among them. That is an ordinary reason for gaps in the museum's own books. It names none of the tall skeletons.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-hide-army",
+   "claim_id": "CLM-SI-HIDES",
+   "source_id": "S-si-naa-army",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "Under an agreement with the Army, the Smithsonian passed human remains to the Army Medical Museum, among them many from the Bureau's mound survey. In May 1898, 2,206 skulls came over to the Smithsonian, and in January 1904 about 674 more items, skeletons among them. So a bone missing from the museum's early books may have gone to the Army first. The Army museum's papers survive and haven't been searched for the tall skeletons.",
+   "evidence_type": "primary_text"
+  },
+  {
+   "evidence_id": "EV-si-giant-petersen",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-petersen-2011",
+   "stance": "qualifies",
+   "tier": 2,
+   "summary": "Twenty medieval Danish skeletons were measured lying in the grave and again in the laboratory. Length in the grave, from skull top to ankle bone, came out about 2.5 cm shorter than living height. So careful measuring in the ground doesn't by itself make people taller. The mound reports mostly don't say which points they measured from. Only the abstract was read.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-ogiant-petersen",
+   "claim_id": "CLM-ORTH-SI-GIANTS",
+   "source_id": "S-si-petersen-2011",
+   "stance": "refutes",
+   "tier": 2,
+   "summary": "Twenty medieval Danish skeletons were measured lying in the grave and again in the laboratory. Length in the grave, from skull top to ankle bone, came out about 2.5 cm shorter than living height. That counts against the idea that lengths in the ground run long as a rule. These were whole skeletons measured by specialists; bones moved by a fallen roof are another matter. Only the abstract was read.",
+   "evidence_type": "measurement"
+  },
+  {
+   "evidence_id": "EV-si-giant-jones",
+   "claim_id": "CLM-SI-GIANTS",
+   "source_id": "S-si-norton-2024",
+   "stance": "refutes",
+   "tier": 5,
+   "summary": "An archaeologist, Olivia Jones, says that burial often breaks and scatters bones, so a length from skull to foot in the field is unreliable without well-kept leg bones. A museum curator couldn't find the seven-foot figure for Cresap Mound in the digger's original notes, and suggested a typo.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-si-ogiant-jones",
+   "claim_id": "CLM-ORTH-SI-GIANTS",
+   "source_id": "S-si-norton-2024",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "An archaeologist, Olivia Jones, says that burial often breaks and scatters bones, so a length from skull to foot in the field is unreliable without well-kept leg bones. A museum curator couldn't find the seven-foot figure for Cresap Mound in the digger's original notes, and suggested a typo.",
+   "evidence_type": "argument"
+  },
+  {
+   "evidence_id": "EV-si-hrd-melbourne",
+   "claim_id": "CLM-SI-HRDLICKA",
+   "source_id": "S-si-stewart-1946",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Hrdlička had a crushed skull from Melbourne, Florida, rebuilt on a ball of clay and called it an ordinary Florida type. Rebuilt from its joins, its cranial index went from 89.0 (very round) to 73.1 (long).",
+   "evidence_type": "measurement",
+   "locator": "pp. 4-10, 19"
+  },
+  {
+   "evidence_id": "EV-si-hrd-vero",
+   "claim_id": "CLM-SI-HRDLICKA",
+   "source_id": "S-si-stewart-1946",
+   "stance": "supports",
+   "tier": 2,
+   "summary": "Hrdlička's own 1918 picture of the Vero skull shows a long head, but his report gives no measurements and doesn't mention it. Stewart measured an index of about 72, a shape found in only about 4 percent of Hrdlička's Florida skulls.",
+   "evidence_type": "measurement",
+   "locator": "pp. 11-13, 20"
+  },
+  {
+   "evidence_id": "EV-si-hrd-bias",
+   "claim_id": "CLM-SI-HRDLICKA",
+   "source_id": "S-si-stewart-1946",
+   "stance": "supports",
+   "tier": 5,
+   "summary": "Stewart writes that both skulls had been studied only by Hrdlička, 'who definitely was biased' on the subject of man's antiquity in America. This is a colleague's judgement in print.",
+   "evidence_type": "argument",
+   "locator": "p. 5"
+  },
+  {
+   "evidence_id": "EV-si-hrd-limits",
+   "claim_id": "CLM-SI-HRDLICKA",
+   "source_id": "S-si-stewart-1946",
+   "stance": "qualifies",
+   "tier": 4,
+   "summary": "Stewart doesn't accuse Hrdlička of deceit, and an assistant did the first rebuild. The two halves of the Melbourne skull meet at one damaged joint, so its true shape isn't certain. Hrdlička did say that the Vero skeleton differed from ordinary Florida Indians. The Smithsonian published the correction itself, three years after his death.",
+   "evidence_type": "primary_text",
+   "locator": "pp. 4, 10, 20"
+  },
+  {
+   "evidence_id": "EV-si-hrd-clewlow",
+   "claim_id": "CLM-SI-HRDLICKA",
+   "source_id": "S-si-clewlow-1970",
+   "stance": "refutes",
+   "tier": 3,
+   "summary": "Reviews Hrdlička's writings and judges him generally right about early finds until the late 1920s, because he asked for photographs in place and a geologist's opinion. It also grants that he may have crossed ethical lines.",
+   "evidence_type": "analysis",
+   "locator": "pp. 33-34, 40"
   }
  ],
  "edges": [
@@ -4922,6 +7625,36 @@
   {
    "src": "CLM-DMT-PINEAL",
    "dst": "CLM-ORTH-DMT",
+   "rel": "RIVAL_OF",
+   "note": "Alternative and orthodox accounts of the same question."
+  },
+  {
+   "src": "CLM-PSI-PRESENT",
+   "dst": "CLM-ORTH-PRESENT",
+   "rel": "RIVAL_OF",
+   "note": "Alternative and orthodox accounts of the same question."
+  },
+  {
+   "src": "CLM-SI-RECORDS",
+   "dst": "CLM-ORTH-SI-RECORDS",
+   "rel": "RIVAL_OF",
+   "note": "Alternative and orthodox accounts of the same question."
+  },
+  {
+   "src": "CLM-SI-EARLYMAN",
+   "dst": "CLM-ORTH-SI-EARLYMAN",
+   "rel": "RIVAL_OF",
+   "note": "Alternative and orthodox accounts of the same question."
+  },
+  {
+   "src": "CLM-SI-HIDES",
+   "dst": "CLM-ORTH-SI-HIDES",
+   "rel": "RIVAL_OF",
+   "note": "Alternative and orthodox accounts of the same question."
+  },
+  {
+   "src": "CLM-SI-GIANTS",
+   "dst": "CLM-ORTH-SI-GIANTS",
    "rel": "RIVAL_OF",
    "note": "Alternative and orthodox accounts of the same question."
   }
@@ -5071,11 +7804,12 @@
    "observation": "Structured-light scans of some predynastic Egyptian stone vessels report deviations from perfect symmetry under 0.1 mm.",
    "why_it_matters": "If genuine ancient pieces reach tolerances that copper tools, sand abrasive and simple turning can't, the accepted account of predynastic technology is incomplete.",
    "status": "disputed_observation",
-   "status_note": "The most precise scans come from privately owned pieces of uncertain origin. A comparison of 26 collection vessels with modern replicas found distinct classes and possible forgeries, and couldn't confirm the most precise pieces are ancient (Fomitchev 2025). Mark Qvist, who analysed the best-known private vase, said in 2025 that he no longer thinks it is ancient in its present form. Released scans now cover museum pieces too: 18 Petrie Museum jars were typically 375 microns oval, against 14 for five private vases, and none of the jars matched the private pieces (Tyrie 2026). The Artifact Research Foundation scanned the same museum and found a few pieces within about 110 microns (2025), and Van Kerkwyk argues that finer vessels are in other museums (2026).",
+   "status_note": "The most precise scans come from privately owned pieces of uncertain origin. A comparison of 26 collection vessels with modern replicas found distinct classes and possible forgeries, and couldn't confirm the most precise pieces are ancient (Fomitchev 2025). Mark Qvist, who analysed the best-known private vase, said in 2025 that he no longer thinks it is ancient in its present form. Released scans now cover museum pieces too: 18 Petrie Museum jars were typically 375 microns oval, against 14 for five private vases, and none of the jars matched the private pieces (Tyrie 2026). The Artifact Research Foundation scanned the same museum and found a few pieces within about 110 microns outside, and one within 26 microns inside, though the report gives no find spot for that one (2025), and Van Kerkwyk argues that finer vessels are in other museums (2026).",
    "standard_explanations": [
     "Experiments with more than 250 reconstructed tools reproduce Egyptian stoneworking, including vessel production (Stocks 2022).",
     "Some of the most precise pieces may be modern lathe-made copies (Fomitchev 2025).",
-    "Hand-guided grinding: the Petrie Museum vessels' errors match modern handmade vases, not lathe-turned ones (Zhang 2026)."
+    "Hand-guided grinding: the Petrie Museum vessels' errors match modern handmade vases, not lathe-turned ones (Zhang 2026).",
+    "A modern workshop has made granite replicas that their author scores as good as a leading private vase (Fomitchev-Zamilov 2026)."
    ],
    "alternative_explanations": [
     "Machining by a lost, technologically advanced culture."
@@ -5096,7 +7830,9 @@
     "S-arf-petrie-2025",
     "S-vankerkwyk-2026",
     "S-qvist-2025",
-    "S-gerdes-2025"
+    "S-gerdes-2025",
+    "S-gerdes-data-2025",
+    "S-fomitchev-replicas-2026"
    ],
    "checks": []
   },
@@ -5180,7 +7916,7 @@
    "observation": "Some teams report peaks of microspherules, magnetic grains, nanodiamonds and platinum in a layer dated to about 12,800 years ago at sites on several continents.",
    "why_it_matters": "If the peaks are real, simultaneous and of impact origin, a cosmic impact or airburst struck at the start of the Younger Dryas, with consequences for climate, megafauna and people.",
    "status": "disputed_observation",
-   "status_note": "Independent teams disagree about whether the peaks exist. One found none at seven sites (Surovell 2009); another found them where the first had not, and blamed sampling protocol (LeCompte 2012). Platinum turns up in Greenland ice (Petaev 2013) and at 11 North American sites (Moore 2017), but whether it came from space or a volcano is disputed (Green 2025).",
+   "status_note": "Independent teams disagree about whether the peaks exist. One found none at seven sites (Surovell 2009); another found them where the first had not, and blamed sampling protocol (LeCompte 2012). Platinum turns up in Greenland ice (Petaev 2013) and at 11 North American sites (Moore 2017), but whether it came from space or a volcano is disputed (Green 2025). In February 2026 two of the impact team's papers were retracted over dating, sampling and references; the team disputes that. Its 2026 papers report the markers at new sites.",
    "standard_explanations": [
     "The markers aren't simultaneous, have ordinary terrestrial sources, or come from sampling and dating problems (Holliday 2023).",
     "The cooling was triggered by meltwater floods disrupting ocean circulation (Murton 2010; Keigwin 2018).",
@@ -5207,7 +7943,13 @@
     "S-moore-2017",
     "S-green-2025",
     "S-ro-2026",
-    "S-nana-yobo-2026"
+    "S-nana-yobo-2026",
+    "S-plos-baffin-retraction",
+    "S-plos-quartz-retraction",
+    "S-howard-2026",
+    "S-moore-halls-cave-2026",
+    "S-kennett-greenland-2026",
+    "S-shelekhova-2026"
    ],
    "checks": []
   },
@@ -5244,10 +7986,10 @@
    "anomaly_id": "ANOM-ENDOGENOUS-DMT",
    "title": "A psychedelic made in the brain",
    "field": "Neuroscience",
-   "observation": "Rat cortex makes DMT, at concentrations comparable to serotonin and other neurotransmitters, with or without the pineal gland (Dean 2019).",
+   "observation": "One lab reports that rat cortex makes DMT, at concentrations comparable to serotonin and other neurotransmitters, with or without the pineal gland (Dean 2019).",
    "why_it_matters": "A powerful psychedelic made by the brain itself has no agreed function. If it reaches active levels in people, it could bear on dreaming, near-death experiences and visionary states.",
    "status": "open",
-   "status_note": "Synthesis in the rat brain is established. Levels in the living human brain haven't been measured.",
+   "status_note": "One lab reported DMT in living rat brain in 2013 and 2019. A separate team found none above its detection limit in 2026. How rats would make it is unclear. Levels in the living human brain haven't been measured.",
    "standard_explanations": [
     "Endogenous DMT is a trace compound with an ordinary signalling role, at levels too low for visionary effects (Nichols 2018)."
    ],
@@ -5263,7 +8005,9 @@
     "S-dean-2019",
     "S-nichols-2018",
     "S-strassman-2001",
-    "S-barker-2013"
+    "S-barker-2013",
+    "S-palner-2026",
+    "S-glynos-2023"
    ],
    "checks": []
   },

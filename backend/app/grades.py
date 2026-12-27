@@ -11,6 +11,10 @@ GRADES = [
     "untestable",
 ]
 
+GRADE_NAMES = {"documented": "Documented", "established": "Established", "plausible_contested": "Contested",
+               "speculative": "Speculative", "unsupported": "Unsupported", "contradicted": "Contradicted",
+               "fabricated_provenance": "Fabricated source", "untestable": "Untestable", None: "Not graded"}
+
 # Higher = better supported. "documented" (history) and "established" (empirical) share the top.
 SUPPORT_RANK = {
     "fabricated_provenance": 0,
